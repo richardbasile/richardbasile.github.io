@@ -1,0 +1,30 @@
+---
+layout: default
+title: Home
+---
+
+{% assign featured = site.posts.first %}
+
+<section class="featured-post">
+  <h1><a href="{{ featured.url }}">{{ featured.title }}</a></h1>
+  <!-- <p class="post-date">{{ featured.date | date: "%B %d, %Y" }}</p> -->
+  <div class="featured-body">
+    {{ featured.content | split: '<!--more-->' | first }}
+  </div>
+  <a href="{{ featured.url }}" class="read-more">Read more →</a>
+</section>
+
+<section class="archive-section">
+  <h2 class="archive-heading">Dispatches</h2>
+  <ul class="post-list">
+    {% for post in site.posts offset: 1 %}
+    <li>
+      <!-- <span class="post-date">{{ post.date | date: "%B %d, %Y" }}</span> -->
+      <div class="post-details">
+        <a href="{{ post.url }}">{{ post.title }}</a>
+        <p class="post-excerpt">{{ post.excerpt | strip_html | truncatewords: 25 }}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
