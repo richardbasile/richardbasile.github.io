@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Richard Basile</title>
+    <meta name="description"
+        content="Data architect and engineering leader: data models, event models, pipelines, and reporting that turn product and platform data into decisions.">
+    <link rel="icon" href="/assets/images/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=block"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        /* New: subheads for the three areas of the current role. Move into style.css if preferred. */
+        .job-subhead {
+            font-weight: 500;
+            margin: 0.9em 0 0.3em;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <div class="body">
+            <div class="site-shell">
+                <nav class="site-nav no-print">
+                    <a class="back-link" href="/">← Home</a>
+                    <span class="nav-mark">Resume</span>
+                </nav>
+
+                <header class="masthead">
+                    <p class="header-meta">Data Architecture &amp; Analytics &middot; AI Platform &middot; AI Data
+                        Enablement</p>
+                    <h1>Richard <em>Basile</em></h1>
+                    <div class="resume-contact-row">
+                        <div class="resume-contact-item">614-306-7784</div>
+                        <div class="resume-contact-item"><a href="mailto:rb@richardbasile.com">rb@richardbasile.com</a>
+                        </div>
+                        <div class="resume-contact-item"><a href="https://linkedin.com/in/richardbasile"
+                                target="_blank">linkedin.com/in/richardbasile</a></div>
+                        <div class="resume-contact-item">Columbus, Ohio</div>
+                    </div>
+                </header>
+
+                <div class="section">
+                    <div class="section-label">Profile</div>
+                    <p class="intro-text">Data architect and engineering leader. Designs and delivers data models for
+                        transactional and analytical databases and event models for the data backbone, and builds the
+                        pipelines and reporting that turn product and platform data into decisions. At a global EdTech
+                        company, built and leads AI Data Enablement: the canonical event schema, data contracts, and
+                        measurement for the company&rsquo;s customer-facing AI applications and for its internal Copilot
+                        and Claude rollout. Previously managed a nine-person engineering team and the product roadmap
+                        for
+                        the company&rsquo;s enterprise generative AI platform. Earlier career in database and data
+                        architecture, including HIPAA-regulated healthcare data.</p>
+                </div>
+
+                <div class="section">
+                    <div class="section-label">Experience</div>
+
+                    <div class="job">
+                        <div class="job-header">
+                            <div class="job-title">Principal Engineer, Data Architecture &amp; AI Data Enablement</div>
+                            <div class="job-dates">Mar 2022 &ndash; Present</div>
+                        </div>
+                        <div class="job-company">McGraw-Hill Education &nbsp;·&nbsp; Columbus, Ohio</div>
+                        <div class="job-summary">Moved from engineering the data platform for Data Science, to managing
+                            the
+                            team behind the company&rsquo;s enterprise generative AI platform, to leading AI Data
+                            Enablement in partnership with AI Platform, AI Solutions, and Data &amp; Analytics.</div>
+
+                        <div class="job-subhead">AI Data Enablement</div>
+                        <ul class="job-bullets">
+                            <li>Architect and lead for the shared telemetry framework behind nine customer-facing AI
+                                applications and services, covering 3.3M users and 64M engagements a year. Owns the
+                                canonical event schema (four event types, including MCP transactions), data contracts,
+                                SDKs in Python, Go, and Node.js, and conformance tests at each medallion layer.</li>
+                            <li>Owns the data and measurement for the Copilot and Claude rollout across 4,500 employee
+                                seats, turning telemetry and survey data into adoption, usage, and value reporting for
+                                AI
+                                investment decisions.</li>
+                            <li>Designed the data model and built the BI reporting for both customer-facing and
+                                enterprise
+                                AI telemetry, organized around stakeholder questions rather than available data and
+                                surfacing usage, cost, and product KPIs referenced by the CEO, the Chief Digital and
+                                Information Officer, business unit presidents, and the VP of AI Engineering.</li>
+                            <li>Extended the event model past usage counts to include model parameters, content
+                                hierarchy, session identifiers, and cost attribution, so the data supports ROI and
+                                product-level analysis.</li>
+                            <li>Defined the metrics inventory and governance catalog, standardizing business metric
+                                definitions and SLO thresholds across AI applications.</li>
+                            <li>Designed the Copilot and Claude telemetry path (Splunk, S3, Databricks) so prompt and
+                                response content never reaches reporting, and Power BI views with row-level security for
+                                every audience from individual users to executives.</li>
+                            <li>Built the ROI method and designed the survey reporting data model behind it, surfacing
+                                employee experience and the inputs for calculating ROI. Survey results (baseline,
+                                training
+                                feedback, quarterly ROI) are matched against observed usage rather than anecdotes, with
+                                telemetry quality validated before the numbers reach leadership.</li>
+                            <li>Added spend governance with usage and budget tracking, cost attribution, and alerting,
+                                and
+                                helped define the Claude operating model.</li>
+                            <li>Defined the operating and staffing model: a core team owns architecture, tooling, and
+                                certification, and application teams handle repeatable integration. Wrote the staffing
+                                plans, interview guides, and onboarding materials to support it.</li>
+                        </ul>
+
+                        <div class="job-subhead">AI Platform</div>
+                        <ul class="job-bullets">
+                            <li>Managed a team of nine offshore, nearshore, and full-time engineers across two parallel
+                                AI
+                                projects, with full-cycle hiring and delivery accountability.</li>
+                            <li>Owned the product roadmap for one of those projects, the company&rsquo;s enterprise
+                                generative AI platform, and led delivery of its 2.0 rewrite across Engineering, Data
+                                Science/AI, Security, and Product. Shipped Claude model enablement, Databricks
+                                connectivity, and Conversational BI, and prioritized remediation of critical PenTest
+                                2026
+                                findings.</li>
+                            <li>Stayed hands-on as the platform grew, including hybrid semantic and lexical search on
+                                pgvector, GPT-5 onboarding, and Playwright end-to-end testing, and prototyped RAG
+                                pipelines
+                                and agentic workflows.</li>
+                        </ul>
+
+                        <div class="job-subhead">Data Science</div>
+                        <ul class="job-bullets">
+                            <li>Engineered the Databricks platform supporting Data Science: medallion architecture,
+                                Scala
+                                and Python ETL, compute governance, and Neo4j graph integration.</li>
+                        </ul>
+                        <div class="job-stack"><strong>Stack</strong> &nbsp; AWS · Azure · GCP · Databricks · Splunk ·
+                            Power BI · Tableau · Bedrock · Foundry · Python · Scala · SQL · JSON Schema · Neo4j</div>
+                    </div>
+
+                    <div class="job">
+                        <div class="job-header">
+                            <div class="job-title">Lead Engineer, Platform Engineering</div>
+                            <div class="job-dates">May 2018 &ndash; Mar 2022</div>
+                        </div>
+                        <div class="job-company">McGraw-Hill Education &nbsp;·&nbsp; Columbus, Ohio</div>
+                        <div class="job-summary">Technical lead for cloud-native platform engineering behind
+                            McGraw-Hill&rsquo;s digital education products, managing a team of database engineers across
+                            distributed teams.</div>
+                        <ul class="job-bullets">
+                            <li>Directed database migrations to Amazon Aurora and RDS for high-traffic production
+                                systems
+                                serving millions of learners, improving scalability, performance, and reliability.</li>
+                            <li>Built CI/CD pipelines with Turbot, Terraform, and CircleCI, standardizing secure
+                                deployments and reducing deployment risk.</li>
+                            <li>Strengthened observability and proactive performance management with CloudWatch, Sumo
+                                Logic, and New Relic, which shortened incident response for production systems.</li>
+                            <li>Contributed to real-time data pipelines and internal tooling in Java, Scala, and
+                                Node.js.
+                            </li>
+                        </ul>
+                        <div class="job-stack"><strong>Stack</strong> &nbsp; AWS · GCP · Aurora · RDS · Databricks ·
+                            OpenSearch · Terraform · CircleCI</div>
+                    </div>
+
+                    <div class="job">
+                        <div class="job-header">
+                            <div class="job-title">Senior Data Architect</div>
+                            <div class="job-dates">Feb 2017 &ndash; May 2018</div>
+                        </div>
+                        <div class="job-company">Halo Communications &nbsp;·&nbsp; Columbus, Ohio</div>
+                        <div class="job-summary">Cloud data architect and SQL Server administrator for a
+                            mission-critical
+                            clinical communication platform under HIPAA and HITRUST compliance requirements.</div>
+                        <ul class="job-bullets">
+                            <li>Cut response times by up to 72% while platform usage grew 252%, through a targeted
+                                optimization strategy carried out with DevOps and application teams.</li>
+                            <li>Engineered a high-availability SQL Server architecture with AlwaysOn Availability Groups
+                                and Windows Server Failover Clustering on a three-node cluster.</li>
+                            <li>Set the modernization roadmap directly with executive stakeholders, balancing near-term
+                                stabilization against long-term scalability.</li>
+                        </ul>
+                        <div class="job-stack"><strong>Stack</strong> &nbsp; AWS · SQL Server · AlwaysOn Availability
+                            Groups
+                            · WSFC</div>
+                    </div>
+
+                    <div class="job">
+                        <div class="job-header">
+                            <div class="job-title">Senior Database Architect</div>
+                            <div class="job-dates">Apr 2012 &ndash; Feb 2017</div>
+                        </div>
+                        <div class="job-company">McGraw-Hill Education &nbsp;·&nbsp; Columbus, Ohio</div>
+                        <div class="job-summary">Led data infrastructure for a global digital education platform through
+                            a
+                            period of sustained growth.</div>
+                        <ul class="job-bullets">
+                            <li>Led a team of four database engineers and scaled the core Oracle RAC database from 250GB
+                                to
+                                2TB on a four-node cluster, supporting 20K+ concurrent users and 22M+ monthly sessions.
+                            </li>
+                            <li>Designed data models, caching strategies, and content structures for a high-volume,
+                                user-facing platform.</li>
+                            <li>Built a real-time clickstream analytics pipeline on API Gateway, Lambda, Kinesis, and
+                                Elasticsearch, an early production streaming system on AWS.</li>
+                        </ul>
+                        <div class="job-stack"><strong>Stack</strong> &nbsp; AWS · Oracle RAC · Kinesis · API Gateway ·
+                            Elasticsearch · Java · SQL · PL/SQL</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-label">Skills</div>
+                    <div class="skills-grid">
+                        <div class="skill-row">
+                            <div class="skill-label">Data Architecture &amp; Governance</div>
+                            <div class="skill-value">Data Modeling (Transactional and Analytical) · Event Schema Design
+                                ·
+                                Data Contracts and Conformance · Data Quality · Metadata and Metrics Catalogs ·
+                                Medallion
+                                Architecture</div>
+                        </div>
+                        <div class="skill-row">
+                            <div class="skill-label">Analytics &amp; AI Measurement</div>
+                            <div class="skill-value">Power BI (Row-Level Security) · Tableau · Privacy-Aware Telemetry
+                                Design · AI Adoption and ROI Measurement · Spend Tracking and Cost Attribution ·
+                                Enterprise AI Operating Models (Copilot, Claude)</div>
+                        </div>
+                        <div class="skill-row">
+                            <div class="skill-label">Leadership &amp; Operating Model</div>
+                            <div class="skill-value">Full-Cycle Hiring · Offshore and Nearshore Team Leadership ·
+                                Platform
+                                Roadmap · Operating and Staffing Model Design · Program Chartering · Stakeholder
+                                Alignment</div>
+                        </div>
+                        <div class="skill-row">
+                            <div class="skill-label">AI Platform</div>
+                            <div class="skill-value">Generative AI Integration · RAG and Hybrid Search (pgvector) ·
+                                Agentic
+                                Workflows · Bedrock · Foundry · Conversational BI · AI Security</div>
+                        </div>
+                        <div class="skill-row">
+                            <div class="skill-label">Data Platforms &amp; Databases</div>
+                            <div class="skill-value">Databricks · ETL/ELT · Splunk · Neo4j · Aurora · PostgreSQL ·
+                                Oracle ·
+                                SQL Server · DynamoDB</div>
+                        </div>
+                        <div class="skill-row">
+                            <div class="skill-label">Infrastructure &amp; Languages</div>
+                            <div class="skill-value">AWS · Azure · GCP · Terraform · Python · SQL · Scala · Java · Go ·
+                                Node.js</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="print-btn no-print" onclick="window.print()">Print / Save PDF</button>
+
+</body>
+
+</html>

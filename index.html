@@ -1,30 +1,119 @@
----
-layout: default
-title: Home
----
+<!DOCTYPE html>
+<html lang="en">
 
-{% assign featured = site.posts.first %}
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Richard Basile</title>
+  <meta name="description" content="Richard Basile — engineering leader, endurance athlete, and runner.">
+  <link rel="icon" href="/assets/images/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=block"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        /* Homepage list numbers are generated automatically.
+           To add an article, copy any <a class="split-row"> block and leave
+           <span class="split-num"></span> empty; the number fills itself in. */
+        .splits-list { counter-reset: split; }
+        .splits-list .split-row { counter-increment: split; }
+        .splits-list .split-num::before { content: counter(split, decimal-leading-zero); }
+    </style>
+</head>
 
-<section class="featured-post">
-  <h1><a href="{{ featured.url }}">{{ featured.title }}</a></h1>
-  <!-- <p class="post-date">{{ featured.date | date: "%B %d, %Y" }}</p> -->
-  <div class="featured-body">
-    {{ featured.content | split: '<!--more-->' | first }}
-  </div>
-  <a href="{{ featured.url }}" class="read-more">Read more →</a>
-</section>
+<body>
+  <div class="wrap home-shell">
+    <p class="eyebrow">Columbus, Ohio</p>
+    <h1>Richard <em>Basile</em></h1>
 
-<section class="archive-section">
-  <h2 class="archive-heading">Dispatches</h2>
-  <ul class="post-list">
-    {% for post in site.posts offset: 1 %}
-    <li>
-      <!-- <span class="post-date">{{ post.date | date: "%B %d, %Y" }}</span> -->
-      <div class="post-details">
-        <a href="{{ post.url }}">{{ post.title }}</a>
-        <p class="post-excerpt">{{ post.excerpt | strip_html | truncatewords: 25 }}</p>
+    <nav class="splits-list" aria-label="Site navigation">
+      <a class="split-row" href="/movement-as-medicine">
+        <span class="split-num" aria-hidden="true"></span>
+        <span class="split-main">
+          <span class="split-title">Movement as Medicine</span>
+        </span>
+        <span class="split-desc">Training philosophy <span class="split-arrow">→</span></span>
+      </a>
+      <a class="split-row" href="/beginner-runner-program">
+        <span class="split-num" aria-hidden="true"></span>
+        <span class="split-main">
+          <span class="split-title">Beginner Runner Program</span>
+        </span>
+        <span class="split-desc">Training plan <span class="split-arrow">→</span></span>
+      </a>
+      <a class="split-row" href="/fueling-the-run">
+        <span class="split-num" aria-hidden="true"></span>
+        <span class="split-main">
+          <span class="split-title">Fueling the Run</span>
+        </span>
+        <span class="split-desc">Carb &amp; electrolyte strategy <span class="split-arrow">→</span></span>
+      </a>
+      <a class="split-row" href="/fuel-calculator">
+        <span class="split-num" aria-hidden="true"></span>
+        <span class="split-main">
+          <span class="split-title">Fuel Calculator</span>
+        </span>
+        <span class="split-desc">Gel &amp; hydration recipes <span class="split-arrow">→</span></span>
+      </a>
+      <a class="split-row" href="/prescription-for-marriage">
+        <span class="split-num" aria-hidden="true"></span>
+        <span class="split-main">
+          <span class="split-title">A Prescription for Marriage</span>
+        </span>
+        <span class="split-desc">Genesis 3:16 reconsidered <span class="split-arrow">→</span></span>
+      </a>
+      <!-- <a class="split-row" href="/three-views-of-repentance">
+        <span class="split-num" aria-hidden="true"></span>
+        <span class="split-main">
+          <span class="split-title">Three Views of Repentance</span>
+        </span>
+        <span class="split-desc">MacArthur, Ryrie &amp; Hodges <span class="split-arrow">→</span></span>
+      </a> -->
+      <a class="split-row" href="/repentance-and-saving-faith">
+        <span class="split-num" aria-hidden="true"></span>
+        <span class="split-main">
+          <span class="split-title">Repentance and Saving Faith</span>
+        </span>
+        <span class="split-desc">Why the two are one turning <span class="split-arrow">→</span></span>
+      </a>
+      <!-- <a class="split-row" href="/growing-in-grace">
+        <span class="split-num" aria-hidden="true"></span>
+        <span class="split-main">
+          <span class="split-title">Growing in Grace</span>
+        </span>
+        <span class="split-desc">What happens after we turn <span class="split-arrow">→</span></span>
+      </a> -->
+      <a class="split-row" href="/bible-translations">
+        <span class="split-num" aria-hidden="true"></span>
+        <span class="split-main">
+          <span class="split-title">Bible Translations</span>
+        </span>
+        <span class="split-desc">Family tree by textual source <span class="split-arrow">→</span></span>
+      </a>
+      <a class="split-row" href="/resume">
+        <span class="split-num" aria-hidden="true"></span>
+        <span class="split-main">
+          <span class="split-title">Resume</span>
+        </span>
+        <span class="split-desc">Experience &amp; background <span class="split-arrow">→</span></span>
+      </a>
+      <a class="split-row" href="/connect">
+        <span class="split-num" aria-hidden="true"></span>
+        <span class="split-main">
+          <span class="split-title">Connect</span>
+        </span>
+        <span class="split-desc">Find me elsewhere <span class="split-arrow">→</span></span>
+      </a>
+    </nav>
+
+    <!-- <footer style="border-top: none; margin-top: var(--gap-lg); padding-top: 0;">
+      <div class="footer-links">
+        <a href="mailto:rb@richardbasile.com">rb@richardbasile.com</a>
+        <a href="https://linkedin.com/in/richardbasile" target="_blank" rel="noopener">LinkedIn</a>
       </div>
-    </li>
-    {% endfor %}
-  </ul>
-</section>
+    </footer> -->
+</body>
+
+</html>
