@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Core &amp; Bodyweight Strength for Runners - Richard Basile</title>
+        <meta name="description"
+                content="A three-tier core and bodyweight strength routine for runners: core and stretches daily, plus two strength days a week, 30 minutes or less.">
+        <link rel="icon" href="/assets/images/favicon.ico">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=block"
+                rel="stylesheet">
+        <link rel="stylesheet" href="/assets/css/style.css">
+        <style>
+                /* Tabs (same pattern as the Beginner Runner Program). Move into style.css if you prefer. */
+                .program-tabs {
+                        display: flex;
+                        flex-wrap: wrap;
+                        margin: 0 0 1rem;
+                        border-bottom: 1px solid rgba(127, 127, 127, 0.35);
+                }
+
+                .program-tab {
+                        appearance: none;
+                        background: none;
+                        border: none;
+                        border-bottom: 3px solid transparent;
+                        margin-bottom: -1px;
+                        padding: 0.6rem 1.25rem;
+                        font-family: "Barlow Condensed", sans-serif;
+                        font-size: 1.15rem;
+                        font-weight: 500;
+                        letter-spacing: 0.06em;
+                        text-transform: uppercase;
+                        color: inherit;
+                        opacity: 0.55;
+                        cursor: pointer;
+                }
+
+                .program-tab:hover {
+                        opacity: 0.85;
+                }
+
+                .program-tab[aria-selected="true"] {
+                        opacity: 1;
+                        border-bottom-color: var(--crimson, #a31f34);
+                        color: var(--crimson, #a31f34);
+                }
+
+                .program-tab:focus-visible {
+                        outline: 2px solid var(--crimson, #a31f34);
+                        outline-offset: 2px;
+                }
+
+                .program-panel[hidden] {
+                        display: none;
+                }
+
+                /* Exercise tables */
+                .tier-goal {
+                        font-family: var(--font-sans);
+                        font-size: 0.95rem;
+                        color: var(--ink-soft);
+                        line-height: 1.7;
+                        max-width: none;
+                }
+
+                .block-title {
+                        font-family: var(--font-mono);
+                        font-size: 0.72rem;
+                        font-weight: 500;
+                        letter-spacing: 0.12em;
+                        text-transform: uppercase;
+                        color: var(--ink);
+                        margin: 1.75rem 0 0.6rem;
+                }
+
+                .block-title .when {
+                        color: var(--crimson);
+                        margin-left: 0.5rem;
+                }
+
+                .block-note {
+                        font-family: var(--font-sans);
+                        font-size: 0.85rem;
+                        color: var(--graphite-soft);
+                        margin: -0.2rem 0 0.6rem;
+                        max-width: none;
+                }
+
+                table.plan.ex-table {
+                        min-width: 0;
+                }
+
+                table.plan.ex-table tbody td:first-child {
+                        text-align: left;
+                        font-family: var(--font-sans);
+                        width: 30%;
+                }
+
+                table.plan.ex-table tbody td.dose {
+                        white-space: nowrap;
+                        color: var(--ink);
+                        font-weight: 500;
+                        width: 22%;
+                }
+
+                @media (max-width: 600px) {
+                        table.plan.ex-table tbody td.dose {
+                                white-space: normal;
+                        }
+                }
+
+                .checklist {
+                        list-style: none;
+                        margin: 0;
+                        padding: 0;
+                        font-family: var(--font-sans);
+                        font-size: 0.9rem;
+                        color: var(--ink-soft);
+                }
+
+                .checklist li {
+                        padding: 6px 0 6px 28px;
+                        position: relative;
+                        border-bottom: 1px solid var(--paper-line);
+                }
+
+                .checklist li::before {
+                        content: "";
+                        position: absolute;
+                        left: 2px;
+                        top: 10px;
+                        width: 13px;
+                        height: 13px;
+                        border: 1.5px solid var(--crimson);
+                        border-radius: 2px;
+                }
+
+                .plain-list {
+                        font-family: var(--font-sans);
+                        font-size: 0.95rem;
+                        line-height: 1.7;
+                        color: var(--ink-soft);
+                        padding-left: 1.2rem;
+                }
+
+                .plain-list li {
+                        margin-bottom: 0.4rem;
+                }
+
+                .footnotes ol a {
+                        color: var(--crimson);
+                }
+
+                @media print {
+                        .program-panel[hidden] {
+                                display: block;
+                        }
+
+                        .program-panel+.program-panel {
+                                break-before: page;
+                        }
+
+                        .panel-print-title {
+                                display: block !important;
+                        }
+                }
+
+                .panel-print-title {
+                        display: none;
+                        font-family: "Barlow Condensed", sans-serif;
+                        font-size: 1.4rem;
+                        text-transform: uppercase;
+                }
+        </style>
+</head>
+
+<body>
+        <div class="page">
+                <div class="body">
+                        <div class="site-shell">
+                                <nav class="site-nav no-print">
+                                        <a class="back-link" href="/">← Home</a>
+                                        <span class="nav-mark">Strength for Runners</span>
+                                </nav>
+
+                                <header class="masthead">
+                                        <p class="header-meta">Three Tiers &nbsp;&middot;&nbsp; 30 Minutes or Less
+                                                &nbsp;&middot;&nbsp; No Gym Required</p>
+                                        <h1>Core &amp; Bodyweight <em>Strength for Runners</em></h1>
+                                </header>
+
+                                <div class="section">
+                                        <div class="section-label">Overview</div>
+                                        <p class="intro-text">Running is one landing after another on a single leg.
+                                                Your hips, core, and lower legs have to control each one, thousands of
+                                                times per run.
+                                                This routine builds that control with nothing but your body weight, a
+                                                step, a wall, and a
+                                                resistance band, in 30 minutes or less.</p>
+                                        <p class="intro-text">Strength work
+                                                builds strength, hip stability, and control of the pelvis and trunk.
+                                                Whether it prevents
+                                                running injuries is less settled: a 2024 review found that exercise
+                                                programs alone
+                                                didn&rsquo;t lower injury rates in endurance runners, though supervised
+                                                programs did
+                                                better.<sup>1</sup> And the gains in running economy come mostly from
+                                                heavy loads and
+                                                plyometrics, not light bodyweight work.<sup>2</sup></p>
+                                        <p class="intro-text">That&rsquo;s why this routine is an onramp. It builds the
+                                                movement quality,
+                                                balance, and tissue tolerance you need before you put a barbell on your
+                                                back. Start at
+                                                Tier 1, move up when you pass the checks at the end of each tier, and
+                                                graduate to
+                                                <a href="/heavy-strength-for-runners"
+                                                        style="color: var(--crimson);">Heavy Strength for Runners</a>
+                                                when Tier 3 feels solid.
+                                        </p>
+                                </div>
+
+                                <div class="section">
+                                        <div class="section-label">Program Basics</div>
+                                        <div class="fact-grid">
+                                                <div class="k">Schedule</div>
+                                                <div class="v">Warm-up, core round, and stretches daily, about 17
+                                                        minutes. Two days a week, add Day A or Day B, at least two days
+                                                        apart.</div>
+                                                <div class="k">With running</div>
+                                                <div class="v">Run first, then strength, or do it on a non-running day.
+                                                        Skip the warm-up if you just ran. Keep Day A away from the day
+                                                        before a long run or speed workout.</div>
+                                                <div class="k">Tuck hips</div>
+                                                <div class="v">Before floor and plank work, tuck your tailbone so your
+                                                        low back flattens. On hinges, keep a neutral spine instead.
+                                                </div>
+                                                <div class="k">Tempo</div>
+                                                <div class="v">Lower slowly, taking 2&ndash;3 seconds on squats, lunges,
+                                                        and calf raises.</div>
+                                                <div class="k">Equipment</div>
+                                                <div class="v">A sturdy chair or bench, a step, a wall, a towel, and
+                                                        light and medium resistance bands (Tier 2 on).</div>
+                                                <div class="k">Heavy running weeks</div>
+                                                <div class="v">On a heavy running week or race week, drop back a tier.
+                                                </div>
+                                        </div>
+                                </div>
+
+                                <div class="section">
+                                        <div class="section-label">Daily Warm-up</div>
+                                        <div class="scroll-shell">
+                                                <table class="plan ex-table">
+                                                        <thead>
+                                                                <tr>
+                                                                        <th>Exercise</th>
+                                                                        <th>Dose</th>
+                                                                        <th>How</th>
+                                                                </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                                <tr>
+                                                                        <td>March in place</td>
+                                                                        <td class="dose">30&ndash;45 sec</td>
+                                                                        <td>Drive your knees up until your thighs are
+                                                                                parallel to the floor. Swing the
+                                                                                opposite arm.</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Overhead reach</td>
+                                                                        <td class="dose">8&ndash;10</td>
+                                                                        <td>Stand tall, sweep both arms overhead, and
+                                                                                rise onto your toes. Hold for a second,
+                                                                                then lower.</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Standing side bend</td>
+                                                                        <td class="dose">8&ndash;10 per side</td>
+                                                                        <td>Stand tall and slide one hand down the
+                                                                                outside of your leg, past the knee.
+                                                                                Don&rsquo;t lean forward.</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Toe touch</td>
+                                                                        <td class="dose">8&ndash;10</td>
+                                                                        <td>Soft knees. Hinge from the hips, lower
+                                                                                slowly, then stand by squeezing your
+                                                                                glutes and hamstrings.</td>
+                                                                </tr>
+                                                        </tbody>
+                                                </table>
+                                        </div>
+                                </div>
+
+                                <div class="section">
+                                        <div class="section-label">The Routine</div>
+                                        <div class="program-tabs no-print" role="tablist" aria-label="Choose a tier">
+                                                <button class="program-tab" role="tab" id="tab-tier1"
+                                                        aria-controls="panel-tier1" aria-selected="true">Tier 1</button>
+                                                <button class="program-tab" role="tab" id="tab-tier2"
+                                                        aria-controls="panel-tier2" aria-selected="false"
+                                                        tabindex="-1">Tier 2</button>
+                                                <button class="program-tab" role="tab" id="tab-tier3"
+                                                        aria-controls="panel-tier3" aria-selected="false"
+                                                        tabindex="-1">Tier 3</button>
+                                        </div>
+                                        <div class="program-panel" role="tabpanel" id="panel-tier1"
+                                                aria-labelledby="tab-tier1">
+                                                <p class="panel-print-title">Tier 1</p>
+                                                <p class="tier-goal"><strong>Tier 1: Foundation.</strong> Learn the
+                                                        movements and build the habit. Single-leg work is supported, so
+                                                        balance isn&rsquo;t the limit. Plan on about 17 minutes a day,
+                                                        and 25&ndash;30 minutes on Day A and Day B days.</p>
+                                                <h3 class="block-title">Core &amp; hips<span class="when">Daily</span>
+                                                </h3>
+                                                <p class="block-note">One round.</p>
+                                                <div class="scroll-shell">
+                                                        <table class="plan ex-table">
+                                                                <thead>
+                                                                        <tr>
+                                                                                <th>Exercise</th>
+                                                                                <th>Dose</th>
+                                                                                <th>How</th>
+                                                                        </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                        <tr>
+                                                                                <td>Posterior pelvic tilt</td>
+                                                                                <td class="dose">10</td>
+                                                                                <td>On your back, knees bent. Tuck your
+                                                                                        tailbone to flatten your low
+                                                                                        back into the floor. Hold
+                                                                                        3&ndash;5 sec.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Glute bridge</td>
+                                                                                <td class="dose">10&ndash;12</td>
+                                                                                <td>Tuck first, then drive through your
+                                                                                        heels to a straight line from
+                                                                                        knees to shoulders. Squeeze 2
+                                                                                        sec.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Dead bug, heel taps</td>
+                                                                                <td class="dose">8&ndash;10 per side
+                                                                                </td>
+                                                                                <td>On your back, arms reaching to the
+                                                                                        ceiling, knees bent 90&deg; over
+                                                                                        your hips. Keep your low back
+                                                                                        pressed down as you slowly lower
+                                                                                        one heel to tap the floor, then
+                                                                                        bring it back. Alternate sides.
+                                                                                        Exhale as the heel lowers.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Side-lying leg raise</td>
+                                                                                <td class="dose">10&ndash;12 per side
+                                                                                </td>
+                                                                                <td>Bottom knee bent, top leg straight
+                                                                                        and slightly behind you, toes
+                                                                                        forward. Lift to about 45&deg;.
+                                                                                </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Clamshell</td>
+                                                                                <td class="dose">10&ndash;12 per side
+                                                                                </td>
+                                                                                <td>Heels together, hips stacked. Open
+                                                                                        the top knee without rolling
+                                                                                        back.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Bird dog</td>
+                                                                                <td class="dose">5&ndash;6 holds per
+                                                                                        side, 10 sec</td>
+                                                                                <td>Reach the opposite arm and leg long.
+                                                                                        Keep your hips level and
+                                                                                        don&rsquo;t arch.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Incline push-up</td>
+                                                                                <td class="dose">2 &times; 8&ndash;12
+                                                                                        (hands on a counter or bench)
+                                                                                </td>
+                                                                                <td>Hands under shoulders, body in one
+                                                                                        line. Lower your chest to a
+                                                                                        fist&rsquo;s height off the
+                                                                                        floor. Stop each set 2&ndash;3
+                                                                                        reps short of failure.</td>
+                                                                        </tr>
+                                                                </tbody>
+                                                        </table>
+                                                </div>
+                                                <h3 class="block-title">Day A: Legs and hips<span class="when">Once a
+                                                                week</span></h3>
+                                                <p class="block-note">One round.</p>
+                                                <div class="scroll-shell">
+                                                        <table class="plan ex-table">
+                                                                <thead>
+                                                                        <tr>
+                                                                                <th>Exercise</th>
+                                                                                <th>Dose</th>
+                                                                                <th>How</th>
+                                                                        </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                        <tr>
+                                                                                <td>Bodyweight squat</td>
+                                                                                <td class="dose">10&ndash;12 (to a chair
+                                                                                        if needed)</td>
+                                                                                <td>Hips back and down, knees over toes,
+                                                                                        chest tall.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Kickstand RDL</td>
+                                                                                <td class="dose">8&ndash;10 per leg</td>
+                                                                                <td>Most of your weight on the front
+                                                                                        leg, back toe lightly on the
+                                                                                        floor. Hinge at the hips, spine
+                                                                                        neutral.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Split squat</td>
+                                                                                <td class="dose">8&ndash;10 per leg</td>
+                                                                                <td>Long staggered stance, both feet on
+                                                                                        the floor. Drop straight down,
+                                                                                        front knee over midfoot.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Step-up</td>
+                                                                                <td class="dose">10 per leg, low step
+                                                                                </td>
+                                                                                <td>12&ndash;18 in. step. Drive through
+                                                                                        the whole top foot; don&rsquo;t
+                                                                                        push off the back toe.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Calf raise, straight knee</td>
+                                                                                <td class="dose">15, both legs</td>
+                                                                                <td>Rise high, pause, lower for 3 sec.
+                                                                                        Works the upper calf.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Calf raise, bent knee</td>
+                                                                                <td class="dose">15, both legs</td>
+                                                                                <td>Knees bent about 20&ndash;30&deg;.
+                                                                                        Works the soleus, the calf
+                                                                                        muscle that takes the most load
+                                                                                        when you run.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Tibialis raise</td>
+                                                                                <td class="dose">15&ndash;20</td>
+                                                                                <td>Back against a wall, heels about 12
+                                                                                        in. out. Lift your toes high and
+                                                                                        lower slowly.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Knee side plank</td>
+                                                                                <td class="dose">20 sec per side</td>
+                                                                                <td>Knees bent and stacked, elbow under
+                                                                                        shoulder. Lift your hips into a
+                                                                                        straight line and hold.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Adductor squeeze</td>
+                                                                                <td class="dose">10 &times; 5-sec holds
+                                                                                </td>
+                                                                                <td>On your back, knees bent, feet flat.
+                                                                                        Press a pillow between your
+                                                                                        knees and squeeze.</td>
+                                                                        </tr>
+                                                                </tbody>
+                                                        </table>
+                                                </div>
+                                                <h3 class="block-title">Day B: Lunges, lower legs, and upper body<span
+                                                                class="when">Once a week</span></h3>
+                                                <p class="block-note">One round.</p>
+                                                <div class="scroll-shell">
+                                                        <table class="plan ex-table">
+                                                                <thead>
+                                                                        <tr>
+                                                                                <th>Exercise</th>
+                                                                                <th>Dose</th>
+                                                                                <th>How</th>
+                                                                        </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                        <tr>
+                                                                                <td>Reverse lunge</td>
+                                                                                <td class="dose">8&ndash;10 per leg,
+                                                                                        hand on a wall</td>
+                                                                                <td>Step back, lower the back knee
+                                                                                        toward the floor, push up
+                                                                                        through the front heel.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Calf raise, straight knee</td>
+                                                                                <td class="dose">15, both legs</td>
+                                                                                <td>Rise high, pause, lower for 3 sec.
+                                                                                        Works the upper calf.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Calf raise, bent knee</td>
+                                                                                <td class="dose">15, both legs</td>
+                                                                                <td>Knees bent about 20&ndash;30&deg;.
+                                                                                        Works the soleus, the calf
+                                                                                        muscle that takes the most load
+                                                                                        when you run.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Tibialis raise</td>
+                                                                                <td class="dose">15&ndash;20</td>
+                                                                                <td>Back against a wall, heels about 12
+                                                                                        in. out. Lift your toes high and
+                                                                                        lower slowly.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Prone T raise</td>
+                                                                                <td class="dose">10</td>
+                                                                                <td>Face down, thumbs up. Squeeze your
+                                                                                        shoulder blades back and down,
+                                                                                        then lift your arms out in a T
+                                                                                        or overhead in a Y. Neck stays
+                                                                                        long.</td>
+                                                                        </tr>
+                                                                </tbody>
+                                                        </table>
+                                                </div>
+                                                <h3 class="block-title">Ready for Tier 2?</h3>
+                                                <p class="block-note">Move up when you can do all of these with good
+                                                        form:</p>
+                                                <ul class="checklist">
+                                                        <li>12 squats and 10 reverse lunges per leg with your knees
+                                                                tracking straight</li>
+                                                        <li>10 kickstand RDLs per leg without losing balance or rounding
+                                                                your back</li>
+                                                        <li>A 20-sec knee side plank per side with your hips level</li>
+                                                        <li>15 straight-knee and 15 bent-knee calf raises at a slow
+                                                                tempo</li>
+                                                </ul>
+                                        </div>
+                                        <div class="program-panel" role="tabpanel" id="panel-tier2"
+                                                aria-labelledby="tab-tier2" hidden>
+                                                <p class="panel-print-title">Tier 2</p>
+                                                <p class="tier-goal"><strong>Tier 2: Build.</strong> Full single-leg
+                                                        strength and hip stability: true single-leg RDLs, Bulgarian
+                                                        split squats, single-leg calf raises, and bands. Plan on about
+                                                        17 minutes a day, and about 30 minutes on Day A and Day B days.
+                                                </p>
+                                                <h3 class="block-title">Core &amp; hips<span class="when">Daily</span>
+                                                </h3>
+                                                <p class="block-note">One round.</p>
+                                                <div class="scroll-shell">
+                                                        <table class="plan ex-table">
+                                                                <thead>
+                                                                        <tr>
+                                                                                <th>Exercise</th>
+                                                                                <th>Dose</th>
+                                                                                <th>How</th>
+                                                                        </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                        <tr>
+                                                                                <td>Posterior pelvic tilt</td>
+                                                                                <td class="dose">10</td>
+                                                                                <td>On your back, knees bent. Tuck your
+                                                                                        tailbone to flatten your low
+                                                                                        back into the floor. Hold
+                                                                                        3&ndash;5 sec.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Marching bridge</td>
+                                                                                <td class="dose">20&ndash;30 sec</td>
+                                                                                <td>Tuck, then bridge up and hold. Lift
+                                                                                        one foot a few inches off the
+                                                                                        floor, set it down, then lift
+                                                                                        the other, slowly, like marching
+                                                                                        in place. Keep your hips high
+                                                                                        and level; don&rsquo;t let them
+                                                                                        drop or twist.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Dead bug</td>
+                                                                                <td class="dose">10 per side</td>
+                                                                                <td>Low back pressed down. Slowly reach
+                                                                                        the opposite arm and leg away as
+                                                                                        you exhale.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Side-lying leg raise</td>
+                                                                                <td class="dose">12&ndash;15 per side
+                                                                                </td>
+                                                                                <td>Bottom knee bent, top leg straight
+                                                                                        and slightly behind you, toes
+                                                                                        forward. Lift to about 45&deg;.
+                                                                                </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Banded clamshell</td>
+                                                                                <td class="dose">12&ndash;15 per side,
+                                                                                        light band</td>
+                                                                                <td>Heels together, hips stacked. Open
+                                                                                        the top knee without rolling
+                                                                                        back.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Bird dog</td>
+                                                                                <td class="dose">5&ndash;6 holds per
+                                                                                        side, 10 sec</td>
+                                                                                <td>Reach the opposite arm and leg long.
+                                                                                        Keep your hips level and
+                                                                                        don&rsquo;t arch.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Knee or full push-up</td>
+                                                                                <td class="dose">2 &times; 8&ndash;12
+                                                                                </td>
+                                                                                <td>Hands under shoulders, body in one
+                                                                                        line. Lower your chest to a
+                                                                                        fist&rsquo;s height off the
+                                                                                        floor. Stop each set 2&ndash;3
+                                                                                        reps short of failure.</td>
+                                                                        </tr>
+                                                                </tbody>
+                                                        </table>
+                                                </div>
+                                                <h3 class="block-title">Day A: Legs and hips<span class="when">Once a
+                                                                week</span></h3>
+                                                <p class="block-note">One round.</p>
+                                                <div class="scroll-shell">
+                                                        <table class="plan ex-table">
+                                                                <thead>
+                                                                        <tr>
+                                                                                <th>Exercise</th>
+                                                                                <th>Dose</th>
+                                                                                <th>How</th>
+                                                                        </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                        <tr>
+                                                                                <td>Bodyweight squat</td>
+                                                                                <td class="dose">12&ndash;15</td>
+                                                                                <td>Hips back and down, knees over toes,
+                                                                                        chest tall.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Lateral lunge</td>
+                                                                                <td class="dose">8&ndash;10 per side
+                                                                                </td>
+                                                                                <td>Step wide and sit back into one hip,
+                                                                                        keeping the other leg straight.
+                                                                                </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Single-leg Romanian deadlift (RDL)
+                                                                                </td>
+                                                                                <td class="dose">10&ndash;12 per leg
+                                                                                </td>
+                                                                                <td>Hinge on the standing leg as the
+                                                                                        back leg reaches behind you.
+                                                                                        Hips square, spine neutral.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Bulgarian split squat</td>
+                                                                                <td class="dose">8&ndash;10 per leg</td>
+                                                                                <td>Rear foot on a chair or bench. Drop
+                                                                                        straight down, front knee over
+                                                                                        midfoot.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Step-up</td>
+                                                                                <td class="dose">12&ndash;15 per leg
+                                                                                </td>
+                                                                                <td>12&ndash;18 in. step. Drive through
+                                                                                        the whole top foot; don&rsquo;t
+                                                                                        push off the back toe.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Calf raise, straight knee</td>
+                                                                                <td class="dose">12&ndash;15 per leg
+                                                                                </td>
+                                                                                <td>Rise high, pause, lower for 3 sec.
+                                                                                        Works the upper calf.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Calf raise, bent knee</td>
+                                                                                <td class="dose">12&ndash;15 per leg
+                                                                                </td>
+                                                                                <td>Knees bent about 20&ndash;30&deg;.
+                                                                                        Works the soleus, the calf
+                                                                                        muscle that takes the most load
+                                                                                        when you run.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Tibialis raise</td>
+                                                                                <td class="dose">20&ndash;30</td>
+                                                                                <td>Back against a wall, heels about 12
+                                                                                        in. out. Lift your toes high and
+                                                                                        lower slowly.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Knee side plank with leg raise</td>
+                                                                                <td class="dose">20&ndash;30 sec per
+                                                                                        side, 8&ndash;10 raises</td>
+                                                                                <td>Elbow under shoulder, hips lifted in
+                                                                                        a straight line. Raise the top
+                                                                                        leg without letting the hips
+                                                                                        sag.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Copenhagen plank (knee on bench)
+                                                                                </td>
+                                                                                <td class="dose">10&ndash;15 sec per
+                                                                                        side</td>
+                                                                                <td>Side plank with the top knee on a
+                                                                                        bench and the bottom leg
+                                                                                        hanging. Lift your hips so the
+                                                                                        top inner thigh holds you up.
+                                                                                </td>
+                                                                        </tr>
+                                                                </tbody>
+                                                        </table>
+                                                </div>
+                                                <h3 class="block-title">Day B: Lunges, lower legs, and upper body<span
+                                                                class="when">Once a week</span></h3>
+                                                <p class="block-note">One round.</p>
+                                                <div class="scroll-shell">
+                                                        <table class="plan ex-table">
+                                                                <thead>
+                                                                        <tr>
+                                                                                <th>Exercise</th>
+                                                                                <th>Dose</th>
+                                                                                <th>How</th>
+                                                                        </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                        <tr>
+                                                                                <td>Reverse lunge</td>
+                                                                                <td class="dose">10&ndash;12 per leg
+                                                                                </td>
+                                                                                <td>Step back, lower the back knee
+                                                                                        toward the floor, push up
+                                                                                        through the front heel.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Calf raise, straight knee</td>
+                                                                                <td class="dose">12&ndash;15 per leg
+                                                                                </td>
+                                                                                <td>Rise high, pause, lower for 3 sec.
+                                                                                        Works the upper calf.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Calf raise, bent knee</td>
+                                                                                <td class="dose">12&ndash;15 per leg
+                                                                                </td>
+                                                                                <td>Knees bent about 20&ndash;30&deg;.
+                                                                                        Works the soleus, the calf
+                                                                                        muscle that takes the most load
+                                                                                        when you run.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Tibialis raise</td>
+                                                                                <td class="dose">20&ndash;30</td>
+                                                                                <td>Back against a wall, heels about 12
+                                                                                        in. out. Lift your toes high and
+                                                                                        lower slowly.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Prone Y and T raises</td>
+                                                                                <td class="dose">8&ndash;10 each</td>
+                                                                                <td>Face down, thumbs up. Squeeze your
+                                                                                        shoulder blades back and down,
+                                                                                        then lift your arms out in a T
+                                                                                        or overhead in a Y. Neck stays
+                                                                                        long.</td>
+                                                                        </tr>
+                                                                </tbody>
+                                                        </table>
+                                                </div>
+                                                <h3 class="block-title">Ready for Tier 3?</h3>
+                                                <p class="block-note">Move up when you can do all of these with good
+                                                        form:</p>
+                                                <ul class="checklist">
+                                                        <li>10 Bulgarian split squats per leg, controlled all the way
+                                                                down</li>
+                                                        <li>15 single-leg calf raises per leg, both versions</li>
+                                                        <li>30 sec of single-leg balance per leg, eyes open</li>
+                                                        <li>A 15-sec Copenhagen plank per side and 10 full push-ups</li>
+                                                </ul>
+                                        </div>
+                                        <div class="program-panel" role="tabpanel" id="panel-tier3"
+                                                aria-labelledby="tab-tier3" hidden>
+                                                <p class="panel-print-title">Tier 3</p>
+                                                <p class="tier-goal"><strong>Tier 3: Strength &amp; Power.</strong>
+                                                        Slower tempo, pauses, and your first jumps and hops. The work
+                                                        gets harder through the variations, not extra rounds. Plan on
+                                                        about 17 minutes a day, and about 30 minutes on Day A and Day B
+                                                        days.</p>
+                                                <h3 class="block-title">Core &amp; hips<span class="when">Daily</span>
+                                                </h3>
+                                                <p class="block-note">One round.</p>
+                                                <div class="scroll-shell">
+                                                        <table class="plan ex-table">
+                                                                <thead>
+                                                                        <tr>
+                                                                                <th>Exercise</th>
+                                                                                <th>Dose</th>
+                                                                                <th>How</th>
+                                                                        </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                        <tr>
+                                                                                <td>Posterior pelvic tilt</td>
+                                                                                <td class="dose">10</td>
+                                                                                <td>On your back, knees bent. Tuck your
+                                                                                        tailbone to flatten your low
+                                                                                        back into the floor. Hold
+                                                                                        3&ndash;5 sec.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Single-leg bridge</td>
+                                                                                <td class="dose">10 per side</td>
+                                                                                <td>One foot planted, the other leg
+                                                                                        straight and lifted. Tuck, then
+                                                                                        drive through the planted heel
+                                                                                        to a straight line from knee to
+                                                                                        shoulders. Hips stay level.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Dead bug, long and slow</td>
+                                                                                <td class="dose">8 per side, 5 sec each
+                                                                                </td>
+                                                                                <td>Low back pressed down. Slowly reach
+                                                                                        the opposite arm and leg away as
+                                                                                        you exhale.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Side-lying leg raise</td>
+                                                                                <td class="dose">15 per side, 2-sec hold
+                                                                                </td>
+                                                                                <td>Bottom knee bent, top leg straight
+                                                                                        and slightly behind you, toes
+                                                                                        forward. Lift to about 45&deg;.
+                                                                                </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Banded clamshell</td>
+                                                                                <td class="dose">15 per side, heavier
+                                                                                        band</td>
+                                                                                <td>Heels together, hips stacked. Open
+                                                                                        the top knee without rolling
+                                                                                        back.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Bird dog</td>
+                                                                                <td class="dose">6 holds per side, 15
+                                                                                        sec</td>
+                                                                                <td>Reach the opposite arm and leg long.
+                                                                                        Keep your hips level and
+                                                                                        don&rsquo;t arch.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Full push-up</td>
+                                                                                <td class="dose">2 &times; 10&ndash;15;
+                                                                                        last set to failure on Day B
+                                                                                        days</td>
+                                                                                <td>Hands under shoulders, body in one
+                                                                                        line. Lower your chest to a
+                                                                                        fist&rsquo;s height off the
+                                                                                        floor. Stop each set 2&ndash;3
+                                                                                        reps short of failure.</td>
+                                                                        </tr>
+                                                                </tbody>
+                                                        </table>
+                                                </div>
+                                                <h3 class="block-title">Day A: Legs and hips<span class="when">Once a
+                                                                week</span></h3>
+                                                <p class="block-note">One round.</p>
+                                                <div class="scroll-shell">
+                                                        <table class="plan ex-table">
+                                                                <thead>
+                                                                        <tr>
+                                                                                <th>Exercise</th>
+                                                                                <th>Dose</th>
+                                                                                <th>How</th>
+                                                                        </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                        <tr>
+                                                                                <td>Tempo squat or jump squat</td>
+                                                                                <td class="dose">10&ndash;12 with a
+                                                                                        3-sec lowering, or 8&ndash;10
+                                                                                        jumps</td>
+                                                                                <td>Hips back and down, knees over toes,
+                                                                                        chest tall.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Skater hops</td>
+                                                                                <td class="dose">8&ndash;10 per side
+                                                                                </td>
+                                                                                <td>Bound sideways from one leg to the
+                                                                                        other and stick each landing.
+                                                                                </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Single-leg Romanian deadlift (RDL)
+                                                                                </td>
+                                                                                <td class="dose">10&ndash;12 per leg,
+                                                                                        3-sec lowering</td>
+                                                                                <td>Hinge on the standing leg as the
+                                                                                        back leg reaches behind you.
+                                                                                        Hips square, spine neutral.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Bulgarian split squat</td>
+                                                                                <td class="dose">10&ndash;12 per leg,
+                                                                                        2-sec pause at the bottom</td>
+                                                                                <td>Rear foot on a chair or bench. Drop
+                                                                                        straight down, front knee over
+                                                                                        midfoot.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Step-up to knee drive</td>
+                                                                                <td class="dose">15 per leg</td>
+                                                                                <td>12&ndash;18 in. step. Drive through
+                                                                                        the whole top foot; don&rsquo;t
+                                                                                        push off the back toe.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Calf raise, straight knee</td>
+                                                                                <td class="dose">15&ndash;20 per leg,
+                                                                                        off a step</td>
+                                                                                <td>Rise high, pause, lower for 3 sec.
+                                                                                        Works the upper calf.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Calf raise, bent knee</td>
+                                                                                <td class="dose">15&ndash;20 per leg,
+                                                                                        off a step</td>
+                                                                                <td>Knees bent about 20&ndash;30&deg;.
+                                                                                        Works the soleus, the calf
+                                                                                        muscle that takes the most load
+                                                                                        when you run.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Tibialis raise</td>
+                                                                                <td class="dose">30&ndash;50</td>
+                                                                                <td>Back against a wall, heels about 12
+                                                                                        in. out. Lift your toes high and
+                                                                                        lower slowly.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Full side plank with leg raise</td>
+                                                                                <td class="dose">30 sec per side, 10
+                                                                                        raises</td>
+                                                                                <td>Elbow under shoulder, hips lifted in
+                                                                                        a straight line. Raise the top
+                                                                                        leg without letting the hips
+                                                                                        sag.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Copenhagen plank (knee on bench)
+                                                                                </td>
+                                                                                <td class="dose">20&ndash;30 sec per
+                                                                                        side</td>
+                                                                                <td>Side plank with the top knee on a
+                                                                                        bench and the bottom leg
+                                                                                        hanging. Lift your hips so the
+                                                                                        top inner thigh holds you up.
+                                                                                </td>
+                                                                        </tr>
+                                                                </tbody>
+                                                        </table>
+                                                </div>
+                                                <h3 class="block-title">Day B: Lunges, lower legs, and upper body<span
+                                                                class="when">Once a week</span></h3>
+                                                <p class="block-note">One round.</p>
+                                                <div class="scroll-shell">
+                                                        <table class="plan ex-table">
+                                                                <thead>
+                                                                        <tr>
+                                                                                <th>Exercise</th>
+                                                                                <th>Dose</th>
+                                                                                <th>How</th>
+                                                                        </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                        <tr>
+                                                                                <td>Reverse lunge to knee drive</td>
+                                                                                <td class="dose">10&ndash;12 per leg
+                                                                                </td>
+                                                                                <td>Step back, lower the back knee
+                                                                                        toward the floor, push up
+                                                                                        through the front heel.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Calf raise, straight knee</td>
+                                                                                <td class="dose">15&ndash;20 per leg,
+                                                                                        off a step</td>
+                                                                                <td>Rise high, pause, lower for 3 sec.
+                                                                                        Works the upper calf.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Calf raise, bent knee</td>
+                                                                                <td class="dose">15&ndash;20 per leg,
+                                                                                        off a step</td>
+                                                                                <td>Knees bent about 20&ndash;30&deg;.
+                                                                                        Works the soleus, the calf
+                                                                                        muscle that takes the most load
+                                                                                        when you run.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Tibialis raise</td>
+                                                                                <td class="dose">30&ndash;50</td>
+                                                                                <td>Back against a wall, heels about 12
+                                                                                        in. out. Lift your toes high and
+                                                                                        lower slowly.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Pogo hops</td>
+                                                                                <td class="dose">2 &times; 20 sec</td>
+                                                                                <td>Small, quick bounces off the balls
+                                                                                        of your feet. Stiff ankles, soft
+                                                                                        knees.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Prone Y and T raises</td>
+                                                                                <td class="dose">8&ndash;10 each, 2-sec
+                                                                                        hold</td>
+                                                                                <td>Face down, thumbs up. Squeeze your
+                                                                                        shoulder blades back and down,
+                                                                                        then lift your arms out in a T
+                                                                                        or overhead in a Y. Neck stays
+                                                                                        long.</td>
+                                                                        </tr>
+                                                                </tbody>
+                                                        </table>
+                                                </div>
+                                                <h3 class="block-title">Ready for heavy lifting?</h3>
+                                                <p class="block-note">Move on when you can do all of these with good
+                                                        form:</p>
+                                                <ul class="checklist">
+                                                        <li>10 Bulgarian split squats per leg with a 2-sec pause</li>
+                                                        <li>10 single-leg RDLs per leg with a 3-sec lowering and no
+                                                                wobble</li>
+                                                        <li>15 full push-ups and a 30-sec full side plank per side</li>
+                                                        <li>20 single-leg calf raises per leg off a step</li>
+                                                        <li>You&rsquo;re in a base or off-season block, not the last 8
+                                                                weeks before a goal race</li>
+                                                </ul>
+                                        </div>
+                                </div>
+
+                                <div class="section">
+                                        <div class="section-label">Daily Stretches</div>
+                                        <p class="block-note">Hold each with mild tension, never pain.</p>
+                                        <div class="scroll-shell">
+                                                <table class="plan ex-table">
+                                                        <thead>
+                                                                <tr>
+                                                                        <th>Exercise</th>
+                                                                        <th>Dose</th>
+                                                                        <th>How</th>
+                                                                </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                                <tr>
+                                                                        <td>Knees-to-chest</td>
+                                                                        <td class="dose">20&ndash;30 sec</td>
+                                                                        <td>On your back, hug both knees in and let your
+                                                                                low back relax.</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Lying hamstring stretch</td>
+                                                                        <td class="dose">20&ndash;30 sec per side</td>
+                                                                        <td>Loop a towel around one foot and raise that
+                                                                                leg, knee nearly straight.</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Figure-four stretch</td>
+                                                                        <td class="dose">20&ndash;30 sec per side</td>
+                                                                        <td>On your back, cross one ankle over the
+                                                                                opposite knee and pull that thigh toward
+                                                                                you.</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Supine spinal twist</td>
+                                                                        <td class="dose">20&ndash;30 sec per side</td>
+                                                                        <td>Drop both bent knees to one side. Keep both
+                                                                                shoulders down.</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Half-kneeling hip flexor stretch</td>
+                                                                        <td class="dose">20&ndash;30 sec per side</td>
+                                                                        <td>One knee down. Tuck your hips and shift
+                                                                                forward until you feel the front of the
+                                                                                down-side hip.</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Wall calf stretch</td>
+                                                                        <td class="dose">20&ndash;30 sec per side</td>
+                                                                        <td>Hands on a wall, back leg straight with the
+                                                                                heel down. Then bend the back knee
+                                                                                slightly.</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Child&rsquo;s pose</td>
+                                                                        <td class="dose">20&ndash;30 sec</td>
+                                                                        <td>Knees wide, hips back to your heels, arms
+                                                                                reaching forward.</td>
+                                                                </tr>
+                                                        </tbody>
+                                                </table>
+                                        </div>
+                                        <p class="closing-line">Strong hips, steady core, springy feet. Build the
+                                                foundation first.</p>
+                                </div>
+
+                                <div class="section">
+                                        <div class="section-label">Sources</div>
+                                        <div class="footnotes" style="margin-top:0;padding-top:0;border-top:none;">
+                                                <ol>
+                                                        <li>Wu, H., Brooke-Wavell, K., Fong, D.T.P. et al. <a
+                                                                        href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11127851/"
+                                                                        target="_blank" rel="noopener"><em>Do
+                                                                                Exercise-Based Prevention Programs
+                                                                                Reduce Injury in Endurance Runners? A
+                                                                                Systematic Review and
+                                                                                Meta-Analysis</em></a>. Sports Medicine,
+                                                                2024.</li>
+                                                        <li>Llanos-Lagos, C., Ramirez-Campillo, R., Moran, J.,
+                                                                S&aacute;ez de Villarreal, E. <a
+                                                                        href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11052887/"
+                                                                        target="_blank" rel="noopener"><em>Effect of
+                                                                                Strength Training Programs in Middle-
+                                                                                and Long-Distance Runners&rsquo; Economy
+                                                                                at Different Running Speeds</em></a>.
+                                                                Sports Medicine, 2024.</li>
+                                                </ol>
+                                        </div>
+                                </div>
+
+                                <button class="print-btn no-print" onclick="window.print()">Print / Save PDF</button>
+
+                        </div>
+                </div>
+        </div>
+
+        <script>
+                (function () {
+                        var tabs = Array.prototype.slice.call(document.querySelectorAll('.program-tab'));
+
+                        function select(tab, updateHash) {
+                                tabs.forEach(function (t) {
+                                        var on = t === tab;
+                                        t.setAttribute('aria-selected', on ? 'true' : 'false');
+                                        t.tabIndex = on ? 0 : -1;
+                                        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+                                });
+                                if (updateHash && history.replaceState) {
+                                        history.replaceState(null, '', '#' + tab.id.replace('tab-', ''));
+                                }
+                        }
+
+                        tabs.forEach(function (tab, i) {
+                                tab.addEventListener('click', function () { select(tab, true); });
+                                tab.addEventListener('keydown', function (e) {
+                                        var next = null;
+                                        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+                                        if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+                                        if (next) { e.preventDefault(); next.focus(); select(next, true); }
+                                });
+                        });
+
+                        // Open a tab directly, e.g. /your-page#tier2
+                        var fromHash = document.getElementById('tab-' + location.hash.replace('#', '').toLowerCase());
+                        if (fromHash && fromHash.classList.contains('program-tab')) select(fromHash, false);
+                })();
+        </script>
+</body>
+
+</html>

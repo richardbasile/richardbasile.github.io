@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Heavy Strength for Runners - Richard Basile</title>
+        <meta name="description"
+                content="A two-day-a-week heavy strength plan for runners, in three phases, scaled to the running season.">
+        <link rel="icon" href="/assets/images/favicon.ico">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=block"
+                rel="stylesheet">
+        <link rel="stylesheet" href="/assets/css/style.css">
+        <style>
+                /* Tabs (same pattern as the Beginner Runner Program). Move into style.css if you prefer. */
+                .program-tabs {
+                        display: flex;
+                        flex-wrap: wrap;
+                        margin: 0 0 1rem;
+                        border-bottom: 1px solid rgba(127, 127, 127, 0.35);
+                }
+
+                .program-tab {
+                        appearance: none;
+                        background: none;
+                        border: none;
+                        border-bottom: 3px solid transparent;
+                        margin-bottom: -1px;
+                        padding: 0.6rem 1.25rem;
+                        font-family: "Barlow Condensed", sans-serif;
+                        font-size: 1.15rem;
+                        font-weight: 500;
+                        letter-spacing: 0.06em;
+                        text-transform: uppercase;
+                        color: inherit;
+                        opacity: 0.55;
+                        cursor: pointer;
+                }
+
+                .program-tab:hover {
+                        opacity: 0.85;
+                }
+
+                .program-tab[aria-selected="true"] {
+                        opacity: 1;
+                        border-bottom-color: var(--crimson, #a31f34);
+                        color: var(--crimson, #a31f34);
+                }
+
+                .program-tab:focus-visible {
+                        outline: 2px solid var(--crimson, #a31f34);
+                        outline-offset: 2px;
+                }
+
+                .program-panel[hidden] {
+                        display: none;
+                }
+
+                /* Exercise tables */
+                .tier-goal {
+                        font-family: var(--font-sans);
+                        font-size: 0.95rem;
+                        color: var(--ink-soft);
+                        line-height: 1.7;
+                        max-width: none;
+                }
+
+                .block-title {
+                        font-family: var(--font-mono);
+                        font-size: 0.72rem;
+                        font-weight: 500;
+                        letter-spacing: 0.12em;
+                        text-transform: uppercase;
+                        color: var(--ink);
+                        margin: 1.75rem 0 0.6rem;
+                }
+
+                .block-title .when {
+                        color: var(--crimson);
+                        margin-left: 0.5rem;
+                }
+
+                .block-note {
+                        font-family: var(--font-sans);
+                        font-size: 0.85rem;
+                        color: var(--graphite-soft);
+                        margin: -0.2rem 0 0.6rem;
+                        max-width: none;
+                }
+
+                table.plan.ex-table {
+                        min-width: 0;
+                }
+
+                table.plan.ex-table tbody td:first-child {
+                        text-align: left;
+                        font-family: var(--font-sans);
+                        width: 30%;
+                }
+
+                table.plan.ex-table tbody td.dose {
+                        white-space: nowrap;
+                        color: var(--ink);
+                        font-weight: 500;
+                        width: 22%;
+                }
+
+                @media (max-width: 600px) {
+                        table.plan.ex-table tbody td.dose {
+                                white-space: normal;
+                        }
+                }
+
+                .checklist {
+                        list-style: none;
+                        margin: 0;
+                        padding: 0;
+                        font-family: var(--font-sans);
+                        font-size: 0.9rem;
+                        color: var(--ink-soft);
+                }
+
+                .checklist li {
+                        padding: 6px 0 6px 28px;
+                        position: relative;
+                        border-bottom: 1px solid var(--paper-line);
+                }
+
+                .checklist li::before {
+                        content: "";
+                        position: absolute;
+                        left: 2px;
+                        top: 10px;
+                        width: 13px;
+                        height: 13px;
+                        border: 1.5px solid var(--crimson);
+                        border-radius: 2px;
+                }
+
+                .plain-list {
+                        font-family: var(--font-sans);
+                        font-size: 0.95rem;
+                        line-height: 1.7;
+                        color: var(--ink-soft);
+                        padding-left: 1.2rem;
+                }
+
+                .plain-list li {
+                        margin-bottom: 0.4rem;
+                }
+
+                .footnotes ol a {
+                        color: var(--crimson);
+                }
+
+                @media print {
+                        .program-panel[hidden] {
+                                display: block;
+                        }
+
+                        .program-panel+.program-panel {
+                                break-before: page;
+                        }
+
+                        .panel-print-title {
+                                display: block !important;
+                        }
+                }
+
+                .panel-print-title {
+                        display: none;
+                        font-family: "Barlow Condensed", sans-serif;
+                        font-size: 1.4rem;
+                        text-transform: uppercase;
+                }
+        </style>
+</head>
+
+<body>
+        <div class="page">
+                <div class="body">
+                        <div class="site-shell">
+                                <nav class="site-nav no-print">
+                                        <a class="back-link" href="/">← Home</a>
+                                        <span class="nav-mark">Heavy Strength for Runners</span>
+                                </nav>
+
+                                <header class="masthead">
+                                        <p class="header-meta">Two Days a Week &nbsp;&middot;&nbsp; Three Phases
+                                                &nbsp;&middot;&nbsp; Season-Based</p>
+                                        <h1>Heavy Strength <em>for Runners</em></h1>
+                                </header>
+
+                                <div class="section">
+                                        <div class="section-label">Overview</div>
+                                        <p class="intro-text">Once your foundation is solid, heavy lifting and
+                                                plyometrics are the kinds of
+                                                strength training linked to better running economy.<sup>1</sup> This
+                                                plan uses two lifting days a
+                                                week, built around four barbell lifts plus single-leg work, and scales
+                                                up or down with your running
+                                                season.</p>
+                                        <p class="intro-text">Why two days and not three? Two sessions a week is enough
+                                                to build strength and
+                                                still leaves room for four or five runs. During a marathon build, a
+                                                third lifting day is a reach.
+                                                Save it for the off-season, when mileage is low.</p>
+                                        <p class="intro-text">Start here after passing the Tier 3 checks in
+                                                <a href="/bodyweight-strength-for-runners"
+                                                        style="color: var(--crimson);">Core &amp; Bodyweight Strength
+                                                        for Runners</a>.
+                                        </p>
+                                </div>
+
+                                <div class="section">
+                                        <div class="section-label">Program Basics</div>
+                                        <div class="fact-grid">
+                                                <div class="k">Schedule</div>
+                                                <div class="v">Two lifting days a week, at least two days apart: Day 1
+                                                        is squat and pull, Day 2 is hinge and push. Do the core round
+                                                        and stretches from <a
+                                                                href="/bodyweight-strength-for-runners">Core &amp;
+                                                                Bodyweight Strength for Runners</a> daily.</div>
+                                                <div class="k">Session</div>
+                                                <div class="v">45&ndash;55 minutes. Short on time? Do the main lift, the
+                                                        single-leg exercise, and one more.</div>
+                                                <div class="k">Warm-up</div>
+                                                <div class="v">Two or three lighter ramp-up sets of the main lift. Do
+                                                        the jumps or hops after them, before your heavy sets.</div>
+                                                <div class="k">Progression</div>
+                                                <div class="v">Start at the bottom of the rep range. When every set
+                                                        reaches the top with good form, add 5 lb to upper-body lifts or
+                                                        5&ndash;10 lb to squats and deadlifts. After poor sleep or a
+                                                        hard run, repeat last session&rsquo;s weights.</div>
+                                                <div class="k">Stalls</div>
+                                                <div class="v">If a lift stops going up for two weeks, take an easy
+                                                        week, then restart at 90% and build back up.</div>
+                                        </div>
+                                </div>
+
+                                <div class="section">
+                                        <div class="section-label">The Yearly Cycle</div>
+                                        <p class="intro-text">Lifting is hardest when running is easiest. Inside every
+                                                block, lift in four-week waves: three normal weeks, then one easy week
+                                                with half the sets, lined up with your running cutback week.</p>
+                                        <p class="intro-text">Finish Phases 1&ndash;3 first. Then start at the block
+                                                that matches your running right now. Once a week is enough to hold on to
+                                                your strength while mileage peaks.<sup>2</sup></p>
+                                        <div class="scroll-shell">
+                                                <table class="plan ex-table">
+                                                        <thead>
+                                                                <tr>
+                                                                        <th>Block</th>
+                                                                        <th>When</th>
+                                                                        <th>Days per week</th>
+                                                                        <th>Main lifts</th>
+                                                                        <th>Jumps</th>
+                                                                </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                                <tr>
+                                                                        <td>Off-season<span class="workout-note">Build
+                                                                                        strength</span></td>
+                                                                        <td>Base running, for as long as it lasts (often
+                                                                                8&ndash;12 weeks)</td>
+                                                                        <td>2 (3 if mileage is low)</td>
+                                                                        <td>3 &times; 6&ndash;8, moving to 3 &times;
+                                                                                3&ndash;5</td>
+                                                                        <td>Pogo hops, skater hops</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Early build<span
+                                                                                        class="workout-note">Strength
+                                                                                        into power</span></td>
+                                                                        <td>First 6&ndash;8 weeks of a race build</td>
+                                                                        <td>2</td>
+                                                                        <td>3 &times; 3&ndash;5 heavy, each rep lifted
+                                                                                as fast as good form allows</td>
+                                                                        <td>Box jumps, lateral bounds</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Maintain<span class="workout-note">Hold on
+                                                                                        to strength</span></td>
+                                                                        <td>Rest of the build, up to the taper
+                                                                                (4&ndash;6 weeks)</td>
+                                                                        <td>1</td>
+                                                                        <td>2 &times; 3&ndash;5 at the same weight</td>
+                                                                        <td>A small amount of pogo hops</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Taper<span class="workout-note">Stay
+                                                                                        sharp</span></td>
+                                                                        <td>Last 2&ndash;3 weeks before the race</td>
+                                                                        <td>1</td>
+                                                                        <td>2 &times; 3; last session 7&ndash;10 days
+                                                                                before the race</td>
+                                                                        <td>None</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Recover<span class="workout-note">Rest, then
+                                                                                        rebuild</span></td>
+                                                                        <td>2&ndash;3 weeks after the race</td>
+                                                                        <td>0, then 2</td>
+                                                                        <td>Core round and stretches only for 1&ndash;2
+                                                                                weeks, then 1 week of 2 sets at about
+                                                                                70% of your previous weights</td>
+                                                                        <td>None</td>
+                                                                </tr>
+                                                        </tbody>
+                                                </table>
+                                        </div>
+                                        <p class="block-note" style="margin-top:0.6rem;"><strong>Example: a 16-week
+                                                        marathon plan.</strong> Weeks 1&ndash;8 are the early build,
+                                                weeks 9&ndash;13 maintain, and weeks 14&ndash;16 taper. After the race,
+                                                recover for 2&ndash;3 weeks, then stay in the off-season block until
+                                                your next build starts. Single-leg work and other exercises follow the
+                                                same pattern: 2&ndash;3 sets while building, 2 sets while maintaining.
+                                        </p>
+                                </div>
+
+                                <div class="section">
+                                        <div class="section-label">The Program</div>
+                                        <div class="program-tabs no-print" role="tablist" aria-label="Choose a phase">
+                                                <button class="program-tab" role="tab" id="tab-phase1"
+                                                        aria-controls="panel-phase1" aria-selected="true">Phase
+                                                        1</button>
+                                                <button class="program-tab" role="tab" id="tab-phase2"
+                                                        aria-controls="panel-phase2" aria-selected="false"
+                                                        tabindex="-1">Phase 2</button>
+                                                <button class="program-tab" role="tab" id="tab-phase3"
+                                                        aria-controls="panel-phase3" aria-selected="false"
+                                                        tabindex="-1">Phase 3</button>
+                                        </div>
+                                        <div class="program-panel" role="tabpanel" id="panel-phase1"
+                                                aria-labelledby="tab-phase1">
+                                                <p class="panel-print-title">Phase 1</p>
+                                                <p class="tier-goal"><strong>Phase 1: Dumbbells &amp; Bands.</strong>
+                                                        Learn the lifts with dumbbells before adding a barbell. Stop
+                                                        each set with about 3 reps left in the tank, and rest
+                                                        60&ndash;90 sec.</p>
+                                                <h3 class="block-title">Day 1: Squat &amp; pull</h3>
+
+                                                <div class="scroll-shell">
+                                                        <table class="plan ex-table">
+                                                                <thead>
+                                                                        <tr>
+                                                                                <th>Exercise</th>
+                                                                                <th>Sets &times; reps</th>
+                                                                                <th>How</th>
+                                                                        </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                        <tr>
+                                                                                <td>Pogo hops</td>
+                                                                                <td class="dose">2 &times; 20 sec</td>
+                                                                                <td>Quick, small bounces off the balls
+                                                                                        of your feet.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Goblet squat</td>
+                                                                                <td class="dose">3 &times; 8&ndash;10
+                                                                                </td>
+                                                                                <td>Hold one dumbbell at your chest.
+                                                                                        Hips back and down, chest tall.
+                                                                                </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Two-arm dumbbell row</td>
+                                                                                <td class="dose">3 &times; 8&ndash;10
+                                                                                </td>
+                                                                                <td>Hinge forward with a flat back and
+                                                                                        pull both dumbbells to your
+                                                                                        ribs.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Single-leg RDL</td>
+                                                                                <td class="dose">2&ndash;3 &times; 10
+                                                                                        per leg</td>
+                                                                                <td>Dumbbell in the hand opposite the
+                                                                                        standing leg.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Dumbbell shoulder press</td>
+                                                                                <td class="dose">2&ndash;3 &times; 10
+                                                                                </td>
+                                                                                <td>Ribs down; press straight overhead
+                                                                                        without leaning back.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Calf raises, straight and bent knee
+                                                                                </td>
+                                                                                <td class="dose">2 &times; 12&ndash;15
+                                                                                        each</td>
+                                                                                <td>Single-leg, holding a dumbbell.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Tibialis raise</td>
+                                                                                <td class="dose">2 &times; 20</td>
+                                                                                <td>Back against a wall, heels about 12
+                                                                                        in. out. Lift your toes high and
+                                                                                        lower slowly.</td>
+                                                                        </tr>
+                                                                </tbody>
+                                                        </table>
+                                                </div>
+                                                <h3 class="block-title">Day 2: Hinge &amp; push</h3>
+
+                                                <div class="scroll-shell">
+                                                        <table class="plan ex-table">
+                                                                <thead>
+                                                                        <tr>
+                                                                                <th>Exercise</th>
+                                                                                <th>Sets &times; reps</th>
+                                                                                <th>How</th>
+                                                                        </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                        <tr>
+                                                                                <td>Skater hops</td>
+                                                                                <td class="dose">2 &times; 6 per side
+                                                                                </td>
+                                                                                <td>Bound side to side and stick each
+                                                                                        landing.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Dumbbell Romanian deadlift</td>
+                                                                                <td class="dose">3 &times; 8&ndash;10
+                                                                                </td>
+                                                                                <td>Soft knees, hinge at the hips,
+                                                                                        dumbbells slide down your
+                                                                                        thighs.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Dumbbell bench press</td>
+                                                                                <td class="dose">3 &times; 8&ndash;10
+                                                                                </td>
+                                                                                <td>Shoulder blades pinned back; lower
+                                                                                        to chest level.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Bulgarian split squat</td>
+                                                                                <td class="dose">2&ndash;3 &times; 10
+                                                                                        per leg</td>
+                                                                                <td>Dumbbells at your sides.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Band pull-aparts and band rows</td>
+                                                                                <td class="dose">2 &times; 15 each</td>
+                                                                                <td>Squeeze your shoulder blades
+                                                                                        together on every rep.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Farmer&rsquo;s carry</td>
+                                                                                <td class="dose">2 &times; 30&ndash;40
+                                                                                        yd</td>
+                                                                                <td>Two dumbbells or kettlebells, one in
+                                                                                        each hand. Stand tall, shoulders
+                                                                                        back and down, and walk at a
+                                                                                        normal pace. Start with about a
+                                                                                        quarter of your body weight in
+                                                                                        each hand.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Calf raises, straight and bent knee
+                                                                                </td>
+                                                                                <td class="dose">2 &times; 12&ndash;15
+                                                                                        each</td>
+                                                                                <td>Single-leg, holding a dumbbell.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Copenhagen plank and side plank</td>
+                                                                                <td class="dose">2 &times; 20&ndash;30
+                                                                                        sec per side each</td>
+                                                                                <td>Hips lifted, body in a straight
+                                                                                        line.</td>
+                                                                        </tr>
+                                                                </tbody>
+                                                        </table>
+                                                </div>
+                                                <h3 class="block-title">Ready for Phase 2?</h3>
+                                                <p class="block-note">Move on when:</p>
+                                                <ul class="checklist">
+                                                        <li>Every Phase 1 lift reaches the top of its rep range with
+                                                                good form</li>
+                                                        <li>You can hinge with a flat back under load (check it on
+                                                                video)</li>
+                                                        <li>Lifting days aren&rsquo;t hurting your runs</li>
+                                                </ul>
+                                        </div>
+                                        <div class="program-panel" role="tabpanel" id="panel-phase2"
+                                                aria-labelledby="tab-phase2" hidden>
+                                                <p class="panel-print-title">Phase 2</p>
+                                                <p class="tier-goal"><strong>Phase 2: Barbell Intro.</strong> Move the
+                                                        four main lifts to the barbell. Stop each set with about 2 reps
+                                                        left, and rest about 2 min.</p>
+                                                <h3 class="block-title">Day 1: Squat &amp; pull</h3>
+
+                                                <div class="scroll-shell">
+                                                        <table class="plan ex-table">
+                                                                <thead>
+                                                                        <tr>
+                                                                                <th>Exercise</th>
+                                                                                <th>Sets &times; reps</th>
+                                                                                <th>How</th>
+                                                                        </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                        <tr>
+                                                                                <td>Pogo hops</td>
+                                                                                <td class="dose">2 &times; 20 sec</td>
+                                                                                <td>Quick, small bounces off the balls
+                                                                                        of your feet.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Back squat</td>
+                                                                                <td class="dose">3 &times; 6&ndash;8
+                                                                                </td>
+                                                                                <td>Bar on your upper back, brace, sit
+                                                                                        down between your hips.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Barbell row</td>
+                                                                                <td class="dose">3 &times; 6&ndash;8
+                                                                                </td>
+                                                                                <td>Hinge to about 45&deg;, pull the bar
+                                                                                        to your lower ribs.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Single-leg RDL</td>
+                                                                                <td class="dose">3 &times; 8&ndash;10
+                                                                                        per leg</td>
+                                                                                <td>Heavier dumbbell in the opposite
+                                                                                        hand.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Dumbbell shoulder press</td>
+                                                                                <td class="dose">3 &times; 8&ndash;10
+                                                                                </td>
+                                                                                <td>Ribs down; press straight overhead.
+                                                                                </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Calf raises, straight and bent knee
+                                                                                </td>
+                                                                                <td class="dose">2&ndash;3 &times; 12
+                                                                                        each</td>
+                                                                                <td>Single-leg, holding a dumbbell.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Tibialis raise</td>
+                                                                                <td class="dose">2 &times; 20&ndash;25
+                                                                                </td>
+                                                                                <td>Back against a wall, heels about 12
+                                                                                        in. out. Lift your toes high and
+                                                                                        lower slowly.</td>
+                                                                        </tr>
+                                                                </tbody>
+                                                        </table>
+                                                </div>
+                                                <h3 class="block-title">Day 2: Hinge &amp; push</h3>
+
+                                                <div class="scroll-shell">
+                                                        <table class="plan ex-table">
+                                                                <thead>
+                                                                        <tr>
+                                                                                <th>Exercise</th>
+                                                                                <th>Sets &times; reps</th>
+                                                                                <th>How</th>
+                                                                        </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                        <tr>
+                                                                                <td>Skater hops</td>
+                                                                                <td class="dose">2 &times; 6 per side
+                                                                                </td>
+                                                                                <td>Bound side to side and stick each
+                                                                                        landing.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Deadlift (barbell or trap bar)</td>
+                                                                                <td class="dose">3 &times; 6&ndash;8
+                                                                                </td>
+                                                                                <td>Bar over midfoot, flat back, push
+                                                                                        the floor away.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Bench press</td>
+                                                                                <td class="dose">3 &times; 6&ndash;8
+                                                                                </td>
+                                                                                <td>Feet planted, shoulder blades
+                                                                                        pinned, bar to lower chest.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Bulgarian split squat</td>
+                                                                                <td class="dose">3 &times; 8&ndash;10
+                                                                                        per leg</td>
+                                                                                <td>Dumbbells at your sides.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Band pull-aparts and band rows</td>
+                                                                                <td class="dose">2 &times; 15 each</td>
+                                                                                <td>Squeeze your shoulder blades
+                                                                                        together on every rep.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Farmer&rsquo;s carry</td>
+                                                                                <td class="dose">3 &times; 30&ndash;40
+                                                                                        yd</td>
+                                                                                <td>Two dumbbells or kettlebells, one in
+                                                                                        each hand. Stand tall, shoulders
+                                                                                        back and down, and walk at a
+                                                                                        normal pace. Heavier than Phase
+                                                                                        1.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Calf raises, straight and bent knee
+                                                                                </td>
+                                                                                <td class="dose">2 &times; 12 each</td>
+                                                                                <td>Single-leg, holding a dumbbell.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Copenhagen plank and side plank</td>
+                                                                                <td class="dose">2 &times; 30 sec per
+                                                                                        side each</td>
+                                                                                <td>Hips lifted, body in a straight
+                                                                                        line.</td>
+                                                                        </tr>
+                                                                </tbody>
+                                                        </table>
+                                                </div>
+                                                <h3 class="block-title">Ready for Phase 3?</h3>
+                                                <p class="block-note">Move on when:</p>
+                                                <ul class="checklist">
+                                                        <li>Squat, deadlift, and bench feel smooth and repeatable at
+                                                                6&ndash;8 reps</li>
+                                                        <li>Progress on your 3 &times; 6&ndash;8 sets has slowed</li>
+                                                        <li>You&rsquo;re in an off-season or base block, not a race peak
+                                                        </li>
+                                                </ul>
+                                        </div>
+                                        <div class="program-panel" role="tabpanel" id="panel-phase3"
+                                                aria-labelledby="tab-phase3" hidden>
+                                                <p class="panel-print-title">Phase 3</p>
+                                                <p class="tier-goal"><strong>Phase 3: Strength.</strong> Heavier,
+                                                        lower-rep work on the main lifts. Stop each set with 1&ndash;2
+                                                        reps left, and rest 2&ndash;3 min. Once these lifts feel solid,
+                                                        join the yearly cycle above at the block that matches your
+                                                        running.</p>
+                                                <h3 class="block-title">Day 1: Squat &amp; pull</h3>
+
+                                                <div class="scroll-shell">
+                                                        <table class="plan ex-table">
+                                                                <thead>
+                                                                        <tr>
+                                                                                <th>Exercise</th>
+                                                                                <th>Sets &times; reps</th>
+                                                                                <th>How</th>
+                                                                        </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                        <tr>
+                                                                                <td>Box jumps or pogo hops</td>
+                                                                                <td class="dose">3 &times; 5 jumps, or 2
+                                                                                        &times; 20 sec</td>
+                                                                                <td>Land softly, then step down from the
+                                                                                        box.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Back squat</td>
+                                                                                <td class="dose">3 &times; 3&ndash;5
+                                                                                </td>
+                                                                                <td>Same form as Phase 2, heavier load.
+                                                                                </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Barbell row</td>
+                                                                                <td class="dose">3 &times; 6&ndash;8
+                                                                                </td>
+                                                                                <td>Hinge to about 45&deg;, pull the bar
+                                                                                        to your lower ribs.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Single-leg RDL</td>
+                                                                                <td class="dose">3 &times; 6&ndash;8 per
+                                                                                        leg</td>
+                                                                                <td>Heavy dumbbell, slow lowering.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Dumbbell shoulder press</td>
+                                                                                <td class="dose">3 &times; 6&ndash;8
+                                                                                </td>
+                                                                                <td>Ribs down; press straight overhead.
+                                                                                </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Calf raises, straight and bent knee
+                                                                                </td>
+                                                                                <td class="dose">3 &times; 8&ndash;12
+                                                                                        each</td>
+                                                                                <td>Single-leg, heavy dumbbell.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Tibialis raise</td>
+                                                                                <td class="dose">2 &times; 25&ndash;30
+                                                                                </td>
+                                                                                <td>Back against a wall, heels about 12
+                                                                                        in. out. Lift your toes high and
+                                                                                        lower slowly.</td>
+                                                                        </tr>
+                                                                </tbody>
+                                                        </table>
+                                                </div>
+                                                <h3 class="block-title">Day 2: Hinge &amp; push</h3>
+
+                                                <div class="scroll-shell">
+                                                        <table class="plan ex-table">
+                                                                <thead>
+                                                                        <tr>
+                                                                                <th>Exercise</th>
+                                                                                <th>Sets &times; reps</th>
+                                                                                <th>How</th>
+                                                                        </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                        <tr>
+                                                                                <td>Lateral bounds</td>
+                                                                                <td class="dose">3 &times; 5 per side
+                                                                                </td>
+                                                                                <td>Jump sideways off one leg and stick
+                                                                                        the landing on the other.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Deadlift (barbell or trap bar)</td>
+                                                                                <td class="dose">3 &times; 3&ndash;5
+                                                                                </td>
+                                                                                <td>Same form as Phase 2, heavier load.
+                                                                                </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Bench press</td>
+                                                                                <td class="dose">3 &times; 3&ndash;5
+                                                                                </td>
+                                                                                <td>Same form as Phase 2, heavier load.
+                                                                                </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Bulgarian split squat</td>
+                                                                                <td class="dose">3 &times; 6&ndash;8 per
+                                                                                        leg</td>
+                                                                                <td>Heavier dumbbells.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Band pull-aparts and band rows</td>
+                                                                                <td class="dose">2 &times; 15 each</td>
+                                                                                <td>Heavier band.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Farmer&rsquo;s carry</td>
+                                                                                <td class="dose">3 &times; 30&ndash;40
+                                                                                        yd</td>
+                                                                                <td>Two dumbbells or kettlebells, one in
+                                                                                        each hand. Stand tall, shoulders
+                                                                                        back and down, and walk at a
+                                                                                        normal pace. Build toward a
+                                                                                        third of your body weight or
+                                                                                        more in each hand.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Calf raises, straight and bent knee
+                                                                                </td>
+                                                                                <td class="dose">2 &times; 8&ndash;12
+                                                                                        each</td>
+                                                                                <td>Single-leg, heavy dumbbell.</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td>Copenhagen plank and side plank</td>
+                                                                                <td class="dose">2 &times; 30&ndash;40
+                                                                                        sec per side each</td>
+                                                                                <td>Long-lever Copenhagen (foot on
+                                                                                        bench) if solid.</td>
+                                                                        </tr>
+                                                                </tbody>
+                                                        </table>
+                                                </div>
+                                        </div>
+                                </div>
+
+                                <div class="section">
+                                        <div class="section-label">A Sample Marathon Week</div>
+                                        <div class="scroll-shell">
+                                                <table class="plan ex-table">
+                                                        <thead>
+                                                                <tr>
+                                                                        <th>Day</th>
+                                                                        <th>Run</th>
+                                                                        <th>Strength</th>
+                                                                </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                                <tr>
+                                                                        <td>Mon</td>
+                                                                        <td>Rest</td>
+                                                                        <td>&mdash;</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Tue</td>
+                                                                        <td>Speed workout (morning)</td>
+                                                                        <td>Day 1 (evening)</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Wed</td>
+                                                                        <td>Easy</td>
+                                                                        <td>&mdash;</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Thu</td>
+                                                                        <td>Tempo or easy (morning)</td>
+                                                                        <td>Day 2 (evening)</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Fri</td>
+                                                                        <td>Rest or easy</td>
+                                                                        <td>&mdash;</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Sat</td>
+                                                                        <td>Long run</td>
+                                                                        <td>&mdash;</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Sun</td>
+                                                                        <td>Easy or rest</td>
+                                                                        <td>&mdash;</td>
+                                                                </tr>
+                                                        </tbody>
+                                                </table>
+                                        </div>
+                                        <p class="block-note" style="margin-top:0.6rem;">Do the core round and stretches
+                                                every day. Keep hard days hard and easy days easy: lift on the same day
+                                                as a speed workout, at least 6 hours after it. Leave at least 48 hours
+                                                between heavy legs and your long run. If Thursday&rsquo;s session leaves
+                                                your legs heavy on Saturday, move Day 2 to Wednesday.</p>
+                                        <p class="closing-line">Lift heavy, run easy, recover well.</p>
+                                </div>
+
+                                <div class="section">
+                                        <div class="section-label">Sources</div>
+                                        <div class="footnotes" style="margin-top:0;padding-top:0;border-top:none;">
+                                                <ol>
+                                                        <li>Llanos-Lagos, C., Ramirez-Campillo, R., Moran, J.,
+                                                                S&aacute;ez de Villarreal, E. <a
+                                                                        href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11052887/"
+                                                                        target="_blank" rel="noopener"><em>Effect of
+                                                                                Strength Training Programs in Middle-
+                                                                                and Long-Distance Runners&rsquo; Economy
+                                                                                at Different Running Speeds</em></a>.
+                                                                Sports Medicine, 2024.</li>
+                                                        <li>R&oslash;nnestad, B.R., Hansen, E.A., Raastad, T. <a
+                                                                        href="https://doi.org/10.1007/s00421-010-1622-4"
+                                                                        target="_blank" rel="noopener"><em>In-season
+                                                                                strength maintenance training increases
+                                                                                well-trained cyclists&rsquo;
+                                                                                performance</em></a>. European Journal
+                                                                of Applied Physiology, 2010.</li>
+                                                </ol>
+                                        </div>
+                                </div>
+
+                                <button class="print-btn no-print" onclick="window.print()">Print / Save PDF</button>
+
+                        </div>
+                </div>
+        </div>
+
+        <script>
+                (function () {
+                        var tabs = Array.prototype.slice.call(document.querySelectorAll('.program-tab'));
+
+                        function select(tab, updateHash) {
+                                tabs.forEach(function (t) {
+                                        var on = t === tab;
+                                        t.setAttribute('aria-selected', on ? 'true' : 'false');
+                                        t.tabIndex = on ? 0 : -1;
+                                        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+                                });
+                                if (updateHash && history.replaceState) {
+                                        history.replaceState(null, '', '#' + tab.id.replace('tab-', ''));
+                                }
+                        }
+
+                        tabs.forEach(function (tab, i) {
+                                tab.addEventListener('click', function () { select(tab, true); });
+                                tab.addEventListener('keydown', function (e) {
+                                        var next = null;
+                                        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+                                        if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+                                        if (next) { e.preventDefault(); next.focus(); select(next, true); }
+                                });
+                        });
+
+                        // Open a tab directly, e.g. /your-page#tier2
+                        var fromHash = document.getElementById('tab-' + location.hash.replace('#', '').toLowerCase());
+                        if (fromHash && fromHash.classList.contains('program-tab')) select(fromHash, false);
+                })();
+        </script>
+</body>
+
+</html>

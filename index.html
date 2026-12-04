@@ -13,107 +13,116 @@
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=block"
     rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css">
-    <style>
-        /* Homepage list numbers are generated automatically.
-           To add an article, copy any <a class="split-row"> block and leave
-           <span class="split-num"></span> empty; the number fills itself in. */
-        .splits-list { counter-reset: split; }
-        .splits-list .split-row { counter-increment: split; }
-        .splits-list .split-num::before { content: counter(split, decimal-leading-zero); }
-    </style>
+  <style>
+    /* Homepage sections. To add an article, copy any <a class="home-card"> block
+       into the right section. Cards flow into two columns on wide screens. */
+    .home-page { padding-block: var(--gap-xl); }
+    .home-page h1 { margin-bottom: var(--gap-xl); }
+    .home-group { margin-bottom: var(--gap-xl); }
+    .home-group .section-label + .home-subhead { margin-top: 0; }
+    .home-subhead {
+      font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--ink-soft); margin: 1.1rem 0 0.5rem;
+    }
+    .home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    .home-card {
+      display: flex; flex-direction: column; gap: 0.2rem;
+      padding: 0.9rem 1rem; background: #fff;
+      border: 1px solid var(--paper-line); border-left: 3px solid var(--paper-line);
+      border-radius: var(--radius); text-decoration: none; color: var(--ink);
+      transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+    .home-card:hover, .home-card:focus-visible { border-left-color: var(--crimson); color: var(--crimson); transform: translateX(2px); }
+    .home-card-title { font-family: var(--font-display); font-size: var(--step-1); font-weight: 500; line-height: 1.15; }
+    .home-card-desc { font-family: var(--font-sans); font-size: 0.85rem; color: var(--ink-soft); line-height: 1.5; }
+    .home-card-desc::after { content: " →"; color: var(--crimson); }
+    .home-footer {
+      display: flex; flex-wrap: wrap; gap: var(--gap-lg); padding-top: var(--gap-md);
+      border-top: 1px solid var(--paper-line); font-family: var(--font-mono); font-size: 0.75rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .home-footer a { color: var(--ink); border-bottom: none; text-decoration: none; }
+    .home-footer a:hover, .home-footer a:focus-visible { color: var(--crimson); }
+    @media (max-width: 640px) { .home-grid { grid-template-columns: 1fr; } }
+  </style>
 </head>
 
 <body>
-  <div class="wrap home-shell">
+  <div class="wrap home-page">
     <p class="eyebrow">Columbus, Ohio</p>
     <h1>Richard <em>Basile</em></h1>
 
-    <nav class="splits-list" aria-label="Site navigation">
-      <a class="split-row" href="/movement-as-medicine">
-        <span class="split-num" aria-hidden="true"></span>
-        <span class="split-main">
-          <span class="split-title">Movement as Medicine</span>
-        </span>
-        <span class="split-desc">Training philosophy <span class="split-arrow">→</span></span>
-      </a>
-      <a class="split-row" href="/beginner-runner-program">
-        <span class="split-num" aria-hidden="true"></span>
-        <span class="split-main">
-          <span class="split-title">Beginner Runner Program</span>
-        </span>
-        <span class="split-desc">Training plan <span class="split-arrow">→</span></span>
-      </a>
-      <a class="split-row" href="/fueling-the-run">
-        <span class="split-num" aria-hidden="true"></span>
-        <span class="split-main">
-          <span class="split-title">Fueling the Run</span>
-        </span>
-        <span class="split-desc">Carb &amp; electrolyte strategy <span class="split-arrow">→</span></span>
-      </a>
-      <a class="split-row" href="/fuel-calculator">
-        <span class="split-num" aria-hidden="true"></span>
-        <span class="split-main">
-          <span class="split-title">Fuel Calculator</span>
-        </span>
-        <span class="split-desc">Gel &amp; hydration recipes <span class="split-arrow">→</span></span>
-      </a>
-      <a class="split-row" href="/prescription-for-marriage">
-        <span class="split-num" aria-hidden="true"></span>
-        <span class="split-main">
-          <span class="split-title">A Prescription for Marriage</span>
-        </span>
-        <span class="split-desc">Genesis 3:16 reconsidered <span class="split-arrow">→</span></span>
-      </a>
-      <!-- <a class="split-row" href="/three-views-of-repentance">
-        <span class="split-num" aria-hidden="true"></span>
-        <span class="split-main">
-          <span class="split-title">Three Views of Repentance</span>
-        </span>
-        <span class="split-desc">MacArthur, Ryrie &amp; Hodges <span class="split-arrow">→</span></span>
-      </a> -->
-      <a class="split-row" href="/repentance-and-saving-faith">
-        <span class="split-num" aria-hidden="true"></span>
-        <span class="split-main">
-          <span class="split-title">Repentance and Saving Faith</span>
-        </span>
-        <span class="split-desc">Why the two are one turning <span class="split-arrow">→</span></span>
-      </a>
-      <!-- <a class="split-row" href="/growing-in-grace">
-        <span class="split-num" aria-hidden="true"></span>
-        <span class="split-main">
-          <span class="split-title">Growing in Grace</span>
-        </span>
-        <span class="split-desc">What happens after we turn <span class="split-arrow">→</span></span>
-      </a> -->
-      <a class="split-row" href="/bible-translations">
-        <span class="split-num" aria-hidden="true"></span>
-        <span class="split-main">
-          <span class="split-title">Bible Translations</span>
-        </span>
-        <span class="split-desc">Family tree by textual source <span class="split-arrow">→</span></span>
-      </a>
-      <a class="split-row" href="/resume">
-        <span class="split-num" aria-hidden="true"></span>
-        <span class="split-main">
-          <span class="split-title">Resume</span>
-        </span>
-        <span class="split-desc">Experience &amp; background <span class="split-arrow">→</span></span>
-      </a>
-      <a class="split-row" href="/connect">
-        <span class="split-num" aria-hidden="true"></span>
-        <span class="split-main">
-          <span class="split-title">Connect</span>
-        </span>
-        <span class="split-desc">Find me elsewhere <span class="split-arrow">→</span></span>
-      </a>
-    </nav>
+    <section class="home-group" aria-labelledby="g-running">
+      <div class="section-label" id="g-running">Running &amp; Strength</div>
 
-    <!-- <footer style="border-top: none; margin-top: var(--gap-lg); padding-top: 0;">
-      <div class="footer-links">
-        <a href="mailto:rb@richardbasile.com">rb@richardbasile.com</a>
-        <a href="https://linkedin.com/in/richardbasile" target="_blank" rel="noopener">LinkedIn</a>
+      <p class="home-subhead">Start here</p>
+      <div class="home-grid">
+        <a class="home-card" href="/movement-as-medicine">
+          <span class="home-card-title">Movement as Medicine</span>
+          <span class="home-card-desc">Training philosophy</span>
+        </a>
+        <a class="home-card" href="/beginner-runner-program">
+          <span class="home-card-title">Beginner Runner Program</span>
+          <span class="home-card-desc">12-week 5K and 10K plans</span>
+        </a>
       </div>
-    </footer> -->
+
+      <p class="home-subhead">Strength</p>
+      <div class="home-grid">
+        <a class="home-card" href="/bodyweight-strength-for-runners">
+          <span class="home-card-title">Core &amp; Bodyweight Strength</span>
+          <span class="home-card-desc">Three tiers, 30 minutes or less</span>
+        </a>
+        <a class="home-card" href="/heavy-strength-for-runners">
+          <span class="home-card-title">Heavy Strength for Runners</span>
+          <span class="home-card-desc">Two lifting days a week</span>
+        </a>
+      </div>
+
+      <p class="home-subhead">Fueling</p>
+      <div class="home-grid">
+        <a class="home-card" href="/fueling-the-run">
+          <span class="home-card-title">Fueling the Run</span>
+          <span class="home-card-desc">Carb and electrolyte strategy</span>
+        </a>
+        <a class="home-card" href="/fuel-calculator">
+          <span class="home-card-title">Fuel Calculator</span>
+          <span class="home-card-desc">Gel and hydration recipes</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="home-group" aria-labelledby="g-faith">
+      <div class="section-label" id="g-faith">Faith</div>
+      <div class="home-grid">
+        <a class="home-card" href="/repentance-and-saving-faith">
+          <span class="home-card-title">Repentance and Saving Faith</span>
+          <span class="home-card-desc">Why the two are one turning</span>
+        </a>
+        <!-- <a class="home-card" href="/three-views-of-repentance">
+          <span class="home-card-title">Three Views of Repentance</span>
+          <span class="home-card-desc">MacArthur, Ryrie, and Hodges</span>
+        </a> -->
+        <!-- <a class="home-card" href="/growing-in-grace">
+          <span class="home-card-title">Growing in Grace</span>
+          <span class="home-card-desc">What happens after we turn</span>
+        </a> -->
+        <a class="home-card" href="/prescription-for-marriage">
+          <span class="home-card-title">A Prescription for Marriage</span>
+          <span class="home-card-desc">Genesis 3:16 reconsidered</span>
+        </a>
+        <a class="home-card" href="/bible-translations">
+          <span class="home-card-title">Bible Translations</span>
+          <span class="home-card-desc">Family tree by textual source</span>
+        </a>
+      </div>
+    </section>
+
+    <nav class="home-footer" aria-label="About">
+      <a href="/resume">Resume</a>
+      <a href="/connect">Connect</a>
+    </nav>
+  </div>
 </body>
 
 </html>
