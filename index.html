@@ -16,34 +16,105 @@
   <style>
     /* Homepage sections. To add an article, copy any <a class="home-card"> block
        into the right section. Cards flow into two columns on wide screens. */
-    .home-page { padding-block: var(--gap-xl); }
-    .home-page h1 { margin-bottom: var(--gap-xl); }
-    .home-group { margin-bottom: var(--gap-xl); }
-    .home-group .section-label + .home-subhead { margin-top: 0; }
-    .home-subhead {
-      font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--ink-soft); margin: 1.1rem 0 0.5rem;
+    .home-page {
+      padding-block: var(--gap-xl);
     }
-    .home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+
+    .home-page h1 {
+      margin-bottom: var(--gap-xl);
+    }
+
+    .home-group {
+      margin-bottom: var(--gap-xl);
+    }
+
+    .home-group .section-label+.home-subhead {
+      margin-top: 0;
+    }
+
+    .home-subhead {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin: 1.1rem 0 0.5rem;
+    }
+
+    .home-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
     .home-card {
-      display: flex; flex-direction: column; gap: 0.2rem;
-      padding: 0.9rem 1rem; background: #fff;
-      border: 1px solid var(--paper-line); border-left: 3px solid var(--paper-line);
-      border-radius: var(--radius); text-decoration: none; color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding: 0.9rem 1rem;
+      background: #fff;
+      border: 1px solid var(--paper-line);
+      border-left: 3px solid var(--paper-line);
+      border-radius: var(--radius);
+      text-decoration: none;
+      color: var(--ink);
       transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
     }
-    .home-card:hover, .home-card:focus-visible { border-left-color: var(--crimson); color: var(--crimson); transform: translateX(2px); }
-    .home-card-title { font-family: var(--font-display); font-size: var(--step-1); font-weight: 500; line-height: 1.15; }
-    .home-card-desc { font-family: var(--font-sans); font-size: 0.85rem; color: var(--ink-soft); line-height: 1.5; }
-    .home-card-desc::after { content: " →"; color: var(--crimson); }
-    .home-footer {
-      display: flex; flex-wrap: wrap; gap: var(--gap-lg); padding-top: var(--gap-md);
-      border-top: 1px solid var(--paper-line); font-family: var(--font-mono); font-size: 0.75rem;
-      letter-spacing: 0.08em; text-transform: uppercase;
+
+    .home-card:hover,
+    .home-card:focus-visible {
+      border-left-color: var(--crimson);
+      color: var(--crimson);
+      transform: translateX(2px);
     }
-    .home-footer a { color: var(--ink); border-bottom: none; text-decoration: none; }
-    .home-footer a:hover, .home-footer a:focus-visible { color: var(--crimson); }
-    @media (max-width: 640px) { .home-grid { grid-template-columns: 1fr; } }
+
+    .home-card-title {
+      font-family: var(--font-display);
+      font-size: var(--step-1);
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    .home-card-desc {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .home-card-desc::after {
+      content: " →";
+      color: var(--crimson);
+    }
+
+    .home-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--gap-lg);
+      padding-top: var(--gap-md);
+      border-top: 1px solid var(--paper-line);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .home-footer a {
+      color: var(--ink);
+      border-bottom: none;
+      text-decoration: none;
+    }
+
+    .home-footer a:hover,
+    .home-footer a:focus-visible {
+      color: var(--crimson);
+    }
+
+    @media (max-width: 640px) {
+      .home-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 
@@ -63,7 +134,7 @@
         </a>
         <a class="home-card" href="/beginner-runner-program">
           <span class="home-card-title">Beginner Runner Program</span>
-          <span class="home-card-desc">12-week 5K and 10K plans</span>
+          <span class="home-card-desc">A gentle start to running</span>
         </a>
       </div>
 
@@ -71,11 +142,11 @@
       <div class="home-grid">
         <a class="home-card" href="/bodyweight-strength-for-runners">
           <span class="home-card-title">Core &amp; Bodyweight Strength</span>
-          <span class="home-card-desc">Three tiers, 30 minutes or less</span>
+          <span class="home-card-desc">No gym required</span>
         </a>
         <a class="home-card" href="/heavy-strength-for-runners">
           <span class="home-card-title">Heavy Strength for Runners</span>
-          <span class="home-card-desc">Two lifting days a week</span>
+          <span class="home-card-desc">Lifting through the race season</span>
         </a>
       </div>
 
