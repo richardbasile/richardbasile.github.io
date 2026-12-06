@@ -97,20 +97,29 @@
                 table.plan.ex-table tbody td:first-child {
                         text-align: left;
                         font-family: var(--font-sans);
-                        width: 30%;
                 }
 
                 table.plan.ex-table tbody td.dose {
-                        white-space: nowrap;
                         color: var(--ink);
                         font-weight: 500;
-                        width: 22%;
                 }
 
-                @media (max-width: 600px) {
-                        table.plan.ex-table tbody td.dose {
-                                white-space: normal;
-                        }
+                /* Exercise tables share fixed column widths so every tier and phase lines up */
+                table.plan.ex3 {
+                        table-layout: fixed;
+                        width: 100%;
+                }
+
+                table.plan.ex3 th:nth-child(1) {
+                        width: 28%;
+                }
+
+                table.plan.ex3 th:nth-child(2) {
+                        width: 24%;
+                }
+
+                table.plan.ex3 th:nth-child(3) {
+                        width: 48%;
                 }
 
                 .checklist {
@@ -207,10 +216,12 @@
                                                 still leaves room for four or five runs. During a marathon build, a
                                                 third lifting day is a reach.
                                                 Save it for the off-season, when mileage is low.</p>
-                                        <p class="intro-text">Start here after passing the Tier 3 checks in
+                                        <p class="intro-text">New to strength training? Start with
                                                 <a href="/bodyweight-strength-for-runners"
                                                         style="color: var(--crimson);">Core &amp; Bodyweight Strength
-                                                        for Runners</a>.
+                                                        for Runners</a>
+                                                and come back after passing its Tier 3 checks. Already lift with a
+                                                barbell? Start at Phase 2 or 3.
                                         </p>
                                 </div>
 
@@ -218,14 +229,17 @@
                                         <div class="section-label">Program Basics</div>
                                         <div class="fact-grid">
                                                 <div class="k">Schedule</div>
-                                                <div class="v">Two lifting days a week, at least two days apart: Day 1
-                                                        is squat and pull, Day 2 is hinge and push. Do the core round
-                                                        and stretches from <a
+                                                <div class="v">Two lifting days a week, at least two days apart: Lift 1
+                                                        is squat and pull, Lift 2 is hinge and push. Finish both with
+                                                        the runner essentials below. Do Core from <a
                                                                 href="/bodyweight-strength-for-runners">Core &amp;
-                                                                Bodyweight Strength for Runners</a> daily.</div>
+                                                                Bodyweight Strength for Runners</a> 2&ndash;3 times a
+                                                        week on non-lifting days, and stretch at the end of the day.
+                                                </div>
                                                 <div class="k">Session</div>
-                                                <div class="v">45&ndash;55 minutes. Short on time? Do the main lift, the
-                                                        single-leg exercise, and one more.</div>
+                                                <div class="v">45&ndash;55 minutes, including the runner essentials.
+                                                        Short on time? Do the main lift, the single-leg exercise, and
+                                                        one more.</div>
                                                 <div class="k">Warm-up</div>
                                                 <div class="v">Two or three lighter ramp-up sets of the main lift. Do
                                                         the jumps or hops after them, before your heavy sets.</div>
@@ -237,6 +251,9 @@
                                                 <div class="k">Stalls</div>
                                                 <div class="v">If a lift stops going up for two weeks, take an easy
                                                         week, then restart at 90% and build back up.</div>
+                                                <div class="k">Pain</div>
+                                                <div class="v">Soreness is normal. Sharp pain, or pain that changes how
+                                                        you move, means stop that exercise and get it checked.</div>
                                         </div>
                                 </div>
 
@@ -245,9 +262,10 @@
                                         <p class="intro-text">Lifting is hardest when running is easiest. Inside every
                                                 block, lift in four-week waves: three normal weeks, then one easy week
                                                 with half the sets, lined up with your running cutback week.</p>
-                                        <p class="intro-text">Finish Phases 1&ndash;3 first. Then start at the block
-                                                that matches your running right now. Once a week is enough to hold on to
-                                                your strength while mileage peaks.<sup>2</sup></p>
+                                        <p class="intro-text">Finish Phases 1&ndash;3 first. Then keep the Phase 3
+                                                exercises, use the sets and reps for your block below, and start at the
+                                                block that matches your running right now. One lifting session a week
+                                                helps you hold on to strength while mileage peaks.<sup>2</sup></p>
                                         <div class="scroll-shell">
                                                 <table class="plan ex-table">
                                                         <thead>
@@ -285,7 +303,8 @@
                                                                                         to strength</span></td>
                                                                         <td>Rest of the build, up to the taper
                                                                                 (4&ndash;6 weeks)</td>
-                                                                        <td>1</td>
+                                                                        <td>1, alternating Lift 1 and Lift 2 each week
+                                                                        </td>
                                                                         <td>2 &times; 3&ndash;5 at the same weight</td>
                                                                         <td>A small amount of pogo hops</td>
                                                                 </tr>
@@ -293,7 +312,8 @@
                                                                         <td>Taper<span class="workout-note">Stay
                                                                                         sharp</span></td>
                                                                         <td>Last 2&ndash;3 weeks before the race</td>
-                                                                        <td>1</td>
+                                                                        <td>1, alternating Lift 1 and Lift 2 each week
+                                                                        </td>
                                                                         <td>2 &times; 3; last session 7&ndash;10 days
                                                                                 before the race</td>
                                                                         <td>None</td>
@@ -303,21 +323,25 @@
                                                                                         rebuild</span></td>
                                                                         <td>2&ndash;3 weeks after the race</td>
                                                                         <td>0, then 2</td>
-                                                                        <td>Core round and stretches only for 1&ndash;2
-                                                                                weeks, then 1 week of 2 sets at about
-                                                                                70% of your previous weights</td>
+                                                                        <td>Week 1: Core and stretches. Week 2: add the
+                                                                                runner essentials. Week 3: lift again, 2
+                                                                                sets at about 70% of your previous
+                                                                                weights. Then start the off-season
+                                                                                block.</td>
                                                                         <td>None</td>
                                                                 </tr>
                                                         </tbody>
                                                 </table>
                                         </div>
-                                        <p class="block-note" style="margin-top:0.6rem;"><strong>Example: a 16-week
-                                                        marathon plan.</strong> Weeks 1&ndash;8 are the early build,
-                                                weeks 9&ndash;13 maintain, and weeks 14&ndash;16 taper. After the race,
-                                                recover for 2&ndash;3 weeks, then stay in the off-season block until
-                                                your next build starts. Single-leg work and other exercises follow the
-                                                same pattern: 2&ndash;3 sets while building, 2 sets while maintaining.
-                                        </p>
+                                        <p class="block-note" style="margin-top:0.6rem;">Runner essentials stay twice a
+                                                week in every block. On weeks with one lifting day, do the second set of
+                                                essentials with Core. After a race, follow the Recover row above.</p>
+                                        <p class="block-note"><strong>Example: a 16-week marathon plan.</strong> Weeks
+                                                1&ndash;8 are the early build, weeks 9&ndash;13 maintain, and weeks
+                                                14&ndash;16 taper. After the race, recover for 2&ndash;3 weeks, then
+                                                stay in the off-season block until your next build starts. Single-leg
+                                                work and other exercises follow the same pattern: 2&ndash;3 sets while
+                                                building, 2 sets while maintaining.</p>
                                 </div>
 
                                 <div class="section">
@@ -340,10 +364,10 @@
                                                         Learn the lifts with dumbbells before adding a barbell. Stop
                                                         each set with about 3 reps left in the tank, and rest
                                                         60&ndash;90 sec.</p>
-                                                <h3 class="block-title">Day 1: Squat &amp; pull</h3>
+                                                <h3 class="block-title">Lift 1: Squat &amp; pull</h3>
 
                                                 <div class="scroll-shell">
-                                                        <table class="plan ex-table">
+                                                        <table class="plan ex-table ex3">
                                                                 <thead>
                                                                         <tr>
                                                                                 <th>Exercise</th>
@@ -389,26 +413,23 @@
                                                                                         without leaning back.</td>
                                                                         </tr>
                                                                         <tr>
-                                                                                <td>Calf raises, straight and bent knee
-                                                                                </td>
-                                                                                <td class="dose">2 &times; 12&ndash;15
-                                                                                        each</td>
-                                                                                <td>Single-leg, holding a dumbbell.</td>
-                                                                        </tr>
-                                                                        <tr>
-                                                                                <td>Tibialis raise</td>
-                                                                                <td class="dose">2 &times; 20</td>
-                                                                                <td>Back against a wall, heels about 12
-                                                                                        in. out. Lift your toes high and
-                                                                                        lower slowly.</td>
+                                                                                <td>Farmer&rsquo;s carry</td>
+                                                                                <td class="dose">2 &times; 30&ndash;40
+                                                                                        yd</td>
+                                                                                <td>Two dumbbells or kettlebells, one in
+                                                                                        each hand. Stand tall, shoulders
+                                                                                        back and down, and walk at a
+                                                                                        normal pace. Start with about a
+                                                                                        quarter of your body weight in
+                                                                                        each hand.</td>
                                                                         </tr>
                                                                 </tbody>
                                                         </table>
                                                 </div>
-                                                <h3 class="block-title">Day 2: Hinge &amp; push</h3>
+                                                <h3 class="block-title">Lift 2: Hinge &amp; push</h3>
 
                                                 <div class="scroll-shell">
-                                                        <table class="plan ex-table">
+                                                        <table class="plan ex-table ex3">
                                                                 <thead>
                                                                         <tr>
                                                                                 <th>Exercise</th>
@@ -451,31 +472,6 @@
                                                                                 <td>Squeeze your shoulder blades
                                                                                         together on every rep.</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                                <td>Farmer&rsquo;s carry</td>
-                                                                                <td class="dose">2 &times; 30&ndash;40
-                                                                                        yd</td>
-                                                                                <td>Two dumbbells or kettlebells, one in
-                                                                                        each hand. Stand tall, shoulders
-                                                                                        back and down, and walk at a
-                                                                                        normal pace. Start with about a
-                                                                                        quarter of your body weight in
-                                                                                        each hand.</td>
-                                                                        </tr>
-                                                                        <tr>
-                                                                                <td>Calf raises, straight and bent knee
-                                                                                </td>
-                                                                                <td class="dose">2 &times; 12&ndash;15
-                                                                                        each</td>
-                                                                                <td>Single-leg, holding a dumbbell.</td>
-                                                                        </tr>
-                                                                        <tr>
-                                                                                <td>Copenhagen plank and side plank</td>
-                                                                                <td class="dose">2 &times; 20&ndash;30
-                                                                                        sec per side each</td>
-                                                                                <td>Hips lifted, body in a straight
-                                                                                        line.</td>
-                                                                        </tr>
                                                                 </tbody>
                                                         </table>
                                                 </div>
@@ -495,10 +491,10 @@
                                                 <p class="tier-goal"><strong>Phase 2: Barbell Intro.</strong> Move the
                                                         four main lifts to the barbell. Stop each set with about 2 reps
                                                         left, and rest about 2 min.</p>
-                                                <h3 class="block-title">Day 1: Squat &amp; pull</h3>
+                                                <h3 class="block-title">Lift 1: Squat &amp; pull</h3>
 
                                                 <div class="scroll-shell">
-                                                        <table class="plan ex-table">
+                                                        <table class="plan ex-table ex3">
                                                                 <thead>
                                                                         <tr>
                                                                                 <th>Exercise</th>
@@ -542,27 +538,22 @@
                                                                                 </td>
                                                                         </tr>
                                                                         <tr>
-                                                                                <td>Calf raises, straight and bent knee
-                                                                                </td>
-                                                                                <td class="dose">2&ndash;3 &times; 12
-                                                                                        each</td>
-                                                                                <td>Single-leg, holding a dumbbell.</td>
-                                                                        </tr>
-                                                                        <tr>
-                                                                                <td>Tibialis raise</td>
-                                                                                <td class="dose">2 &times; 20&ndash;25
-                                                                                </td>
-                                                                                <td>Back against a wall, heels about 12
-                                                                                        in. out. Lift your toes high and
-                                                                                        lower slowly.</td>
+                                                                                <td>Farmer&rsquo;s carry</td>
+                                                                                <td class="dose">3 &times; 30&ndash;40
+                                                                                        yd</td>
+                                                                                <td>Two dumbbells or kettlebells, one in
+                                                                                        each hand. Stand tall, shoulders
+                                                                                        back and down, and walk at a
+                                                                                        normal pace. Heavier than Phase
+                                                                                        1.</td>
                                                                         </tr>
                                                                 </tbody>
                                                         </table>
                                                 </div>
-                                                <h3 class="block-title">Day 2: Hinge &amp; push</h3>
+                                                <h3 class="block-title">Lift 2: Hinge &amp; push</h3>
 
                                                 <div class="scroll-shell">
-                                                        <table class="plan ex-table">
+                                                        <table class="plan ex-table ex3">
                                                                 <thead>
                                                                         <tr>
                                                                                 <th>Exercise</th>
@@ -604,29 +595,6 @@
                                                                                 <td>Squeeze your shoulder blades
                                                                                         together on every rep.</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                                <td>Farmer&rsquo;s carry</td>
-                                                                                <td class="dose">3 &times; 30&ndash;40
-                                                                                        yd</td>
-                                                                                <td>Two dumbbells or kettlebells, one in
-                                                                                        each hand. Stand tall, shoulders
-                                                                                        back and down, and walk at a
-                                                                                        normal pace. Heavier than Phase
-                                                                                        1.</td>
-                                                                        </tr>
-                                                                        <tr>
-                                                                                <td>Calf raises, straight and bent knee
-                                                                                </td>
-                                                                                <td class="dose">2 &times; 12 each</td>
-                                                                                <td>Single-leg, holding a dumbbell.</td>
-                                                                        </tr>
-                                                                        <tr>
-                                                                                <td>Copenhagen plank and side plank</td>
-                                                                                <td class="dose">2 &times; 30 sec per
-                                                                                        side each</td>
-                                                                                <td>Hips lifted, body in a straight
-                                                                                        line.</td>
-                                                                        </tr>
                                                                 </tbody>
                                                         </table>
                                                 </div>
@@ -646,12 +614,12 @@
                                                 <p class="tier-goal"><strong>Phase 3: Strength.</strong> Heavier,
                                                         lower-rep work on the main lifts. Stop each set with 1&ndash;2
                                                         reps left, and rest 2&ndash;3 min. Once these lifts feel solid,
-                                                        join the yearly cycle above at the block that matches your
-                                                        running.</p>
-                                                <h3 class="block-title">Day 1: Squat &amp; pull</h3>
+                                                        keep these exercises and switch to the sets and reps for your
+                                                        block in the yearly cycle above.</p>
+                                                <h3 class="block-title">Lift 1: Squat &amp; pull</h3>
 
                                                 <div class="scroll-shell">
-                                                        <table class="plan ex-table">
+                                                        <table class="plan ex-table ex3">
                                                                 <thead>
                                                                         <tr>
                                                                                 <th>Exercise</th>
@@ -695,27 +663,23 @@
                                                                                 </td>
                                                                         </tr>
                                                                         <tr>
-                                                                                <td>Calf raises, straight and bent knee
-                                                                                </td>
-                                                                                <td class="dose">3 &times; 8&ndash;12
-                                                                                        each</td>
-                                                                                <td>Single-leg, heavy dumbbell.</td>
-                                                                        </tr>
-                                                                        <tr>
-                                                                                <td>Tibialis raise</td>
-                                                                                <td class="dose">2 &times; 25&ndash;30
-                                                                                </td>
-                                                                                <td>Back against a wall, heels about 12
-                                                                                        in. out. Lift your toes high and
-                                                                                        lower slowly.</td>
+                                                                                <td>Farmer&rsquo;s carry</td>
+                                                                                <td class="dose">3 &times; 30&ndash;40
+                                                                                        yd</td>
+                                                                                <td>Two dumbbells or kettlebells, one in
+                                                                                        each hand. Stand tall, shoulders
+                                                                                        back and down, and walk at a
+                                                                                        normal pace. Build toward a
+                                                                                        third of your body weight or
+                                                                                        more in each hand.</td>
                                                                         </tr>
                                                                 </tbody>
                                                         </table>
                                                 </div>
-                                                <h3 class="block-title">Day 2: Hinge &amp; push</h3>
+                                                <h3 class="block-title">Lift 2: Hinge &amp; push</h3>
 
                                                 <div class="scroll-shell">
-                                                        <table class="plan ex-table">
+                                                        <table class="plan ex-table ex3">
                                                                 <thead>
                                                                         <tr>
                                                                                 <th>Exercise</th>
@@ -756,31 +720,6 @@
                                                                                 <td class="dose">2 &times; 15 each</td>
                                                                                 <td>Heavier band.</td>
                                                                         </tr>
-                                                                        <tr>
-                                                                                <td>Farmer&rsquo;s carry</td>
-                                                                                <td class="dose">3 &times; 30&ndash;40
-                                                                                        yd</td>
-                                                                                <td>Two dumbbells or kettlebells, one in
-                                                                                        each hand. Stand tall, shoulders
-                                                                                        back and down, and walk at a
-                                                                                        normal pace. Build toward a
-                                                                                        third of your body weight or
-                                                                                        more in each hand.</td>
-                                                                        </tr>
-                                                                        <tr>
-                                                                                <td>Calf raises, straight and bent knee
-                                                                                </td>
-                                                                                <td class="dose">2 &times; 8&ndash;12
-                                                                                        each</td>
-                                                                                <td>Single-leg, heavy dumbbell.</td>
-                                                                        </tr>
-                                                                        <tr>
-                                                                                <td>Copenhagen plank and side plank</td>
-                                                                                <td class="dose">2 &times; 30&ndash;40
-                                                                                        sec per side each</td>
-                                                                                <td>Long-lever Copenhagen (foot on
-                                                                                        bench) if solid.</td>
-                                                                        </tr>
                                                                 </tbody>
                                                         </table>
                                                 </div>
@@ -788,14 +727,123 @@
                                 </div>
 
                                 <div class="section">
-                                        <div class="section-label">A Sample Marathon Week</div>
+                                        <div class="section-label">Runner Essentials</div>
+                                        <p class="intro-text">Finish both lifting days with these. They train what
+                                                running wears down and lifting doesn&rsquo;t reach directly, so they
+                                                stay twice a week all year.</p>
                                         <div class="scroll-shell">
-                                                <table class="plan ex-table">
+                                                <table class="plan ex-table ex3">
                                                         <thead>
                                                                 <tr>
-                                                                        <th>Day</th>
-                                                                        <th>Run</th>
-                                                                        <th>Strength</th>
+                                                                        <th>Exercise</th>
+                                                                        <th>Dose</th>
+                                                                        <th>How</th>
+                                                                </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                                <tr>
+                                                                        <td>Full side plank with top-leg raise</td>
+                                                                        <td class="dose">30 sec per side, 10 raises</td>
+                                                                        <td>Elbow under shoulder, hips lifted in a
+                                                                                straight line. Raise the top leg without
+                                                                                letting the hips sag.</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Copenhagen plank</td>
+                                                                        <td class="dose">2 &times; 20&ndash;30 sec per
+                                                                                side</td>
+                                                                        <td>Side plank with the top knee (or foot, once
+                                                                                that&rsquo;s solid) on a bench and the
+                                                                                bottom leg hanging.</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Calf raise, straight knee</td>
+                                                                        <td class="dose">2 &times; 12&ndash;15 per leg
+                                                                        </td>
+                                                                        <td>Single-leg off a step, holding a dumbbell.
+                                                                                Rise high, pause, lower for 3 sec.</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Calf raise, bent knee</td>
+                                                                        <td class="dose">2 &times; 12&ndash;15 per leg
+                                                                        </td>
+                                                                        <td>Same, with knees bent about 20&ndash;30&deg;
+                                                                                to work the soleus.</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Tibialis raise</td>
+                                                                        <td class="dose">2 &times; 25&ndash;30</td>
+                                                                        <td>Back against a wall, heels about 12 in. out.
+                                                                                Lift your toes high and lower slowly.
+                                                                        </td>
+                                                                </tr>
+                                                        </tbody>
+                                                </table>
+                                        </div>
+                                </div>
+
+                                <div class="section">
+                                        <div class="section-label">Sample Weeks</div>
+                                        <h3 class="block-title">Four runs a week</h3>
+                                        <div class="scroll-shell">
+                                                <table class="plan ex-table" style="table-layout: fixed; width: 100%;">
+                                                        <thead>
+                                                                <tr>
+                                                                        <th style="width: 14%;">Day</th>
+                                                                        <th style="width: 36%;">Run</th>
+                                                                        <th style="width: 50%;">Strength</th>
+                                                                </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                                <tr>
+                                                                        <td>Mon</td>
+                                                                        <td>&mdash;</td>
+                                                                        <td>Lift 1 and runner essentials</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Tue</td>
+                                                                        <td>Easy</td>
+                                                                        <td>Core before the run</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Wed</td>
+                                                                        <td>Speed workout</td>
+                                                                        <td>&mdash;</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Thu</td>
+                                                                        <td>&mdash;</td>
+                                                                        <td>Lift 2 and runner essentials</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Fri</td>
+                                                                        <td>Rest</td>
+                                                                        <td>&mdash;</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Sat</td>
+                                                                        <td>Long run</td>
+                                                                        <td>&mdash;</td>
+                                                                </tr>
+                                                                <tr>
+                                                                        <td>Sun</td>
+                                                                        <td>Easy</td>
+                                                                        <td>Core before the run</td>
+                                                                </tr>
+                                                        </tbody>
+                                                </table>
+                                        </div>
+                                        <p class="block-note" style="margin-top:0.6rem;">Lift 1 is two days before the
+                                                speed workout, and Lift 2 is two days before the long run. Stretch at
+                                                the end of the day.</p>
+                                        <h3 class="block-title">Marathon build</h3>
+                                        <div class="scroll-shell">
+                                                <table class="plan ex-table" style="table-layout: fixed; width: 100%;">
+                                                        <thead>
+                                                                <tr>
+                                                                        <th style="width: 14%;">Day</th>
+                                                                        <th style="width: 36%;">Run</th>
+                                                                        <th style="width: 50%;">Strength</th>
                                                                 </tr>
                                                         </thead>
                                                         <tbody>
@@ -807,17 +855,17 @@
                                                                 <tr>
                                                                         <td>Tue</td>
                                                                         <td>Speed workout (morning)</td>
-                                                                        <td>Day 1 (evening)</td>
+                                                                        <td>Lift 1 and runner essentials (evening)</td>
                                                                 </tr>
                                                                 <tr>
                                                                         <td>Wed</td>
                                                                         <td>Easy</td>
-                                                                        <td>&mdash;</td>
+                                                                        <td>Core before the run</td>
                                                                 </tr>
                                                                 <tr>
                                                                         <td>Thu</td>
                                                                         <td>Tempo or easy (morning)</td>
-                                                                        <td>Day 2 (evening)</td>
+                                                                        <td>Lift 2 and runner essentials (evening)</td>
                                                                 </tr>
                                                                 <tr>
                                                                         <td>Fri</td>
@@ -832,16 +880,17 @@
                                                                 <tr>
                                                                         <td>Sun</td>
                                                                         <td>Easy or rest</td>
-                                                                        <td>&mdash;</td>
+                                                                        <td>Core before the run, if you run</td>
                                                                 </tr>
                                                         </tbody>
                                                 </table>
                                         </div>
-                                        <p class="block-note" style="margin-top:0.6rem;">Do the core round and stretches
-                                                every day. Keep hard days hard and easy days easy: lift on the same day
-                                                as a speed workout, at least 6 hours after it. Leave at least 48 hours
-                                                between heavy legs and your long run. If Thursday&rsquo;s session leaves
-                                                your legs heavy on Saturday, move Day 2 to Wednesday.</p>
+                                        <p class="block-note" style="margin-top:0.6rem;">Do Core 2&ndash;3 times a week
+                                                on non-lifting days, and stretch at the end of the day. Keep hard days
+                                                hard and easy days easy: lift on the same day as a speed workout, at
+                                                least 6 hours after it. Leave at least 48 hours between heavy legs and
+                                                your long run. If Thursday&rsquo;s session leaves your legs heavy on
+                                                Saturday, move Lift 2 to Wednesday.</p>
                                         <p class="closing-line">Lift heavy, run easy, recover well.</p>
                                 </div>
 
