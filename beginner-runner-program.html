@@ -13,50 +13,6 @@
         <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=block"
                 rel="stylesheet">
         <link rel="stylesheet" href="/assets/css/style.css">
-        <style>
-                /* Plan tabs (5K / 10K). Move into style.css if you prefer. */
-                .program-tabs {
-                        display: flex;
-                        margin: 0 0 1rem;
-                        border-bottom: 1px solid rgba(127, 127, 127, 0.35);
-                }
-
-                .program-tab {
-                        appearance: none;
-                        background: none;
-                        border: none;
-                        border-bottom: 3px solid transparent;
-                        margin-bottom: -1px;
-                        padding: 0.6rem 1.25rem;
-                        font-family: "Barlow Condensed", sans-serif;
-                        font-size: 1.15rem;
-                        font-weight: 500;
-                        letter-spacing: 0.06em;
-                        text-transform: uppercase;
-                        color: inherit;
-                        opacity: 0.55;
-                        cursor: pointer;
-                }
-
-                .program-tab:hover {
-                        opacity: 0.85;
-                }
-
-                .program-tab[aria-selected="true"] {
-                        opacity: 1;
-                        border-bottom-color: var(--crimson, #a31f34);
-                        color: var(--crimson, #a31f34);
-                }
-
-                .program-tab:focus-visible {
-                        outline: 2px solid var(--crimson, #a31f34);
-                        outline-offset: 2px;
-                }
-
-                .program-panel[hidden] {
-                        display: none;
-                }
-        </style>
 </head>
 
 <body>
@@ -140,6 +96,7 @@
                                         <!-- ============================== 5K ============================== -->
                                         <div class="program-panel" role="tabpanel" id="panel-5k"
                                                 aria-labelledby="tab-5k">
+                                                <p class="panel-print-title">5K</p>
                                                 <div class="scroll-shell">
                                                         <table class="plan">
                                                                 <thead>
@@ -374,8 +331,7 @@
                                                                                                 class="workout-note">3
                                                                                                 min walk warm-up
                                                                                                 & cool-down</span></td>
-                                                                                <td class="goal-cell"><strong
-                                                                                                style="color: var(--crimson);">40m
+                                                                                <td class="goal-cell"><strong>40m
                                                                                                 CONTINUOUS
                                                                                                 RUN</strong><span
                                                                                                 class="workout-note">5
@@ -393,6 +349,7 @@
                                         <!-- ============================== 10K ============================== -->
                                         <div class="program-panel" role="tabpanel" id="panel-10k"
                                                 aria-labelledby="tab-10k" hidden>
+                                                <p class="panel-print-title">10K</p>
                                                 <div class="scroll-shell">
                                                         <table class="plan">
                                                                 <thead>
@@ -627,8 +584,7 @@
                                                                                                 class="workout-note">3
                                                                                                 min walk warm-up
                                                                                                 & cool-down</span></td>
-                                                                                <td class="goal-cell"><strong
-                                                                                                style="color: var(--crimson);">60m
+                                                                                <td class="goal-cell"><strong>60m
                                                                                                 CONTINUOUS
                                                                                                 RUN</strong><span
                                                                                                 class="workout-note">5
@@ -649,7 +605,7 @@
 
                                 <div class="section">
                                         <div class="section-label">Sources</div>
-                                        <div class="footnotes" style="margin-top:0;padding-top:0;border-top:none;">
+                                        <div class="footnotes footnotes--sources">
                                                 <ol>
                                                         <li>Seiler, S.
                                                                 <a href="https://doi.org/10.1123/ijspp.5.3.276"
