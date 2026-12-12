@@ -13,178 +13,6 @@
         <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=block"
                 rel="stylesheet">
         <link rel="stylesheet" href="/assets/css/style.css">
-        <style>
-                /* Tabs (same pattern as the Beginner Runner Program). Move into style.css if you prefer. */
-                .program-tabs {
-                        display: flex;
-                        flex-wrap: wrap;
-                        margin: 0 0 1rem;
-                        border-bottom: 1px solid rgba(127, 127, 127, 0.35);
-                }
-
-                .program-tab {
-                        appearance: none;
-                        background: none;
-                        border: none;
-                        border-bottom: 3px solid transparent;
-                        margin-bottom: -1px;
-                        padding: 0.6rem 1.25rem;
-                        font-family: "Barlow Condensed", sans-serif;
-                        font-size: 1.15rem;
-                        font-weight: 500;
-                        letter-spacing: 0.06em;
-                        text-transform: uppercase;
-                        color: inherit;
-                        opacity: 0.55;
-                        cursor: pointer;
-                }
-
-                .program-tab:hover {
-                        opacity: 0.85;
-                }
-
-                .program-tab[aria-selected="true"] {
-                        opacity: 1;
-                        border-bottom-color: var(--crimson, #a31f34);
-                        color: var(--crimson, #a31f34);
-                }
-
-                .program-tab:focus-visible {
-                        outline: 2px solid var(--crimson, #a31f34);
-                        outline-offset: 2px;
-                }
-
-                .program-panel[hidden] {
-                        display: none;
-                }
-
-                /* Exercise tables */
-                .tier-goal {
-                        font-family: var(--font-sans);
-                        font-size: 0.95rem;
-                        color: var(--ink-soft);
-                        line-height: 1.7;
-                        max-width: none;
-                }
-
-                .block-title {
-                        font-family: var(--font-mono);
-                        font-size: 0.72rem;
-                        font-weight: 500;
-                        letter-spacing: 0.12em;
-                        text-transform: uppercase;
-                        color: var(--ink);
-                        margin: 1.75rem 0 0.6rem;
-                }
-
-                .block-title .when {
-                        color: var(--crimson);
-                        margin-left: 0.5rem;
-                }
-
-                .block-note {
-                        font-family: var(--font-sans);
-                        font-size: 0.85rem;
-                        color: var(--graphite-soft);
-                        margin: -0.2rem 0 0.6rem;
-                        max-width: none;
-                }
-
-                table.plan.ex-table {
-                        min-width: 0;
-                }
-
-                table.plan.ex-table tbody td:first-child {
-                        text-align: left;
-                        font-family: var(--font-sans);
-                }
-
-                table.plan.ex-table tbody td.dose {
-                        color: var(--ink);
-                        font-weight: 500;
-                }
-
-                /* Exercise tables share fixed column widths so every tier and phase lines up */
-                table.plan.ex3 {
-                        table-layout: fixed;
-                        width: 100%;
-                }
-
-                table.plan.ex3 th:nth-child(1) {
-                        width: 28%;
-                }
-
-                table.plan.ex3 th:nth-child(2) {
-                        width: 24%;
-                }
-
-                table.plan.ex3 th:nth-child(3) {
-                        width: 48%;
-                }
-
-                .checklist {
-                        list-style: none;
-                        margin: 0;
-                        padding: 0;
-                        font-family: var(--font-sans);
-                        font-size: 0.9rem;
-                        color: var(--ink-soft);
-                }
-
-                .checklist li {
-                        padding: 6px 0 6px 28px;
-                        position: relative;
-                        border-bottom: 1px solid var(--paper-line);
-                }
-
-                .checklist li::before {
-                        content: "";
-                        position: absolute;
-                        left: 2px;
-                        top: 10px;
-                        width: 13px;
-                        height: 13px;
-                        border: 1.5px solid var(--crimson);
-                        border-radius: 2px;
-                }
-
-                .plain-list {
-                        font-family: var(--font-sans);
-                        font-size: 0.95rem;
-                        line-height: 1.7;
-                        color: var(--ink-soft);
-                        padding-left: 1.2rem;
-                }
-
-                .plain-list li {
-                        margin-bottom: 0.4rem;
-                }
-
-                .footnotes ol a {
-                        color: var(--crimson);
-                }
-
-                @media print {
-                        .program-panel[hidden] {
-                                display: block;
-                        }
-
-                        .program-panel+.program-panel {
-                                break-before: page;
-                        }
-
-                        .panel-print-title {
-                                display: block !important;
-                        }
-                }
-
-                .panel-print-title {
-                        display: none;
-                        font-family: "Barlow Condensed", sans-serif;
-                        font-size: 1.4rem;
-                        text-transform: uppercase;
-                }
-        </style>
 </head>
 
 <body>
@@ -225,8 +53,7 @@
                                                 balance, and tissue tolerance you need before you put a barbell on your
                                                 back. When Tier 3
                                                 feels solid, you&rsquo;re ready for
-                                                <a href="/heavy-strength-for-runners"
-                                                        style="color: var(--crimson);">Heavy Strength for Runners</a>.
+                                                <a href="/heavy-strength-for-runners">Heavy Strength for Runners</a>.
                                         </p>
                                         <p class="intro-text">New to strength work? Start at Tier 1. Already strong? Try
                                                 the readiness checks
@@ -240,8 +67,7 @@
                                                 <div class="k">Schedule</div>
                                                 <div class="v">On each day you train, start with the warm-up and Core,
                                                         about 8 minutes, then run or cross-train. Two of those days, do
-                                                        Day A or Day B, followed by the runner essentials, at least two
-                                                        days apart. Take at least one full rest day a week. Stretching
+                                                        Day A or Day B, followed by the runner essentials, at least one day between sessions. Take at least one full rest day a week. Stretching
                                                         isn&rsquo;t part of the workout: do it at the end of each
                                                         training day to settle down before bed. On rest days, it&rsquo;s
                                                         optional.</div>
@@ -426,7 +252,7 @@
                                                                                 <td>Bodyweight squat</td>
                                                                                 <td class="dose">10&ndash;12 (to a chair
                                                                                         if needed)</td>
-                                                                                <td>Hips back and down, knees over toes,
+                                                                                <td>Hips back and down, knees in line with your toes,
                                                                                         chest tall.</td>
                                                                         </tr>
                                                                         <tr>
@@ -438,9 +264,8 @@
                                                                         </tr>
                                                                         <tr>
                                                                                 <td>Step-up</td>
-                                                                                <td class="dose">10 per leg, low step
-                                                                                </td>
-                                                                                <td>12&ndash;18 in. step. Drive through
+                                                                                <td class="dose">10 per leg</td>
+                                                                                <td>6&ndash;8 in. step. Drive through
                                                                                         the whole top foot; don&rsquo;t
                                                                                         push off the back toe.</td>
                                                                         </tr>
@@ -546,8 +371,7 @@
                                                                                 </td>
                                                                                 <td>Hands under shoulders, body in one
                                                                                         line. Lower your chest to a
-                                                                                        fist&rsquo;s height off the
-                                                                                        floor.</td>
+                                                                                        fist&rsquo;s height off the counter or bench.</td>
                                                                         </tr>
                                                                 </tbody>
                                                         </table>
@@ -663,7 +487,7 @@
                                                                         <tr>
                                                                                 <td>Bodyweight squat</td>
                                                                                 <td class="dose">12&ndash;15</td>
-                                                                                <td>Hips back and down, knees over toes,
+                                                                                <td>Hips back and down, knees in line with your toes,
                                                                                         chest tall.</td>
                                                                         </tr>
                                                                         <tr>
@@ -909,7 +733,7 @@
                                                                                 <td class="dose">10&ndash;12 with a
                                                                                         3-sec lowering, or 8&ndash;10
                                                                                         jumps</td>
-                                                                                <td>Hips back and down, knees over toes,
+                                                                                <td>Hips back and down, knees in line with your toes,
                                                                                         chest tall.</td>
                                                                         </tr>
                                                                         <tr>
@@ -1133,13 +957,13 @@
                                 <div class="section">
                                         <div class="section-label">Sample Week</div>
                                         <div class="scroll-shell">
-                                                <table class="plan ex-table" style="table-layout: fixed; width: 100%;">
+                                                <table class="plan ex-table sample-week sample-week--4">
                                                         <thead>
                                                                 <tr>
-                                                                        <th style="width: 12%;">Day</th>
-                                                                        <th style="width: 28%;">Before</th>
-                                                                        <th style="width: 38%;">Training</th>
-                                                                        <th style="width: 22%;">Evening</th>
+                                                                        <th>Day</th>
+                                                                        <th>Before</th>
+                                                                        <th>Training</th>
+                                                                        <th>Evening</th>
                                                                 </tr>
                                                         </thead>
                                                         <tbody>
@@ -1188,9 +1012,8 @@
                                                         </tbody>
                                                 </table>
                                         </div>
-                                        <p class="block-note" style="margin-top:0.6rem;">Three runs and two strength
-                                                days, the same shape as the <a href="/beginner-runner-program"
-                                                        style="color: var(--crimson);">Beginner Runner Program</a>.
+                                        <p class="block-note">Three runs and two strength
+                                                days, the same shape as the <a href="/beginner-runner-program">Beginner Runner Program</a>.
                                                 Running more? Do Day A and Day B after easy runs and keep the rest of
                                                 the pattern.</p>
                                         <p class="closing-line">Strong hips, steady core, springy feet. Build the
@@ -1199,7 +1022,7 @@
 
                                 <div class="section">
                                         <div class="section-label">Sources</div>
-                                        <div class="footnotes" style="margin-top:0;padding-top:0;border-top:none;">
+                                        <div class="footnotes footnotes--sources">
                                                 <ol>
                                                         <li>Wu, H., Brooke-Wavell, K., Fong, D.T.P. et al. <a
                                                                         href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11127851/"
