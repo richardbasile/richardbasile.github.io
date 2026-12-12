@@ -1691,3 +1691,134 @@ td.day-cell .cell-note {
 @media print {
   tr.detail-row { display: none !important; }
 }
+
+/* ==========================================================================
+   Strength program additions
+   Shared by Beginner Runner Program, Core & Bodyweight Strength for Runners,
+   and Heavy Strength for Runners (moved from each page's inline <style> block and style=""
+   attributes). New component classes only; nothing above is changed.
+   ========================================================================== */
+
+/* ---------- tier / phase tabs ---------- */
+.program-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 1rem;
+  border-bottom: 1px solid var(--paper-line);
+}
+.program-tab {
+  appearance: none;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  padding: 0.6rem 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: inherit;
+  opacity: 0.55;
+  cursor: pointer;
+}
+.program-tab:hover { opacity: 0.85; }
+.program-tab[aria-selected="true"] {
+  opacity: 1;
+  border-bottom-color: var(--crimson);
+  color: var(--crimson);
+}
+.program-panel[hidden] { display: none; }
+
+.panel-print-title {
+  display: none;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  text-transform: uppercase;
+}
+
+/* ---------- tier text ---------- */
+.tier-goal {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  line-height: 1.7;
+  max-width: none;
+}
+.block-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 1.75rem 0 0.6rem;
+}
+.block-title .when { color: var(--crimson); margin-left: 0.5rem; }
+.block-note {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--graphite-soft);
+  margin: -0.2rem 0 0.6rem;
+  max-width: none;
+}
+.scroll-shell + .block-note { margin-top: 0.6rem; }
+
+/* ---------- exercise tables ---------- */
+table.plan.ex-table { min-width: 0; }
+table.plan.ex-table tbody td:first-child { text-align: left; font-family: var(--font-sans); }
+table.plan.ex-table tbody td.dose { color: var(--ink); font-weight: 500; }
+
+/* shared column widths so every tier and phase lines up */
+table.plan.ex3 { table-layout: fixed; width: 100%; }
+table.plan.ex3 th:nth-child(1) { width: 28%; }
+table.plan.ex3 th:nth-child(2) { width: 24%; }
+table.plan.ex3 th:nth-child(3) { width: 48%; }
+
+/* ---------- sample week tables ---------- */
+table.plan.sample-week { table-layout: fixed; width: 100%; }
+table.plan.sample-week--4 th:nth-child(1) { width: 12%; }
+table.plan.sample-week--4 th:nth-child(2) { width: 28%; }
+table.plan.sample-week--4 th:nth-child(3) { width: 38%; }
+table.plan.sample-week--4 th:nth-child(4) { width: 22%; }
+table.plan.sample-week--3 th:nth-child(1) { width: 14%; }
+table.plan.sample-week--3 th:nth-child(2) { width: 36%; }
+table.plan.sample-week--3 th:nth-child(3) { width: 50%; }
+
+/* ---------- readiness checklist ---------- */
+.checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.checklist li {
+  padding: 6px 0 6px 28px;
+  position: relative;
+  border-bottom: 1px solid var(--paper-line);
+}
+.checklist li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 10px;
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid var(--crimson);
+  border-radius: 2px;
+}
+
+/* ---------- goal cell (Beginner Runner Program) ---------- */
+table.plan tbody td.goal-cell strong { color: var(--crimson); }
+
+/* ---------- sources list (footnotes as its own section) ---------- */
+.footnotes--sources { margin-top: 0; padding-top: 0; border-top: none; }
+.footnotes--sources a { color: var(--crimson); }
+
+@media print {
+  .program-panel[hidden] { display: block; }
+  .program-panel + .program-panel { break-before: page; }
+  .panel-print-title { display: block; }
+}
