@@ -1785,6 +1785,13 @@ table.plan.sample-week--3 th:nth-child(1) { width: 14%; }
 table.plan.sample-week--3 th:nth-child(2) { width: 36%; }
 table.plan.sample-week--3 th:nth-child(3) { width: 50%; }
 
+/* ---------- yearly cycle table (main lifts column double wide) ---------- */
+table.plan.cycle-table { table-layout: fixed; width: 100%; }
+table.plan.cycle-table th:nth-child(1),
+table.plan.cycle-table th:nth-child(2),
+table.plan.cycle-table th:nth-child(3) { width: 20%; }
+table.plan.cycle-table th:nth-child(4) { width: 40%; }
+
 /* ---------- readiness checklist ---------- */
 .checklist {
   list-style: none;
