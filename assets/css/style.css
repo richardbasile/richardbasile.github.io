@@ -1777,10 +1777,6 @@ table.plan.ex3 th:nth-child(3) { width: 48%; }
 
 /* ---------- sample week tables ---------- */
 table.plan.sample-week { table-layout: fixed; width: 100%; }
-table.plan.sample-week--4 th:nth-child(1) { width: 12%; }
-table.plan.sample-week--4 th:nth-child(2) { width: 28%; }
-table.plan.sample-week--4 th:nth-child(3) { width: 38%; }
-table.plan.sample-week--4 th:nth-child(4) { width: 22%; }
 table.plan.sample-week--3 th:nth-child(1) { width: 14%; }
 table.plan.sample-week--3 th:nth-child(2) { width: 36%; }
 table.plan.sample-week--3 th:nth-child(3) { width: 50%; }
