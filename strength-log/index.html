@@ -323,7 +323,24 @@ async function remove(id){
 
 /* views */
 const app=$('#app'),bar=$('#bar');
-function go(v){S.view=v;render();window.scrollTo(0,0)}
+/* navigation: each screen past home gets a history entry, so the phone's back gesture returns home */
+const HASH={session:'workout',detail:'history'};
+function stripHash(){try{history.replaceState(null,'',location.pathname+location.search)}catch(err){}}
+function go(v){
+  S.view=v;const h=HASH[v];
+  if(h){if(location.hash!=='#'+h)location.hash=h}
+  else if(location.hash){history.back();return}
+  render();window.scrollTo(0,0);
+}
+addEventListener('hashchange',()=>{
+  const h=location.hash.slice(1);
+  if(!h){
+    if(S.cur){save(S.cur);S.cur=null;autoClose()}
+    if(!modal.hidden)modal.hidden=true;
+    S.view='home';render();window.scrollTo(0,0);return;
+  }
+  if((h==='workout'&&!S.cur)||(h==='history'&&!S.sessions[S.detail])){stripHash();S.view='home';render()}
+});
 function render(){
   if(S.view==='session'&&S.cur)app.innerHTML=sessionHTML();
   else if(S.view==='detail'&&S.sessions[S.detail])app.innerHTML=detailHTML();
@@ -542,6 +559,8 @@ async function boot(d){
   await initStore();
   if(d&&d.cur&&d.cur.id&&!d.cur.end){const c=migrate(d.cur);if(!c.draft)S.sessions[c.id]=c;S.cur=c;S.view='session'}
   autoClose();
+  stripHash();
+  if(S.view==='session'&&S.cur)location.hash=HASH.session;
   render();
 }
 (async()=>{
