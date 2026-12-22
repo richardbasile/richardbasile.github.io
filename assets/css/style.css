@@ -490,11 +490,12 @@ h1 em, h1 span {
   bottom: 32px;
   right: 32px;
   display: flex;
-  gap: 12px;
+  flex-direction: column;
+  gap: 8px;
 }
-.resume-actions .print-btn { position: static; line-height: 1.4; text-decoration: none; }
+.resume-actions .print-btn { position: static; line-height: 1.4; text-align: center; text-decoration: none; }
 @media (max-width: 640px) {
-  .resume-actions { bottom: 16px; right: 16px; gap: 8px; }
+  .resume-actions { bottom: 16px; right: 16px; }
 }
 
 @media print {
