@@ -67,9 +67,8 @@ main{max-width:720px;margin:0 auto;padding:16px 16px 130px}
 .sl{border-top:3px solid var(--ink);padding:14px 0 18px;margin-top:10px}
 .hw{background:none;padding:0;text-align:left;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-family:"Barlow Condensed";font-size:26px;font-weight:700;line-height:1.05;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:4px}
 .hw i{font-style:normal;font-family:Barlow;font-size:13px;font-weight:700;color:var(--acc);border:2px solid var(--acc);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;flex:none;text-decoration:none}
-.opts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
-.opts button{padding:0 12px;font-weight:600;font-size:15px;border:2px solid transparent}
-.opts .on{border-color:var(--acc);background:var(--bg)}
+.opts{display:flex;align-items:center;gap:8px;margin:8px 0 4px;font-weight:600;font-size:15px;color:var(--mut)}
+.opts select{flex:1;min-height:44px;font:inherit;font-size:16px;font-weight:600;color:var(--ink);background:var(--card);border:2px solid var(--acc);border-radius:10px;padding:0 10px}
 .it{margin-top:12px}
 .it+.it{border-top:1px dashed var(--line);padding-top:12px}
 .ih{font-weight:700;font-size:18px}
@@ -191,7 +190,7 @@ const W=[
 {k:'hv-p2-2',p:'hv',l:'p2',d:'Lift 2',sub:'Hinge and bench · ~2 reps in reserve, rest about 2 min',sl:[DL('6–8',H.dl),X('Bench press',3,'6–8','bw','reps',H.bench),BSSRL(3,'8–10'),BACK(),CARRY(3)]},
 {k:'hv-p3-1',p:'hv',l:'p3',d:'Lift 1',sub:'Squat and row · 1–2 reps in reserve, rest 2–3 min',sl:[X('Back squat',3,'3–5','bwL','reps','Same form as Phase 2, heavier load. '+H.bsq),ROW('6–8'),X('Single-leg RDL',3,'6–8','sw','reps','Heavy dumbbell, slow lowering.'),X('Dumbbell shoulder press',3,'6–8','w','reps',H.ohp),X("Farmer's carry",3,'30–40','w','yd',H.carry+' Build toward a third of your body weight or more in each hand.')]},
 {k:'hv-p3-2',p:'hv',l:'p3',d:'Lift 2',sub:'Hinge and bench · 1–2 reps in reserve, rest 2–3 min',sl:[DL('3–5','Same form as Phase 2, heavier load. '+H.dl),X('Bench press',3,'3–5','bw','reps','Same form as Phase 2, heavier load. '+H.bench),C('Bulgarian split squat or reverse lunge',3,'Heavier dumbbells.',O('Bulgarian split squat',I('Bulgarian split squat','6–8','sw')),O('Reverse lunge',I('Reverse lunge','6–8','sw'))),BACK('Heavier band or dumbbells. '+H.back),CARRY(3)]},
-{k:'hv-ess',p:'hv',l:'*',d:'Runner essentials',sub:'Finish both lifting days with these',sl:[HOPS_HV,X('Full side plank with top-leg raise',1,'30','s','sec',H.spr,'10 raises'),X('Copenhagen plank',2,'20–30','s','sec','Side plank with the top knee (or foot, once that’s solid) on a bench and the bottom leg hanging.'),X('Calf raise, straight knee',2,'12–15','sw','reps','Single-leg off a step, holding a dumbbell. Rise high, pause, lower for 3 sec.'),X('Calf raise, bent knee',2,'12–15','sw','reps','Same as the straight-knee version, with knees bent about 20–30° to work the soleus.'),X('Tibialis raise',2,'25–30','','reps',H.tib)]},
+{k:'hv-ess',p:'hv',l:'*',d:'Runner essentials',sub:'One round after an easy run, twice a week',sl:[HOPS_HV,X('Full side plank with top-leg raise',1,'30','s','sec',H.spr,'10 raises'),X('Copenhagen plank',1,'20–30','s','sec','Side plank with the top knee (or foot, once that’s solid) on a bench and the bottom leg hanging.'),X('Calf raise, straight knee',1,'12–15','sw','reps','Single-leg off a step, holding a dumbbell. Rise high, pause, lower for 3 sec. Stop with 1–2 reps in reserve.'),X('Calf raise, bent knee',1,'12–15','sw','reps','Same as the straight-knee version, with knees bent about 20–30° to work the soleus.'),X('Tibialis raise',1,'25–30','','reps',H.tib)]},
 {k:'hv-rest',p:'hv',l:'*',d:'Core',sub:'Non-lifting day',sl:CORE3}
 ];
 const WK=Object.fromEntries(W.map(w=>[w.k,w]));
@@ -354,7 +353,7 @@ function sessionHTML(){
 function slotHTML(i){
   const s=S.cur,sx=s.sl[i],sp=slotSpec(s,sx.n),op=curOpt(sp,sx);
   let h=`<section class="sl" id="sl${i}"><button class="hw" data-a="how" data-x="${i}">${esc(sp.n)}<i aria-hidden="true">i</i></button>`;
-  if(sp.o.length>1)h+=`<div class="opts">${sp.o.map((o,j)=>`<button data-a="opt" data-x="${i}" data-v="${j}" class="${o===op?'on':''}" aria-pressed="${o===op}">${esc(o.l)}</button>`).join('')}</div>`;
+  if(sp.o.length>1)h+=`<div class="opts"><label for="opt${i}">Exercise</label><select id="opt${i}" data-a="opt" data-x="${i}">${sp.o.map((o,j)=>`<option value="${j}"${o===op?' selected':''}>${esc(o.l)}</option>`).join('')}</select></div>`;
   op.it.forEach((it,k)=>{h+=itemHTML(i,k,it,sp,op.it.length>1)});
   return h+'</section>';
 }
@@ -503,6 +502,10 @@ app.addEventListener('input',ev=>{
   }else if(a==='w'||a==='r'){lg.sets[+t.dataset.j][a]=t.value.trim();commit()}
   saveSoon();
 });
+app.addEventListener('change',ev=>{
+  const t=ev.target;if(t.dataset.a!=='opt'||!S.cur)return;
+  const i=+t.dataset.x;S.cur.sl[i].opt=+t.value;reSlot(i);saveSoon();$('#opt'+i)?.focus();
+});
 app.addEventListener('click',ev=>{
   const b=ev.target.closest('button[data-a]');if(!b)return;
   const a=b.dataset.a,i=+b.dataset.x,k=+b.dataset.k,j=+b.dataset.j;
@@ -516,7 +519,6 @@ app.addEventListener('click',ev=>{
   if(a==='del')return arm(b,'Tap again to delete',async()=>{await remove(b.dataset.id);go('home')});
   if(!S.cur)return;
   if(a==='how')return openHow(i);
-  if(a==='opt'){S.cur.sl[i].opt=+b.dataset.v;reSlot(i);saveSoon();return}
   const {lg}=ctx(i,k);if(!lg)return;
   if(a==='chk'){
     commit();const z=lg.sets[j];
