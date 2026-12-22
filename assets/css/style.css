@@ -485,6 +485,18 @@ h1 em, h1 span {
 }
 .print-btn:hover, .print-btn:focus-visible { background: var(--crimson); color: var(--paper); }
 
+.resume-actions {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  display: flex;
+  gap: 12px;
+}
+.resume-actions .print-btn { position: static; line-height: 1.4; text-decoration: none; }
+@media (max-width: 640px) {
+  .resume-actions { bottom: 16px; right: 16px; gap: 8px; }
+}
+
 @media print {
   body { background: #fff; }
   .page { border: none; margin: 0; max-width: 100%; }
