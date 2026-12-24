@@ -165,8 +165,9 @@ const PU3=X('Full push-up',1,'10–15','','reps',H.pu+' When 15 is easy, lower f
 const CORE3=[...CORE3B,PU3];
 const YT=(nt)=>C('Prone Y and T raises',1,H.yt,O('Y and T raises',I('Prone Y raise','8–10','','reps',nt),I('Prone T raise','8–10','','reps',nt)));
 const BSSRL=(s,r)=>C('Bulgarian split squat or reverse lunge',s,'Dumbbells at your sides.',O('Bulgarian split squat',I('Bulgarian split squat',r,'sw')),O('Reverse lunge',I('Reverse lunge',r,'sw')));
-const BACK=(how)=>C('Upper-back work',2,how||H.back,O('Band pull-aparts + band rows',I('Band pull-apart','15'),I('Band row','15')),O('DB reverse fly + one-arm row',I('Dumbbell reverse fly','15','w'),I('One-arm dumbbell row','15','w')));
-const CARRY=(s,extra)=>C('Farmer’s carry or suitcase carry',s,H.carry+' '+H.carry2+(extra?' '+extra:''),O("Farmer's carry",I("Farmer's carry",'30–40','w','yd')),O('Suitcase carry',I('Suitcase carry','30–40','w','yd')));
+const PRESS=(s,r,how)=>C('Dumbbell shoulder press or incline dumbbell press',s,how+' Incline: bench at 30–45°, lower to your upper chest.',O('Dumbbell shoulder press',I('Dumbbell shoulder press',r,'w')),O('Incline dumbbell press',I('Incline dumbbell press',r,'w')));
+const ROWFLY=(r,nt)=>[X('One-arm dumbbell row',2,r,'wa','reps','One hand and knee on a bench, flat back. Pull the dumbbell to your hip and lower it slowly.',nt||''),X('Reverse fly',2,'12–15','w','reps','Light dumbbells, bent over or lying face down on an incline bench. Lead with your elbows and squeeze your shoulder blades together.')];
+const CARRY=(s)=>X("Farmer's carry",s,'30–40','w','yd','Same as Lift 1. '+H.carry);
 const HOPS_BW=C('Pogo hops or single-leg pogo hops',2,H.pogo+' Single-leg on one of the two days at most.',O('Pogo hops',I('Pogo hops','20','','sec')),O('Single-leg pogo hops',I('Single-leg pogo hops','10','s','sec')));
 const HOPS_HV=C('Pogo hops, single-leg pogo hops, or box jumps',2,H.pogo+' Box jumps: land softly, then step down. Single-leg on one of the two days at most.',O('Pogo hops',I('Pogo hops','20','','sec')),O('Single-leg pogo hops',I('Single-leg pogo hops','10','s','sec')),O('Box jumps',I('Box jump','5','','reps','',3)));
 const DL=(r,how)=>C('Deadlift (barbell or trap bar)',3,how,O('Barbell deadlift',I('Deadlift',r,'bwL')),O('Trap bar deadlift',I('Trap bar deadlift',r,'bwL')));
@@ -185,12 +186,12 @@ const W=[
 {k:'bw-t3-b',p:'bw',l:'t3',d:'Day B',sub:'Lunges, hinges, and upper body',sl:[X('Reverse lunge to knee drive',1,'10–12','s','reps',H.rl),X('Single-leg RDL',1,'10–12','s','reps',H.slrdl,'3-sec lowering'),YT('2-sec hold')]},
 {k:'bw-t3-r',p:'bw',l:'t3',d:'Runner essentials',sub:'After Day A and Day B',sl:[HOPS_BW,X('Full side plank with leg raise',1,'30','s','sec',H.spr,'10 raises'),X('Copenhagen plank (knee on bench)',1,'20–30','s','sec',H.cop),X('Calf raise, straight knee',1,'15–20','s','reps',H.cs,'off a step'),X('Calf raise, bent knee',1,'15–20','s','reps',H.cb,'off a step'),X('Tibialis raise',1,'30–50','','reps',H.tib)]},
 {k:'hv-rest',p:'hv',l:'*',d:'Core',sub:'Non-lifting day',sl:CORE3},
-{k:'hv-p1-1',p:'hv',l:'p1',d:'Lift 1',sub:'Squat and row · ~3 reps in reserve, rest 60–90 sec',sl:[X('Goblet squat',3,'8–10','wL','reps','Hold one dumbbell at your chest. Hips back and down, chest tall.'),X('Two-arm dumbbell row',3,'8–10','w','reps','Hinge forward with a flat back and pull both dumbbells to your ribs.'),X('Single-leg RDL',[2,3],'10','sw','reps','Dumbbell in the hand opposite the standing leg.'),X('Dumbbell shoulder press',[2,3],'10','w','reps','Ribs down; press straight overhead without leaning back.'),X("Farmer's carry",2,'30–40','w','yd',H.carry+' Start with about a quarter of your body weight in each hand.')]},
-{k:'hv-p1-2',p:'hv',l:'p1',d:'Lift 2',sub:'Hinge and bench · ~3 reps in reserve, rest 60–90 sec',sl:[X('Dumbbell Romanian deadlift',3,'8–10','wL','reps','Soft knees, hinge at the hips, dumbbells slide down your thighs.'),X('Dumbbell bench press',3,'8–10','w','reps','Shoulder blades pinned back; lower to chest level.'),BSSRL([2,3],'10'),BACK(),CARRY(2)]},
-{k:'hv-p2-1',p:'hv',l:'p2',d:'Lift 1',sub:'Squat and row · ~2 reps in reserve, rest about 2 min',sl:[X('Back squat',3,'6–8','bwL','reps',H.bsq),ROW('6–8'),X('Single-leg RDL',3,'8–10','sw','reps','Dumbbell in hand opposite your standing leg.'),X('Dumbbell shoulder press',3,'8–10','w','reps',H.ohp),X("Farmer's carry",3,'30–40','w','yd',H.carry+' Heavier than Phase 1.')]},
-{k:'hv-p2-2',p:'hv',l:'p2',d:'Lift 2',sub:'Hinge and bench · ~2 reps in reserve, rest about 2 min',sl:[DL('6–8',H.dl),X('Bench press',3,'6–8','bw','reps',H.bench),BSSRL(3,'8–10'),BACK(),CARRY(3)]},
-{k:'hv-p3-1',p:'hv',l:'p3',d:'Lift 1',sub:'Squat and row · 1–2 reps in reserve, rest 2–3 min',sl:[X('Back squat',3,'3–5','bwL','reps','Same form as Phase 2, heavier load. '+H.bsq),ROW('6–8'),X('Single-leg RDL',3,'6–8','sw','reps','Heavy dumbbell, slow lowering.'),X('Dumbbell shoulder press',3,'6–8','w','reps',H.ohp),X("Farmer's carry",3,'30–40','w','yd',H.carry+' Build toward a third of your body weight or more in each hand.')]},
-{k:'hv-p3-2',p:'hv',l:'p3',d:'Lift 2',sub:'Hinge and bench · 1–2 reps in reserve, rest 2–3 min',sl:[DL('3–5','Same form as Phase 2, heavier load. '+H.dl),X('Bench press',3,'3–5','bw','reps','Same form as Phase 2, heavier load. '+H.bench),C('Bulgarian split squat or reverse lunge',3,'Heavier dumbbells.',O('Bulgarian split squat',I('Bulgarian split squat','6–8','sw')),O('Reverse lunge',I('Reverse lunge','6–8','sw'))),BACK('Heavier band or dumbbells. '+H.back),CARRY(3)]},
+{k:'hv-p1-1',p:'hv',l:'p1',d:'Lift 1',sub:'Squat and row · ~3 reps in reserve, rest 60–90 sec',sl:[X('Goblet squat',3,'8–10','wL','reps','Hold one dumbbell at your chest. Hips back and down, chest tall.'),X('Two-arm dumbbell row',3,'8–10','w','reps','Hinge forward with a flat back and pull both dumbbells to your ribs.'),X('Single-leg RDL',[2,3],'10','sw','reps','Dumbbell in the hand opposite the standing leg.'),PRESS([2,3],'10','Ribs down; press straight overhead without leaning back.'),X("Farmer's carry",2,'30–40','w','yd',H.carry+' Start with about a quarter of your body weight in each hand.')]},
+{k:'hv-p1-2',p:'hv',l:'p1',d:'Lift 2',sub:'Hinge and bench · ~3 reps in reserve, rest 60–90 sec',sl:[X('Dumbbell Romanian deadlift',3,'8–10','wL','reps','Soft knees, hinge at the hips, dumbbells slide down your thighs.'),X('Dumbbell bench press',3,'8–10','w','reps','Shoulder blades pinned back; lower to chest level.'),BSSRL([2,3],'10'),...ROWFLY('10–12'),CARRY(2)]},
+{k:'hv-p2-1',p:'hv',l:'p2',d:'Lift 1',sub:'Squat and row · ~2 reps in reserve, rest about 2 min',sl:[X('Back squat',3,'6–8','bwL','reps',H.bsq),ROW('6–8'),X('Single-leg RDL',3,'8–10','sw','reps','Dumbbell in hand opposite your standing leg.'),PRESS(3,'8–10',H.ohp),X("Farmer's carry",3,'30–40','w','yd',H.carry+' Heavier than Phase 1.')]},
+{k:'hv-p2-2',p:'hv',l:'p2',d:'Lift 2',sub:'Hinge and bench · ~2 reps in reserve, rest about 2 min',sl:[DL('6–8',H.dl),X('Bench press',3,'6–8','bw','reps',H.bench),BSSRL(3,'8–10'),...ROWFLY('8–10'),CARRY(3)]},
+{k:'hv-p3-1',p:'hv',l:'p3',d:'Lift 1',sub:'Squat and row · 1–2 reps in reserve, rest 2–3 min',sl:[X('Back squat',3,'3–5','bwL','reps','Same form as Phase 2, heavier load. '+H.bsq),ROW('6–8'),X('Single-leg RDL',3,'6–8','sw','reps','Heavy dumbbell, slow lowering.'),PRESS(3,'6–8',H.ohp),X("Farmer's carry",3,'30–40','w','yd',H.carry+' Build toward a third of your body weight or more in each hand.')]},
+{k:'hv-p3-2',p:'hv',l:'p3',d:'Lift 2',sub:'Hinge and bench · 1–2 reps in reserve, rest 2–3 min',sl:[DL('3–5','Same form as Phase 2, heavier load. '+H.dl),X('Bench press',3,'3–5','bw','reps','Same form as Phase 2, heavier load. '+H.bench),C('Bulgarian split squat or reverse lunge',3,'Heavier dumbbells.',O('Bulgarian split squat',I('Bulgarian split squat','6–8','sw')),O('Reverse lunge',I('Reverse lunge','6–8','sw'))),...ROWFLY('8–10','heavier'),CARRY(3)]},
 {k:'hv-ess',p:'hv',l:'*',d:'Runner essentials',sub:'One round after an easy run, twice a week',sl:[HOPS_HV,X('Full side plank with top-leg raise',1,'30','s','sec',H.spr,'10 raises'),X('Copenhagen plank',1,'20–30','s','sec','Side plank with the top knee (or foot, once that’s solid) on a bench and the bottom leg hanging.'),X('Calf raise, straight knee',1,'12–15','sw','reps','Single-leg off a step, holding a dumbbell. Rise high, pause, lower for 3 sec. Stop with 1–2 reps in reserve.'),X('Calf raise, bent knee',1,'12–15','sw','reps','Same as the straight-knee version, with knees bent about 20–30° to work the soleus.'),X('Tibialis raise',1,'25–30','','reps',H.tib)]}
 ];
 const WK=Object.fromEntries(W.map(w=>[w.k,w]));
@@ -210,7 +211,7 @@ const hi=r=>{const n=nums(r);return n.length?n[n.length-1]:0};
 const setR=s=>s[0]===s[1]?String(s[0]):s[0]+'–'+s[1];
 const uTxt=u=>u==='reps'?'':' '+u;
 const isets=(sp,it)=>it.s||sp.s;
-const dose=(sp,it)=>`${setR(isets(sp,it))} × ${it.r}${uTxt(it.u)}${has(it,'s')?' per side':''}`;
+const dose=(sp,it)=>`${setR(isets(sp,it))} × ${it.r}${uTxt(it.u)}${has(it,'a')?' per arm':has(it,'s')?' per side':''}`;
 const fmtD=t=>new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'});
 const day0=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
 const ago=t=>{const d=Math.round((day0(Date.now())-day0(t))/864e5);return d<=0?'today':d===1?'yesterday':d+' days ago'};
@@ -224,11 +225,12 @@ function migrate(s){
   if(s&&!s.sl&&Array.isArray(s.ex))s.sl=s.ex.map(x=>({n:x.n,opt:0,logs:{[x.n]:{ww:x.ww||'',wu:x.wu||[],wuOn:true,sets:x.sets||[]}}}));
   return s;
 }
+const ALIAS={'Reverse fly':['Dumbbell reverse fly']};
 function lastFor(k,n){
   const list=finished();
   for(const same of [true,false])for(const s of list){
     if(same&&s.k!==k)continue;
-    for(const sx of s.sl||[]){const lg=sx.logs?.[n];if(lg&&lg.sets.some(z=>z.d))return{s,lg,same}}
+    for(const sx of s.sl||[])for(const nm of [n,...(ALIAS[n]||[])]){const lg=sx.logs?.[nm];if(lg&&lg.sets.some(z=>z.d))return{s,lg,same}}
   }
   return null;
 }
@@ -414,8 +416,8 @@ function detailHTML(){
   const s=S.sessions[S.detail];
   let h=`<button class="bk" data-a="home">← Workouts</button><h2 class="st">${esc(s.title)}</h2><p class="sm">${new Date(s.t).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})} · ${Math.max(1,Math.round((s.end-s.t)/6e4))} min</p>`;
   for(const sx of s.sl||[]){
-    const sp=slotSpec(s,sx.n),op=curOpt(sp,sx),names=op.it.map(x=>x.n);
-    for(const n of names.length?names:Object.keys(sx.logs||{})){
+    const sp=slotSpec(s,sx.n),op=curOpt(sp,sx),cur=op.it.map(x=>x.n).filter(n=>sx.logs?.[n]),names=cur.length?cur:Object.keys(sx.logs||{});
+    for(const n of names.length?names:[sx.n]){
       const lg=sx.logs?.[n],it=op.it.find(x=>x.n===n)||I(n,''),t=lg?setsTxt(lg):'';
       h+=`<div class="dx"><b>${esc(n)}</b><span>${t?esc(t+uTxt(it.u)):'skipped'}</span></div>`;
     }
