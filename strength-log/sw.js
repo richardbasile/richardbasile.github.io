@@ -1,5 +1,5 @@
 // Strength log offline support. Bump VERSION when you change the app files.
-const VERSION = 'strength-log-v9';
+const VERSION = 'strength-log-v10';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {

@@ -220,7 +220,7 @@ const SPEED={
 const FEEL={I:'Hard: you can say a few words at a time.',T:'Comfortably hard: you can say a short sentence.',S:'Marathon effort: steady, and you could hold it for hours.'};
 const STRIDES='Finish with 4 × 20 sec relaxed strides.';
 
-const PROG={bw:{name:'Bodyweight',lv:{t1:'Tier 1',t2:'Tier 2',t3:'Tier 3'},sub:{t1:'Foundation',t2:'Build',t3:'Strength & power'},days:['Day A','Day B'],about:['Squats and step-ups','Lunges, hinges, and upper body']},
+const PROG={bw:{name:'Bodyweight',lv:{t1:'Tier 1',t2:'Tier 2',t3:'Tier 3'},sub:{t1:'Foundation',t2:'Build',t3:'Strength & power'},days:['Day A','Day B'],about:['Squats, step-ups, and push-ups','Lunges, hinges, and upper body']},
  hv:{name:'Heavy',lv:{p1:'Tier 1',p2:'Tier 2',p3:'Tier 3'},sub:{p1:'Dumbbells',p2:'Barbell',p3:'Strength'},days:['Lift 1','Lift 2'],about:['Squat and row','Hinge and bench']}};
 
 /* Suggested weeks, based on the two strength pages. 0 is Monday. The number is how many days are in run.
@@ -284,7 +284,7 @@ function strengthItem(c,which,o){
     const [main,build,low]={p1:['Goblet squat and dumbbell RDL','2 × 8–10','2 × 8'],p2:['Squat 2 × 6–8 and deadlift 2 × 6','','2 × 6'],p3:['Squat 2 × 3–5 and deadlift 2 × 3','','2 × 3']}[c.lvl];
     d=o.taper?`${c.lvl==='p1'?main:'Squat and deadlift'} ${low} at the same weight. Skip the rest if you’re tired.`:`${main}${build?' '+build:''} at the same weight, then 2 sets of everything else.`;
     if(o.cut)d+=' Easy week: do half the sets.';
-    return{t:'strength',mt:1,n:'Maintenance lift',d:`Squat, deadlift, single-leg, upper body, and calves · Heavy ${p.lv[c.lvl]}. ${d}`};
+    return{t:'strength',mt:1,n:'Maintenance lift',d:`Squat, deadlift, single-leg, bench, and row · Heavy ${p.lv[c.lvl]}. ${d}`};
   }
   if(c.prog==='bw')d=o.taper||o.cut?'One round, bottom of the rep range.':'Two rounds, building to three.';
   else if(c.lvl!=='p3')d='Sets and reps as written.';
