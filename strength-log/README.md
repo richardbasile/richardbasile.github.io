@@ -10,5 +10,5 @@ Workouts are saved in the browser on your phone; use Export on the home screen t
 - `icons/` – app icons
 
 ## Install on your phone
-1. Open https://richardbasile.github.io/strength-log/ in Chrome.
-2. Menu (⋮) → Install app.
+Steps for iPhone and Android are at https://richardbasile.github.io/install-apps, and in the app menu under Install this app.
+The install code (`Install` in `index.html`) is the same in both apps, so change it in both.

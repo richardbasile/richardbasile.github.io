@@ -99,6 +99,13 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 .key{display:flex;gap:14px;font-size:14px;color:var(--mut);margin:6px 0}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--dk);margin-right:5px;vertical-align:-1px}.key i.l{background:var(--acc)}
 .bmsg{margin:10px 0 0;font-size:15px;font-weight:600}
 .del{margin-top:22px;background:none;color:light-dark(#b93d18,#ff8a65);font-weight:700;padding:0 4px}
+#drawer nav button[hidden]{display:none}
+.ins{background:var(--card);border-left:6px solid var(--acc);border-radius:12px;padding:12px 14px;margin:0 0 16px;display:grid;gap:10px}
+.ins p{margin:0}.insh{display:flex;justify-content:space-between;align-items:center;gap:8px}.insh b{font-family:"Barlow Condensed",Barlow,sans-serif;font-size:24px;line-height:1.1}
+.insh button{background:none;min-width:44px;color:var(--mut);font-weight:700;margin:-6px -8px -6px 0}
+.ins ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}.ins li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center}
+.ins li i{width:40px;height:40px;border-radius:10px;background:var(--dk);color:var(--dki);display:grid;place-items:center;font-style:normal;font-weight:700}.ins li svg{width:22px;height:22px}
+.insw{border-top:1px solid var(--line);padding-top:10px}
 #bar{position:fixed;left:0;right:0;bottom:0;background:var(--dk);color:var(--dki);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
 #bar:empty{display:none}
 #bar .in{max-width:720px;margin:0 auto;display:flex;gap:8px}
@@ -128,8 +135,46 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 <button data-nav="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>Current running</button>
 <button data-nav="layout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Weekly layout</button>
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup and export</button>
+<button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
+<script>
+/* Install help. The same code is in both apps, so change it in both. */
+const Install=(()=>{
+  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
+  const inApp=/FBAN|FBAV|FB_IAB|Instagram|Line\/|LinkedInApp|Snapchat|Pinterest|Twitter|TikTok|musical_ly/.test(ua)||(android&&/; wv\)/.test(ua))||(ios&&!/Safari\//.test(ua));
+  const done=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  let o={},ev=null,gone=false;
+  const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const DOTS=ic('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.5"/>'),VDOTS=ic('<path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="3.5"/>'),SHARE=ic('<path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/>'),ADD=ic('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7"/>');
+  const ol=a=>`<ol>${a.map(([i,t])=>`<li><i>${i}</i><span>${t}</span></li>`).join('')}</ol>`;
+  const iosSteps=()=>ol([[DOTS,'Tap the <b>three dots</b> by the address bar. If you don’t see them, go to the next step.'],[SHARE,'Tap <b>Share</b>, then scroll down and tap <b>Add to Home Screen</b>.'],[ADD,'Leave <b>Open as Web App</b> on if you see it, then tap <b>Add</b>.']]);
+  const andSteps=()=>ol([[VDOTS,'Tap the <b>three dots</b> at the top right of Chrome.'],[ADD,'Tap <b>Add to Home screen</b> or <b>Install app</b>.'],['✓','Tap <b>Install</b>.']]);
+  const button=()=>ev?'<button class="big p" data-ins="go">Install</button>':'';
+  const data=()=>ios&&o.hasData()?`<p class="insw"><b>Save your ${o.noun} first.</b> The installed app starts empty. Export a backup here, then open the installed app and import it from ${o.where} in the menu.</p><button class="big s" data-a="export">Export backup</button>`:'';
+  const elsewhere=b=>`<p>This page is open inside another app. Open it in <b>${b}</b> first, then follow these steps:</p>`;
+  const body=()=>{
+    if(ios)return data()+(inApp?elsewhere('Safari'):/CriOS|FxiOS|EdgiOS/.test(ua)?'<p>These steps are for Safari, so open this page there first.</p>':'')+iosSteps();
+    if(android)return inApp?elsewhere('Chrome')+andSteps():button()||andSteps();
+    return '';
+  };
+  const why=()=>ios?'<p>'+(o.hasData()?'':'Do this before you start. ')+'Safari can erase what you save here if you don’t come back for about a week. The installed app keeps it.</p>':'<p>It gets its own icon and works without a connection.</p>';
+  /* the card at the top of the first screen: phones only, until it is installed or closed */
+  const inner=()=>`<div class="insh"><b>Install ${o.name} on your phone</b><button data-ins="x" aria-label="Close install steps">✕</button></div>${why()}${body()}`;
+  const card=()=>{let off=gone;try{off=off||localStorage.getItem(o.key)==='off'}catch(e){}return off||done()||!(ios||android)?'':`<section class="ins" id="ins">${inner()}</section>`};
+  /* the full screen, from the menu */
+  const page=()=>`<h2 class="st">Install this app</h2>`+(done()?'<p class="sm">You’re using the installed app now.</p>':ios||android?`<div class="ins">${why()}${body()}</div>`:`<div class="ins">${button()||'<p>Open this page on your phone, then follow the steps for it.</p>'}</div><h3 class="hh">iPhone or iPad, in Safari</h3><div class="ins">${iosSteps()}</div><h3 class="hh">Android, in Chrome</h3><div class="ins">${andSteps()}</div>`)+'<p class="sm"><a href="/install-apps">More install help</a></p>';
+  const redraw=()=>{const c=document.getElementById('ins');if(gone){c?.remove();return}if(c)c.innerHTML=inner();else o.refresh?.()};
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;redraw()});
+  addEventListener('appinstalled',()=>{gone=true;ev=null;redraw()});
+  document.addEventListener('click',async e=>{
+    const b=e.target.closest('[data-ins]');if(!b)return;
+    if(b.dataset.ins==='x'){gone=true;try{localStorage.setItem(o.key,'off')}catch(x){}redraw()}
+    else if(ev){const p=ev;ev=null;try{p.prompt();await p.userChoice}catch(x){}redraw()}
+  });
+  return{setup:x=>{o=x},card,page,done};
+})();
+</script>
 <script>
 /* Training plan engine: turns races, current fitness, and a weekly layout into dated weeks. No DOM in here. */
 const Engine=(()=>{
@@ -453,7 +498,7 @@ try{navigator.storage?.persist?.().then(ok=>{store=ok?'Your plan is stored on th
 
 /* navigation: each screen gets a history entry, so the phone's back gesture works */
 const S={view:'week',wi:null,ed:null,msg:''};
-const VIEWS=['week','plan','races','start','layout','review','backup'],STEPS=['races','start','layout','review'];
+const VIEWS=['week','plan','races','start','layout','review','backup','install'],STEPS=['races','start','layout','review'];
 const drawer=$('#drawer'),menuBtn=$('#menuBtn');
 const editing=()=>['races','start','layout'].includes(S.view);
 function go(v){if(location.hash==='#'+v)route();else location.hash=v}
@@ -464,14 +509,14 @@ function route(){
   let n=VIEWS.includes(v)?v:'week';
   if(!plan&&['week','plan'].includes(n))n='races';
   if(plan&&n==='review')n='plan';
-  if(!plan&&n!=='backup'){D=D||blank();const ok=STEPS.findIndex(s=>stepErr(s));if(ok>=0&&STEPS.indexOf(n)>ok)n=STEPS[ok]}
+  if(!plan&&!['backup','install'].includes(n)){D=D||blank();const ok=STEPS.findIndex(s=>stepErr(s));if(ok>=0&&STEPS.indexOf(n)>ok)n=STEPS[ok]}
   else if(['races','start','layout'].includes(n)&&(S.view!==n||!D)){D=E.anchor(cp(plan),today());S.err=''}
   if(S.view!==n){S.ed=null;S.err='';S.msg=''}
   if(n==='week'&&S.view!=='week'&&!S.keep)S.wi=null;S.keep=0;
   S.view=n;ensureLayout();render();window.scrollTo(0,0);
 }
 let back='';
-function showDrawer(on){drawer.hidden=!on;menuBtn.setAttribute('aria-expanded',String(on));if(on){for(const b of drawer.querySelectorAll('[data-nav]')){b.classList.toggle('on',b.dataset.nav===S.view);b.hidden=!plan&&['week','plan','start','layout'].includes(b.dataset.nav)}drawer.querySelector('nav button:not([hidden])').focus()}}
+function showDrawer(on){drawer.hidden=!on;menuBtn.setAttribute('aria-expanded',String(on));if(on){for(const b of drawer.querySelectorAll('[data-nav]')){b.classList.toggle('on',b.dataset.nav===S.view);b.hidden=(!plan&&['week','plan','start','layout'].includes(b.dataset.nav))||(b.dataset.nav==='install'&&Install.done())}drawer.querySelector('nav button:not([hidden])').focus()}}
 addEventListener('hashchange',route);
 menuBtn.addEventListener('click',()=>{location.hash='menu'});
 const closeMenu=()=>{if(location.hash==='#menu')history.back();else showDrawer(false);menuBtn.focus()};
@@ -507,8 +552,8 @@ function setLay(n){const c=D.cfg;c.lay=E.suggest(c.prog,n);c.preset=n}
 
 /* views */
 function render(){
-  const y={week:weekHTML,plan:planHTML,races:racesHTML,start:startHTML,layout:layoutHTML,review:reviewHTML,backup:backupHTML}[S.view]();
-  app.innerHTML=(!plan&&STEPS.includes(S.view)?`<div class="steps" role="img" aria-label="Step ${STEPS.indexOf(S.view)+1} of 4">${STEPS.map((_,i)=>`<i class="${i<=STEPS.indexOf(S.view)?'on':''}"></i>`).join('')}</div>`:'')+y;
+  const y={week:weekHTML,plan:planHTML,races:racesHTML,start:startHTML,layout:layoutHTML,review:reviewHTML,backup:backupHTML,install:Install.page}[S.view]();
+  app.innerHTML=((S.view==='week'&&plan)||(S.view==='races'&&!plan&&!S.ed)?Install.card():'')+(!plan&&STEPS.includes(S.view)?`<div class="steps" role="img" aria-label="Step ${STEPS.indexOf(S.view)+1} of 4">${STEPS.map((_,i)=>`<i class="${i<=STEPS.indexOf(S.view)?'on':''}"></i>`).join('')}</div>`:'')+y;
   bar.innerHTML='';
   if(!plan&&STEPS.includes(S.view)&&!S.ed){const i=STEPS.indexOf(S.view);bar.innerHTML=`<div class="in">${i?'<button data-b="back">Back</button>':''}<button class="fin" data-b="next">${i===3?'Build my plan':'Next'}</button></div>`}
   else if(plan&&editing()&&!S.ed)bar.innerHTML='<div class="in"><button data-b="cancel">Cancel</button><button class="fin" data-b="save">Save and rebuild</button></div>';
@@ -742,6 +787,7 @@ app.addEventListener('click',ev=>{
   if(a==='reset')return arm(b,'Tap again to delete it for good',()=>{plan=null;D=null;S.wi=null;try{localStorage.removeItem(KEY)}catch(err){}go('races')});
 });
 addEventListener('beforeprint',()=>{if(plan&&!$('#print').innerHTML){const p=window.print;window.print=()=>{};doPrint();window.print=p}});
+Install.setup({name:'Training plan',key:'trainplan.install',noun:'plan',where:'Backup and export',hasData:()=>!!plan,refresh:()=>{if(S.view==='install')render()}});
 let last=today();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&today()!==last){last=today();if(S.view==='week'){S.wi=null;render()}}});
 route();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});

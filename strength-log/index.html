@@ -26,6 +26,13 @@ input{font-size:16px;height:44px;border:1px solid var(--line);border-radius:8px;
 </head>
 <body>
 <style>
+#drawer nav button[hidden]{display:none}
+.ins{background:var(--card);border-left:6px solid var(--acc);border-radius:12px;padding:12px 14px;margin:0 0 16px;display:grid;gap:10px}
+.ins p{margin:0}.insh{display:flex;justify-content:space-between;align-items:center;gap:8px}.insh b{font-family:"Barlow Condensed",Barlow,sans-serif;font-size:24px;line-height:1.1}
+.insh button{background:none;min-width:44px;color:var(--mut);font-weight:700;margin:-6px -8px -6px 0}
+.ins ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}.ins li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center}
+.ins li i{width:40px;height:40px;border-radius:10px;background:var(--dk);color:var(--dki);display:grid;place-items:center;font-style:normal;font-weight:700}.ins li svg{width:22px;height:22px}
+.insw{border-top:1px solid var(--line);padding-top:10px}
 header{background:var(--acc);color:#fff;padding:20px 16px 16px}
 header .in{max-width:720px;margin:0 auto;display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
 header h1{font-size:44px}
@@ -162,9 +169,47 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 <button data-nav="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M5 16l5-5 4 3 6-7"/></svg>Progress</button>
 <button data-nav="equipment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20"/><path d="M5 8v8M8 6v12M16 6v12M19 8v8"/></svg>Equipment</button>
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup</button>
+<button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <div id="modal" hidden><div class="mc" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt"></h3><div id="md" class="tgt"></div><p id="mh" class="hwt"></p><button id="mclose">Close</button></div></div>
+<script>
+/* Install help. The same code is in both apps, so change it in both. */
+const Install=(()=>{
+  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
+  const inApp=/FBAN|FBAV|FB_IAB|Instagram|Line\/|LinkedInApp|Snapchat|Pinterest|Twitter|TikTok|musical_ly/.test(ua)||(android&&/; wv\)/.test(ua))||(ios&&!/Safari\//.test(ua));
+  const done=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  let o={},ev=null,gone=false;
+  const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const DOTS=ic('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.5"/>'),VDOTS=ic('<path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="3.5"/>'),SHARE=ic('<path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/>'),ADD=ic('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7"/>');
+  const ol=a=>`<ol>${a.map(([i,t])=>`<li><i>${i}</i><span>${t}</span></li>`).join('')}</ol>`;
+  const iosSteps=()=>ol([[DOTS,'Tap the <b>three dots</b> by the address bar. If you don’t see them, go to the next step.'],[SHARE,'Tap <b>Share</b>, then scroll down and tap <b>Add to Home Screen</b>.'],[ADD,'Leave <b>Open as Web App</b> on if you see it, then tap <b>Add</b>.']]);
+  const andSteps=()=>ol([[VDOTS,'Tap the <b>three dots</b> at the top right of Chrome.'],[ADD,'Tap <b>Add to Home screen</b> or <b>Install app</b>.'],['✓','Tap <b>Install</b>.']]);
+  const button=()=>ev?'<button class="big p" data-ins="go">Install</button>':'';
+  const data=()=>ios&&o.hasData()?`<p class="insw"><b>Save your ${o.noun} first.</b> The installed app starts empty. Export a backup here, then open the installed app and import it from ${o.where} in the menu.</p><button class="big s" data-a="export">Export backup</button>`:'';
+  const elsewhere=b=>`<p>This page is open inside another app. Open it in <b>${b}</b> first, then follow these steps:</p>`;
+  const body=()=>{
+    if(ios)return data()+(inApp?elsewhere('Safari'):/CriOS|FxiOS|EdgiOS/.test(ua)?'<p>These steps are for Safari, so open this page there first.</p>':'')+iosSteps();
+    if(android)return inApp?elsewhere('Chrome')+andSteps():button()||andSteps();
+    return '';
+  };
+  const why=()=>ios?'<p>'+(o.hasData()?'':'Do this before you start. ')+'Safari can erase what you save here if you don’t come back for about a week. The installed app keeps it.</p>':'<p>It gets its own icon and works without a connection.</p>';
+  /* the card at the top of the first screen: phones only, until it is installed or closed */
+  const inner=()=>`<div class="insh"><b>Install ${o.name} on your phone</b><button data-ins="x" aria-label="Close install steps">✕</button></div>${why()}${body()}`;
+  const card=()=>{let off=gone;try{off=off||localStorage.getItem(o.key)==='off'}catch(e){}return off||done()||!(ios||android)?'':`<section class="ins" id="ins">${inner()}</section>`};
+  /* the full screen, from the menu */
+  const page=()=>`<h2 class="st">Install this app</h2>`+(done()?'<p class="sm">You’re using the installed app now.</p>':ios||android?`<div class="ins">${why()}${body()}</div>`:`<div class="ins">${button()||'<p>Open this page on your phone, then follow the steps for it.</p>'}</div><h3 class="hh">iPhone or iPad, in Safari</h3><div class="ins">${iosSteps()}</div><h3 class="hh">Android, in Chrome</h3><div class="ins">${andSteps()}</div>`)+'<p class="sm"><a href="/install-apps">More install help</a></p>';
+  const redraw=()=>{const c=document.getElementById('ins');if(gone){c?.remove();return}if(c)c.innerHTML=inner();else o.refresh?.()};
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;redraw()});
+  addEventListener('appinstalled',()=>{gone=true;ev=null;redraw()});
+  document.addEventListener('click',async e=>{
+    const b=e.target.closest('[data-ins]');if(!b)return;
+    if(b.dataset.ins==='x'){gone=true;try{localStorage.setItem(o.key,'off')}catch(x){}redraw()}
+    else if(ev){const p=ev;ev=null;try{p.prompt();await p.userChoice}catch(x){}redraw()}
+  });
+  return{setup:x=>{o=x},card,page,done};
+})();
+</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -385,7 +430,7 @@ async function remove(id){
 /* views */
 const app=$('#app'),bar=$('#bar');
 /* navigation: each screen past home gets a history entry, so the phone's back gesture returns home */
-const HASH={session:'workout',detail:'history',progress:'progress',exercise:'exercise',equipment:'equipment',backup:'backup'};
+const HASH={session:'workout',detail:'history',progress:'progress',exercise:'exercise',equipment:'equipment',backup:'backup',install:'install'};
 const VIEW=Object.fromEntries(Object.entries(HASH).map(([v,h])=>[h,v]));
 const drawer=$('#drawer'),menuBtn=$('#menuBtn');
 function stripHash(){try{history.replaceState(null,'',location.pathname+location.search)}catch(err){}}
@@ -396,7 +441,7 @@ function go(v){
   else if(location.hash){history.back();return}
   render();window.scrollTo(0,0);
 }
-function showDrawer(on){drawer.hidden=!on;menuBtn.setAttribute('aria-expanded',String(on));if(on){for(const b of drawer.querySelectorAll('[data-nav]'))b.classList.toggle('on',b.dataset.nav===(S.view==='home'?'home':S.view==='exercise'?'progress':S.view));drawer.querySelector('[data-nav]')?.focus()}}
+function showDrawer(on){drawer.hidden=!on;menuBtn.setAttribute('aria-expanded',String(on));if(on){for(const b of drawer.querySelectorAll('[data-nav]')){b.classList.toggle('on',b.dataset.nav===(S.view==='home'?'home':S.view==='exercise'?'progress':S.view));if(b.dataset.nav==='install')b.hidden=Install.done()}drawer.querySelector('[data-nav]')?.focus()}}
 function openMenu(){if(!location.hash)location.hash='menu';else showDrawer(true)}
 function closeMenu(){if(location.hash==='#menu')history.back();else showDrawer(false)}
 function navTo(t){
@@ -420,6 +465,7 @@ function route(){
   render();
   window.scrollTo(0,S.view==='session'&&S.retY?S.retY:0);S.retY=0;
 }
+Install.setup({name:'Strength log',key:'strlog.install',noun:'workouts',where:'Backup',hasData:()=>Object.keys(S.sessions).length>0,refresh:()=>{if(S.view==='install')render()}});
 addEventListener('hashchange',route);
 menuBtn.addEventListener('click',()=>drawer.hidden?openMenu():closeMenu());
 $('#scrim').addEventListener('click',closeMenu);
@@ -432,12 +478,13 @@ function render(){
   else if(S.view==='exercise'&&S.exName)app.innerHTML=exerciseHTML();
   else if(S.view==='equipment')app.innerHTML=equipmentHTML();
   else if(S.view==='backup')app.innerHTML=backupHTML();
+  else if(S.view==='install')app.innerHTML=Install.page();
   else{S.view='home';app.innerHTML=homeHTML()}
   bar.innerHTML=S.view==='session'?`<div class="in"><span id="rest">${restTxt()}</span><button data-b="discard">Discard</button><button class="fin" data-b="finish">Finish</button></div>`:'';
 }
 function homeHTML(){
   const p=prefs.prog,l=prefs.lvl[p],fin=finished();
-  let h=`<div class="seg">${Object.entries(PR).map(([k,v])=>`<button data-a="prog" data-v="${k}" class="${k===p?'on':''}" aria-pressed="${k===p}">${v.name}</button>`).join('')}</div>`;
+  let h=Install.card()+`<div class="seg">${Object.entries(PR).map(([k,v])=>`<button data-a="prog" data-v="${k}" class="${k===p?'on':''}" aria-pressed="${k===p}">${v.name}</button>`).join('')}</div>`;
   h+=`<div class="chips">${Object.entries(PR[p].lv).map(([k,v])=>`<button data-a="lvl" data-v="${k}" class="${k===l?'on':''}" aria-pressed="${k===l}">${v}<small>${PR[p].lvs[k]}</small></button>`).join('')}</div>`;
   h+='<div class="wks">'+W.filter(w=>w.p===p&&(w.l===l||w.l==='*')).map(w=>{
     const last=fin.find(s=>s.k===w.k),open=openFor(w.k);
