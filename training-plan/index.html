@@ -165,9 +165,9 @@ const rwText=(m,i)=>{const [r,w]=LADDER[i];return `${Math.max(1,Math.round(m/(r+
 
 /* Speed workouts: [what to do, minutes including the easy parts]. At least 10 minutes easy goes before and after. */
 const SPEED={
- I:[['6 × 1 min hard, 2 min easy between',18],['5 × 2 min hard, 2 min easy between',20],['6 × 2 min hard, 2 min easy between',24],['5 × 3 min hard, 2 min easy between',25],['4 × 4 min hard, 3 min easy between',28]],
- T:[['3 × 5 min comfortably hard, 2 min easy between',21],['3 × 6 min comfortably hard, 2 min easy between',24],['3 × 8 min comfortably hard, 2 min easy between',30],['2 × 12 min comfortably hard, 3 min easy between',30],['3 × 10 min comfortably hard, 2 min easy between',36],['2 × 15 min comfortably hard, 3 min easy between',36]],
- S:[['2 × 10 min at marathon effort, 3 min easy between',26],['2 × 15 min at marathon effort, 3 min easy between',36],['3 × 12 min at marathon effort, 3 min easy between',45],['2 × 20 min at marathon effort, 3 min easy between',46]]};
+ I:[['6 × 1 min hard with 2 min easy between',18],['5 × 2 min hard with 2 min easy between',20],['6 × 2 min hard with 2 min easy between',24],['5 × 3 min hard with 2 min easy between',25],['4 × 4 min hard with 3 min easy between',28]],
+ T:[['3 × 5 min comfortably hard with 2 min easy between',21],['3 × 6 min comfortably hard with 2 min easy between',24],['3 × 8 min comfortably hard with 2 min easy between',30],['2 × 12 min comfortably hard with 3 min easy between',30],['3 × 10 min comfortably hard with 2 min easy between',36],['2 × 15 min comfortably hard with 3 min easy between',36]],
+ S:[['2 × 10 min at marathon effort with 3 min easy between',26],['2 × 15 min at marathon effort with 3 min easy between',36],['3 × 12 min at marathon effort with 3 min easy between',45],['2 × 20 min at marathon effort with 3 min easy between',46]]};
 const FEEL={I:'Hard: you can say a few words at a time.',T:'Comfortably hard: you can say a short sentence.',S:'Marathon effort: steady, and you could hold it for hours.'};
 const STRIDES='Finish with 4 × 20 sec relaxed strides.';
 
@@ -235,7 +235,7 @@ function strengthItem(c,which,o){
   else if(o.taper)d=c.lvl==='p3'?'Main lifts 2 × 3 at the same weight. Skip the rest if you’re tired.':'Light: 2 sets of the main lift only.';
   else if(o.keep)d=c.lvl==='p3'?'Main lifts 2 × 3–5 at the same weight, 2 sets of everything else.':'2 sets of each exercise at the same weight.';
   else if(c.lvl!=='p3')d='Sets and reps as written.';
-  else if(o.phase==='base')d=o.lateBase?'Main lifts 3 × 3–5.':'Main lifts 3 × 6–8.';
+  else if(o.phase==='base')d='Main lifts 3 × 3–5.';
   else d='Main lifts 3 × 3–5, heavy. Lift each rep as fast as good form allows.';
   if(o.cut&&c.prog==='hv')d+=' Easy week: do half the sets.';
   return{t:'strength',n:p.days[which],d:`${p.about[which]} · ${p.name} ${p.lv[c.lvl]}. ${d}`};
@@ -256,7 +256,7 @@ function generate(c){
   const peak=o0.peak||Math.max(k.peak,Math.min(c.long,k.peak*1.25)),volPeak=Math.max(peak+(n-1)*k.easy,c.vol);
   let left=0;for(let w=0;w<pre;w++)if(!isCut(w))left++;
   let L=c.long,V=c.vol,rung=c.rw==null?LADDER.length:c.rw,alt=c.alt||0,qn=c.qn||0,first=!c.cont;
-  const keepWeeks=o0.keep??Math.min(6,Math.floor(pre/2)),mid0=o0.mid0||addD(w0,Math.ceil(base/2)*7),weeks=[];
+  const keepWeeks=o0.keep??Math.min(6,Math.floor(pre/2)),weeks=[];
 
   for(let w=0;w<N;w++){
     const start=addD(w0,w*7),taper=w>=pre,e=Math.max(0,N-1-w-extra),cut=isCut(w),hold=!!(c.hold&&c.hold[start]);
@@ -293,9 +293,9 @@ function generate(c){
       ezMin=spread([lay.q,...rest,...flex],r5(v-l),[low,...rest.map(()=>15),...flex.map(()=>15)],cap,[SHARE.speed,...(FEW[rest.length]||[]).map(x=>x*SHARE.easy),...flex.map(()=>SHARE.flex)]);
       if(sp)sp.m=ezMin[lay.q];
     }else ezMin=spread(ezDays,ez*ezDays.length,15,cap);
-    if(sp){const [txt,main]=sp.main,out=sp.m-main;sp={t:'speed',n:'Speed workout',m:sp.m,d:`${Math.ceil(out/2)} min easy, ${txt}, ${Math.floor(out/2)} min easy. ${FEEL[sp.kind]}`}}
+    if(sp){const [txt,main]=sp.main,warm=r5((sp.m-main)/2);sp={t:'speed',n:'Speed workout',m:sp.m,d:`${warm} min easy, ${txt}, then easy running to finish ${sp.m} min total. ${FEEL[sp.kind]}`}}
     /* strength */
-    const single=c.prog==='hv'?(taper||pre-w<=keepWeeks):taper,opt={taper,keep:!taper&&pre-w<=keepWeeks,phase,lateBase:start>=mid0,cut};
+    const single=c.prog==='hv'?(taper||pre-w<=keepWeeks):taper,opt={taper,keep:!taper&&pre-w<=keepWeeks,phase,cut};
     let sd=[...lay.str];
     if(c.prog==='hv')sd=sd.filter(d=>diff(addD(start,d),A.date)>=7);
     else sd=sd.filter(d=>diff(addD(start,d),A.date)>=7&&!(taper&&e===0));
@@ -384,7 +384,7 @@ function generate(c){
   }
   if(top<k.low&&pre>0)warn.push(`There’s only time to build your long run to ${h(top)}. I’d want at least ${h(k.low)} for a ${k.name}, so consider a later race or a shorter one.`);
   if(rung<LADDER.length)warn.push('You’ll still be using run/walk intervals on race day. That’s a fine way to race.');
-  return{weeks,warn,A,cls:k,N,top,bs:c.bs||addD(w0,base*7),o:{w1,peak,keep:keepWeeks,mid0}};
+  return{weeks,warn,A,cls:k,N,top,bs:c.bs||addD(w0,base*7),o:{w1,peak,keep:keepWeeks}};
 }
 
 /* Editing a plan that has started: keep finished weeks, and rebuild from this Monday on. */
@@ -430,7 +430,7 @@ function clean(p){
   if(!fz.every(w=>w&&isD(w.start)&&Array.isArray(w.days)&&w.days.every(d=>isD(d.date)&&Array.isArray(d.it))))return null;
   const plain=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
   if(c.past&&!(Array.isArray(c.past)&&c.past.every(x=>x&&isD(x.date)&&x.m>0)))delete c.past;
-  if(c.o&&!(isD(c.o.w1)&&isD(c.o.mid0)&&c.o.peak>0&&c.o.keep>=0))delete c.o;if(c.bs&&!isD(c.bs))delete c.bs;
+  if(c.o&&!(isD(c.o.w1)&&c.o.peak>0&&c.o.keep>=0))delete c.o;if(c.bs&&!isD(c.bs))delete c.bs;
   c.sw=plain(c.sw);c.hold=plain(c.hold);
   if(E.diff(c.start,c.races.find(r=>r.pri==='A').date)>730)return null;
   return{v:1,cfg:c,frozen:fz,done:plain(p.done)};
@@ -585,7 +585,7 @@ function weekHTML(){
   w.days.forEach((d,j)=>{
     const sw=d.it.find(x=>x.sw),st=d.it.some(x=>x.t==='strength'),kc=d.it.some(x=>x.t==='core'||x.t==='ess'),lk=[];
     if(sw&&i>=fz&&d.date>=today())lk.push(`<button data-a="swing" data-d="${d.date}" data-v="${sw.t==='cross'?'run':'cross'}">Switch to ${sw.t==='cross'?'an easy run':'cross-training'}</button>`);
-    if(st||kc)lk.push('<a href="../strength-log/">Open Strength log</a>',`<a href="../${PAGE(plan.cfg)}${plan.cfg.prog==='bw'?'#'+plan.cfg.lvl.replace('t','tier'):''}">How to</a>`);
+    if(st||kc)lk.push('<a href="../strength-log/">Open Strength log</a>',`<a href="../${PAGE(plan.cfg)}#${plan.cfg.prog==='bw'?plan.cfg.lvl.replace('t','tier'):st?plan.cfg.lvl.replace('p','phase'):'core'}">How to</a>`);
     o+=`<section class="day${d.date===today()?' today':''}"><div class="dh2"><h3>${E.DN[j]}, ${fd(d.date)}</h3>${d.date===today()?'<span>Today</span>':''}</div>${d.it.length?d.it.map(x=>itemHTML(d.date,x)).join(''):`<p class="rest">${d.rec?'Rest and recover.':'Rest day.'}</p>`}${lk.length?`<div class="lk">${lk.join('')}</div>`:''}</section>`;
   });
   o+='<p class="sm">Soreness is normal. Sharp pain, or pain that changes your stride, means stop that run and get it checked.</p>';

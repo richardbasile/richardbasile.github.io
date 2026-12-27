@@ -77,7 +77,8 @@
                                                 <div class="v">Start at the bottom of the rep range. When every set
                                                         reaches the top with good form, add 5 lb to upper-body lifts or
                                                         5&ndash;10 lb to squats and deadlifts. After poor sleep or a
-                                                        hard run, repeat last session&rsquo;s weights.</div>
+                                                        hard run, repeat last session&rsquo;s weights. Track your
+                                                        workouts in the <a href="/strength-log/">Strength log</a>.</div>
                                                 <div class="k">Stalls</div>
                                                 <div class="v">If a lift stalls for two weeks, take an easy week, then restart
                                                         at 90% of your working weight and build back up.</div>
@@ -141,7 +142,7 @@
                                                                         <td>1, alternating Lift 1 and Lift 2 each week
                                                                         </td>
                                                                         <td>2 &times; 3; last session 7&ndash;10 days
-                                                                                before the race<span class="workout-note">Skip the jumps in the runner essentials.</span></td>
+                                                                                before the race<span class="workout-note">Skip the jumps in the runner essentials. Do no essentials in race week.</span></td>
                                                                 </tr>
                                                                 <tr>
                                                                         <td>Recover<span class="workout-note">Rest, then
@@ -158,7 +159,7 @@
                                                 </table>
                                         </div>
                                         <p class="block-note">Runner essentials stay twice a
-                                                week in every block. After a race, follow the Recover row above.</p>
+                                                week in every block, with none in race week. After a race, follow the Recover row above.</p>
                                         <p class="block-note"><strong>Example: a 16-week marathon plan.</strong> Weeks
                                                 1&ndash;8 are the early build, weeks 9&ndash;13 maintain, and weeks
                                                 14&ndash;16 taper. After the race, recover for 2&ndash;3 weeks, then
@@ -168,7 +169,7 @@
                                 </div>
 
                                 <div class="section">
-                                        <div class="section-label">Core</div>
+                                        <div class="section-label" id="core">Core</div>
                                         <p class="intro-text">Do one round before an easy run, twice a week, on days you don&rsquo;t
                                                 lift. It takes about 11 minutes. If this is too hard, start with an easier tier from
                                                 <a href="/bodyweight-strength-for-runners">Core &amp; Bodyweight Strength for Runners</a>.</p>
@@ -249,7 +250,7 @@
                                         <p class="intro-text">Do one round after an easy run, twice a week, on the same days
                                                 as Core. They train
                                                 what running wears down and lifting doesn&rsquo;t reach directly, so they
-                                                stay twice a week all year. If your week has only one easy run, do the
+                                                stay twice a week all year, except race week. If your week has only one easy run, do the
                                                 second round at the end of a lifting day, not after a long run or speed
                                                 workout.</p>
                                         <div class="scroll-shell">
@@ -788,7 +789,10 @@
 
                         // Open a tab directly, e.g. /your-page#tier2
                         var fromHash = document.getElementById('tab-' + location.hash.replace('#', '').toLowerCase());
-                        if (fromHash && fromHash.classList.contains('program-tab')) select(fromHash, false);
+                        if (fromHash && fromHash.classList.contains('program-tab')) {
+                                select(fromHash, false);
+                                fromHash.closest('.section').scrollIntoView();
+                        }
                 })();
         </script>
 </body>
