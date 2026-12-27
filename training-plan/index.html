@@ -372,6 +372,10 @@ function build(c,minEasy){
     if(single&&sd.length>1){
       const near=sd.filter(d=>!c.races.some(r=>{const x=diff(addD(start,d),r.date);return r.pri==='B'&&x>=-1&&x<=2}));if(near.length)sd=near;
       const good=sd.filter(d=>lay.long<0||ahead(d,lay.long)>=2||c.prog==='bw');sd=[(good.length?good:sd).slice(-1)[0]]}
+    /* cross-training: about as long as that week's average weekday run, so it builds, cuts back, and tapers with the running.
+       At most a third of the week's running, shared between the days, and shorter the day before the long run */
+    const xtFor=d=>{const wk=others.length?(v-l)/others.length:v/n,top=taper?(e===0?20:30):lay.long>=0&&ahead(d,lay.long)===1?45:60;
+      return clamp(r5(Math.min(wk,v/3/lay.xt.length)),taper&&e===0?15:20,top)};
     const lifts={};
     if(single)sd.forEach(d=>{lifts[d]=alt;alt=1-alt});else{sd.forEach((d,i)=>{lifts[d]=lay.str.length>1?i:alt});if(lay.str.length===1&&sd.length)alt=1-alt}
 
@@ -386,7 +390,7 @@ function build(c,minEasy){
       }
       if(swing){
         if(mode==='run')it.push({...easy(lay.xtMode==='run'?ezMin[d]??ez:clamp(r5(v/9),lo,25)),sw:1});
-        else it.push({t:'cross',n:'Cross-training',m:c.xtMin||30,sw:1,d:'Easy effort: bike, swim, elliptical, or a walk.'});
+        else it.push({t:'cross',n:'Cross-training',m:xtFor(d),sw:1,d:'Easy effort: bike, swim, elliptical, or a walk.'});
       }
       if(d in lifts){const x=strengthItem(c,lifts[d],opt);if(c.prog==='hv'&&it.some(i=>i.t==='speed'))x.d+=' Leave at least 6 hours after your speed workout.';it.push(x)}
       if(lay.ess.includes(d)){
@@ -417,7 +421,7 @@ function build(c,minEasy){
     if(!rep){const wk=weeks.find(w=>w.start===monday(r.date)),d=wk.days.find(d=>d.it.some(i=>i.t==='speed'));if(d){rep='speed workout';if(d!==day)ease(d,30)}}
     day.it=[raceItem(r,'Training race.'+(rep?` It takes the place of this week’s ${rep}.`:''))];
     const b1=at(addD(r.date,-1)),b2=at(addD(r.date,-2));
-    ease(b1,20);ease(b2,30);drop(b1,'strength','ess');drop(b2,'strength');
+    ease(b1,20);ease(b2,30);for(const d of [b1,b2])if(d)for(const i of d.it)if(i.t==='cross')i.m=Math.min(20,i.m);drop(b1,'strength','ess');drop(b2,'strength');
     if(b2)b2.it=b2.it.map(i=>i.t==='ess'&&!/Skip/.test(i.d)&&(c.prog==='hv'||c.lvl==='t3')?{...i,d:i.d.replace(/ One set of jumps at most\./,'')+' Skip the jumps.'}:i);
     const rec=Math.max(1,Math.round(r.mi/2.5));
     for(let o=1;o<=rec;o++){const d=at(addD(r.date,o));if(d&&d.date<A.date&&d.it.some(isRun)){if(o===1||d.it.some(i=>i.t==='speed'||i.t==='long'))ease(d,30)}}
@@ -495,7 +499,7 @@ const pf=p=>`${Math.floor(p)}:${String(Math.round(p%1*60)).padStart(2,'0')}`;
 
 /* storage */
 let plan=null,D=null,store='Your plan is saved in this browser on this device.';
-const blank=()=>({v:1,cfg:{start:E.dow(today())===0?today():E.addD(E.monday(today()),7),vol:null,long:null,unit:'min',pace:11,rw:null,first:null,prog:'bw',lvl:'t1',lay:null,xtMin:30,races:[],sw:{},hold:{}},frozen:[],done:{}});
+const blank=()=>({v:1,cfg:{start:E.dow(today())===0?today():E.addD(E.monday(today()),7),vol:null,long:null,unit:'min',pace:11,rw:null,first:null,prog:'bw',lvl:'t1',lay:null,races:[],sw:{},hold:{}},frozen:[],done:{}});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(plan));return true}catch(err){$('#sync').textContent='Not saved: storage unavailable';return false}}
 const isD=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&!isNaN(E.P(s));
 const isRace=r=>r&&typeof r.name==='string'&&isD(r.date)&&r.mi>0&&r.mi<=150&&['A','B','C'].includes(r.pri);
@@ -509,7 +513,7 @@ function clean(p){
   for(const w of fz)for(const d of w.days)for(const i of d.it)if(i&&typeof i.d==='string')i.d=i.d.replace(/Heavy Phase /,'Heavy Tier ');
   const plain=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
   if(c.past&&!(Array.isArray(c.past)&&c.past.every(x=>x&&isD(x.date)&&x.m>0)))delete c.past;
-  if(c.o&&!(isD(c.o.w1)&&c.o.peak>0&&c.o.keep>=0))delete c.o;if(c.bs&&!isD(c.bs))delete c.bs;if(!(Number.isInteger(c.lr)&&c.lr>=0&&c.lr<=E.LADDER.length))delete c.lr;
+  if(c.o&&!(isD(c.o.w1)&&c.o.peak>0&&c.o.keep>=0))delete c.o;if(c.bs&&!isD(c.bs))delete c.bs;delete c.xtMin;if(!(Number.isInteger(c.lr)&&c.lr>=0&&c.lr<=E.LADDER.length))delete c.lr;
   c.sw=plain(c.sw);c.hold=plain(c.hold);
   if(E.diff(c.start,c.races.find(r=>r.pri==='A').date)>730)return null;
   return{v:1,cfg:c,frozen:fz,done:plain(p.done)};
@@ -628,7 +632,7 @@ function layoutHTML(){
   const c=D.cfg,l=c.lay,ck=E.checkLayout(l,c.prog);
   let o=`<h2 class="st">${plan?'Weekly layout':'Plan your week'}</h2><p class="sm">Start with a suggested week, then tap days to change it.</p>${seg('preset',c.preset,[[3,'3 runs'],[4,'4 runs'],[5,'5 runs']])}<p></p>
 <div class="card mx" style="gap:0">${mrow('run','Running days',l.run.length+' days'+(l.xtMode==='run'&&l.xt.length?' + '+l.xt.length+' flexible':''))}${mrow('long','Long run','Pick one')}${(E.runDays(l).length<4?mrow('q','Speed day','Needs 4 running days'):mrow('q','Speed day','Optional, pick one','Starts after the base weeks. Leave it off to keep that day easy.'))}${mrow('str','Strength','Up to two days')}${mrow('core','Core','2–3 days, before a run')}${mrow('ess','Runner essentials','2 days, same as core')}${mrow('xt','Cross-training or easy run','Up to two days')}</div>
-<div class="card"><div class="f"><span class="lab">On that flexible day, plan for</span>${seg('xtMode',l.xtMode,[['cross','Cross-training'],['run','Easy run']],'s')}<small>This is on top of your running days. You can switch any single week later.</small></div><div class="f"><label for="xm">Cross-training minutes</label><input id="xm" data-n="xtMin" inputmode="numeric" value="${esc(c.xtMin)}"></div></div>`;
+<div class="card"><div class="f"><span class="lab">On that flexible day, plan for</span>${seg('xtMode',l.xtMode,[['cross','Cross-training'],['run','Easy run']],'s')}<small>This is on top of your running days. The plan sets the minutes, building with your running and easing off in cutback and race weeks. You can switch any single week later.</small></div></div>`;
   const w=[...ck.err,...ck.warn];
   if(w.length)o+=`<div class="note"><p><b>${ck.err.length?'Fix this before you go on':'Worth a look'}</b></p><ul>${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
   return o+errP();
@@ -715,7 +719,7 @@ $('#imp').addEventListener('change',async ev=>{
 /* changes */
 function commit(){ /* save the draft over the plan, keeping finished weeks as they were */
   const old=E.anchor(cp(plan),today()),n=D.cfg,o=old.cfg,c=cp(o);
-  c.races=n.races;c.lay=n.lay;c.preset=n.preset;c.xtMin=n.xtMin;c.pace=n.pace;c.unit=n.unit;c.first=n.first;c.prog=n.prog;c.lvl=n.lvl;
+  c.races=n.races;c.lay=n.lay;c.preset=n.preset;delete c.xtMin;c.pace=n.pace;c.unit=n.unit;c.first=n.first;c.prog=n.prog;c.lvl=n.lvl;
   const fit=n.vol!==o.vol||n.long!==o.long||n.rw!==o.rw;
   if(fit){c.vol=n.vol;c.long=n.long;c.rw=n.rw;c.cont=false;delete c.past;delete c.lr}
   c.rwk=n.rw!=null&&!!n.rwk;
@@ -743,7 +747,6 @@ app.addEventListener('input',ev=>{
   if(t.dataset.f&&S.ed){S.ed[t.dataset.f]=t.value;return}
   const n=t.dataset.n;if(!n||!D)return;const c=D.cfg,v=parseFloat(t.value);
   if(n==='vol'||n==='long')c[n]=v>0?(c.unit==='mi'?v*c.pace:v):null;
-  if(n==='xtMin')c.xtMin=v>0?Math.min(180,Math.round(v)):30;
   if(n==='pace'){const m=t.value.trim().match(/^(\d{1,2})(?::([0-5]\d))?$/),np=m?+m[1]+(+(m[2]||0))/60:0;
     if(np>=4&&np<=30){if(c.unit==='mi'){if(c.vol)c.vol=c.vol/c.pace*np;if(c.long)c.long=c.long/c.pace*np}c.pace=np;S.badPace=0}else S.badPace=1}
 });
@@ -753,7 +756,6 @@ app.addEventListener('change',ev=>{
   if(t.dataset.n==='rw'){D.cfg.rw=t.value===''?null:+t.value;delete D.cfg.lr;if(D.cfg.rw==null)D.cfg.rwk=false;const y=scrollY;render();scrollTo(0,y);$('#rw')?.focus({preventScroll:true});return}
   if(t.dataset.n==='pace'&&S.badPace){S.badPace=0;t.value=pf(D.cfg.pace);fail('Enter your easy pace as minutes and seconds per mile, such as 11:00.')}
   if(t.dataset.n==='start'&&isD(t.value)){D.cfg.start=E.monday(t.value);t.value=D.cfg.start}
-  if(t.dataset.n==='xtMin')t.value=D.cfg.xtMin;
 });
 function arm(b,txt,fn){if(b.dataset.armed)return fn();b.dataset.armed=1;const o=b.textContent;b.textContent=txt;setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=o}},3000)}
 app.addEventListener('click',ev=>{

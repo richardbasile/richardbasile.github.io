@@ -17,6 +17,7 @@ The first script in `index.html` holds the rules and has no page code in it.
 - `capLong` – how fast the long run may grow
 - `LADDER` – the run/walk steps; long runs stay one step behind the weekday runs
 - `SHARE` – how midweek time is split when there is a speed day (speed 25, easy 15, flexible day 10)
+- `xtFor` – cross-training minutes, set from that week’s running (15–60 min)
 - `SPREAD` – how weekday easy time is split when there is no speed day
 - `SPEED` – the speed workouts
 - `LAYOUTS` – the suggested weeks
