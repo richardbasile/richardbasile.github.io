@@ -121,6 +121,7 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
  #print table{border-collapse:collapse;width:100%;table-layout:fixed}#print th,#print td{border:1px solid #bbb;padding:3px 4px;vertical-align:top;text-align:left}
  #print th:first-child{width:9%}#print tr{break-inside:avoid}#print thead{display:table-header-group}#print td div+div{margin-top:2px}
 }
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -297,7 +298,11 @@ function strengthItem(c,which,o){
 /* Easy runs are at least 20 minutes outside race week. If that would put week 1 more than 10% over what the
    runner does now, keep the old 15-minute floor and suggest fewer running days instead. */
 const MIN_EASY=20,LOW_EASY=15;
+/* Back from time off: zero for both numbers. Every run starts at 20 minutes, week 2 repeats that time while the
+   intervals grow, and there's no cutback in the first three weeks. z is the Monday of the first week back */
+const BACK=20,isBack=c=>c.vol===0&&c.long===0;
 function generate(c){
+  if(isBack(c))c={...c,vol:BACK*runDays(c.lay).length,long:BACK,z:monday(c.start),back:true};
   const g=build(c,c.o?.min||MIN_EASY);
   if(c.o?.min||!g.weeks.length)return g;
   const w1=g.weeks[0].days.flatMap(d=>d.it).filter(i=>RUNS.includes(i.t)).reduce((a,i)=>a+i.m,0);
@@ -317,7 +322,7 @@ function build(c,minEasy){
   let B=Math.min(k.build,Math.round(pre*.65));
   if(c.bs)B=clamp(diff(c.bs,w0)>=0?pre:pre-diff(w0,c.bs)/7,0,pre);
   const base=pre-B,o0=c.o||{}; /* o carries what was set when the plan first started */
-  const w1=o0.w1||w0,off=diff(w1,w0)/7,isCut=w=>w<pre&&(pre-w)%4===0&&w+off>1;
+  const w1=o0.w1||w0,off=diff(w1,w0)/7,zw=w=>c.z?diff(c.z,addD(w0,w*7))/7:99,isCut=w=>w<pre&&(pre-w)%4===0&&w+off>1&&zw(w)>2;
   const peak=o0.peak||Math.max(k.peak,Math.min(c.long,k.peak*1.25)),volPeak=Math.max(peak+(n-1)*k.easy,c.vol);
   let left=0;for(let w=0;w<pre;w++)if(!isCut(w))left++;
   let L=c.long,V=c.vol,rung=c.rw==null?LADDER.length:c.rw,lrung=c.lr??rung,alt=c.alt||0,qn=c.qn||0,first=!c.cont;
@@ -330,7 +335,7 @@ function build(c,minEasy){
     else if(cut){l=r5(L*.7);v=V*.75}
     else{
       if(first){if(pre>=6)L=Math.min(L,peak*.75);L=Math.max(10,r5(L))}
-      else if(!hold){L=Math.max(L,Math.min(capLong(L),r5(L+(peak-L)/left)));V=Math.max(V,Math.min(capVol(V),V+(volPeak-V)/left));/* the long run stays one step behind the weekday runs */
+      else if(!hold){if(zw(w)!==1){L=Math.max(L,Math.min(capLong(L),r5(L+(peak-L)/left)));V=Math.max(V,Math.min(capVol(V),V+(volPeak-V)/left))}/* the long run stays one step behind the weekday runs */
         if(!c.rwk){lrung=Math.max(lrung,rung);if(rung<LADDER.length)rung++}}
       first=false;left--;l=L;v=V;
     }
@@ -457,16 +462,20 @@ function build(c,minEasy){
   if(!c.mid){
     const w1=weeks[0],r1=w1.run;
     if(N<k.ideal)warn.unshift(`You have ${N} week${N===1?'':'s'}. I’d want about ${k.ideal} for a ${k.name}.`);
-    if(pre>0&&r1>c.vol*1.2+5)warn.push(`Week 1 is ${h(r1)} of running, up from the ${h(r5(c.vol))} you do now. Fewer running days would ease you in.`);
-    if(pre>0&&r1<c.vol*.8&&!w1.days.some(d=>d.it.some(i=>i.t==='race')))warn.push(`Week 1 is ${h(r1)} of running, less than the ${h(r5(c.vol))} you do now. Add a running day if you want to keep your volume.`);
+    if(!c.back&&pre>0&&r1>c.vol*1.2+5)warn.push(`Week 1 is ${h(r1)} of running, up from the ${h(r5(c.vol))} you do now. Fewer running days would ease you in.`);
+    if(!c.back&&pre>0&&r1<c.vol*.8&&!w1.days.some(d=>d.it.some(i=>i.t==='race')))warn.push(`Week 1 is ${h(r1)} of running, less than the ${h(r5(c.vol))} you do now. Add a running day if you want to keep your volume.`);
   }
   /* the race against the longest run in the plan, at easy pace */
   const longSoFar=Math.max(top,...(c.past||[]).map(p=>p.m)),aEst=est(A);
+  if(c.back&&pre<1)warn.push(`${A.name} is too soon to train for from zero. Plan to walk most of it, or pick a later race.`);
   if(pre>0&&aEst>longSoFar*1.5)warn.push(`${A.name} could take about ${h(r5(aEst))} at your easy pace, and your longest run is ${h(longSoFar)}. ${c.rw!=null||c.rwk?'Keep walk breaks in your race plan':'Plan walk breaks from the start, such as 5 min of running and 1 min of walking'}, and practice them on your long runs.`);
-  if(!c.mid&&k.vol&&c.vol<k.vol)warn.push(`You run ${h(r5(c.vol))} a week now. I’d want at least ${h(k.vol)} a week before starting a ${k.name} build, so build up first or pick a shorter race.`);
-  if(top<k.low&&pre>0)warn.push(`There’s only time to build your long run to ${h(top)}. I’d want at least ${h(k.low)} for a ${k.name}, so consider a later race or a shorter one.`);
+  if(!c.mid&&k.vol&&c.vol<k.vol)warn.push(`${c.back?'You’re starting from zero.':`You run ${h(r5(c.vol))} a week now.`} I’d want at least ${h(k.vol)} a week before starting a ${k.name} build, so build up first or pick a shorter race.`);
+  if(c.back&&n>3)warn.push('After time off, start with three running days. You can add a day later, once the runs feel easy.');
+  if(c.back&&c.rw==null)warn.push('Week 1 has you running 20 minutes without a break. If that’s a stretch after time off, start with run/walk.');
+  /* after time off, a long run that covers the race time is enough */
+  if(top<k.low&&pre>0&&!(c.z&&top>=aEst))warn.push(`There’s only time to build your long run to ${h(top)}. I’d want at least ${h(k.low)} for a ${k.name}, so consider a later race or a shorter one.`);
   if(Math.min(rung,lrung)<LADDER.length)warn.push('You’ll still be using run/walk intervals on race day. That’s a fine way to race.');
-  return{weeks,warn,A,cls:k,N,top,bs:c.bs||addD(w0,base*7),o:{w1,peak,keep:keepWeeks,min:minEasy}};
+  return{weeks,warn,A,cls:k,N,top,bs:c.bs||addD(w0,base*7),o:{w1,peak,keep:keepWeeks,min:minEasy},z:c.z};
 }
 
 /* Editing a plan that has started: keep finished weeks, and rebuild from this Monday on. */
@@ -477,11 +486,11 @@ function anchor(plan,today){
   const s=old[old.length-1].st;
   plan.frozen=[...(plan.frozen||[]),...old];
   const past=[...(c.past||[]),...old.flatMap(w=>w.days).map(d=>({date:d.date,m:Math.max(0,...d.it.filter(i=>RUNS.includes(i.t)||i.t==='race'&&i.pri==='B').map(i=>i.m))}))].filter(p=>p.m&&diff(p.date,mon)<=30);
-  Object.assign(c,{past,start:mon,long:s.L,vol:Math.round(s.V),rw:s.rung<LADDER.length?s.rung:null,lr:s.lrung,alt:s.alt,qn:s.qn,cont:true,mid:true,bs:g.bs,o:g.o});
+  Object.assign(c,{past,start:mon,long:s.L,vol:Math.round(s.V),rw:s.rung<LADDER.length?s.rung:null,lr:s.lrung,alt:s.alt,qn:s.qn,cont:true,mid:true,bs:g.bs,o:g.o});if(g.z)c.z=g.z;
   return plan;
 }
 const allWeeks=plan=>{const g=generate(plan.cfg);return{...g,weeks:[...(plan.frozen||[]),...g.weeks]}};
-return{P,F,addD,diff,dow,monday,CLS,cls,LADDER,rwName,rwText,PROG,suggest,runDays,checkLayout,generate,anchor,allWeeks,h,r5,DN,RUNS,capLong};
+return{P,F,addD,diff,dow,monday,CLS,cls,LADDER,rwName,rwText,PROG,suggest,runDays,checkLayout,generate,anchor,allWeeks,h,r5,DN,RUNS,capLong,isBack};
 })();
 </script>
 <script>
@@ -507,13 +516,13 @@ function clean(p){
   const c=p&&p.cfg,arr=a=>Array.isArray(a)&&a.every(d=>Number.isInteger(d)&&d>=0&&d<7),l=c&&c.lay;
   if(!c||!isD(c.start)||!Array.isArray(c.races)||!c.races.every(isRace)||c.races.filter(r=>r.pri==='A').length!==1)return null;
   if(!l||![l.run,l.str,l.core,l.ess,l.xt].every(arr)||!Number.isInteger(l.long)||!Number.isInteger(l.q)||!['run','cross'].includes(l.xtMode))return null;
-  if(!(c.vol>0&&c.long>0&&c.pace>=4&&c.pace<=30)||!E.PROG[c.prog]?.lv[c.lvl]||!(c.rw==null||E.LADDER[c.rw]))return null;
+  if(!((c.vol>0&&c.long>0||E.isBack(c))&&c.pace>=4&&c.pace<=30)||!E.PROG[c.prog]?.lv[c.lvl]||!(c.rw==null||E.LADDER[c.rw]))return null;
   const fz=Array.isArray(p.frozen)?p.frozen:[];
   if(!fz.every(w=>w&&isD(w.start)&&Array.isArray(w.days)&&w.days.every(d=>isD(d.date)&&Array.isArray(d.it))))return null;
   for(const w of fz)for(const d of w.days)for(const i of d.it)if(i&&typeof i.d==='string')i.d=i.d.replace(/Heavy Phase /,'Heavy Tier ');
   const plain=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
   if(c.past&&!(Array.isArray(c.past)&&c.past.every(x=>x&&isD(x.date)&&x.m>0)))delete c.past;
-  if(c.o&&!(isD(c.o.w1)&&c.o.peak>0&&c.o.keep>=0))delete c.o;if(c.bs&&!isD(c.bs))delete c.bs;delete c.xtMin;if(!(Number.isInteger(c.lr)&&c.lr>=0&&c.lr<=E.LADDER.length))delete c.lr;
+  if(c.o&&!(isD(c.o.w1)&&c.o.peak>0&&c.o.keep>=0))delete c.o;if(c.bs&&!isD(c.bs))delete c.bs;if(c.z&&!isD(c.z))delete c.z;delete c.xtMin;if(!(Number.isInteger(c.lr)&&c.lr>=0&&c.lr<=E.LADDER.length))delete c.lr;
   c.sw=plain(c.sw);c.hold=plain(c.hold);
   if(E.diff(c.start,c.races.find(r=>r.pri==='A').date)>730)return null;
   return{v:1,cfg:c,frozen:fz,done:plain(p.done)};
@@ -560,8 +569,9 @@ function stepErr(s,c=D.cfg){
   }
   if(s==='start'){
     if(needsFirst(c)&&c.first==null)return 'Is this your first 5K or 10K?';
-    if(!(c.vol>0))return 'Enter how much you run in a week now.';
-    if(!(c.long>0))return 'Enter your current long run.';
+    if(!(c.vol>=0)||c.vol==null)return 'Enter how much you run in a week now, or 0 if you’ve taken time off.';
+    if(c.long==null||c.vol>0&&!(c.long>0))return 'Enter your current long run. If you don’t do one, use your longest run of the week.';
+    if(c.vol===0&&c.long>0)return 'Enter 0 for your long run too if you’re not running now, or add your weekly volume.';
     if(c.long>c.vol+.5)return 'Your long run can’t be more than your weekly total.';
     if(c.vol>1500||c.long>420)return 'Check your numbers. They look too high.';
     if(!(c.pace>=4&&c.pace<=30))return 'Enter your easy pace as minutes and seconds per mile, such as 11:00.';
@@ -605,19 +615,31 @@ function racesHTML(){
   return o+`<p></p><button class="big s" data-a="raceNew">+ Add ${rs.length?'another race':'a race'}</button>${errP()}`+(plan?'':'<p class="sm">Have a backup file? <a href="#backup">Import it</a>.</p>');
 }
 const show=(v,c)=>v==null?'':c.unit==='mi'?String(+(v/c.pace).toFixed(1)):String(Math.round(v));
+const rwHint=c=>c.rw==null?'':c.rwk?'Your interval stays the same through race day. Runs still get longer, and every run stays easy, with no speed work or strides.':'Run/walk moves up one interval each build week until you’re running continuously. Long runs stay one step behind.';
+/* zero weekly volume means time off: fill in a zero long run, suggest run/walk, and undo both if the zero was only a slip.
+   Updates the page in place, so the keyboard and the next tap aren't interrupted */
+function backUI(n){
+  const c=D.cfg,a=S.auto||(S.auto={});
+  if(n==='long')a.long=0;
+  else if(c.vol===0&&c.long==null){c.long=0;a.long=1;$('#lng').value='0'}
+  else if(c.vol!==0&&a.long){c.long=null;a.long=0;$('#lng').value=''}
+  const b=E.isBack(c);
+  if(b&&c.rw==null){c.rw=0;a.rw=1;delete c.lr}else if(!b&&a.rw){c.rw=null;c.rwk=false;a.rw=0}
+  $('#rw').value=c.rw==null?'':String(c.rw);$('#rwh').textContent=rwHint(c);$('#rwkf').hidden=c.rw==null;$('#bk').hidden=!b;
+}
 function startHTML(){
   const c=D.cfg,a=Arace(c),P=E.PROG[c.prog];
   let o=`<h2 class="st">${plan?'Current running':'Where are you now?'}</h2><p class="sm">${plan?'If your running has changed, update it here. The plan rebuilds from this week.':'The plan starts from what you already do.'}</p>`;
   if(needsFirst(c)){
     o+=`<div class="card"><span class="lab" id="fq">Is this your first 5K or 10K?</span>${seg('first',c.first,[[true,'Yes'],[false,'No']])}</div>`;
-    if(c.first)o+=`<div class="note"><p><b>I recommend the Beginner Runner Program for your first one.</b></p><p>It’s a 12-week plan that builds from 30-second run intervals to 40 minutes of continuous running for a 5K, or 60 minutes for a 10K.</p><p><a href="../beginner-runner-program">Open the Beginner Runner Program</a></p><p>You can still build a plan here if you already run regularly.</p></div>`;
+    if(c.first)o+=`<div class="note"><p><b>I recommend the Beginner Runner Program for your first one.</b></p><p>It’s a 12-week plan that builds from 30-second run intervals to 40 minutes of continuous running for a 5K, or 60 minutes for a 10K.</p><p><a href="../beginner-runner-program">Open the Beginner Runner Program</a></p><p>You can still build a plan here if you already run regularly or are coming back from time off.</p></div>`;
   }
   o+=`<div class="card"><div class="f"><span class="lab">Measure in</span>${seg('unit',c.unit,[['min','Minutes'],['mi','Miles']],'s')}</div>
 <div class="two"><div class="f"><label for="vol">Weekly volume</label><input id="vol" data-n="vol" inputmode="decimal" value="${show(c.vol,c)}" placeholder="${c.unit==='mi'?'miles':'minutes'}"></div><div class="f"><label for="lng">Long run</label><input id="lng" data-n="long" inputmode="decimal" value="${show(c.long,c)}" placeholder="${c.unit==='mi'?'miles':'minutes'}"></div></div>
-<small class="sm" style="margin:0">Use a typical recent week, not your best one. Weekly volume includes the long run.</small>
+<small class="sm" style="margin:0">Use a typical recent week, not your best one. Weekly volume includes the long run. Back from time off? Enter 0 for both.</small><div class="note" id="bk"${E.isBack(c)?'':' hidden'}><p><b>Welcome back.</b> Every run starts at 20 minutes. The second week keeps the same time, and then your runs get longer a little at a time. I’ve suggested the shortest run/walk interval below. Pick a longer one if you’re ready for it.</p></div>
 <div class="f"><label for="pace">Easy pace per mile</label><input id="pace" data-n="pace" value="${pf(c.pace)}" placeholder="11:00"><small>The plan is written in minutes. This is only used to estimate miles.</small></div></div>
-<div class="card"><div class="f"><label for="rw">Run or run/walk</label><select id="rw" data-n="rw"><option value="">I run continuously</option>${E.LADDER.map((_,i)=>`<option value="${i}"${c.rw===i?' selected':''}>${E.rwName(i)}</option>`).join('')}</select><small>${c.rw==null?'':c.rwk?'Your interval stays the same through race day. Runs still get longer, and every run stays easy, with no speed work or strides.':'Run/walk moves up one interval each build week until you’re running continuously. Long runs stay one step behind.'}</small></div>`;
-  if(c.rw!=null)o+=`<div class="f"><span class="lab">Through race day</span>${seg('rwk',!!c.rwk,[[false,'Build to continuous'],[true,'Keep run/walk']],'s')}</div>`;
+<div class="card"><div class="f"><label for="rw">Run or run/walk</label><select id="rw" data-n="rw"><option value="">I run continuously</option>${E.LADDER.map((_,i)=>`<option value="${i}"${c.rw===i?' selected':''}>${E.rwName(i)}</option>`).join('')}</select><small id="rwh">${rwHint(c)}</small></div>`;
+  o+=`<div class="f" id="rwkf"${c.rw==null?' hidden':''}><span class="lab">Through race day</span>${seg('rwk',!!c.rwk,[[false,'Build to continuous'],[true,'Keep run/walk']],'s')}</div>`;
   if(!c.mid)o+=`<div class="f"><label for="ws">Week 1 starts</label><input id="ws" type="date" data-n="start" value="${esc(c.start)}"><small>Weeks run Monday to Sunday, so this moves to that week’s Monday.</small></div>`;
   o+=`</div><h3 class="hh">Strength program</h3><p class="sm">Pick where you are now. The plan won’t move you up; use the checks on the program page.</p>${seg('prog',c.prog,Object.entries(E.PROG).map(([k,v])=>[k,v.name]))}<div class="chips" style="margin:8px 0">${Object.entries(P.lv).map(([k,v])=>`<button data-a="lvl" data-v="${k}" class="${k===c.lvl?'on':''}" aria-pressed="${k===c.lvl}">${v}<small>${P.sub[k]}</small></button>`).join('')}</div>
 <p class="sm">${c.prog==='hv'?'New to lifting? Start with Bodyweight. ':''}<a href="../${c.prog==='hv'?'heavy':'bodyweight'}-strength-for-runners">See the ${P.name.toLowerCase()} program</a></p>`;
@@ -721,7 +743,7 @@ function commit(){ /* save the draft over the plan, keeping finished weeks as th
   const old=E.anchor(cp(plan),today()),n=D.cfg,o=old.cfg,c=cp(o);
   c.races=n.races;c.lay=n.lay;c.preset=n.preset;delete c.xtMin;c.pace=n.pace;c.unit=n.unit;c.first=n.first;c.prog=n.prog;c.lvl=n.lvl;
   const fit=n.vol!==o.vol||n.long!==o.long||n.rw!==o.rw;
-  if(fit){c.vol=n.vol;c.long=n.long;c.rw=n.rw;c.cont=false;delete c.past;delete c.lr}
+  if(fit){c.vol=n.vol;c.long=n.long;c.rw=n.rw;c.cont=false;delete c.past;delete c.lr;delete c.z;if(E.isBack(c))delete c.bs}
   c.rwk=n.rw!=null&&!!n.rwk;
   if(!c.mid&&n.start!==o.start)c.start=n.start;
   const a=Arace(o),b=Arace(n);if(a.date!==b.date||a.mi!==b.mi){delete c.bs;delete c.o}
@@ -746,14 +768,14 @@ app.addEventListener('input',ev=>{
   const t=ev.target;
   if(t.dataset.f&&S.ed){S.ed[t.dataset.f]=t.value;return}
   const n=t.dataset.n;if(!n||!D)return;const c=D.cfg,v=parseFloat(t.value);
-  if(n==='vol'||n==='long')c[n]=v>0?(c.unit==='mi'?v*c.pace:v):null;
+  if(n==='vol'||n==='long'){c[n]=v>=0?(c.unit==='mi'?v*c.pace:v):null;backUI(n)}
   if(n==='pace'){const m=t.value.trim().match(/^(\d{1,2})(?::([0-5]\d))?$/),np=m?+m[1]+(+(m[2]||0))/60:0;
     if(np>=4&&np<=30){if(c.unit==='mi'){if(c.vol)c.vol=c.vol/c.pace*np;if(c.long)c.long=c.long/c.pace*np}c.pace=np;S.badPace=0}else S.badPace=1}
 });
 app.addEventListener('change',ev=>{
   const t=ev.target;
   if(t.dataset.f==='k'&&S.ed){S.ed.k=t.value;S.err='';render();$('#rx')?.focus();return}
-  if(t.dataset.n==='rw'){D.cfg.rw=t.value===''?null:+t.value;delete D.cfg.lr;if(D.cfg.rw==null)D.cfg.rwk=false;const y=scrollY;render();scrollTo(0,y);$('#rw')?.focus({preventScroll:true});return}
+  if(t.dataset.n==='rw'){if(S.auto)S.auto.rw=0;D.cfg.rw=t.value===''?null:+t.value;delete D.cfg.lr;if(D.cfg.rw==null)D.cfg.rwk=false;const y=scrollY;render();scrollTo(0,y);$('#rw')?.focus({preventScroll:true});return}
   if(t.dataset.n==='pace'&&S.badPace){S.badPace=0;t.value=pf(D.cfg.pace);fail('Enter your easy pace as minutes and seconds per mile, such as 11:00.')}
   if(t.dataset.n==='start'&&isD(t.value)){D.cfg.start=E.monday(t.value);t.value=D.cfg.start}
 });
