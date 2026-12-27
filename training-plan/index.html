@@ -74,7 +74,7 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 .mr .lab{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}.mr .lab span{font-weight:500;color:var(--mut);font-size:14px;text-align:right}
 .dg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .dg button{font-weight:700;padding:0;border:1px solid var(--line)}
-.dg .on{background:var(--dk);color:var(--dki);border-color:var(--dk)}.dg.ac .on{background:var(--acc);border-color:var(--acc);color:#fff}
+.dg .on{background:var(--dk);color:var(--dki);border-color:var(--dk)}.mr small{display:block;margin-top:6px;color:var(--mut);font-size:14px}
 .wn{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;text-align:center}
 .wn h2{font-size:34px}.wn p{margin:0;color:var(--mut);font-size:15px}.wn button{font-size:22px;font-weight:700}.wn button:disabled{opacity:.3;cursor:default}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
@@ -516,14 +516,14 @@ function startHTML(){
   return o+errP();
 }
 const L7=['M','T','W','T','F','S','S'];
-function mrow(k,lab,sub,cl=''){
+function mrow(k,lab,sub,hint=''){
   const l=D.cfg.lay,v=l[k];
-  return `<div class="mr" role="group" aria-label="${lab}"><div class="lab">${lab}<span>${sub}</span></div><div class="dg ${cl}">${L7.map((x,d)=>{const on=Array.isArray(v)?v.includes(d):v===d;return `<button data-a="cell" data-k="${k}" data-d="${d}" class="${on?'on':''}" aria-pressed="${on}" aria-label="${lab}, ${E.DN[d]}">${x}</button>`}).join('')}</div></div>`;
+  return `<div class="mr" role="group" aria-label="${lab}"><div class="lab">${lab}<span>${sub}</span></div><div class="dg">${L7.map((x,d)=>{const on=Array.isArray(v)?v.includes(d):v===d;return `<button data-a="cell" data-k="${k}" data-d="${d}" class="${on?'on':''}" aria-pressed="${on}" aria-label="${lab}, ${E.DN[d]}">${x}</button>`}).join('')}</div>${hint?`<small>${hint}</small>`:''}</div>`;
 }
 function layoutHTML(){
   const c=D.cfg,l=c.lay,ck=E.checkLayout(l,c.prog);
   let o=`<h2 class="st">${plan?'Weekly layout':'Plan your week'}</h2><p class="sm">Start with a suggested week, then tap days to change it.</p>${seg('preset',c.preset,[[3,'3 runs'],[4,'4 runs'],[5,'5 runs']])}<p></p>
-<div class="card mx" style="gap:0">${mrow('run','Running days',l.run.length+' days'+(l.xtMode==='run'&&l.xt.length?' + '+l.xt.length+' flexible':''))}${mrow('long','Long run','Pick one','ac')}${mrow('q','Speed day',E.runDays(l).length<4?'Needs 4 running days':'After the base weeks','ac')}${mrow('str','Strength','Up to two days')}${mrow('core','Core',c.prog==='hv'?'2–3 days, before a run':'Before you train')}${mrow('ess','Runner essentials',c.prog==='hv'?'2 days, after an easy run':'2 days, after strength')}${mrow('xt','Cross-training or easy run','Up to two days')}</div>
+<div class="card mx" style="gap:0">${mrow('run','Running days',l.run.length+' days'+(l.xtMode==='run'&&l.xt.length?' + '+l.xt.length+' flexible':''))}${mrow('long','Long run','Pick one')}${(E.runDays(l).length<4?mrow('q','Speed day','Needs 4 running days'):mrow('q','Speed day','Optional, pick one','Starts after the base weeks. Leave it off to keep that day easy.'))}${mrow('str','Strength','Up to two days')}${mrow('core','Core',c.prog==='hv'?'2–3 days, before a run':'Before you train')}${mrow('ess','Runner essentials',c.prog==='hv'?'2 days, after an easy run':'2 days, after strength')}${mrow('xt','Cross-training or easy run','Up to two days')}</div>
 <div class="card"><div class="f"><span class="lab">On that flexible day, plan for</span>${seg('xtMode',l.xtMode,[['cross','Cross-training'],['run','Easy run']],'s')}<small>This is on top of your running days. You can switch any single week later.</small></div><div class="f"><label for="xm">Cross-training minutes</label><input id="xm" data-n="xtMin" inputmode="numeric" value="${esc(c.xtMin)}"></div></div>`;
   const w=[...ck.err,...ck.warn];
   if(w.length)o+=`<div class="note"><p><b>${ck.err.length?'Fix this before you go on':'Worth a look'}</b></p><ul>${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
