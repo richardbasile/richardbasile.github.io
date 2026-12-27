@@ -1,6 +1,6 @@
 # Strength log
 
-Workout tracker for Strength for Runners (bodyweight tiers and heavy phases).
+Workout tracker for Strength for Runners (three bodyweight tiers and three heavy tiers).
 Workouts are saved in the browser on your phone; use Export on the home screen to back them up.
 
 ## Files

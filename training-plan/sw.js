@@ -1,5 +1,5 @@
 // Training plan offline support. Bump VERSION when you change the app files.
-const VERSION = 'training-plan-v14';
+const VERSION = 'training-plan-v15';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {

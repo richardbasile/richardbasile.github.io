@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <title>Strength log</title>
-<meta name="claude:search" content="A workout tracker for two strength programs for runners: a bodyweight program in three tiers and a heavy lifting program in three phases. Pick a workout, choose between exercise options, log weight and reps for each set, see what you did last time, add calculated warm-up sets, and tap an exercise for how to do it. Looks like a bold gym logbook with condensed headings and track-orange accents. Also called a lifting log, gym tracker, or training journal.">
+<meta name="claude:search" content="A workout tracker for two strength programs for runners: a bodyweight program in three tiers and a heavy lifting program in three tiers. Pick a workout, choose between exercise options, log weight and reps for each set, see what you did last time, add calculated warm-up sets, and tap an exercise for how to do it. Looks like a bold gym logbook with condensed headings and track-orange accents. Also called a lifting log, gym tracker, or training journal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -266,6 +266,12 @@ const HOPS_BW=C('Pogo hops or single-leg pogo hops',2,H.pogo+' Single-leg on one
 const HOPS_HV=C('Pogo hops, single-leg pogo hops, or box jumps',2,H.pogo+' Box jumps: land softly, then step down. Single-leg on one of the two days at most.',O('Pogo hops',I('Pogo hops','20','','sec')),O('Single-leg pogo hops',I('Single-leg pogo hops','10','s','sec')),O('Box jumps',I('Box jump','5','','reps','',3)));
 const DL=(r,how)=>C('Deadlift (barbell or trap bar)',3,how,O('Barbell deadlift',I('Deadlift',r,'bwL')),O('Trap bar deadlift',I('Trap bar deadlift',r,'bwL')));
 const ROW=(r)=>C('Barbell row or lat pulldown',3,H.row,O('Barbell row',I('Barbell row',r,'bw')),O('Lat pulldown',I('Lat pulldown',r,'w')));
+const SLM=r=>C('Single-leg lift',2,'Dumbbell in the hand opposite the standing leg for RDLs, or at your sides for the others.',O('Single-leg RDL',I('Single-leg RDL',r,'sw')),O('Bulgarian split squat',I('Bulgarian split squat',r,'sw')),O('Reverse lunge',I('Reverse lunge',r,'sw')));
+const PPM=(...o)=>C('Upper-body push or pull',2,'Push one week and pull the next.',...o);
+const SAMEW='Same weight as your last building weeks. ';
+/* one session a week in race season, in place of Lift 1 and Lift 2 */
+const MAINT=(l,rest,...sl)=>({k:'hv-'+l+'-m',p:'hv',l,d:'Maintenance lift',sub:'Race season, once a week in place of Lift 1 and Lift 2 · same weights, '+rest,sl:[...sl,X('Calf raise, bent knee',2,'12–15','sw','reps','Single-leg off a step, holding a dumbbell, with knees bent about 20–30°. Lower for 3 sec.')]});
+const DLM=r=>C('Deadlift (barbell or trap bar)',2,SAMEW+H.dl,O('Barbell deadlift',I('Deadlift',r,'bwL')),O('Trap bar deadlift',I('Trap bar deadlift',r,'bwL')));
 const W=[
 {k:'bw-t1-core',p:'bw',l:'t1',d:'Core',sub:'Not on strength days. One round before an easy run, about 9 min',sl:CORE1},
 {k:'bw-t1-r',p:'bw',l:'t1',d:'Runner essentials',sub:'Same days as Core. One round after the run',sl:[X('Knee side plank',1,'20','s','sec','Knees bent and stacked, elbow under shoulder. Lift your hips into a straight line and hold.'),X('Adductor squeeze',1,'10','','reps','On your back, knees bent, feet flat. Press a pillow between your knees and squeeze.','5-sec holds'),X('Calf raise, straight knee',1,'15','','reps',H.cs,'both legs'),X('Calf raise, bent knee',1,'15','','reps',H.cb,'both legs'),X('Tibialis raise',1,'15–20','','reps',H.tib)]},
@@ -281,21 +287,18 @@ const W=[
 {k:'bw-t3-b',p:'bw',l:'t3',d:'Day B',sub:'Lunges, hinges, and upper body · 2 rounds, building to 3',sl:[X('Reverse lunge to knee drive',[2,3],'10–12','s','reps',H.rl),X('Single-leg RDL',[2,3],'10–12','s','reps',H.slrdl,'3-sec lowering'),BROW,YT('2-sec hold')]},
 {k:'hv-rest',p:'hv',l:'*',d:'Core',sub:'Not on lifting days. One round before an easy run',sl:COREH},
 {k:'hv-ess',p:'hv',l:'*',d:'Runner essentials',sub:'Same days as Core. One round after the run',sl:[HOPS_HV,X('Full side plank with top-leg raise',1,'30','s','sec',H.spr,'10 raises'),X('Copenhagen plank',1,'20–30','s','sec','Side plank with the top knee (or foot, once that’s solid) on a bench and the bottom leg hanging.'),X('Calf raise, straight knee',1,'12–15','sw','reps','Single-leg off a step, holding a dumbbell. Rise high, pause, lower for 3 sec. Stop with 1–2 reps in reserve.'),X('Calf raise, bent knee',1,'12–15','sw','reps','Same as the straight-knee version, with knees bent about 20–30° to work the soleus.'),X('Tibialis raise',1,'25–30','','reps',H.tib)]},
-{k:'hv-m',p:'hv',l:'*',d:'Maintenance lift',sub:'Race season, once a week in place of Lift 1 and Lift 2. Same weights as before · rest 2–3 min on main lifts, 1–2 min on the rest',sl:[
- C('Squat',2,'Same weight as your last building block. '+H.bsq,O('Back squat',I('Back squat','3–5','bwL')),O('Goblet squat (Phase 1)',I('Goblet squat','8–10','wL'))),
- C('Deadlift',2,'Same weight as your last building block. '+H.dl,O('Barbell deadlift',I('Deadlift','3','bwL')),O('Trap bar deadlift',I('Trap bar deadlift','3','bwL')),O('Dumbbell RDL (Phase 1)',I('Dumbbell Romanian deadlift','8–10','wL'))),
- C('Single-leg lift',2,'Dumbbell in the hand opposite the standing leg for RDLs, or at your sides for the others.',O('Single-leg RDL',I('Single-leg RDL','6–8','sw')),O('Bulgarian split squat',I('Bulgarian split squat','6–8','sw')),O('Reverse lunge',I('Reverse lunge','6–8','sw'))),
- C('Upper-body push or pull',2,'Push one week and pull the next.',O('Bench press',I('Bench press','3–5','bw')),O('Dumbbell bench press (Phase 1)',I('Dumbbell bench press','8–10','w')),O('Barbell row',I('Barbell row','6–8','bw')),O('Lat pulldown',I('Lat pulldown','6–8','w'))),
- X('Calf raise, bent knee',2,'12–15','sw','reps','Single-leg off a step, holding a dumbbell, with knees bent about 20–30°. Lower for 3 sec.')]},
 {k:'hv-p1-1',p:'hv',l:'p1',d:'Lift 1',sub:'Squat and row · ~3 reps in reserve, rest 60–90 sec',sl:[X('Goblet squat',3,'8–10','wL','reps','Hold one dumbbell at your chest. Hips back and down, chest tall.'),X('Two-arm dumbbell row',3,'8–10','w','reps','Hinge forward with a flat back and pull both dumbbells to your ribs.'),X('Single-leg RDL',[2,3],'10','sw','reps','Dumbbell in the hand opposite the standing leg.'),PRESS([2,3],'10','Ribs down; press straight overhead without leaning back.'),X("Farmer's carry",2,'30–40','w','yd',H.carry+' Start with about a quarter of your body weight in each hand.')]},
 {k:'hv-p1-2',p:'hv',l:'p1',d:'Lift 2',sub:'Hinge and bench · ~3 reps in reserve, rest 60–90 sec',sl:[X('Dumbbell Romanian deadlift',3,'8–10','wL','reps','Soft knees, hinge at the hips, dumbbells slide down your thighs.'),X('Dumbbell bench press',3,'8–10','w','reps','Shoulder blades pinned back; lower to chest level.'),BSSRL([2,3],'10'),...ROWFLY('10–12'),CARRY(2)]},
-{k:'hv-p2-1',p:'hv',l:'p2',d:'Lift 1',sub:'Squat and row · ~2 reps in reserve, rest about 2 min',sl:[X('Back squat',3,'6–8','bwL','reps',H.bsq),ROW('6–8'),X('Single-leg RDL',3,'8–10','sw','reps','Dumbbell in hand opposite your standing leg.'),PRESS(3,'8–10',H.ohp),X("Farmer's carry",3,'30–40','w','yd',H.carry+' Heavier than Phase 1.')]},
+MAINT('p1','rest 60–90 sec',X('Goblet squat',2,'8–10','wL','reps',SAMEW+'Hold one dumbbell at your chest. Hips back and down, chest tall.'),X('Dumbbell Romanian deadlift',2,'8–10','wL','reps',SAMEW+'Soft knees, hinge at the hips, dumbbells slide down your thighs.'),SLM('10'),PPM(O('Dumbbell bench press',I('Dumbbell bench press','8–10','w')),O('Two-arm dumbbell row',I('Two-arm dumbbell row','8–10','w')))),
+{k:'hv-p2-1',p:'hv',l:'p2',d:'Lift 1',sub:'Squat and row · ~2 reps in reserve, rest about 2 min',sl:[X('Back squat',3,'6–8','bwL','reps',H.bsq),ROW('6–8'),X('Single-leg RDL',3,'8–10','sw','reps','Dumbbell in hand opposite your standing leg.'),PRESS(3,'8–10',H.ohp),X("Farmer's carry",3,'30–40','w','yd',H.carry+' Heavier than Tier 1.')]},
 {k:'hv-p2-2',p:'hv',l:'p2',d:'Lift 2',sub:'Hinge and bench · ~2 reps in reserve, rest about 2 min',sl:[DL('6–8',H.dl),X('Bench press',3,'6–8','bw','reps',H.bench),BSSRL(3,'8–10'),...ROWFLY('8–10'),CARRY(3)]},
-{k:'hv-p3-1',p:'hv',l:'p3',d:'Lift 1',sub:'Squat and row · 1–2 reps in reserve, rest 2–3 min on main lifts, 1–2 min on the rest',sl:[X('Back squat',3,'3–5','bwL','reps','Same form as Phase 2, heavier load. '+H.bsq),ROW('6–8'),X('Single-leg RDL',3,'6–8','sw','reps','Heavy dumbbell, slow lowering.'),PRESS(3,'6–8',H.ohp),X("Farmer's carry",3,'30–40','w','yd',H.carry+' Build toward a third of your body weight or more in each hand.')]},
-{k:'hv-p3-2',p:'hv',l:'p3',d:'Lift 2',sub:'Hinge and bench · 1–2 reps in reserve, rest 2–3 min on main lifts, 1–2 min on the rest',sl:[DL('3–5','Same form as Phase 2, heavier load. '+H.dl),X('Bench press',3,'3–5','bw','reps','Same form as Phase 2, heavier load. '+H.bench),C('Bulgarian split squat or reverse lunge',3,'Heavier dumbbells.',O('Bulgarian split squat',I('Bulgarian split squat','6–8','sw')),O('Reverse lunge',I('Reverse lunge','6–8','sw'))),...ROWFLY('8–10','heavier'),CARRY(3)]},
+MAINT('p2','rest about 2 min',X('Back squat',2,'6–8','bwL','reps',SAMEW+H.bsq),DLM('6'),SLM('8–10'),PPM(O('Bench press',I('Bench press','6–8','bw')),O('Barbell row',I('Barbell row','6–8','bw')),O('Lat pulldown',I('Lat pulldown','6–8','w')))),
+{k:'hv-p3-1',p:'hv',l:'p3',d:'Lift 1',sub:'Squat and row · 1–2 reps in reserve, rest 2–3 min on main lifts, 1–2 min on the rest',sl:[X('Back squat',3,'3–5','bwL','reps','Same form as Tier 2, heavier load. '+H.bsq),ROW('6–8'),X('Single-leg RDL',3,'6–8','sw','reps','Heavy dumbbell, slow lowering.'),PRESS(3,'6–8',H.ohp),X("Farmer's carry",3,'30–40','w','yd',H.carry+' Build toward a third of your body weight or more in each hand.')]},
+{k:'hv-p3-2',p:'hv',l:'p3',d:'Lift 2',sub:'Hinge and bench · 1–2 reps in reserve, rest 2–3 min on main lifts, 1–2 min on the rest',sl:[DL('3–5','Same form as Tier 2, heavier load. '+H.dl),X('Bench press',3,'3–5','bw','reps','Same form as Tier 2, heavier load. '+H.bench),C('Bulgarian split squat or reverse lunge',3,'Heavier dumbbells.',O('Bulgarian split squat',I('Bulgarian split squat','6–8','sw')),O('Reverse lunge',I('Reverse lunge','6–8','sw'))),...ROWFLY('8–10','heavier'),CARRY(3)]},
+MAINT('p3','rest 2–3 min on main lifts, 1–2 min on the rest',X('Back squat',2,'3–5','bwL','reps',SAMEW+H.bsq),DLM('3'),SLM('6–8'),PPM(O('Bench press',I('Bench press','3–5','bw')),O('Barbell row',I('Barbell row','6–8','bw')),O('Lat pulldown',I('Lat pulldown','6–8','w')))),
 ];
 const WK=Object.fromEntries(W.map(w=>[w.k,w]));
-const PR={bw:{name:'Bodyweight',lv:{t1:'Tier 1',t2:'Tier 2',t3:'Tier 3'},lvs:{t1:'Foundation',t2:'Build',t3:'Strength & power'}},hv:{name:'Heavy',lv:{p1:'Phase 1',p2:'Phase 2',p3:'Phase 3'},lvs:{p1:'Dumbbells',p2:'Barbell',p3:'Strength'}}};
+const PR={bw:{name:'Bodyweight',lv:{t1:'Tier 1',t2:'Tier 2',t3:'Tier 3'},lvs:{t1:'Foundation',t2:'Build',t3:'Strength & power'}},hv:{name:'Heavy',lv:{p1:'Tier 1',p2:'Tier 2',p3:'Tier 3'},lvs:{p1:'Dumbbells',p2:'Barbell',p3:'Strength'}}};
 
 let prefs={prog:'hv',lvl:{bw:'t1',hv:'p1'},bar:45,unit:'lb'};
 try{const p=JSON.parse(localStorage.getItem('strlog.prefs')||'null');if(p)prefs={...prefs,...p,lvl:{...prefs.lvl,...(p.lvl||{})}}}catch(err){}
@@ -334,6 +337,7 @@ const hasE1=it=>loaded(it)&&it.u==='reps';
 const topW=lg=>{const w=lg.sets.filter(z=>z.d&&+z.w).map(z=>+z.w);return w.length?Math.max(...w):''};
 const setsTxt=(lg,f,t)=>lg.sets.filter(z=>z.d).map(z=>(z.w?(+z.w&&f&&t?fw(conv(z.w,f,t)):z.w)+' × ':'')+(z.r||'–')).join(', ');
 function migrate(s){
+  if(s&&typeof s.title==='string')s.title=s.title.replace(/^Heavy Phase /,'Heavy Tier ');
   if(s&&!s.sl&&Array.isArray(s.ex))s.sl=s.ex.map(x=>({n:x.n,opt:0,logs:{[x.n]:{ww:x.ww||'',wu:x.wu||[],wuOn:true,sets:x.sets||[]}}}));
   return s;
 }
@@ -341,7 +345,7 @@ const ALIAS={'Reverse fly':['Dumbbell reverse fly']};
 function lastFor(k,n){
   const list=finished();
   /* the maintenance lift carries over the newest weights from any workout */
-  for(const own of k==='hv-m'?[false]:[true,false])for(const s of list){
+  for(const own of /-m$/.test(k)?[false]:[true,false])for(const s of list){
     if(own&&s.k!==k)continue;
     for(const sx of s.sl||[])for(const nm of [n,...(ALIAS[n]||[])]){const lg=sx.logs?.[nm];if(lg&&lg.sets.some(z=>z.d))return{s,lg,same:s.k===k}}
   }
@@ -527,7 +531,7 @@ function itemHTML(i,k,it,sp,multi){
   if(lastE)h+=`<p class="e1">Est. 1RM last time: <b>${fe(lastE,u)} ${u}</b></p>`;
   if(ld){
     const lw0=L?topW(L.lg):'';let hint='';
-    if(L&&L.same&&lw0&&s.k!=='hv-m'){const lw=conv(lw0,sU(L.s),u),st=stepU(u),d=L.lg.sets.filter(z=>z.d);if(d.length>=isets(sp,it)[0]&&d.every(z=>+z.r>=hi(it.r)&&+z.w>=lw0))hint=`<button class="hint" data-a="hint" data-x="${i}" data-k="${k}" data-v="${fw(lw+st)}">Hit the top of the range: try ${fw(lw+st)}${has(it,'L')?'–'+fw(lw+2*st):''} ${u}</button>`}
+    if(L&&L.same&&lw0&&!/-m$/.test(s.k)){const lw=conv(lw0,sU(L.s),u),st=stepU(u),d=L.lg.sets.filter(z=>z.d);if(d.length>=isets(sp,it)[0]&&d.every(z=>+z.r>=hi(it.r)&&+z.w>=lw0))hint=`<button class="hint" data-a="hint" data-x="${i}" data-k="${k}" data-v="${fw(lw+st)}">Hit the top of the range: try ${fw(lw+st)}${has(it,'L')?'–'+fw(lw+2*st):''} ${u}</button>`}
     h+=`<div class="ww"><label for="ww${id}">Working weight</label><input id="ww${id}" data-a="ww" data-x="${i}" data-k="${k}" inputmode="decimal" value="${esc(lg.ww)}" placeholder="${u}"><span>${u}</span>${hint}</div>`;
   }
   h+=`<button class="wtog" data-a="wut" data-x="${i}" data-k="${k}" aria-expanded="${!!lg.wuOn}">${lg.wuOn?'Hide warm-up sets':'+ Warm-up sets'}</button>`;
