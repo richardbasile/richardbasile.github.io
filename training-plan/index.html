@@ -241,7 +241,19 @@ function strengthItem(c,which,o){
   return{t:'strength',n:p.days[which],d:`${p.about[which]} · ${p.name} ${p.lv[c.lvl]}. ${d}`};
 }
 
+/* Easy runs are at least 20 minutes outside race week. If that would put week 1 more than 10% over what the
+   runner does now, keep the old 15-minute floor and suggest fewer running days instead. */
+const MIN_EASY=20,LOW_EASY=15;
 function generate(c){
+  const g=build(c,c.o?.min||MIN_EASY);
+  if(c.o?.min||!g.weeks.length)return g;
+  const w1=g.weeks[0].days.flatMap(d=>d.it).filter(i=>RUNS.includes(i.t)).reduce((a,i)=>a+i.m,0);
+  if(w1<=c.vol*1.1+1)return g;
+  const low=build(c,LOW_EASY),short=low.weeks.some(w=>w.days.some(d=>diff(d.date,g.A.date)>6&&d.it.some(i=>i.t==='run'&&i.m<MIN_EASY)));
+  if(short&&!low.warn.some(x=>/Fewer running days/.test(x)))low.warn.push('Some easy runs are under 20 minutes, because your weekly time is spread across '+runDays(c.lay).length+' running days. Fewer running days would give you longer runs.');
+  return low;
+}
+function build(c,minEasy){
   const A=c.races.find(r=>r.pri==='A');
   const warn=[];if(!A)return{weeks:[],warn:['Add an A race.']};
   const k=cls(A.mi),w0=monday(c.start),N=diff(w0,monday(A.date))/7+1;
@@ -268,7 +280,7 @@ function generate(c){
       else if(!hold){L=Math.max(L,Math.min(capLong(L),r5(L+(peak-L)/left)));V=Math.max(V,Math.min(capVol(V),V+(volPeak-V)/left));if(rung<LADDER.length)rung++}
       first=false;left--;l=L;v=V;
     }
-    const rw=rung<LADDER.length?rung:null;
+    const rw=rung<LADDER.length?rung:null,lo=taper&&e===0?LOW_EASY:Math.min(minEasy,Math.max(LOW_EASY,l));
     /* runs */
     const others=rd.filter(d=>d!==lay.long),avg=others.length?(v-l)/others.length:0;
     let sp=null;
@@ -281,7 +293,7 @@ function generate(c){
       if(!hold)qn++;
     }
     const nEasy=others.length-(sp?1:0);
-    let ez=e===0&&taper?clamp(r5(v/n),15,40):clamp(r5((v-l-(sp?sp.m:0))/Math.max(1,nEasy)),15,Math.min(90,Math.max(L,15)));
+    let ez=e===0&&taper?clamp(r5(v/n),15,40):clamp(r5((v-l-(sp?sp.m:0))/Math.max(1,nEasy)),LOW_EASY,Math.min(90,Math.max(L,LOW_EASY)));
     const easy=(m,add)=>({t:'run',n:'Easy run',m,rw,d:(rw!=null?'Walk 5 min before and after.':'Easy enough to chat.')+(add?' '+add:'')});
     /* which easy days run longer: shorter next to the long run, on strength days, and after speed work; earlier in the week breaks a tie */
     const ezDays=others.filter(d=>!(sp&&d===lay.q)),rank=d=>(lay.long>=0&&(ahead(d,lay.long)===1||ahead(lay.long,d)===1)?-3:0)+(!(taper&&e===0)&&lay.str.includes(d)?-2:0)+(sp&&ahead(lay.q,d)===1?-1:0);
@@ -289,10 +301,11 @@ function generate(c){
     const cap=Math.max(ez,taper&&e===0?40:Math.min(90,l-5));
     let ezMin;
     if(lay.q>=0&&lay.q!==lay.long&&lay.run.includes(lay.q)&&n>=4&&!(taper&&e===0)){
-      const flex=ezDays.filter(d=>lay.xt.includes(d)),rest=ezDays.filter(d=>d!==lay.q&&!flex.includes(d)),low=sp?Math.ceil(sp.m/5)*5:15;
-      ezMin=spread([lay.q,...rest,...flex],r5(v-l),[low,...rest.map(()=>15),...flex.map(()=>15)],cap,[SHARE.speed,...(FEW[rest.length]||[]).map(x=>x*SHARE.easy),...flex.map(()=>SHARE.flex)]);
+      const flex=ezDays.filter(d=>lay.xt.includes(d)),rest=ezDays.filter(d=>d!==lay.q&&!flex.includes(d)),low=sp?Math.ceil(sp.m/5)*5:LOW_EASY;
+      ezMin=spread([lay.q,...rest,...flex],r5(v-l),[low,...rest.map(()=>LOW_EASY),...flex.map(()=>LOW_EASY)],cap,[SHARE.speed,...(FEW[rest.length]||[]).map(x=>x*SHARE.easy),...flex.map(()=>SHARE.flex)]);
       if(sp)sp.m=ezMin[lay.q];
-    }else ezMin=spread(ezDays,ez*ezDays.length,15,cap);
+    }else ezMin=spread(ezDays,ez*ezDays.length,LOW_EASY,cap);
+    for(const d in ezMin)ezMin[d]=Math.max(ezMin[d],lo); /* adds time to short runs, without taking it from longer ones */
     if(sp){const [txt,main]=sp.main,warm=r5((sp.m-main)/2);sp={t:'speed',n:'Speed workout',m:sp.m,d:`${warm} min easy, ${txt}, then easy running to finish ${sp.m} min total. ${FEEL[sp.kind]}`}}
     /* strength */
     const single=c.prog==='hv'?(taper||pre-w<=keepWeeks):taper,opt={taper,keep:!taper&&pre-w<=keepWeeks,phase,cut};
@@ -315,7 +328,7 @@ function generate(c){
         it.push(easy(ezMin[d]??ez,d===lay.q&&n>=4&&rw==null&&phase!=='base'?STRIDES:''));
       }
       if(swing){
-        if(mode==='run')it.push({...easy(lay.xtMode==='run'?ezMin[d]??ez:clamp(r5(v/9),15,25)),sw:1});
+        if(mode==='run')it.push({...easy(lay.xtMode==='run'?ezMin[d]??ez:clamp(r5(v/9),lo,25)),sw:1});
         else it.push({t:'cross',n:'Cross-training',m:c.xtMin||30,sw:1,d:'Easy effort: bike, swim, elliptical, or a walk.'});
       }
       if(d in lifts){const x=strengthItem(c,lifts[d],opt);if(c.prog==='hv'&&it.some(i=>i.t==='speed'))x.d+=' Leave at least 6 hours after your speed workout.';it.push(x)}
@@ -384,7 +397,7 @@ function generate(c){
   }
   if(top<k.low&&pre>0)warn.push(`There’s only time to build your long run to ${h(top)}. I’d want at least ${h(k.low)} for a ${k.name}, so consider a later race or a shorter one.`);
   if(rung<LADDER.length)warn.push('You’ll still be using run/walk intervals on race day. That’s a fine way to race.');
-  return{weeks,warn,A,cls:k,N,top,bs:c.bs||addD(w0,base*7),o:{w1,peak,keep:keepWeeks}};
+  return{weeks,warn,A,cls:k,N,top,bs:c.bs||addD(w0,base*7),o:{w1,peak,keep:keepWeeks,min:minEasy}};
 }
 
 /* Editing a plan that has started: keep finished weeks, and rebuild from this Monday on. */

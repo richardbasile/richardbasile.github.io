@@ -13,6 +13,7 @@ Plans are saved in the browser on your device; use Backup and export in the menu
 The first script in `index.html` holds the rules and has no page code in it.
 - `CLS` – plan length, taper, longest run, and typical easy run for each goal distance
 - `TAPER_LONG` and `TAPER_VOL` – how far runs drop in the last weeks
+- `MIN_EASY` – shortest easy run outside race week, in minutes
 - `capLong` – how fast the long run may grow
 - `SHARE` – how midweek time is split when there is a speed day (speed 25, easy 15, flexible day 10)
 - `SPREAD` – how weekday easy time is split when there is no speed day
