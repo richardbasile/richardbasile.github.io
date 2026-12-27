@@ -178,8 +178,10 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 const Install=(()=>{
   const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
   const inApp=/FBAN|FBAV|FB_IAB|Instagram|Line\/|LinkedInApp|Snapchat|Pinterest|Twitter|TikTok|musical_ly/.test(ua)||(android&&/; wv\)/.test(ua))||(ios&&!/Safari\//.test(ua));
-  const done=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   let o={},ev=null,gone=false;
+  /* opened as an app, or installed earlier from this browser (Android tells us, iPhone doesn’t) */
+  const flag=v=>{try{v?localStorage.setItem(o.key+'.done','1'):localStorage.removeItem(o.key+'.done')}catch(e){}};
+  const done=()=>{let f=false;try{f=localStorage.getItem(o.key+'.done')==='1'}catch(e){}return f||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true};
   const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
   const DOTS=ic('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.5"/>'),VDOTS=ic('<path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="3.5"/>'),SHARE=ic('<path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/>'),ADD=ic('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7"/>');
   const ol=a=>`<ol>${a.map(([i,t])=>`<li><i>${i}</i><span>${t}</span></li>`).join('')}</ol>`;
@@ -198,10 +200,10 @@ const Install=(()=>{
   const inner=()=>`<div class="insh"><b>Install ${o.name} on your phone</b><button data-ins="x" aria-label="Close install steps">✕</button></div>${why()}${body()}`;
   const card=()=>{let off=gone;try{off=off||localStorage.getItem(o.key)==='off'}catch(e){}return off||done()||!(ios||android)?'':`<section class="ins" id="ins">${inner()}</section>`};
   /* the full screen, from the menu */
-  const page=()=>`<h2 class="st">Install this app</h2>`+(done()?'<p class="sm">You’re using the installed app now.</p>':ios||android?`<div class="ins">${why()}${body()}</div>`:`<div class="ins">${button()||'<p>Open this page on your phone, then follow the steps for it.</p>'}</div><h3 class="hh">iPhone or iPad, in Safari</h3><div class="ins">${iosSteps()}</div><h3 class="hh">Android, in Chrome</h3><div class="ins">${andSteps()}</div>`)+'<p class="sm"><a href="/install-apps">More install help</a></p>';
+  const page=()=>`<h2 class="st">Install this app</h2>`+(done()?'<p class="sm">This app is installed. Open it from its icon on your phone.</p>':ios||android?`<div class="ins">${why()}${body()}</div>`:`<div class="ins">${button()||'<p>Open this page on your phone, then follow the steps for it.</p>'}</div><h3 class="hh">iPhone or iPad, in Safari</h3><div class="ins">${iosSteps()}</div><h3 class="hh">Android, in Chrome</h3><div class="ins">${andSteps()}</div>`)+'<p class="sm"><a href="/install-apps">More install help</a></p>';
   const redraw=()=>{const c=document.getElementById('ins');if(gone){c?.remove();return}if(c)c.innerHTML=inner();else o.refresh?.()};
-  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;redraw()});
-  addEventListener('appinstalled',()=>{gone=true;ev=null;redraw()});
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;flag(false);redraw()});
+  addEventListener('appinstalled',()=>{gone=true;ev=null;flag(true);redraw()});
   document.addEventListener('click',async e=>{
     const b=e.target.closest('[data-ins]');if(!b)return;
     if(b.dataset.ins==='x'){gone=true;try{localStorage.setItem(o.key,'off')}catch(x){}redraw()}
