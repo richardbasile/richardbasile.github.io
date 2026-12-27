@@ -179,10 +179,8 @@ const PROG={bw:{name:'Bodyweight',lv:{t1:'Tier 1',t2:'Tier 2',t3:'Tier 3'},sub:{
 const LAYOUTS={
  hv:{3:{run:[1,3,5],long:5,q:-1,str:[0,2],core:[1,3],ess:[1,3],xt:[4],xtMode:'cross'},
      4:{run:[1,2,3,5],long:5,q:2,str:[0,2],core:[1,3],ess:[1,3],xt:[4],xtMode:'cross'},
-     5:{run:[0,1,2,3,5],long:5,q:2,str:[0,2],core:[1,3],ess:[1,3],xt:[4],xtMode:'cross'}},
- bw:{3:{run:[1,3,5],long:5,q:-1,str:[2,4],core:[0,1,2,3,4,5],ess:[2,4],xt:[0],xtMode:'cross'},
-     4:{run:[1,2,3,5],long:5,q:1,str:[2,4],core:[0,1,2,3,4,5],ess:[2,4],xt:[0],xtMode:'cross'},
-     5:{run:[0,1,2,3,5],long:5,q:1,str:[2,4],core:[0,1,2,3,4,5],ess:[2,4],xt:[4],xtMode:'cross'}}};
+     5:{run:[0,1,2,3,5],long:5,q:2,str:[0,2],core:[1,3],ess:[1,3],xt:[4],xtMode:'cross'}}};
+LAYOUTS.bw=LAYOUTS.hv; /* both strength pages use the same week */
 const suggest=(prog,n)=>JSON.parse(JSON.stringify(LAYOUTS[prog][n]));
 const runDays=l=>[...new Set([...l.run,...(l.xtMode==='run'?l.xt:[])])].sort((a,b)=>a-b);
 const DN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
@@ -196,6 +194,7 @@ function checkLayout(l,prog){
   if(rd.length===2)warn.push('Three running days work better than two for a race build.');
   if(l.long>=0){
     for(const s of l.str){
+      if(!hv&&ahead(s,l.long)<2)warn.push(`Keep ${DN[s]} free of strength so your legs are fresh for the long run.`);
       if(hv&&ahead(s,l.long)<2)warn.push(`${DN[s]} strength is less than 48 hours before your long run. Your legs may still be heavy.`);
     }
     if(l.ess.includes(l.long))warn.push('Runner essentials fit better after an easy run than after the long run.');
@@ -203,9 +202,9 @@ function checkLayout(l,prog){
   }
   if(l.str.length===2&&(ahead(l.str[0],l.str[1])===1||ahead(l.str[1],l.str[0])===1))warn.push('Leave at least one day between the two strength days.');
   if(!l.str.length)warn.push('There’s no strength day in this week.');
-  if(hv&&l.core.some(d=>l.str.includes(d)))warn.push('Core works best on days you don’t lift.');
-  if(hv&&(l.core.length<2||l.core.length>3))warn.push('The heavy program calls for core 2–3 days a week.');
-  if(!hv&&l.core.length<2)warn.push('The bodyweight program puts core before every training day.');
+  if(l.core.some(d=>l.str.includes(d)))warn.push(`Core works best on days you don’t ${hv?'lift':'do strength'}.`);
+  if(l.core.length<2||l.core.length>3)warn.push('Core is meant for 2–3 days a week.');
+  if(l.ess.some(d=>!l.core.includes(d)))warn.push('Do runner essentials on the same days as core.');
   if(l.ess.length!==2)warn.push('Runner essentials are meant for two days a week.');
   if(l.q>=0&&l.ess.includes(l.q))warn.push('Runner essentials fit better after an easy run than after speed work.');
   if(l.q>=0&&rd.length<4)warn.push('Speed work starts at four running days a week, so the speed day will be an easy run.');
@@ -232,7 +231,7 @@ const h=m=>m<60?`${m} min`:`${Math.floor(m/60)} h${m%60?` ${m%60} min`:''}`;
 
 function strengthItem(c,which,o){
   const p=PROG[c.prog];let d;
-  if(c.prog==='bw')d=o.taper?'One round, bottom of the rep range.':'One round.';
+  if(c.prog==='bw')d=o.taper||o.cut?'One round, bottom of the rep range.':'Two rounds, building to three.';
   else if(o.taper)d=c.lvl==='p3'?'Main lifts 2 × 3 at the same weight. Skip the rest if you’re tired.':'Light: 2 sets of the main lift only.';
   else if(o.keep)d=c.lvl==='p3'?'Main lifts 2 × 3–5 at the same weight, 2 sets of everything else.':'2 sets of each exercise at the same weight.';
   else if(c.lvl!=='p3')d='Sets and reps as written.';
@@ -548,7 +547,7 @@ function mrow(k,lab,sub,hint=''){
 function layoutHTML(){
   const c=D.cfg,l=c.lay,ck=E.checkLayout(l,c.prog);
   let o=`<h2 class="st">${plan?'Weekly layout':'Plan your week'}</h2><p class="sm">Start with a suggested week, then tap days to change it.</p>${seg('preset',c.preset,[[3,'3 runs'],[4,'4 runs'],[5,'5 runs']])}<p></p>
-<div class="card mx" style="gap:0">${mrow('run','Running days',l.run.length+' days'+(l.xtMode==='run'&&l.xt.length?' + '+l.xt.length+' flexible':''))}${mrow('long','Long run','Pick one')}${(E.runDays(l).length<4?mrow('q','Speed day','Needs 4 running days'):mrow('q','Speed day','Optional, pick one','Starts after the base weeks. Leave it off to keep that day easy.'))}${mrow('str','Strength','Up to two days')}${mrow('core','Core',c.prog==='hv'?'2–3 days, before a run':'Before you train')}${mrow('ess','Runner essentials',c.prog==='hv'?'2 days, after an easy run':'2 days, after strength')}${mrow('xt','Cross-training or easy run','Up to two days')}</div>
+<div class="card mx" style="gap:0">${mrow('run','Running days',l.run.length+' days'+(l.xtMode==='run'&&l.xt.length?' + '+l.xt.length+' flexible':''))}${mrow('long','Long run','Pick one')}${(E.runDays(l).length<4?mrow('q','Speed day','Needs 4 running days'):mrow('q','Speed day','Optional, pick one','Starts after the base weeks. Leave it off to keep that day easy.'))}${mrow('str','Strength','Up to two days')}${mrow('core','Core','2–3 days, before a run')}${mrow('ess','Runner essentials','2 days, same as core')}${mrow('xt','Cross-training or easy run','Up to two days')}</div>
 <div class="card"><div class="f"><span class="lab">On that flexible day, plan for</span>${seg('xtMode',l.xtMode,[['cross','Cross-training'],['run','Easy run']],'s')}<small>This is on top of your running days. You can switch any single week later.</small></div><div class="f"><label for="xm">Cross-training minutes</label><input id="xm" data-n="xtMin" inputmode="numeric" value="${esc(c.xtMin)}"></div></div>`;
   const w=[...ck.err,...ck.warn];
   if(w.length)o+=`<div class="note"><p><b>${ck.err.length?'Fix this before you go on':'Worth a look'}</b></p><ul>${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
