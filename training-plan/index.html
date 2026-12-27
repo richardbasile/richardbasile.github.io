@@ -585,7 +585,7 @@ function weekHTML(){
   w.days.forEach((d,j)=>{
     const sw=d.it.find(x=>x.sw),st=d.it.some(x=>x.t==='strength'),kc=d.it.some(x=>x.t==='core'||x.t==='ess'),lk=[];
     if(sw&&i>=fz&&d.date>=today())lk.push(`<button data-a="swing" data-d="${d.date}" data-v="${sw.t==='cross'?'run':'cross'}">Switch to ${sw.t==='cross'?'an easy run':'cross-training'}</button>`);
-    if(st||kc)lk.push('<a href="../strength-log/">Open Strength log</a>',`<a href="../${st||plan.cfg.prog==='hv'&&d.it.some(x=>x.t==='ess')?PAGE(plan.cfg):'bodyweight-strength-for-runners#'+(plan.cfg.prog==='bw'?plan.cfg.lvl.replace('t','tier'):'tier3')}">How to</a>`);
+    if(st||kc)lk.push('<a href="../strength-log/">Open Strength log</a>',`<a href="../${PAGE(plan.cfg)}${plan.cfg.prog==='bw'?'#'+plan.cfg.lvl.replace('t','tier'):''}">How to</a>`);
     o+=`<section class="day${d.date===today()?' today':''}"><div class="dh2"><h3>${E.DN[j]}, ${fd(d.date)}</h3>${d.date===today()?'<span>Today</span>':''}</div>${d.it.length?d.it.map(x=>itemHTML(d.date,x)).join(''):`<p class="rest">${d.rec?'Rest and recover.':'Rest day.'}</p>`}${lk.length?`<div class="lk">${lk.join('')}</div>`:''}</section>`;
   });
   o+='<p class="sm">Soreness is normal. Sharp pain, or pain that changes your stride, means stop that run and get it checked.</p>';
