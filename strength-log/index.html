@@ -426,8 +426,8 @@ async function initStore(){
   try{
     if(navigator.storage?.persist){
       const ok=await navigator.storage.persisted()||await navigator.storage.persist();
-      S.store=ok?'Stored permanently on this phone. Chrome won’t clear it to free up space, but uninstalling or clearing site data will, so export a backup now and then.':'Saved on this phone, but Chrome may clear it if storage runs low. Installing the app usually makes storage permanent. Export a backup now and then.';
-      sync(ok?'Stored permanently on this phone':'Saving on this phone only');
+      S.store=ok?'Stored locally on this phone. Chrome won’t clear it to free up space, but uninstalling or clearing site data will, so export a backup now and then.':'Saved on this phone, but Chrome may clear it if storage runs low. Installing the app usually prevents that. Export a backup now and then.';
+      sync(ok?'Stored locally on this phone':'Saving on this phone only');
     }
   }catch(err){}
 }
