@@ -43,7 +43,12 @@ header p{margin:2px 0 0;font-size:15px}
 main{max-width:720px;margin:0 auto;padding:16px 16px 130px}
 a{color:light-dark(#b93d18,#ff8a65);font-weight:600}
 input,select{text-align:left}
-input[type=date]{-webkit-appearance:none;appearance:none;display:block}
+.db{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 10px}.db.no{color:var(--mut)}
+.db::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);flex:none;margin-right:4px}.db[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+.cal{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:4px}
+.calh{display:grid;grid-template-columns:44px minmax(0,1fr) 5.2em 44px;gap:6px;margin-bottom:6px}@media(max-width:359px){.calh{grid-template-columns:minmax(0,1fr) 5.2em}.calh button{display:none}}.calh button{font-size:22px;font-weight:700;padding:0}.calh button:disabled{opacity:.3;cursor:default}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}.calg i{font-style:normal;font-size:13px;font-weight:600;color:var(--mut);padding:4px 0}
+.calg button{padding:0;background:none;border:2px solid transparent}.calg .now{border-color:var(--line)}.calg .on{background:var(--dk);color:var(--dki);border-color:var(--dk);font-weight:700}
 select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 8px;width:100%}
 .st{font-size:38px;margin-top:4px}.hh{font-size:26px;margin:28px 0 8px}
 .sm{margin:4px 0 12px;color:var(--mut)}.empty{color:var(--mut)}
@@ -598,10 +603,45 @@ const errP=()=>`<p class="err" id="err" role="alert">${esc(S.err||'')}</p>`;
 const seg=(a,cur,list,cl='')=>`<div class="seg ${cl}">${list.map(([v,l])=>`<button data-a="${a}" data-v="${v}" class="${String(cur)===String(v)?'on':''}" aria-pressed="${String(cur)===String(v)}">${l}</button>`).join('')}</div>`;
 
 const PRI={A:'Your goal race. The whole plan builds to it, and you can only have one.',B:'A training race. The plan makes small adjustments around it.',C:'On the calendar only. The plan doesn’t change for it.'};
+/* Date fields: a button that opens a calendar with month and year menus. It updates in place, so nothing else on the page is redrawn */
+const calGet=id=>id==='rd'?S.ed?.date||'':D.cfg.start,calTxt=v=>isD(v)?long(v):'Pick a date';
+const dateF=(id,lab,v)=>`<label for="${id}" id="${id}-l">${lab}</label><button type="button" class="db${isD(v)?'':' no'}" id="${id}" data-cal="open" aria-labelledby="${id}-l ${id}" aria-expanded="false" aria-controls="${id}-c">${calTxt(v)}</button><div class="cal" id="${id}-c" role="group" aria-labelledby="${id}-l" hidden></div>`;
+function calYears(id){const n=+today().slice(0,4),ys=new Set();for(let y=id==='ws'?n-1:n;y<=n+3;y++)ys.add(y);const v=calGet(id);if(isD(v))ys.add(+v.slice(0,4));return[...ys].sort((a,b)=>a-b)}
+function calDraw(id,ym,foc){
+  const [y,m]=ym.split('-').map(Number),ys=calYears(id),v=calGet(id),first=ym+'-01',n=new Date(Date.UTC(y,m,0)).getUTCDate(),t=today(),box=$('#'+id+'-c');
+  const stop=isD(foc)?foc:v.startsWith(ym)?v:t.startsWith(ym)?t:first;
+  const atMin=m===1&&y===ys[0],atMax=m===12&&y===ys[ys.length-1];
+  let o=`<div class="calh"><button type="button" data-cal="-1" aria-label="Previous month"${atMin?' disabled':''}>‹</button><select data-cal="m" aria-label="Month">${Array.from({length:12},(_,i)=>`<option value="${i+1}"${i+1===m?' selected':''}>${fd(`2024-${String(i+1).padStart(2,'0')}-01`,{month:'long'})}</option>`).join('')}</select><select data-cal="y" aria-label="Year">${ys.map(q=>`<option${q===y?' selected':''}>${q}</option>`).join('')}</select><button type="button" data-cal="1" aria-label="Next month"${atMax?' disabled':''}>›</button></div><div class="calg">${E.DN.map(d=>`<i aria-hidden="true">${d.slice(0,2)}</i>`).join('')}`;
+  for(let d=1;d<=n;d++){const s=ym+'-'+String(d).padStart(2,'0');o+=`<button type="button" data-cal="day" data-v="${s}" tabindex="${s===stop?0:-1}" aria-label="${long(s)}" aria-pressed="${s===v}" class="${s===v?'on':''}${s===t?' now':''}"${d===1?` style="grid-column:${E.dow(s)+1}"`:''}>${d}</button>`}
+  box.innerHTML=o+'</div>';box.dataset.ym=ym;box.hidden=false;$('#'+id).setAttribute('aria-expanded','true');
+}
+function calClose(id){const b=$('#'+id),c=$('#'+id+'-c');if(!b||!c)return;c.hidden=true;c.innerHTML='';b.setAttribute('aria-expanded','false')}
+const calMove=(id,ym,k)=>{const [y,m]=ym.split('-').map(Number),x=new Date(Date.UTC(y,m-1+k,1)).toISOString().slice(0,7);return calYears(id).includes(+x.slice(0,4))?x:null};
+app.addEventListener('click',ev=>{
+  const b=ev.target.closest('button[data-cal]');if(!b)return;const k=b.dataset.cal;
+  if(k==='open'){if(b.getAttribute('aria-expanded')==='true')return calClose(b.id);const v=calGet(b.id);calDraw(b.id,(isD(v)?v:today()).slice(0,7));$('#'+b.id+'-c').scrollIntoView({block:'nearest'});return}
+  const box=b.closest('.cal'),id=box.id.slice(0,-2);
+  if(k==='day'){
+    let v=b.dataset.v;if(id==='ws')v=D.cfg.start=E.monday(v);else S.ed.date=v;
+    calClose(id);const f=$('#'+id);f.textContent=calTxt(v);f.classList.remove('no');f.focus({preventScroll:true});return;
+  }
+  const x=calMove(id,box.dataset.ym,+k);if(x){calDraw(id,x);(box.querySelector(`[data-cal="${k}"]:not(:disabled)`)||box.querySelector('[data-cal=m]')).focus({preventScroll:true})}
+});
+app.addEventListener('change',ev=>{
+  const s=ev.target.closest('select[data-cal]');if(!s)return;const box=s.closest('.cal'),k=s.dataset.cal,q=x=>box.querySelector(`select[data-cal=${x}]`);
+  calDraw(box.id.slice(0,-2),q('y').value+'-'+q('m').value.padStart(2,'0'));q(k).focus({preventScroll:true});
+});
+app.addEventListener('keydown',ev=>{
+  const box=ev.target.closest('.cal');if(!box)return;const id=box.id.slice(0,-2);
+  if(ev.key==='Escape'){calClose(id);$('#'+id).focus();return}
+  const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[ev.key];if(!step||ev.target.dataset.cal!=='day')return;
+  ev.preventDefault();const s=E.addD(ev.target.dataset.v,step);if(!calYears(id).includes(+s.slice(0,4)))return;
+  calDraw(id,s.slice(0,7),s);box.querySelector(`[data-v="${s}"]`).focus();
+});
 function raceForm(){
   const r=S.ed;
   return `<div class="card"><div class="f"><label for="rn">Race name</label><input id="rn" data-f="name" maxlength="80" value="${esc(r.name)}" autocomplete="off"></div>
-<div class="f"><label for="rd">Date</label><input id="rd" type="date" data-f="date" value="${esc(r.date)}"></div>
+<div class="f">${dateF('rd','Date',r.date)}</div>
 <div class="f"><label for="rk">Distance</label><select id="rk" data-f="k">${DIST.map(([v,l])=>`<option value="${v}"${v===r.k?' selected':''}>${l}</option>`).join('')}</select></div>
 ${r.k==='x'?`<div class="two"><div class="f"><label for="rx">Length</label><input id="rx" data-f="x" inputmode="decimal" value="${esc(r.x)}"></div>${seg('xu',r.xu,[['mi','Miles'],['km','Km']],'s')}</div>`:''}
 <div class="f"><span class="lab">Priority</span>${seg('pri',r.pri,[['A','A'],['B','B'],['C','C']])}<small>${PRI[r.pri]}</small></div>
@@ -640,7 +680,7 @@ function startHTML(){
 <div class="f"><label for="pace">Easy pace per mile</label><input id="pace" data-n="pace" value="${pf(c.pace)}" placeholder="11:00"><small>The plan is written in minutes. This is only used to estimate miles.</small></div></div>
 <div class="card"><div class="f"><label for="rw">Run or run/walk</label><select id="rw" data-n="rw"><option value="">I run continuously</option>${E.LADDER.map((_,i)=>`<option value="${i}"${c.rw===i?' selected':''}>${E.rwName(i)}</option>`).join('')}</select><small id="rwh">${rwHint(c)}</small></div>`;
   o+=`<div class="f" id="rwkf"${c.rw==null?' hidden':''}><span class="lab">Through race day</span>${seg('rwk',!!c.rwk,[[false,'Build to continuous'],[true,'Keep run/walk']],'s')}</div>`;
-  if(!c.mid)o+=`<div class="f"><label for="ws">Week 1 starts</label><input id="ws" type="date" data-n="start" value="${esc(c.start)}"><small>Weeks run Monday to Sunday, so this moves to that week’s Monday.</small></div>`;
+  if(!c.mid)o+=`<div class="f">${dateF('ws','Week 1 starts',c.start)}<small>Weeks run Monday to Sunday, so this moves to that week’s Monday.</small></div>`;
   o+=`</div><h3 class="hh">Strength program</h3><p class="sm">Pick where you are now. The plan won’t move you up; use the checks on the program page.</p>${seg('prog',c.prog,Object.entries(E.PROG).map(([k,v])=>[k,v.name]))}<div class="chips" style="margin:8px 0">${Object.entries(P.lv).map(([k,v])=>`<button data-a="lvl" data-v="${k}" class="${k===c.lvl?'on':''}" aria-pressed="${k===c.lvl}">${v}<small>${P.sub[k]}</small></button>`).join('')}</div>
 <p class="sm">${c.prog==='hv'?'New to lifting? Start with Bodyweight. ':''}<a href="../${c.prog==='hv'?'heavy':'bodyweight'}-strength-for-runners">See the ${P.name.toLowerCase()} program</a></p>`;
   return o+errP();
@@ -777,7 +817,6 @@ app.addEventListener('change',ev=>{
   if(t.dataset.f==='k'&&S.ed){S.ed.k=t.value;S.err='';render();$('#rx')?.focus();return}
   if(t.dataset.n==='rw'){if(S.auto)S.auto.rw=0;D.cfg.rw=t.value===''?null:+t.value;delete D.cfg.lr;if(D.cfg.rw==null)D.cfg.rwk=false;const y=scrollY;render();scrollTo(0,y);$('#rw')?.focus({preventScroll:true});return}
   if(t.dataset.n==='pace'&&S.badPace){S.badPace=0;t.value=pf(D.cfg.pace);fail('Enter your easy pace as minutes and seconds per mile, such as 11:00.')}
-  if(t.dataset.n==='start'&&isD(t.value)){D.cfg.start=E.monday(t.value);t.value=D.cfg.start}
 });
 function arm(b,txt,fn){if(b.dataset.armed)return fn();b.dataset.armed=1;const o=b.textContent;b.textContent=txt;setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=o}},3000)}
 app.addEventListener('click',ev=>{
