@@ -14,7 +14,8 @@ The first script in `index.html` holds the rules and has no page code in it.
 - `CLS` – plan length, taper, longest run, and typical easy run for each goal distance
 - `TAPER_LONG` and `TAPER_VOL` – how far runs drop in the last weeks
 - `capLong` – how fast the long run may grow
-- `SPREAD` – how weekday easy time is split into longer and shorter runs
+- `SHARE` – how midweek time is split when there is a speed day (speed 25, easy 15, flexible day 10)
+- `SPREAD` – how weekday easy time is split when there is no speed day
 - `SPEED` – the speed workouts
 - `LAYOUTS` – the suggested weeks
 
