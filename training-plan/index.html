@@ -152,7 +152,7 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 <button data-nav="layout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Weekly layout</button>
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup and export</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 39</p>
+<p class="ver">Version 40</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <script>
@@ -253,11 +253,31 @@ const cls=mi=>CLS.find(c=>mi<=c.max);
 /* B races: the long run should reach this share of the race time first. From LONG_B miles up, the weekend before and
    race week are lighter, and afterward training drops back to where the goal race needs it, or this share of the B peak */
 const B_SHARE=.7,LONG_B=9.95,B_BACK=.8,MID_B=4.95; /* from MID_B miles up to LONG_B, three lighter days follow a B race */
+/* Races too close together: only same-day races are refused, the rest are warnings. big and small: days wanted from a B race of LONG_B miles
+   or more, or a shorter one, to the next B race. toA: days wanted from a long B race to the goal race. c: days a C race should stay clear
+   of a long B race. max: B races before each goal race */
+const SPACE={big:28,small:14,toA:21,c:7,max:2};
 /* Easy weeks after a goal race: share of the weekly time and long run from before the taper, and days with no running after the race */
 const REC_VOL={1:[.5],2:[.35,.6],4:[0,.3,.45,.6]},REC_LONG={1:[.5],2:[.35,.55],4:[0,.25,.35,.5]},QUIET=mi=>mi<7?2:mi<15?3:7;
 /* Training restarts below the old peak, and lower after a marathon */
 const RESTART=n=>n>2?.65:.75;
 const goals=c=>c.races.filter(r=>r.pri==='A').sort((a,b)=>a.date<b.date?-1:1);
+/* two races on one day, from a date on */
+const sameDay=(c,from='')=>{const l=c.races.filter(r=>r.date>=from);for(let i=0;i<l.length;i++){const y=l.slice(i+1).find(x=>x.date===l[i].date);if(y)return[l[i],y]}return null};
+/* what to say about the space between races. Races before from are only used to measure the ones after them */
+function raceWarn(c,from=''){
+  const out=[],as=goals(c),nextG=r=>as.find(a=>a.date>=r.date),bs=c.races.filter(r=>r.pri==='B').sort((a,b)=>a.date<b.date?-1:1),big=r=>r.mi>=LONG_B,after=n=>n===1?'the day':`${n} days`,two=sameDay(c,from);
+  if(two)out.push(`${two[0].name} and ${two[1].name} are on the same day, so only one shows in your plan. Remove one or change its date.`);
+  for(const a of as){const l=bs.filter(b=>nextG(b)===a);if(l.length>SPACE.max&&l[l.length-1].date>=from)out.push(`You have ${NUM[l.length]||l.length} B races before ${a.name}. Each one takes time away from training, so I’d keep it to ${NUM[SPACE.max]} and make the rest C races.`)}
+  bs.forEach((b,i)=>{
+    const a=nextG(b),q=bs[i+1],n=q&&diff(b.date,q.date),want=big(b)?SPACE.big:SPACE.small;
+    if(q&&n>0&&n<want&&q.date>=from&&nextG(q)===a)out.push(`${q.name} is ${after(n)} after ${b.name}. I’d want ${NUM[want/7]} weeks between those B races, so make one a C race.`);
+    if(!big(b))return;
+    const x=a?diff(b.date,a.date):0;if(x>=7&&x<SPACE.toA&&b.date>=from)out.push(`${b.name} is ${x} days before ${a.name}. I’d want three weeks after a B race that long, so make it a C race and run it easy, or skip it.`);
+    for(const r of c.races){const k=diff(b.date,r.date);if(r.pri==='C'&&k>0&&k<=SPACE.c&&r.date>=from)out.push(`${r.name} is ${after(k)} after ${b.name}. You’ll still be recovering, so run it very easy or skip it.`)}
+  });
+  return out;
+}
 /* the goal race a plan is building to: the first one that hasn't passed when the plan (re)starts */
 const goal=c=>{const l=goals(c);return(c.mid?l.find(r=>r.date>=monday(c.start)):l[0])||l[l.length-1]};
 /* weeks from one goal race to the next, against the fewest and the recommended */
@@ -868,7 +888,7 @@ function kept(plan,today){
   const did=k.filter(x=>plan.done[x]).length;return{did,of:k.length,ok:k.length>0&&did/k.length>=ASK.up};
 }
 const allWeeks=plan=>{const g=generate(plan.cfg);return{...g,weeks:[...(plan.frozen||[]),...g.weeks]}};
-return{P,F,addD,diff,dow,monday,CLS,cls,LADDER,rwName,rwText,PROG,suggest,runDays,checkLayout,generate,anchor,allWeeks,h,r5,DN,RUNS,capLong,isBack,goals,goal,gap,racePlan,sg,mins,NUM,settle,fixNext,startNext,delayNext,goodWeeks,bestWeek,canAdd,kept,HELPS,advise,shiftDays,fewer};
+return{P,F,addD,diff,dow,monday,CLS,cls,LADDER,rwName,rwText,PROG,suggest,runDays,checkLayout,generate,anchor,allWeeks,h,r5,DN,RUNS,capLong,isBack,goals,goal,gap,sameDay,raceWarn,racePlan,sg,mins,NUM,settle,fixNext,startNext,delayNext,goodWeeks,bestWeek,canAdd,kept,HELPS,advise,shiftDays,fewer};
 })();
 </script>
 <script>
@@ -948,6 +968,8 @@ const Arace=c=>c.races.some(r=>r.pri==='A')?E.goal(c):undefined;
 /* the goal race to count down to, and the last one that has passed */
 const nextA=c=>{const l=E.goals(c);return l.find(r=>r.date>=today())||l[l.length-1]},lastDone=c=>E.goals(c).filter(r=>r.date<today()).pop();
 const wks=n=>`${n} week${n===1?'':'s'}`;
+const spaced=(c,w=[])=>[...new Set([...w,...E.raceWarn(c,today())])];
+const sameErr=(a,b)=>`${a.name} and ${b.name} are on the same day. Pick another date, or remove one.`;
 function gapErr(c){const [a,b]=E.goals(c);if(!b)return '';const x=E.gap(a,b);
   return x.have>=x.least?'':`${a.name} and ${b.name} are ${wks(x.have)} apart. Two A races at these distances need at least ${x.least}, and I’d want ${x.want}. Make one of them a B race, or change a date.`}
 const needsFirst=c=>{const a=Arace(c);return a&&a.mi<=6.3};
@@ -957,6 +979,7 @@ function stepErr(s,c=D.cfg){
     if(!a)return 'Add your A race to continue.';
     if(nextA(c).date<today())return 'Your A race date has passed. Add your next one, change the date, or start a new plan.';
     const ge=gapErr(c);if(ge)return ge;
+    const sd=E.sameDay(c,today());if(sd)return sameErr(...sd);
   }
   if(s==='start'){
     if(needsFirst(c)&&c.first==null)return 'Is this your first 5K or 10K?';
@@ -1044,7 +1067,7 @@ function racesHTML(){
   let o=`<h2 class="st">${plan?'Races':'Which races are you running?'}</h2><p class="sm">Add every race you want on the plan. Your A race is the one you’re building to, from 5K to marathon. You can add a second A race later in the year.</p>`;
   if(S.ed)return o+raceForm();
   o+=rs.map(({r,i})=>`<div class="rc"><span class="pri ${r.pri}" role="img" aria-label="Priority ${r.pri}">${r.pri}</span><div><b>${esc(r.name)}</b><small>${long(r.date)} · ${distName(r.mi)}</small></div><div class="bt"><button data-a="raceEdit" data-i="${i}" aria-label="Edit ${esc(r.name)}">Edit</button><button data-a="raceDel" data-i="${i}" aria-label="Remove ${esc(r.name)}">✕</button></div></div>`).join('');
-  return o+`<p></p><button class="big s" data-a="raceNew">+ Add ${rs.length?'another race':'a race'}</button>${errP()}`+(plan?'':'<p class="sm">Have a backup file? <a href="#backup">Import it</a>.</p>');
+  return o+warnHTML(spaced(c))+`<p></p><button class="big s" data-a="raceNew">+ Add ${rs.length?'another race':'a race'}</button>${errP()}`+(plan?'':'<p class="sm">Have a backup file? <a href="#backup">Import it</a>.</p>');
 }
 const show=(v,c)=>v==null?'':c.unit==='mi'?String(+(v/c.pace).toFixed(1)):String(Math.round(v));
 const rwHint=c=>c.rw==null?'':c.rwk?'Your interval stays the same through race day. Runs still get longer, and every run stays easy, with no speed work or strides.':'Run/walk moves up one interval each build week until you’re running continuously. Long runs stay one step behind.';
@@ -1121,7 +1144,7 @@ function weekRows(ws,cur,btn){
 const goalLine=as=>as.map(a=>`${esc(a.name)} · ${distName(a.mi)} · ${long(a.date)}`).join('<br>');
 function reviewHTML(){
   const g=E.generate(D.cfg),a=g.A,as=E.goals(D.cfg);
-  return `<h2 class="st">Your plan</h2><p class="sm">${goalLine(as)}</p><div class="tiles"><div class="tile"><small>Length</small><b>${wks(g.weeks.length)}</b></div><div class="tile"><small>Longest run</small><b>${h(g.top)}</b></div><div class="tile"><small>Biggest week</small><b>${h(Math.max(...g.weeks.map(w=>w.run)))}</b></div></div>${nextLine(g.next)}${warnHTML(g.warn)}${weekRows(g.weeks,-1,false)}`;
+  return `<h2 class="st">Your plan</h2><p class="sm">${goalLine(as)}</p><div class="tiles"><div class="tile"><small>Length</small><b>${wks(g.weeks.length)}</b></div><div class="tile"><small>Longest run</small><b>${h(g.top)}</b></div><div class="tile"><small>Biggest week</small><b>${h(Math.max(...g.weeks.map(w=>w.run)))}</b></div></div>${nextLine(g.next)}${warnHTML(spaced(D.cfg,g.warn))}${weekRows(g.weeks,-1,false)}`;
 }
 const dayList=a=>{const n=[...a].sort((x,y)=>x-y).map(d=>E.DN[d]);return n.length<3?n.join(' and '):n.slice(0,-1).join(', ')+', and '+n[n.length-1]};
 /* a week in words, such as: Monday, Wednesday, Thursday, and Saturday, with cross-training on Tuesday */
@@ -1226,7 +1249,7 @@ function racePlansHTML(){
 function planHTML(){
   const g=E.allWeeks(plan),as=E.goals(plan.cfg),a=as[as.length-1];if(plan.adv?.noNeed>=today())g.warn=g.warn.filter(x=>!/^I’d want .* running days/.test(x));
   const end=E.addD(g.weeks[g.weeks.length-1].start,6),after=plan.cfg.races.filter(r=>r.date>end);
-  return `<h2 class="st">Full plan</h2><p class="sm">${goalLine(as)}</p>${nextLine(g.next)}${warnHTML(g.warn)}${weekRows(g.weeks,end<today()?-1:cur(g.weeks),true)}${after.length?'<h3 class="ph">After the plan</h3>'+after.map(r=>`<div class="rc"><span class="pri ${r.pri}">${r.pri}</span><div><b>${esc(r.name)}</b><small>${long(r.date)} · ${distName(r.mi)}</small></div></div>`).join(''):''}<p></p><a class="big s" href="#raceplans">Race plans</a><button class="big s" data-a="print">Print or save as PDF</button>`;
+  return `<h2 class="st">Full plan</h2><p class="sm">${goalLine(as)}</p>${nextLine(g.next)}${warnHTML(spaced(plan.cfg,g.warn))}${weekRows(g.weeks,end<today()?-1:cur(g.weeks),true)}${after.length?'<h3 class="ph">After the plan</h3>'+after.map(r=>`<div class="rc"><span class="pri ${r.pri}">${r.pri}</span><div><b>${esc(r.name)}</b><small>${long(r.date)} · ${distName(r.mi)}</small></div></div>`).join(''):''}<p></p><a class="big s" href="#raceplans">Race plans</a><button class="big s" data-a="print">Print or save as PDF</button>`;
 }
 function backupHTML(){
   return `<h2 class="st">Backup and export</h2>${plan?`<p class="sm">${esc(store)}</p>
@@ -1328,6 +1351,7 @@ app.addEventListener('click',ev=>{
     if(!isD(r.date))return fail('Pick the race date.');
     if(!(mi>0&&mi<=150))return fail('Enter the race distance.');
     if(r.i==null&&r.date<today())return fail('That date has passed.');
+    const same=rest.find(x=>x.date===r.date);if(same)return fail(`${same.name} is already on that day. Pick another date, or remove that race first.`);
     if(r.pri==='A'){
       if(mi<3.05||mi>26.3)return fail('An A race has to be between a 5K and a marathon.');
     }

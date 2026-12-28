@@ -14,6 +14,7 @@ The first script in `index.html` holds the rules and has no page code in it.
 - `CLS` – plan length, taper, longest run, and typical easy run for each goal distance, plus the least weekly running to start a marathon build from, the recovery weeks after a goal race, and the weeks needed before a second one
 - `REC_VOL` and `REC_LONG` – how much to run in the recovery weeks after each goal race
 - `B_SHARE` – how much of a B race's time the long run should reach first; `LONG_B` – miles from which a B race gets a lighter week before it; `MID_B` – miles from which three lighter days follow one
+- `SPACE` – how far apart B races should be from each other, from a goal race, and from C races, and how many fit before a goal race; `raceWarn` writes the warnings
 - `racePlan` – walk breaks and effort for each race, from how much training comes before it
 - `RESTART` – where training picks up after recovery
 - `ASK` – when the app suggests one running day more or fewer; `days` in `CLS` is how many a distance needs
