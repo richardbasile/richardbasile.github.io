@@ -35,6 +35,10 @@ header .in{align-items:center;justify-content:flex-start;flex-wrap:nowrap}
 #drawer .dh{background:var(--dk);color:var(--dki);padding:22px 20px 18px;display:grid;margin-bottom:6px}
 #drawer .dh b{font-family:"Barlow Condensed",Barlow,sans-serif;font-size:32px;line-height:1}
 #drawer .dh span{font-size:14px;opacity:.8}
+#upd{position:sticky;top:0;z-index:6;background:var(--dk);color:var(--dki);padding:8px 16px;font-size:15px}
+#upd[hidden]{display:none}#upd .in{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px}
+#updGo{flex:none;min-height:44px;padding:0 16px;border-radius:8px;background:var(--acc);color:#fff;font-weight:700}
+@media print{#upd{display:none}}
 #drawer .ver{margin:auto 0 0;padding:16px 24px calc(16px + env(safe-area-inset-bottom));font-size:14px;color:var(--mut)}
 #drawer nav button{display:flex;align-items:center;gap:14px;min-height:52px;margin:0 10px;padding:0 14px;background:none;text-align:left;font-weight:600;font-size:18px}
 #drawer nav button.on{background:light-dark(#fde8e1,#3a2119);font-weight:700}
@@ -135,6 +139,7 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 </head>
 <body>
 <header><div class="in"><button id="menuBtn" class="mbtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="hb"><h1>Training plan</h1><p id="sync">5K to marathon</p></div></div></header>
+<div id="upd" role="status" hidden></div>
 <main id="app"></main>
 <div id="bar"></div>
 <div id="print"></div>
@@ -147,10 +152,43 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 <button data-nav="layout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Weekly layout</button>
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup and export</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 34</p>
+<p class="ver">Version 35</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <script>
+/* Automatic updates. The same code is in both apps, so change it in both.
+   It compares the version in the menu with the one online, and reloads when nothing would be lost */
+const Update=(()=>{
+  const HOUR=36e5,KEY='upd',num=t=>+(/class="ver">Version (\d+)</.exec(t)||[])[1]||0,now=num(document.querySelector('.ver').outerHTML);
+  const st={get:()=>{try{return JSON.parse(sessionStorage.getItem(KEY)||'null')}catch(e){return null}},set:v=>{try{v?sessionStorage.setItem(KEY,JSON.stringify(v)):sessionStorage.removeItem(KEY);return true}catch(e){return false}}};
+  let o=null,last=navigator.onLine===false?0:Date.now(),to=0,wait=false,going=false;
+  const box=document.getElementById('upd'),was=st.get();st.set(null);
+  const say=(t,btn)=>{box.innerHTML=t?`<div class="in"><span>${t}</span>${btn?'<button id="updGo">Update</button>':''}</div>`:'';box.hidden=!t};
+  const go=()=>{if(going)return;going=true;const keep=o.keep();if(st.set({to,...keep}))location.reload();else{going=false;say('')}};
+  /* reload now if it's safe, or show the button */
+  const settle=()=>{if(!to||going)return;if(o.busy())say('A new version is ready. '+o.note(),true);else go()};
+  async function check(){
+    if(wait||going||navigator.onLine===false)return;
+    if(to)return settle();
+    if(Date.now()-last<HOUR)return;
+    wait=true;last=Date.now();
+    try{const r=await fetch(location.pathname,{cache:'no-store'}),n=r.ok?num(await r.text()):0;if(n>now)to=n}catch(e){last=0}
+    wait=false;settle();
+  }
+  return{
+    /* busy: something would be lost by reloading. keep: what to restore after. note: shown with the button */
+    setup:x=>{
+      o=x;
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
+      addEventListener('online',check);addEventListener('pageshow',e=>{if(e.persisted)check()});
+      box.addEventListener('click',e=>{if(e.target.id==='updGo')go()});
+      /* waiting for the runner to finish: look again after each tap and screen change */
+      for(const ev of ['click','hashchange'])addEventListener(ev,()=>{if(to)setTimeout(settle,400)});
+      if(was){if(was.to===now){say('Updated to version '+now+'.');setTimeout(()=>{if(!to)say('')},4000)}} /* if the new version didn't load, the next check is an hour away */
+    },
+    was,check
+  };
+})();
 /* Install help. The same code is in both apps, so change it in both. */
 const Install=(()=>{
   const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
@@ -1297,6 +1335,7 @@ app.addEventListener('click',ev=>{
   if(a==='reset')return arm(b,'Tap again to delete it for good',()=>{plan=null;D=null;S.wi=null;try{localStorage.removeItem(KEY)}catch(err){}go('races')});
 });
 addEventListener('beforeprint',()=>{if(plan&&!$('#print').innerHTML){const p=window.print;window.print=()=>{};doPrint();window.print=p}});
+Update.setup({busy:()=>editing()||!plan,keep:()=>({}),note:()=>plan?'Save your changes first, or they’ll be lost.':'Finish building your plan first, or you’ll start over.'});
 Install.setup({name:'Training plan',key:'trainplan.install',noun:'plan',where:'Backup and export',hasData:()=>!!plan,refresh:()=>{if(S.view==='install')render()}});
 let last=today();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&today()!==last){last=today();if(plan&&E.settle(plan,today()))save();if(S.view==='week'){S.wi=null;render()}}});
 route();

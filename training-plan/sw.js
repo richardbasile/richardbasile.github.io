@@ -1,5 +1,5 @@
 // Training plan offline support. Bump VERSION when you change the app files.
-const VERSION = 'training-plan-v34';
+const VERSION = 'training-plan-v35';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -14,7 +14,7 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET') return;
+  if (req.method !== 'GET' || req.cache === 'no-store') return; // no-store is the update check, which needs the live copy
   const url = new URL(req.url);
 
   // The app page: try the network first so updates show up, fall back to the cached copy offline.

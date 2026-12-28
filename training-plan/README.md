@@ -6,7 +6,7 @@ Plans are saved in the browser on your device; use Backup and export in the menu
 ## Files
 - `index.html` – the app
 - `manifest.webmanifest` – name, colors, and icons for installing
-- `sw.js` – offline support (after you change the app, raise the number in `VERSION` here and in `Version` at the bottom of the menu in `index.html`, so they match)
+- `sw.js` – offline support (after you change the app, raise the number in `VERSION` here and in `Version` at the bottom of the menu in `index.html`, so they match). The app compares that number with the one online to update itself (`Update` in `index.html`, the same in both apps)
 - `icons/` – app icons
 
 ## Changing the training rules

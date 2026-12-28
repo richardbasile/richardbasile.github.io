@@ -46,6 +46,10 @@ header .in{align-items:center;justify-content:flex-start;flex-wrap:nowrap}
 #drawer .dh{background:var(--dk);color:var(--dki);padding:22px 20px 18px;display:grid;margin-bottom:6px}
 #drawer .dh b{font-family:"Barlow Condensed";font-size:32px;line-height:1}
 #drawer .dh span{font-size:14px;opacity:.8}
+#upd{position:sticky;top:0;z-index:6;background:var(--dk);color:var(--dki);padding:8px 16px;font-size:15px}
+#upd[hidden]{display:none}#upd .in{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px}
+#updGo{flex:none;min-height:44px;padding:0 16px;border-radius:8px;background:var(--acc);color:#fff;font-weight:700}
+@media print{#upd{display:none}}
 #drawer .ver{margin:auto 0 0;padding:16px 24px calc(16px + env(safe-area-inset-bottom));font-size:14px;color:var(--mut)}
 #drawer nav button{display:flex;align-items:center;gap:14px;min-height:52px;margin:0 10px;padding:0 14px;background:none;text-align:left;font-weight:600;font-size:18px}
 #drawer nav button.on{background:light-dark(#fde8e1,#3a2119);font-weight:700}
@@ -84,6 +88,7 @@ main{max-width:720px;margin:0 auto;padding:16px 16px 130px}
 .sm{margin:4px 0 8px;color:var(--mut)}
 .mode{border-left:6px solid #e4572e;background:var(--card);border-radius:10px;padding:12px 14px;margin:0 0 12px}.mode p{margin:0}
 </style>
+<div id="upd" role="status" hidden></div>
 <main id="app"><p class="empty">Loading your workouts…</p></main>
 <style>
 .sl{border-top:3px solid var(--ink);padding:14px 0 18px;margin-top:10px}
@@ -172,11 +177,44 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 <button data-nav="equipment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20"/><path d="M5 8v8M8 6v12M16 6v12M19 8v8"/></svg>Equipment</button>
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 15</p>
+<p class="ver">Version 16</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <div id="modal" hidden><div class="mc" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt"></h3><div id="md" class="tgt"></div><p id="mh" class="hwt"></p><button id="mclose">Close</button></div></div>
 <script>
+/* Automatic updates. The same code is in both apps, so change it in both.
+   It compares the version in the menu with the one online, and reloads when nothing would be lost */
+const Update=(()=>{
+  const HOUR=36e5,KEY='upd',num=t=>+(/class="ver">Version (\d+)</.exec(t)||[])[1]||0,now=num(document.querySelector('.ver').outerHTML);
+  const st={get:()=>{try{return JSON.parse(sessionStorage.getItem(KEY)||'null')}catch(e){return null}},set:v=>{try{v?sessionStorage.setItem(KEY,JSON.stringify(v)):sessionStorage.removeItem(KEY);return true}catch(e){return false}}};
+  let o=null,last=navigator.onLine===false?0:Date.now(),to=0,wait=false,going=false;
+  const box=document.getElementById('upd'),was=st.get();st.set(null);
+  const say=(t,btn)=>{box.innerHTML=t?`<div class="in"><span>${t}</span>${btn?'<button id="updGo">Update</button>':''}</div>`:'';box.hidden=!t};
+  const go=()=>{if(going)return;going=true;const keep=o.keep();if(st.set({to,...keep}))location.reload();else{going=false;say('')}};
+  /* reload now if it's safe, or show the button */
+  const settle=()=>{if(!to||going)return;if(o.busy())say('A new version is ready. '+o.note(),true);else go()};
+  async function check(){
+    if(wait||going||navigator.onLine===false)return;
+    if(to)return settle();
+    if(Date.now()-last<HOUR)return;
+    wait=true;last=Date.now();
+    try{const r=await fetch(location.pathname,{cache:'no-store'}),n=r.ok?num(await r.text()):0;if(n>now)to=n}catch(e){last=0}
+    wait=false;settle();
+  }
+  return{
+    /* busy: something would be lost by reloading. keep: what to restore after. note: shown with the button */
+    setup:x=>{
+      o=x;
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
+      addEventListener('online',check);addEventListener('pageshow',e=>{if(e.persisted)check()});
+      box.addEventListener('click',e=>{if(e.target.id==='updGo')go()});
+      /* waiting for the runner to finish: look again after each tap and screen change */
+      for(const ev of ['click','hashchange'])addEventListener(ev,()=>{if(to)setTimeout(settle,400)});
+      if(was){if(was.to===now){say('Updated to version '+now+'.');setTimeout(()=>{if(!to)say('')},4000)}} /* if the new version didn't load, the next check is an hour away */
+    },
+    was,check
+  };
+})();
 /* Install help. The same code is in both apps, so change it in both. */
 const Install=(()=>{
   const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
@@ -517,6 +555,10 @@ function route(){
   render();
   window.scrollTo(0,S.view==='session'&&S.retY?S.retY:0);S.retY=0;
 }
+Update.setup({busy:()=>!!S.cur,note:()=>'The sets you’ve checked off are saved.',keep:()=>{
+  if(S.cur){clearTimeout(tmr);save(S.cur);return{k:S.cur.k,m:(S.cur.m||[]).filter(x=>!(S.cur.gap&&x==='back'))}}
+  return{h:S.view==='home'?'':HASH[S.view],detail:S.detail,ex:S.exName};
+}});
 Install.setup({name:'Strength log',key:'strlog.install',noun:'workouts',where:'Backup',hasData:()=>Object.keys(S.sessions).length>0,refresh:()=>{if(S.view==='install')render()}});
 addEventListener('hashchange',route);
 menuBtn.addEventListener('click',()=>drawer.hidden?openMenu():closeMenu());
@@ -898,6 +940,11 @@ async function boot(d){
   if(S.view==='session'&&S.cur)location.hash=HASH.session;
   render();
   if(lk&&S.view==='home')openLink(lk);
+  else{ /* back to where an update left off */
+    const u=Update.was;
+    if(u?.k&&WK[u.k])openLink({k:u.k,m:u.m||[]});
+    else if(u?.h&&VIEW[u.h]){S.detail=u.detail||null;S.exName=u.ex||null;location.hash=u.h}
+  }
 }
 (async()=>{
   if(STANDALONE){if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
