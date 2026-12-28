@@ -692,8 +692,8 @@ function advise(plan,today){
   if(!all.length)return null;
   const share=did/all.length,no=k=>v['no'+k]&&today<=v['no'+k];
   if(runDays(c.lay).length===3&&n===3){
-    const it=[...prev,w].flatMap(w=>w.days).flatMap(d=>d.it),b=c.races.some(r=>r.pri==='B'&&r.mi>=LONG_B&&Math.abs(diff(r.date,today))<=7*ASK.b);
-    if(w.cut&&dow(today)<=2&&diff(ws[0].start,mon)>=7*ASK.min&&to>=7*ASK.race&&!b&&share>=ASK.up&&!w.days.some(d=>d.it.some(x=>RUNS.includes(x.t)&&x.rw!=null))
+    const it7=w.days.flatMap(d=>d.it),b=c.races.some(r=>r.pri==='B'&&r.mi>=LONG_B&&Math.abs(diff(r.date,today))<=7*ASK.b);
+    if(w.cut&&!it7.some(x=>x.t==='race')&&dow(today)<=2&&diff(ws[0].start,mon)>=7*ASK.min&&to>=7*ASK.race&&!b&&share>=ASK.up&&!w.days.some(d=>d.it.some(x=>RUNS.includes(x.t)&&x.rw!=null))
       &&!no('Up')&&v.upAt!==mon&&!(v.drop&&diff(v.drop,mon)<7*ASK.drop)){
       const fx=prev.filter(w=>w.days.some(d=>d.it.some(x=>x.sw&&x.t==='run'&&plan.done[key(d,x)]))).length;
       return{k:'up',n:4,did,of:all.length,fx:fx>=ASK.flex?fx:0}}
