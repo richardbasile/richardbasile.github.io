@@ -1,7 +1,7 @@
 // Strength log offline support. Bump VERSION when you change the app files.
-const VERSION = 'strength-log-v18';
+const VERSION = 'strength-log-v19';
 const WAIT = 3000; // how long to wait for the site before opening the saved copy, in ms
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'exercises.json', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting()));
@@ -33,7 +33,7 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // Icons, manifest, and Google Fonts: serve from cache, refresh in the background.
+  // Icons, manifest, the exercise list, and Google Fonts: serve from cache, refresh in the background.
   const sameScope = url.origin === location.origin && url.pathname.startsWith(new URL('./', location).pathname);
   const fonts = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
   if (!sameScope && !fonts) return;
