@@ -1222,6 +1222,10 @@ tr.detail-row td { background: var(--paper); padding: 0; border-right: none !imp
 
 @media (max-width: 640px) {
   .calc-card .input-group { flex-wrap: wrap; }
+  .calc-card .input-group .input-label { width: 100%; }
+  .calc-card .spin-btns { flex-direction: row-reverse; }
+  .calc-card .spin-btn { width: 44px; height: 44px; font-size: 13px; }
+  .calc-card .spin-btn + .spin-btn { border-top: none; border-right: 1px solid var(--paper-line); }
   .calc-card .ratio-toggle { flex-direction: column; }
   .calc-card .ratio-btn { padding: 11px 14px; text-align: left; border-right: none; border-bottom: 1px solid var(--paper-line); }
   .calc-card .ratio-btn:last-child { border-bottom: none; }
@@ -1281,6 +1285,7 @@ tr.detail-row td { background: var(--paper); padding: 0; border-right: none !imp
 }
 .tab:hover { color: var(--ink); }
 .tab.active { color: var(--crimson); background: var(--paper); border-color: var(--paper-line); border-bottom-color: var(--paper); }
+@media (max-width: 360px) { .tabs .tab { padding-left: 8px; padding-right: 8px; } }
 
 .panel { display: none; background: var(--paper); border: 1px solid var(--paper-line); border-top: none; border-radius: 0 0 var(--radius) var(--radius); padding: 1.5rem; }
 .panel.active { display: block; }

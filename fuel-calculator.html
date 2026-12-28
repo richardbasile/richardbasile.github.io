@@ -45,8 +45,8 @@
             <input type="text" id="dur-display" value="2:00" readonly
               style="width:60px; font-size:15.2px; font-family:var(--font-mono); color:var(--ink); background:transparent; border:none; outline:none; text-align:center; cursor:default; padding:6px 10px;">
             <div class="spin-btns">
-              <button class="spin-btn" onclick="stepTime(15)">▲</button>
-              <button class="spin-btn" onclick="stepTime(-15)">▼</button>
+              <button class="spin-btn" aria-label="Increase duration" onclick="stepTime(15)">▲</button>
+              <button class="spin-btn" aria-label="Decrease duration" onclick="stepTime(-15)">▼</button>
             </div>
           </div>
           <span class="input-unit">hr : min</span>
@@ -56,8 +56,8 @@
           <div class="num-input-wrap">
             <input type="number" id="carbrate" min="30" max="90" value="40" step="10" oninput="update()">
             <div class="spin-btns">
-              <button class="spin-btn" onclick="step('carbrate',10)">▲</button>
-              <button class="spin-btn" onclick="step('carbrate',-10)">▼</button>
+              <button class="spin-btn" aria-label="Increase carb target" onclick="step('carbrate',10)">▲</button>
+              <button class="spin-btn" aria-label="Decrease carb target" onclick="step('carbrate',-10)">▼</button>
             </div>
           </div>
           <span class="input-unit">g / hr</span>
@@ -67,8 +67,8 @@
           <div class="num-input-wrap">
             <input type="number" id="flasksize" min="50" max="250" value="125" step="25" oninput="update()">
             <div class="spin-btns">
-              <button class="spin-btn" onclick="step('flasksize',25)">▲</button>
-              <button class="spin-btn" onclick="step('flasksize',-25)">▼</button>
+              <button class="spin-btn" aria-label="Increase flask size" onclick="step('flasksize',25)">▲</button>
+              <button class="spin-btn" aria-label="Decrease flask size" onclick="step('flasksize',-25)">▼</button>
             </div>
           </div>
           <span class="input-unit">ml</span>
@@ -78,8 +78,8 @@
           <div class="num-input-wrap">
             <input type="number" id="fluidrate" min="200" max="800" value="500" step="100" oninput="update()">
             <div class="spin-btns">
-              <button class="spin-btn" onclick="step('fluidrate',100)">▲</button>
-              <button class="spin-btn" onclick="step('fluidrate',-100)">▼</button>
+              <button class="spin-btn" aria-label="Increase fluid" onclick="step('fluidrate',100)">▲</button>
+              <button class="spin-btn" aria-label="Decrease fluid" onclick="step('fluidrate',-100)">▼</button>
             </div>
           </div>
           <span class="input-unit">ml / hr</span>
@@ -90,10 +90,10 @@
         <div>
           <p class="section-label" style="margin-bottom:8px;">Formula</p>
           <div class="ratio-toggle" id="ratio-toggle">
-            <button class="ratio-btn active" data-ratio="2:1" onclick="setRatio('2:1', this)">2:1
+            <button class="ratio-btn active" data-ratio="sugar" onclick="setRatio('sugar', this)">Table sugar</button>
+            <button class="ratio-btn" data-ratio="2:1" onclick="setRatio('2:1', this)">2:1
               Malto/Fructose</button>
             <button class="ratio-btn" data-ratio="1:0.8" onclick="setRatio('1:0.8', this)">1:0.8 Malto/Fructose</button>
-            <button class="ratio-btn" data-ratio="sugar" onclick="setRatio('sugar', this)">Table sugar</button>
           </div>
         </div>
         <div style="margin-left:auto;">
@@ -448,8 +448,7 @@
         </div>
         <div class="flavor-card"><span class="tag tag-both">gel + drink</span>
           <div class="flavor-name">Tart cherry</div>
-          <div class="flavor-desc">Use concentrate (not regular juice). 1–2 tsp per gel batch, 1–2 tbsp per liter. Bonus
-            anti-inflammatory benefit.</div>
+          <div class="flavor-desc">Use concentrate (not regular juice). 1–2 tsp per gel batch, 1–2 tbsp per liter.</div>
         </div>
       </div>
 
@@ -471,7 +470,7 @@
         </div>
         <div class="flavor-card"><span class="tag tag-gel">gel</span>
           <div class="flavor-name">Espresso powder</div>
-          <div class="flavor-desc">Flavor + ~60–70 mg caffeine per tsp. Best for the final third of a long race.</div>
+          <div class="flavor-desc">Flavor + ~60–70 mg caffeine per tsp. Best for the final third of a long race. Try it in training first. Skip it if caffeine bothers you, or if you’ve been told to limit it.</div>
         </div>
       </div>
 
@@ -508,7 +507,7 @@
     function fmt(n, unit) { return Math.round(n) + '\u202f' + unit; }
     function fmtDec(n, d, unit) { return n.toFixed(d) + (unit ? '\u202f' + unit : ''); }
 
-    let currentRatio = '2:1';
+    let currentRatio = 'sugar';
 
     function setRatio(ratio, btn) {
       currentRatio = ratio;
