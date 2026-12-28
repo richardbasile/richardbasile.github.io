@@ -172,7 +172,7 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 <button data-nav="equipment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20"/><path d="M5 8v8M8 6v12M16 6v12M19 8v8"/></svg>Equipment</button>
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 14</p>
+<p class="ver">Version 15</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <div id="modal" hidden><div class="mc" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt"></h3><div id="md" class="tgt"></div><p id="mh" class="hwt"></p><button id="mclose">Close</button></div></div>
@@ -454,13 +454,12 @@ async function initStore(){
     }catch(err){sync('Couldn’t load history; new sets still save')}
     return;
   }
-  local=true;loadLocal();sync('Saving on this device only');
+  local=true;loadLocal();sync('Strength for runners');
   S.store='Workouts are saved in this browser on this phone. Export a backup now and then.';
   try{
     if(navigator.storage?.persist){
       const ok=await navigator.storage.persisted()||await navigator.storage.persist();
       S.store=ok?'Stored locally on this phone. Your browser won’t clear it to free up space, but uninstalling or clearing site data will, so export a backup now and then.':'Saved on this phone, but your browser may clear it if storage runs low. Installing the app usually prevents that. Export a backup now and then.';
-      sync(ok?'Stored locally on this phone':'Saving on this phone only');
     }
   }catch(err){}
 }
