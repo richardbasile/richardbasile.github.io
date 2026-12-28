@@ -6,7 +6,7 @@ Workouts are saved in the browser on your phone; use Export on the home screen t
 ## Files
 - `index.html` – the app
 - `manifest.webmanifest` – name, colors, and icons for installing
-- `sw.js` – offline support (bump `VERSION` after you change the app)
+- `sw.js` – offline support (after you change the app, raise the number in `VERSION` here and in `Version` at the bottom of the menu in `index.html`, so they match)
 - `icons/` – app icons
 
 ## Links from the training plan
