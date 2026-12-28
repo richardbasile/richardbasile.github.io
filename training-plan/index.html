@@ -676,8 +676,9 @@ function anchor(plan,today){
 }
 /* When to suggest one running day more or fewer. The runner decides: this only says when to ask.
    wk: weeks looked back on, up and down: share of runs checked off, min: weeks of training first, race: weeks to the goal race,
-   b: weeks clear of a long B race, drop: weeks to wait after dropping a day, snooze: weeks before asking about fewer days again */
-const ASK={wk:3,up:.8,down:.6,min:12,race:12,b:3,raceDown:3,drop:8,snooze:3};
+   b: weeks clear of a long B race, drop: weeks to wait after dropping a day, snooze: weeks before asking about fewer days again,
+   flex: weeks with a run on the flexible day that show the runner already runs an extra day */
+const ASK={wk:3,up:.8,down:.6,min:12,race:12,b:3,raceDown:3,drop:8,snooze:3,flex:2};
 function advise(plan,today){
   const c=plan.cfg,mon=monday(today),v=plan.adv||{},ws=allWeeks(plan).weeks,i=ws.findIndex(w=>w.start===mon),A=goals(c).find(r=>r.date>=today);
   if(i<ASK.wk||!A)return null;
@@ -690,16 +691,20 @@ function advise(plan,today){
   if(runDays(c.lay).length===3&&n===3){
     const it=[...prev,w].flatMap(w=>w.days).flatMap(d=>d.it),b=c.races.some(r=>r.pri==='B'&&r.mi>=LONG_B&&Math.abs(diff(r.date,today))<=7*ASK.b);
     if(w.cut&&dow(today)<=2&&diff(ws[0].start,mon)>=7*ASK.min&&to>=7*ASK.race&&!b&&share>=ASK.up&&!w.days.some(d=>d.it.some(x=>RUNS.includes(x.t)&&x.rw!=null))
-      &&!no('Up')&&v.upAt!==mon&&!(v.drop&&diff(v.drop,mon)<7*ASK.drop))return{k:'up',n:4,did,of:all.length};
+      &&!no('Up')&&v.upAt!==mon&&!(v.drop&&diff(v.drop,mon)<7*ASK.drop)){
+      const fx=prev.filter(w=>w.days.some(d=>d.it.some(x=>x.sw&&x.t==='run'&&plan.done[key(d,x)]))).length;
+      return{k:'up',n:4,did,of:all.length,fx:fx>=ASK.flex?fx:0}}
     return null;
   }
   /* a few check-offs show that the runner uses them, so an unchecked run was probably missed */
-  if(n>3&&runs.every(x=>x.length>=4)&&to>=7*ASK.raceDown&&share<ASK.down&&prev.some(w=>w.days.some(d=>d.it.some(x=>plan.done[key(d,x)])))
-    &&Object.keys(plan.done).filter(k=>k>=prev[0].start&&k<mon).length>=3&&!no('Down')&&!(v.downAt&&diff(v.downAt,mon)<7*ASK.snooze))return{k:'down',n:n-1,did,of:all.length};
+  const flex=c.lay.xtMode==='run'&&runDays(c.lay).length>n; /* the flexible run goes before a set day does */
+  if((flex?n>=3:n>3)&&runs.every(x=>x.length>=(flex?3:4))&&to>=7*ASK.raceDown&&share<ASK.down&&prev.some(w=>w.days.some(d=>d.it.some(x=>plan.done[key(d,x)])))
+    &&Object.keys(plan.done).filter(k=>k>=prev[0].start&&k<mon).length>=3&&!no('Down')&&!(v.downAt&&diff(v.downAt,mon)<7*ASK.snooze))return{k:flex?'flex':'down',n:flex?n:n-1,did,of:all.length};
   return null;
 }
 /* the same week with one running day more or fewer. A suggested week becomes the next suggested one; a custom week changes by one day */
 function shiftDays(l,prog,k){
+  if(k==='flex'){const y={...JSON.parse(JSON.stringify(l)),xtMode:'cross'};if(runDays(y).length<4)y.q=-1;return{lay:y,preset:null,keep:true}}
   const n=l.run.length+(k==='up'?1:-1),same=(a,b)=>['run','str','core','ess','xt'].every(x=>[...a[x]].sort().join()===[...b[x]].sort().join())&&a.long===b.long;
   if(LAYOUTS[prog][n]&&LAYOUTS[prog][l.run.length]&&same(l,LAYOUTS[prog][l.run.length]))return{lay:{...suggest(prog,n),xtMode:l.xtMode},preset:n};
   let best=null;
@@ -770,7 +775,7 @@ function route(){
   if(!plan&&['week','plan','raceplans'].includes(n))n='races';
   if(plan&&n==='review')n='plan';
   if(!plan&&!['backup','install'].includes(n)){D=D||blank();const ok=STEPS.findIndex(s=>stepErr(s));if(ok>=0&&STEPS.indexOf(n)>ok)n=STEPS[ok]}
-  else if(['races','start','layout'].includes(n)&&(S.view!==n||!D)){D=E.anchor(cp(plan),today());S.err='';if(n==='layout'&&S.sug){const x=E.shiftDays(D.cfg.lay,D.cfg.prog,S.sug);if(x){D.cfg.lay=x.lay;D.cfg.preset=x.preset;D.sug=S.sug}}S.sug=null}
+  else if(['races','start','layout'].includes(n)&&(S.view!==n||!D)){D=E.anchor(cp(plan),today());S.err='';if(n==='layout'&&S.sug){const x=E.shiftDays(D.cfg.lay,D.cfg.prog,S.sug);if(x){D.cfg.lay=x.lay;if(!x.keep)D.cfg.preset=x.preset;D.sug=S.sug}}S.sug=null}
   if(S.view!==n){S.ed=null;S.err='';S.msg=''}
   if(n==='week'&&S.view!=='week'&&!S.keep)S.wi=null;S.keep=0;
   S.view=n;ensureLayout();render();window.scrollTo(0,0);
@@ -924,7 +929,7 @@ function layoutHTML(){
   let o=`<h2 class="st">${plan?'Weekly layout':'Plan your week'}</h2><p class="sm">Start with a suggested week, then tap days to change it.</p>${seg('preset',c.preset,[[3,'3 runs'],[4,'4 runs'],[5,'5 runs']])}<p></p>
 <div class="card mx" style="gap:0">${mrow('run','Running days',l.run.length+' days'+(l.xtMode==='run'&&l.xt.length?' + '+l.xt.length+' flexible':''))}${mrow('long','Long run','Pick one')}${(E.runDays(l).length<4?mrow('q','Speed day','Needs 4 running days'):mrow('q','Speed day','Optional, pick one','Starts after the base weeks. Leave it off to keep that day easy.'))}${mrow('str','Strength','Up to two days')}${mrow('core','Core','2–3 days, before a run')}${mrow('ess','Runner essentials','2 days, same as core')}${mrow('xt','Cross-training or easy run','Up to two days')}</div>
 <div class="card"><div class="f"><span class="lab">On that flexible day, plan for</span>${seg('xtMode',l.xtMode,[['cross','Cross-training'],['run','Easy run']],'s')}<small>This is on top of your running days. The plan sets the minutes, building with your running and easing off in cutback and race weeks. You can switch any single week later.</small></div></div>`;
-  if(D.sug)o=o.replace('<p class="sm">',`<div class="note"><p><b>Here’s your week with ${l.run.length} running days.</b></p><p>Nothing changes until you save. ${D.sug==='up'?'Your weekly total stays about the same at first, split into shorter runs, and then builds.':'Each run stays about as long as it is now, so your weekly total drops.'}</p></div><p class="sm">`);
+  if(D.sug)o=o.replace('<p class="sm">',`<div class="note"><p><b>${D.sug==='flex'?'Here’s your lighter week.':`Here’s your week with ${l.run.length} running days.`}</b></p><p>Nothing changes until you save. ${D.sug==='up'?'Your weekly total stays about the same at first, split into shorter runs, and then builds.'+(Object.entries(c.sw).some(([d,v])=>d>=today()&&v==='run')?` Any ${xtDays(l)} you’d switched to a run goes back to cross-training.`:''):'Each run stays about as long as it is now, so your weekly total drops.'}</p></div><p class="sm">`);
   const w=[...ck.err,...ck.warn];
   if(w.length)o+=`<div class="note"><p><b>${ck.err.length?'Fix this before you go on':'Worth a look'}</b></p><ul>${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
   return o+errP();
@@ -945,6 +950,7 @@ function reviewHTML(){
   const g=E.generate(D.cfg),a=g.A,as=E.goals(D.cfg);
   return `<h2 class="st">Your plan</h2><p class="sm">${goalLine(as)}</p><div class="tiles"><div class="tile"><small>Length</small><b>${wks(g.weeks.length)}</b></div><div class="tile"><small>Longest run</small><b>${h(g.top)}</b></div><div class="tile"><small>Biggest week</small><b>${h(Math.max(...g.weeks.map(w=>w.run)))}</b></div></div>${warnHTML(g.warn)}${weekRows(g.weeks,-1,false)}`;
 }
+const xtDays=l=>l.xt.map(d=>E.DN[d]).join(' and ');
 const cur=ws=>{const i=ws.findIndex(w=>E.addD(w.start,6)>=today());return i<0?ws.length-1:i};
 const PAGE=c=>c.prog==='hv'?'heavy-strength-for-runners':'bodyweight-strength-for-runners';
 function itemHTML(date,x){
@@ -962,9 +968,10 @@ function weekHTML(){
     if(bw&&today()<E.addD(back,7))o=`<div class="note"><p><b>Well done at ${esc(done.name)}. Next up: ${esc(a.name)}.</b></p><p>${today()<back?`You have ${wks(rn)} of recovery, and training restarts`:'Training restarts'} the week of ${fd(back)} with about ${h(+bw.run||0)} of running and a ${h(+bw.long||0)} long run. Does that fit how you’re running now?</p><div class="lk"><button data-a="chk">Yes, keep it</button><a href="#start">Update my running</a></div></div>`;
   }
   else if(i===ci){
-    const v=E.advise(plan,today()),bt=(x,t)=>`<button data-a="adv" data-v="${x}">${t}</button>`;
-    if(v){const now=plan.cfg.lay.run.length;o=`<div class="note">${v.k==='up'?`<p><b>Ready for a fourth running day?</b></p><p>You’ve been consistent, and this is an easy week, so it’s a good time to try it. Only add a day if:</p><ul><li>No pain lasts into the next day or changes your stride</li><li>Your legs feel normal within two days of a long run</li><li>You’re recovering well from your strength days</li></ul>`
-      :`<p><b>Would ${v.n} running days fit better?</b></p><p>You checked off ${v.did} of ${v.of} runs in the last three weeks. ${v.n} runs you can keep up with will do more for you than ${now} you can’t. If you ran and didn’t check them off, ignore this.</p><p>Been sick, hurt, or away? <a href="#start">Update your current running</a> instead.</p>`}<div class="lk">${bt(v.k,`See the ${v.n}-day week`)}${bt('later','Ask me later')}${bt('no',`Stay at ${now}`)}</div></div>`}
+    const v=E.advise(plan,today()),fl=xtDays(plan.cfg.lay),bt=(x,t)=>`<button data-a="adv" data-v="${x}">${t}</button>`;
+    if(v){const now=plan.cfg.lay.run.length,nl=v.fx?E.shiftDays(plan.cfg.lay,plan.cfg.prog,'up').lay.run.find(d=>!plan.cfg.lay.run.includes(d)):0;o=`<div class="note">${v.k==='up'?(v.fx?`<p><b>Make your fourth running day a set day?</b></p><p>You ran on your flexible day in ${v.fx>2?'each':'two'} of the last three weeks, so you’re already running four days some weeks. This would add ${E.DN[nl]} and turn ${fl} back into cross-training, so you’d stay at four. Only do it if:</p>`:`<p><b>Ready for a fourth running day?</b></p><p>You’ve been consistent, and this is an easy week, so it’s a good time to try it. Only add a day if:</p>`)+`<ul><li>No pain lasts into the next day or changes your stride</li><li>Your legs feel normal within two days of a long run</li><li>You’re recovering well from your strength days</li></ul>`
+      :v.k==='flex'?`<p><b>Would a lighter week fit better?</b></p><p>You checked off ${v.did} of ${v.of} runs on your set days in the last three weeks. Start by turning your flexible run on ${fl} back into cross-training, which you can skip. Your set running days stay the same. If you ran and didn’t check them off, ignore this.</p><p>Been sick, hurt, or away? <a href="#start">Update your current running</a> instead.</p>`
+      :`<p><b>Would ${v.n} running days fit better?</b></p><p>You checked off ${v.did} of ${v.of} runs in the last three weeks. ${v.n} runs you can keep up with will do more for you than ${now} you can’t. If you ran and didn’t check them off, ignore this.</p><p>Been sick, hurt, or away? <a href="#start">Update your current running</a> instead.</p>`}<div class="lk">${bt(v.k,v.k==='flex'?'See the lighter week':`See the ${v.n}-day week`)}${bt('later','Ask me later')}${bt('no',v.k==='flex'||v.fx?'Keep my week':`Stay at ${now}`)}</div></div>`}
   }
   o+=`<div class="wn"><button data-a="wk" data-v="-1" aria-label="Previous week"${i?'':' disabled'}>‹</button><div><h2>Week ${i+1} of ${tot}</h2><p>${fd(w.start)} – ${fd(E.addD(w.start,6))} · ${PH[w.phase]||''}${w.cut?' · easy week':''}${w.hold?' · repeat':''}</p></div><button data-a="wk" data-v="1" aria-label="Next week"${i<tot-1?'':' disabled'}>›</button></div>`;
   o+=`<div class="tiles"><div class="tile"><small>Running</small><b>${h(+w.run||0)}</b></div><div class="tile"><small>Long run</small><b>${w.long?h(+w.long):'None'}</b></div><div class="tile"><small>To race day</small><b>${left<0?'Done':left===0?'Today':left<14?left+' day'+(left===1?'':'s'):Math.floor(left/7)+' weeks'}</b></div></div>`;
@@ -1056,8 +1063,10 @@ function commit(){ /* save the draft over the plan, keeping finished weeks as th
   c.races=n.races;c.lay=n.lay;c.preset=n.preset;delete c.xtMin;c.pace=n.pace;c.unit=n.unit;c.first=n.first;c.prog=n.prog;c.lvl=n.lvl;
   const fit=n.vol!==o.vol||n.long!==o.long||n.rw!==o.rw;
   if(fit){c.vol=n.vol;c.long=n.long;c.rw=n.rw;c.cont=false;delete c.past;delete c.lr;delete c.z;delete c.bl;if(E.isBack(c)){delete c.bs;delete c.rec;delete c.ret}const p=lastDone(c);if(p)c.chk=p.date}
-  if(plan.cfg.lay.run.length>c.lay.run.length)old.adv={...old.adv,drop:E.monday(today())};
-  if(D.sug==='down'&&!fit&&E.runDays(c.lay).length<E.runDays(o.lay).length)E.fewer(c,E.runDays(o.lay).length);
+  if(E.runDays(plan.cfg.lay).length>E.runDays(c.lay).length)old.adv={...old.adv,drop:E.monday(today())};
+  if(D.sug&&D.sug!=='up')old.adv={...old.adv,downAt:E.monday(today())};
+  if(D.sug==='up')for(const d in c.sw)if(d>=today()&&c.sw[d]==='run')delete c.sw[d];
+  if(D.sug&&D.sug!=='up'&&!fit&&E.runDays(c.lay).length<E.runDays(o.lay).length)E.fewer(c,E.runDays(o.lay).length);
   c.rwk=n.rw!=null&&!!n.rwk;
   if(!c.mid&&n.start!==o.start)c.start=n.start;
   const a=Arace(o),b=Arace(n);if(a.date!==b.date||a.mi!==b.mi){delete c.bs;delete c.o}
@@ -1097,7 +1106,7 @@ app.addEventListener('click',ev=>{
   const b=ev.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v,i=+b.dataset.i;
   const re=()=>{const y=scrollY,sel=`[data-a="${a}"]`+['v','k','d'].filter(k=>b.dataset[k]!=null).map(k=>`[data-${k}="${CSS.escape(b.dataset[k])}"]`).join('');render();scrollTo(0,y);app.querySelector(sel)?.focus({preventScroll:true})};
   if(a==='adv'){
-    if(v==='up'||v==='down'){S.sug=v;D=null;return go('layout')}
+    if(v==='up'||v==='down'||v==='flex'){S.sug=v;D=null;return go('layout')}
     const x=E.advise(plan,today()),K=x?.k==='up'?'up':'down',N=x?.k==='up'?'noUp':'noDown';
     if(x)plan.adv={...plan.adv,...(v==='no'?{[N]:nextA(plan.cfg).date}:{[K+'At']:E.monday(today())})};
     save();render();scrollTo(0,0);return;
