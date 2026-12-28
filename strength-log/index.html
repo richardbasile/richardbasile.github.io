@@ -356,6 +356,8 @@ function lastFor(k,n){
   }
   return null;
 }
+/* most rounds done in any of the last four sessions of this workout */
+function mostSets(k,n){return Math.max(0,...finished().filter(s=>s.k===k).slice(0,4).map(s=>Math.max(0,...(s.sl||[]).map(sx=>(sx.logs?.[n]?.sets||[]).filter(z=>z.d).length))))}
 function lastOpt(k,n){
   for(const s of finished()){if(s.k!==k)continue;const sx=(s.sl||[]).find(x=>x.n===n);if(sx)return sx.opt||0}
   return 0;
@@ -365,7 +367,7 @@ function lastSession(k){return finished().find(s=>s.k===k)}
 function ensureLog(s,sx,sp,it){
   if(sx.logs[it.n])return sx.logs[it.n];
   const L=lastFor(s.k,it.n),tw=L&&loaded(it)?topW(L.lg):'',ww=tw?fw(conv(tw,sU(L.s),sU(s))):'';
-  const bw=s.k.startsWith('bw-'),cnt=bw&&L&&L.same?Math.max(isets(sp,it)[0],L.lg.sets.filter(z=>z.d).length):isets(sp,it)[bw?0:1]; /* heavy always opens with the program's full sets; bodyweight builds from two rounds to three */
+  const bw=s.k.startsWith('bw-'),cnt=bw&&L&&L.same?Math.max(isets(sp,it)[0],mostSets(s.k,it.n)):isets(sp,it)[bw?0:1]; /* heavy always opens with the program's full sets; bodyweight builds from two rounds to three, and one easy week doesn't undo that */
   return sx.logs[it.n]={ww,wu:[],wuOn:has(it,'b'),sets:Array.from({length:cnt},()=>({w:ww,r:'',d:false}))};
 }
 const r5=v=>Math.round(v/5)*5;

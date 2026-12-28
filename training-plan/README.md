@@ -1,6 +1,6 @@
 # Training plan
 
-Builds a training plan for one goal race, from the 5K to the marathon.
+Builds a training plan for one or two goal races, from the 5K to the marathon.
 Plans are saved in the browser on your device; use Backup and export in the menu to keep a copy.
 
 ## Files
@@ -11,7 +11,9 @@ Plans are saved in the browser on your device; use Backup and export in the menu
 
 ## Changing the training rules
 The first script in `index.html` holds the rules and has no page code in it.
-- `CLS` – plan length, taper, longest run, and typical easy run for each goal distance, plus the least weekly running to start a marathon build from
+- `CLS` – plan length, taper, longest run, and typical easy run for each goal distance, plus the least weekly running to start a marathon build from, the recovery weeks after a goal race, and the weeks needed before a second one
+- `REC_VOL` and `REC_LONG` – how much to run in the recovery weeks between two goal races
+- `RESTART` – where training picks up after recovery
 - `TAPER_LONG` and `TAPER_VOL` – how far runs drop in the last weeks
 - `MIN_EASY` – shortest easy run outside race week, in minutes
 - `capLong` – how fast the long run may grow
