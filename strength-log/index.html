@@ -193,7 +193,7 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup</button>
 <button data-nav="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Settings</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 22</p>
+<p class="ver">Version 23</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <div id="modal" class="over" hidden><div class="mc" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt"></h3><div id="md" class="tgt"></div><p id="mh" class="hwt"></p><button id="mclose">Close</button></div></div>
@@ -365,7 +365,8 @@ const PR={bw:{name:'Bodyweight',lv:{t1:'Tier 1',t2:'Tier 2',t3:'Tier 3'},lvs:{t1
 
 /* Programs the runner makes. A program lists workouts: ones from W as written, by key, or the runner's own, by id.
    The runner's own are in my.w, shaped like the ones in W. from is the workout one was copied from, and kind (hv or bw)
-   says which rules it follows in lighter weeks */
+   says which rules it follows in lighter weeks. A program's base is the program and tier it was copied from, such as hv-p2,
+   or empty if it was built from nothing */
 const obj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
 const MYKEY='strlog.my',MAXP=12,MAXX=20;
 const line=(v,n)=>String(v??'').replace(/\s+/g,' ').trim().slice(0,n);
@@ -377,6 +378,13 @@ function goodSlot(x){
   const o=x.o.filter(obj).map(o=>({l:line(o.l,80),it:(Array.isArray(o.it)?o.it:[]).filter(obj).map(i=>({n:line(i.n,60),r:range(i.r),f:[...new Set(String(i.f||''))].filter(c=>'bwLsa'.includes(c)).join(''),u:['reps','sec','yd'].includes(i.u)?i.u:'reps',nt:line(i.nt,100),...(setOk(i.s)?{s:i.s}:{})})).filter(i=>i.n&&i.r)})).filter(o=>o.it.length);
   return o.length?{n:line(x.n,120),s:x.s,how:line(x.how,600),o,...(typeof x.id==='string'?{id:line(x.id,60)}:{})}:null;
 }
+const baseOk=b=>{const [p,l,x]=String(b||'').split('-');return !x&&Object.hasOwn(PR,p)&&Object.hasOwn(PR[p].lv,l||'')};
+const baseName=b=>{const [p,l]=b.split('-');return PR[p].name+' '+PR[p].lv[l]};
+/* programs copied before version 23 have no base, so go by the tier their workouts came from */
+function findBase(list,w){
+  const t=list.map(k=>WK[k]?k:w[k]?.from).filter(k=>k&&WK[k].l!=='*').map(k=>WK[k].p+'-'+WK[k].l);
+  return t.length>1&&t.every(x=>x===t[0])?t[0]:'';
+}
 const MYID=/^my-[\w-]{1,30}$/;
 function goodMy(m){
   const out={p:[],w:{}};if(!obj(m))return out;
@@ -387,7 +395,8 @@ function goodMy(m){
   const used=new Set();
   for(const p of Array.isArray(m.p)?m.p:[]){
     if(!obj(p)||!MYID.test(p.id)||used.has(p.id)||out.p.length>=MAXP)continue;used.add(p.id);
-    out.p.push({id:p.id,name:line(p.name,24)||'My program',list:[...new Set(Array.isArray(p.list)?p.list:[])].filter(k=>WK[k]||out.w[k])});
+    const list=[...new Set(Array.isArray(p.list)?p.list:[])].filter(k=>WK[k]||out.w[k]);
+    out.p.push({id:p.id,name:line(p.name,24)||'My program',base:p.base===undefined?findBase(list,out.w):baseOk(p.base)?p.base:'',list});
   }
   return out;
 }
@@ -404,10 +413,12 @@ const myProg=id=>my.p.find(p=>p.id===id);
 const progIds=()=>[...Object.keys(PR),...my.p.map(p=>p.id)];
 const progName=id=>PR[id]?.name||myProg(id)?.name||'';
 const fullName=w=>w.p==='my'?w.d:PR[w.p].name+(w.l==='*'?'':' '+PR[w.p].lv[w.l])+' · '+w.d;
-/* a workout copied from this one, in a program that's turned on. The training plan's links open it instead */
+/* where the training plan's link to a workout should go: a program that's turned on and has the runner's copy of it, or was
+   copied from its tier and still has it as written. The matching tier comes first, then the program last used, then one with a copy */
 function mineFor(k){
-  for(const p of my.p.filter(p=>prefs.on[p.id]).sort((a,b)=>(b.id===prefs.prog)-(a.id===prefs.prog)))for(const x of p.list)if(my.w[x]?.from===k&&my.w[x].sl.length)return{p:p.id,k:x};
-  return null;
+  const w=WK[k],any=w.l==='*',fits=p=>any?p.base.split('-')[0]===w.p:p.base===w.p+'-'+w.l;
+  const l=my.p.filter(p=>prefs.on[p.id]).map(p=>{const c=p.list.find(x=>my.w[x]?.from===k&&my.w[x].sl.length);return{p:p.id,k:c||(fits(p)&&p.list.includes(k)?k:null),n:(fits(p)?4:0)+(p.id===prefs.prog?2:0)+(c?1:0)}}).filter(x=>x.k);
+  return l.sort((a,b)=>b.n-a.n)[0]||null;
 }
 
 /* settings. on: the programs that show on the Workouts screen, always at least one */
@@ -916,7 +927,7 @@ function exerciseHTML(){
 }
 function settingsHTML(){
   const u=UN(),only=Object.values(prefs.on).filter(Boolean).length===1;
-  return `<h2 class="st">Settings</h2><h3 class="hh" style="margin-top:16px">Programs</h3><div class="card">${progIds().map(k=>`<div class="togw"><label class="tog"><span><b>${esc(progName(k))}</b><small>${PR[k]?Object.values(PR[k].lvs).join(', '):count(myProg(k).list.length,'workout')}</small></span><input type="checkbox" data-a="on" data-v="${k}"${prefs.on[k]?' checked':''}${only&&prefs.on[k]?' disabled':''}></label><button class="txb" data-a="${PR[k]?(my.p.length<MAXP?'m-new':'m-full'):'m-prog'}" data-v="${k}" aria-label="${PR[k]?'Customize a copy of':'Edit'} ${esc(progName(k))}">${PR[k]?'Customize a copy':'Edit'}</button></div>`).join('')}</div>
+  return `<h2 class="st">Settings</h2><h3 class="hh" style="margin-top:16px">Programs</h3><div class="card">${progIds().map(k=>`<div class="togw"><label class="tog"><span><b>${esc(progName(k))}</b><small>${PR[k]?Object.values(PR[k].lvs).join(', '):(myProg(k).base?'Based on '+baseName(myProg(k).base)+' · ':'')+count(myProg(k).list.length,'workout')}</small></span><input type="checkbox" data-a="on" data-v="${k}"${prefs.on[k]?' checked':''}${only&&prefs.on[k]?' disabled':''}></label><button class="txb" data-a="${PR[k]?(my.p.length<MAXP?'m-new':'m-full'):'m-prog'}" data-v="${k}" aria-label="${PR[k]?'Customize a copy of':'Edit'} ${esc(progName(k))}">${PR[k]?'Customize a copy':'Edit'}</button></div>`).join('')}</div>
 ${my.p.length<MAXP?'<button class="big s" data-a="m-new">+ Build your own program</button>':''}
 <p class="sm" style="margin-top:10px">Pick the programs you want on the Workouts screen. Turning one off only hides it, so your history stays.${only?' At least one has to stay on.':''}</p>
 <h3 class="hh">Equipment</h3><div class="card"><label for="barw" style="font-weight:700">Empty barbell weight</label>
@@ -1097,7 +1108,7 @@ const moveB=(a,i,n,what)=>`<button data-a="${a}" data-i="${i}" data-v="-1" aria-
 const count=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 function programHTML(){
   const p=myProg(S.pid);
-  let h=`<button class="bk" data-a="back">← Done</button><h2 class="st">Your program</h2><p class="sm">Changes save as you make them.</p><div class="card"><label for="pn" style="font-weight:700">Program name</label><input id="pn" class="tx" data-m="pname" maxlength="24" value="${esc(p.name)}" autocomplete="off"></div><h3 class="hh">Workouts</h3>`;
+  let h=`<button class="bk" data-a="back">← Done</button><h2 class="st">Your program</h2><p class="sm">${p.base?'Based on '+baseName(p.base)+'. ':''}Changes save as you make them.</p><div class="card"><label for="pn" style="font-weight:700">Program name</label><input id="pn" class="tx" data-m="pname" maxlength="24" value="${esc(p.name)}" autocomplete="off"></div><h3 class="hh">Workouts</h3>`;
   h+=p.list.map((k,i)=>{const w=wk(k),own=!WK[k];return `<div class="ecard"><div class="etop"><div><b>${esc(w.d)}</b><small>${own?(w.from?'Yours, from '+esc(fullName(WK[w.from])):'Yours')+' · '+count(w.sl.length,'exercise'):'As written · '+esc(fullName(w).replace(/ · [^·]*$/,''))}</small></div><div class="ebt">${moveB('m-pmove',i,p.list.length,w.d)}</div></div><div class="erow"><button class="txb" data-a="${own?'m-edit':'m-own'}" data-v="${esc(k)}">${own?'Edit':'Customize'}</button><button class="txb mutb" data-a="m-prm" data-v="${esc(k)}">Remove</button></div></div>`}).join('')||'<p class="empty">Nothing here yet. Add your first workout below.</p>';
   const left=W.filter(w=>!p.list.includes(w.k)),grp={};for(const w of left){const g=PR[w.p].name+(w.l==='*'?', every tier':' '+PR[w.p].lv[w.l]);(grp[g]=grp[g]||[]).push(w)}
   h+=`<div class="card"><label for="padd" style="font-weight:700">Add a workout</label><select id="padd" class="tx"><option value="">A blank workout</option>${Object.entries(grp).map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(w=>`<option value="${w.k}">${esc(w.d)}</option>`).join('')}</optgroup>`).join('')}</select><button class="big p" data-a="m-padd">Add</button><p class="sm" style="margin:0">A blank one is yours to fill in. The others come in as written, and you can customize them after.</p></div>`;
@@ -1153,7 +1164,7 @@ const eErr=m=>{const e=$('#eerr');if(e){e.textContent=m;if(m)e.scrollIntoView({b
 function addSlot(sp){const r=editMy(m=>{const w=m.w[S.wid];if(!w||w.sl.length>=MAXX||w.sl.some(x=>x.n===sp.n))return false;w.sl.push(sp);return true});if(!r)eErr('That’s already in this workout, or the workout is full.');return r}
 /* a new program: every workout in a tier as written, or blank. S.nw is what's picked: from is a tier such as hv-p2, or empty */
 const tierOf=f=>{const [p,l]=(f||'').split('-');return PR[p]?.lv[l]?W.filter(w=>w.p===p&&(w.l===l||w.l==='*')):[]};
-const startName=f=>f?'My '+PR[f.split('-')[0]].name:'My program';
+const startName=f=>f?'My '+baseName(f):'My program';
 function openNew(p){p=PR[p]?p:PR[prefs.prog]?prefs.prog:'hv';const from=p+'-'+prefs.lvl[p];S.nw={from,name:startName(from)};go('new')}
 function newHTML(){
   const f=S.nw.from,l=tierOf(f),pick=(v,t,sub)=>`<button data-a="m-from" data-v="${v}" class="${v===f?'on':''}" aria-pressed="${v===f}">${t}<small>${sub}</small></button>`;
@@ -1163,9 +1174,9 @@ function newHTML(){
   h+=`<div class="card"><div aria-live="polite"><b>${l.length?'You’ll start with '+count(l.length,'workout'):'You’ll start with no workouts'}</b><p class="sm" style="margin:2px 0 0">${l.length?esc(l.map(w=>w.d).join(', '))+'. Each one comes in as written, and you can customize, remove, or reorder them.':'Add blank ones to fill in yourself, or any from Heavy and Bodyweight.'}</p></div><label for="nn" style="font-weight:700">Program name</label><input id="nn" class="tx" data-m="nname" maxlength="24" value="${esc(S.nw.name)}" autocomplete="off"><button class="big p" data-a="m-create">Create program</button></div>`;
   return h;
 }
-function newProgram(list,name,swap){
+function newProgram(base,name,swap){
   if(my.p.length>=MAXP)return;const names=my.p.map(p=>p.name);let n=name,i=2;while(names.includes(n))n=name+' '+i++;
-  const id=newId();editMy(m=>{m.p.push({id,name:n,list})});prefs.on[id]=true;prefs.prog=id;savePrefs();S.pid=id;
+  const id=newId();editMy(m=>{m.p.push({id,name:n,base,list:tierOf(base).map(w=>w.k)})});prefs.on[id]=true;prefs.prog=id;savePrefs();S.pid=id;
   /* takes the place of the New program screen, so Done goes back past it */
   if(swap){S.view='program';swapped=true;location.replace('#'+HASH.program)}else go('program');
 }
@@ -1173,8 +1184,8 @@ function progClick(a,b){
   const v=b.dataset.v,i=+b.dataset.i,o=+b.dataset.o,redo=()=>{const y=scrollY;render();scrollTo(0,y)},inW=fn=>editMy(m=>{const w=m.w[S.wid];if(w)fn(w,m)});
   if(a==='m-new')return openNew(v);
   if(a==='m-from'){const own=S.nw.name.trim()&&S.nw.name!==startName(S.nw.from);S.nw={from:v,name:own?S.nw.name:startName(v)};redo();app.querySelector(`[data-a=m-from][data-v="${v}"]`)?.focus({preventScroll:true});return}
-  if(a==='m-create')return newProgram(tierOf(S.nw.from).map(w=>w.k),line(S.nw.name,24)||startName(S.nw.from),true);
-  if(a==='m-copy')return newProgram(W.filter(w=>w.p===v&&(w.l==='*'||w.l===prefs.lvl[v])).map(w=>w.k),'My '+PR[v].name);
+  if(a==='m-create')return newProgram(S.nw.from,line(S.nw.name,24)||startName(S.nw.from),true);
+  if(a==='m-copy'){const f=v+'-'+prefs.lvl[v];return newProgram(f,startName(f))}
   if(a==='m-full')return arm(b,`You have the most programs allowed (${MAXP})`,()=>{});
   if(a==='m-prog'){S.pid=v;return go('program')}
   if(a==='m-edit'){S.wid=v;return go('edit')}

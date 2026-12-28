@@ -16,11 +16,11 @@ Settings are in `strlog.prefs`. `on` holds which programs show on the Workouts s
 A workout left open from an earlier day closes after `IDLE` (3 hours) without a change.
 
 ## Programs people make
-`strlog.my` holds them: `p` lists programs, and `w` holds the workouts that aren't as written. A program lists workouts by key, from `W` or from `my.w`. A finished workout keeps its own copy of the plan (`spec`), so later changes don't affect history.
+`strlog.my` holds them: `p` lists programs, and `w` holds the workouts that aren't as written. A program lists workouts by key, from `W` or from `my.w`. Its `base` is the program and tier it was copied from, such as `hv-p2`, or empty for a blank one. A customized workout's `from` is the workout it was copied from. A finished workout keeps its own copy of the plan (`spec`), so later changes don't affect history.
 To rename an exercise, add the old name to `RENAMED`, so past workouts follow.
 
 ## Links from the training plan
-If a program that's turned on has a customized copy of the workout, the link opens the copy (`mineFor`).
+The link opens the runner's own copy of the workout if a program that's turned on has one. A program whose `base` matches the link's tier comes first (`mineFor`).
 `#do=<workout>.<instructions>` opens a workout, such as `#do=hv-p2-1.half`. Workout keys are in `W` in `index.html`.
 Instructions are `back`, `half`, `taper`, `vol`, `nojump`, and `onejump`, joined with a dash. The training plan writes these in `logDo`.
 After `AWAY` days (21) without lifting, the app uses `back` by itself: 2 sets at about 70% of your last weights.
