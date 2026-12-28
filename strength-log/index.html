@@ -44,7 +44,7 @@ header .in{align-items:center;justify-content:flex-start;flex-wrap:nowrap}
 #drawer .scrim{position:absolute;inset:0;background:rgb(12 16 20/.55)}
 #drawer nav{position:absolute;top:0;left:0;bottom:0;width:min(300px,82vw);background:var(--bg);box-shadow:8px 0 24px rgb(0 0 0/.25);display:flex;flex-direction:column;gap:4px;overflow:auto}
 #drawer .dh{background:var(--dk);color:var(--dki);padding:22px 20px 18px;display:grid;margin-bottom:6px}
-#drawer .dh b{font-family:"Barlow Condensed";font-size:32px;line-height:1}
+#drawer .dh b{font-family:"Barlow Condensed",Barlow,sans-serif;font-size:32px;line-height:1}
 #drawer .dh span{font-size:14px;opacity:.8}
 #upd{position:sticky;top:0;z-index:6;background:var(--dk);color:var(--dki);padding:8px 16px;font-size:15px}
 #upd[hidden]{display:none}#upd .in{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px}
@@ -61,7 +61,7 @@ header p{margin:2px 0 0;font-size:15px}
 <style>
 main{max-width:720px;margin:0 auto;padding:16px 16px 130px}
 .seg{display:flex;gap:6px;background:var(--card);padding:5px;border-radius:12px;margin:4px 0 12px}
-.seg button{flex:1;font-family:"Barlow Condensed";font-size:22px;font-weight:700;background:none}
+.seg button{flex:1;font-family:"Barlow Condensed",Barlow,sans-serif;font-size:22px;font-weight:700;background:none}
 .seg .on{background:var(--dk);color:var(--dki)}
 .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:16px}
 .chips button{display:grid;padding:8px 6px;font-weight:700;line-height:1.2;border:2px solid transparent}
@@ -69,7 +69,7 @@ main{max-width:720px;margin:0 auto;padding:16px 16px 130px}
 .chips .on{border-color:var(--acc);background:var(--bg)}
 .wks{display:grid;gap:10px}
 .wk{display:grid;text-align:left;padding:16px;border-left:6px solid var(--acc);gap:2px}
-.wt{font-family:"Barlow Condensed";font-size:30px;font-weight:700;line-height:1.05}
+.wt{font-family:"Barlow Condensed",Barlow,sans-serif;font-size:30px;font-weight:700;line-height:1.05}
 .wl{font-size:14px;color:var(--mut)}
 .wk.live{border-left-color:var(--ok)}.wk.live .wl b{color:var(--ok)}
 .resume{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--dk);color:var(--dki);padding:12px 14px;border-radius:12px;margin-bottom:12px}
@@ -92,8 +92,8 @@ main{max-width:720px;margin:0 auto;padding:16px 16px 130px}
 <main id="app"><p class="empty">Loading your workouts…</p></main>
 <style>
 .sl{border-top:3px solid var(--ink);padding:14px 0 18px;margin-top:10px}
-.hw{background:none;padding:0;text-align:left;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-family:"Barlow Condensed";font-size:26px;font-weight:700;line-height:1.05;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:4px}
-.hw i{font-style:normal;font-family:Barlow;font-size:13px;font-weight:700;color:var(--act);border:2px solid var(--acc);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;flex:none;text-decoration:none}
+.hw{background:none;padding:0;text-align:left;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-family:"Barlow Condensed",Barlow,sans-serif;font-size:26px;font-weight:700;line-height:1.05;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:4px}
+.hw i{font-style:normal;font-family:Barlow,sans-serif;font-size:13px;font-weight:700;color:var(--act);border:2px solid var(--acc);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;flex:none;text-decoration:none}
 .opts{display:flex;align-items:center;gap:8px;margin:8px 0 4px;font-weight:600;font-size:15px;color:var(--mut)}
 .opts select{flex:1;min-height:44px;font:inherit;font-size:16px;font-weight:600;color:var(--ink);background:var(--card);border:2px solid var(--acc);border-radius:10px;padding:0 10px}
 .it{margin-top:12px}
@@ -130,7 +130,7 @@ main{max-width:720px;margin:0 auto;padding:16px 16px 130px}
 .sr{position:absolute;left:-9999px}
 .e1{margin:-4px 0 10px;font-size:15px;color:var(--mut)}.e1 b{color:var(--ink)}
 .e1t{margin-top:10px;padding:10px 12px;border-radius:10px;background:light-dark(#fde8e1,#3a2119);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px}
-.e1t b{font-family:"Barlow Condensed";font-size:24px;white-space:nowrap}.up{color:var(--ok);font-size:16px}.dn{color:var(--mut);font-size:16px}
+.e1t b{font-family:"Barlow Condensed",Barlow,sans-serif;font-size:24px;white-space:nowrap}.up{color:var(--ok);font-size:16px}.dn{color:var(--mut);font-size:16px}
 button.last{display:block;width:100%;text-align:left;background:none;padding:0;min-height:44px;border-radius:0}
 .hl{color:light-dark(#b93d18,#ff8a65);font-weight:700;white-space:nowrap}
 .srch{height:44px;border-radius:10px;text-align:left;padding:0 14px;margin-bottom:10px}
@@ -141,7 +141,7 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 .prow b{display:block;font-size:18px}.prow small{display:block;font-size:14px;color:var(--mut)}.prow em{display:block;font-style:normal;font-size:14px;font-weight:700;color:light-dark(#b93d18,#ff8a65)}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 14px}
 .tile{background:var(--card);border-radius:12px;padding:12px 14px}.tile small{display:block;font-size:13px;font-weight:600;color:var(--mut)}
-.tile b{display:block;font-family:"Barlow Condensed";font-size:34px;line-height:1.05}.tile span{font-size:14px;font-weight:700;color:var(--ok)}
+.tile b{display:block;font-family:"Barlow Condensed",Barlow,sans-serif;font-size:34px;line-height:1.05}.tile span{font-size:14px;font-weight:700;color:var(--ok)}
 .seg2{display:flex;gap:6px;background:var(--card);padding:4px;border-radius:10px;margin-bottom:10px}
 .seg2 button{flex:1;min-height:40px;background:none;font-weight:600;font-size:15px}.seg2 .on{background:var(--dk);color:var(--dki);font-weight:700}
 .chart{width:100%;height:auto;display:block}.chart text{font:12px Barlow,sans-serif;fill:var(--mut)}
@@ -154,11 +154,12 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 .unit{display:flex;gap:4px;border:1px solid var(--line);padding:3px;border-radius:10px;background:var(--bg)}
 .unit button{min-width:56px;min-height:38px;background:none;font-weight:600}.unit .on{background:var(--dk);color:var(--dki);font-weight:700}
 .big{min-height:52px;font-size:18px;font-weight:700;width:100%}.big.p{background:var(--acc);color:#fff}.big.s{background:none;border:2px solid var(--dk)}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer}.tog b,.tog small{display:block}.tog small{font-size:14px;color:var(--mut)}.tog input{width:26px;height:26px;flex:none;accent-color:var(--acc)}.tog+.tog{border-top:1px solid var(--line);padding-top:10px}
 .del{margin-top:22px;background:none;color:var(--act);font-weight:700;padding:0 4px}
 #bar{position:fixed;left:0;right:0;bottom:0;background:var(--dk);color:var(--dki);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
 #bar:empty{display:none}
 #bar .in{max-width:720px;margin:0 auto;display:flex;gap:8px;align-items:center}
-#rest{flex:1;font-family:"Barlow Condensed";font-size:24px;font-weight:700}
+#rest{flex:1;font-family:"Barlow Condensed",Barlow,sans-serif;font-size:24px;font-weight:700}
 #bar button{padding:0 16px;font-weight:700;background:transparent;color:inherit;border:1px solid currentColor}
 #bar .fin{background:var(--acc);border-color:var(--acc);color:#fff}
 .over{position:fixed;inset:0;background:rgb(0 0 0/.55);display:grid;place-items:end center;padding:16px;z-index:9}
@@ -174,10 +175,10 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 <div id="drawer" hidden><div class="scrim" id="scrim"></div><nav aria-label="Menu"><div class="dh"><b>Strength log</b><span>Strength for runners</span></div>
 <button data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Workouts</button>
 <button data-nav="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M5 16l5-5 4 3 6-7"/></svg>Progress</button>
-<button data-nav="equipment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20"/><path d="M5 8v8M8 6v12M16 6v12M19 8v8"/></svg>Equipment</button>
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup</button>
+<button data-nav="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Settings</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 17</p>
+<p class="ver">Version 18</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <div id="modal" class="over" hidden><div class="mc" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt"></h3><div id="md" class="tgt"></div><p id="mh" class="hwt"></p><button id="mclose">Close</button></div></div>
@@ -347,9 +348,18 @@ MAINT('p3','rest 2–3 min on main lifts, 1–2 min on the rest',X('Back squat',
 const WK=Object.fromEntries(W.map(w=>[w.k,w]));
 const PR={bw:{name:'Bodyweight',lv:{t1:'Tier 1',t2:'Tier 2',t3:'Tier 3'},lvs:{t1:'Foundation',t2:'Build',t3:'Strength & power'}},hv:{name:'Heavy',lv:{p1:'Tier 1',p2:'Tier 2',p3:'Tier 3'},lvs:{p1:'Dumbbells',p2:'Barbell',p3:'Strength'}}};
 
-let prefs={prog:'hv',lvl:{bw:'t1',hv:'p1'},bar:45,unit:'lb'};
-try{const p=JSON.parse(localStorage.getItem('strlog.prefs')||'null');if(p)prefs={...prefs,...p,lvl:{...prefs.lvl,...(p.lvl||{})}}}catch(err){}
-const savePrefs=()=>{try{localStorage.setItem('strlog.prefs',JSON.stringify(prefs))}catch(err){}};
+/* settings. on: the programs that show on the Workouts screen, always at least one */
+const PKEY='strlog.prefs';
+function goodPrefs(p){
+  p=p&&typeof p==='object'?p:{};const lv=p.lvl||{},on=Object.fromEntries(Object.keys(PR).map(k=>[k,p.on?.[k]!==false]));
+  if(!Object.values(on).some(Boolean))for(const k in on)on[k]=true;
+  return{prog:PR[p.prog]?p.prog:'hv',lvl:{bw:PR.bw.lv[lv.bw]?lv.bw:'t1',hv:PR.hv.lv[lv.hv]?lv.hv:'p1'},bar:p.bar>0&&p.bar<=500?+p.bar:p.unit==='kg'?20:45,unit:p.unit==='kg'?'kg':'lb',on};
+}
+const readPrefs=()=>{try{return JSON.parse(localStorage.getItem(PKEY)||'null')}catch(err){return null}};
+let prefs=goodPrefs(readPrefs());
+/* the program on the Workouts screen */
+const prog=()=>prefs.on[prefs.prog]?prefs.prog:Object.keys(PR).find(k=>prefs.on[k]);
+const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify(prefs))}catch(err){}};
 
 const STANDALONE=true;
 const S={sessions:{},view:'home',cur:null,detail:null,restAt:0,store:'',msg:''};
@@ -506,7 +516,9 @@ function saveLocal(){try{mergeLocal();localStorage.setItem(SKEY,JSON.stringify(S
 function loadLocal(){try{S.sessions=readLocal();known=new Set(Object.keys(S.sessions))}catch(err){S.sessions={}}}
 /* the other copy saved something: show it */
 function pull(){
-  if(!local)return;let ch=false;try{ch=mergeLocal()}catch(err){}if(!ch)return;
+  if(!local)return;let ch=false;try{ch=mergeLocal()}catch(err){}
+  const p=goodPrefs(readPrefs());if(JSON.stringify(p)!==JSON.stringify(prefs)){prefs=p;ch=ch||S.view!=='session'}
+  if(!ch)return;
   const c=S.cur;if(c&&!c.draft&&(c.end||S.sessions[c.id]!==c)){clearTimeout(tmr);S.cur=null;if(S.view==='session')return go('home')}
   if(S.view==='detail'&&!S.sessions[S.detail])return go('home');
   if(!app.contains(document.activeElement)||S.view!=='progress'){const y=scrollY;render();scrollTo(0,y)}
@@ -560,8 +572,8 @@ async function remove(id){
 /* views */
 const app=$('#app'),bar=$('#bar');
 /* navigation: each screen past home gets a history entry, so the phone's back gesture returns home */
-const HASH={session:'workout',detail:'history',progress:'progress',exercise:'exercise',equipment:'equipment',backup:'backup',install:'install'};
-const VIEW=Object.fromEntries(Object.entries(HASH).map(([v,h])=>[h,v]));
+const HASH={session:'workout',detail:'history',progress:'progress',exercise:'exercise',settings:'settings',backup:'backup',install:'install'};
+const VIEW=Object.fromEntries(Object.entries(HASH).map(([v,h])=>[h,v]));VIEW.equipment='settings'; /* its name before version 18 */
 const drawer=$('#drawer'),menuBtn=$('#menuBtn');
 function stripHash(){try{history.replaceState(null,'',location.pathname+location.search)}catch(err){}}
 function leaveSession(){if(S.cur){save(S.cur);S.cur=null;autoClose()}}
@@ -602,7 +614,7 @@ Update.setup({busy:()=>!!S.cur,note:()=>'The sets you’ve checked off are saved
 }});
 Install.setup({name:'Strength log',key:'strlog.install',noun:'workouts',where:'Backup',hasData:()=>Object.keys(S.sessions).length>0,refresh:()=>{if(S.view==='install')render()}});
 addEventListener('hashchange',route);
-addEventListener('storage',ev=>{if(ev.key===SKEY||ev.key===null)pull()});
+addEventListener('storage',ev=>{if(ev.key===SKEY||ev.key===PKEY||ev.key===null)pull()});
 menuBtn.addEventListener('click',()=>drawer.hidden?openMenu():closeMenu());
 $('#scrim').addEventListener('click',closeMenu);
 drawer.addEventListener('click',ev=>{const b=ev.target.closest('[data-nav]');if(b)navTo(b.dataset.nav)});
@@ -612,15 +624,16 @@ function render(){
   else if(S.view==='detail'&&S.sessions[S.detail])app.innerHTML=detailHTML();
   else if(S.view==='progress')app.innerHTML=progressHTML();
   else if(S.view==='exercise'&&S.exName)app.innerHTML=exerciseHTML();
-  else if(S.view==='equipment')app.innerHTML=equipmentHTML();
+  else if(S.view==='settings')app.innerHTML=settingsHTML();
   else if(S.view==='backup')app.innerHTML=backupHTML();
   else if(S.view==='install')app.innerHTML=Install.page();
   else{S.view='home';app.innerHTML=homeHTML()}
   bar.innerHTML=S.view==='session'?`<div class="in"><span id="rest">${restTxt()}</span><button data-b="discard">Discard</button><button class="fin" data-b="finish">Finish</button></div>`:'';
 }
 function homeHTML(){
-  const p=prefs.prog,l=prefs.lvl[p],fin=finished();
-  let h=Install.card()+`<div class="seg">${Object.entries(PR).map(([k,v])=>`<button data-a="prog" data-v="${k}" class="${k===p?'on':''}" aria-pressed="${k===p}">${v.name}</button>`).join('')}</div>`;
+  const p=prog(),l=prefs.lvl[p],fin=finished(),shown=Object.entries(PR).filter(([k])=>prefs.on[k]);
+  let h=Install.card()+sorted().filter(s=>!s.end&&WK[s.k]&&!prefs.on[s.k.slice(0,2)]).map(s=>`<div class="resume"><div><b>${esc(s.title)}</b><span>In progress · started ${fmtD(s.t)}</span></div><button data-a="start" data-k="${esc(s.k)}">Resume</button></div>`).join('');
+  if(shown.length>1)h+=`<div class="seg">${shown.map(([k,v])=>`<button data-a="prog" data-v="${k}" class="${k===p?'on':''}" aria-pressed="${k===p}">${v.name}</button>`).join('')}</div>`;
   h+=`<div class="chips">${Object.entries(PR[p].lv).map(([k,v])=>`<button data-a="lvl" data-v="${k}" class="${k===l?'on':''}" aria-pressed="${k===l}">${v}<small>${PR[p].lvs[k]}</small></button>`).join('')}</div>`;
   h+='<div class="wks">'+W.filter(w=>w.p===p&&(w.l===l||w.l==='*')).map(w=>{
     const last=fin.find(s=>s.k===w.k),open=openFor(w.k);
@@ -804,9 +817,11 @@ function exerciseHTML(){
   if(rows.length>show.length)h+=`<button class="sa" data-a="showall" style="background:none;color:var(--mut);font-weight:600;padding:12px 0">Show ${rows.length-show.length} earlier sessions</button>`;
   return h;
 }
-function equipmentHTML(){
-  const u=UN();
-  return `<h2 class="st">Equipment</h2><div class="card" style="margin-top:12px"><label for="barw" style="font-weight:700">Empty barbell weight</label>
+function settingsHTML(){
+  const u=UN(),only=Object.values(prefs.on).filter(Boolean).length===1;
+  return `<h2 class="st">Settings</h2><h3 class="hh" style="margin-top:16px">Programs</h3><div class="card">${Object.entries(PR).map(([k,v])=>`<label class="tog"><span><b>${v.name}</b><small>${Object.values(v.lvs).join(', ')}</small></span><input type="checkbox" data-a="on" data-v="${k}"${prefs.on[k]?' checked':''}${only&&prefs.on[k]?' disabled':''}></label>`).join('')}</div>
+<p class="sm">Pick the programs you want on the Workouts screen. Turning one off only hides it, so your history stays.${only?' At least one has to stay on.':''}</p>
+<h3 class="hh">Equipment</h3><div class="card"><label for="barw" style="font-weight:700">Empty barbell weight</label>
 <div class="urow"><input id="barw" data-a="bar" inputmode="decimal" value="${esc(fw(barFor(u)))}"><div class="unit" role="radiogroup" aria-label="Unit">${['lb','kg'].map(x=>`<button role="radio" aria-checked="${u===x}" data-a="unit" data-v="${x}" class="${u===x?'on':''}">${x}</button>`).join('')}</div></div>
 <p class="sm" style="margin:0">Used for barbell warm-up sets and plates per side. Switching to kg sets the bar to 20 kg and uses kg plates.</p></div>
 <p class="sm">The unit you pick here is the one you log in, and every weight in your history, charts, and est. 1RM shows in it. Each workout keeps the unit it was logged in, so switching never changes what you lifted.</p>`;
@@ -814,8 +829,8 @@ function equipmentHTML(){
 function backupHTML(){
   return `<h2 class="st">Backup</h2><div class="card" style="margin-top:12px"><b>${esc((S.store||'').split('. ')[0])}</b><p class="sm" style="margin:0">${esc((S.store||'').split('. ').slice(1).join('. '))}</p></div>
 <p class="sm">${Object.values(S.sessions).filter(s=>s.end).length} workouts saved</p>
-<button class="big p" data-a="export">Export workouts</button><p class="sm">Saves your whole history as a file you can keep or move to another phone.</p>
-<button class="big s" data-a="import">Import workouts</button><p class="sm">Adds workouts from a backup file. Anything already here is skipped, never replaced.</p>
+<button class="big p" data-a="export">Export workouts</button><p class="sm">Saves your whole history and your settings as a file you can keep or move to another phone.</p>
+<button class="big s" data-a="import">Import workouts</button><p class="sm">Adds workouts from a backup file. Anything already here is skipped, never replaced. Settings come over only if there are no workouts here yet.</p>
 ${S.msg?`<p class="bmsg" role="status">${esc(S.msg)}</p>`:''}${stashed()!=null?`<div class="mode" style="margin-top:16px"><p><b>Some saved workouts couldn’t be read.</b> The app set aside a copy of everything saved here at the time.</p></div><button class="big s" data-a="badsave">Save that copy</button><button class="del" data-a="baddel">Delete that copy</button>`:''}`;
 }
 const restTxt=()=>{if(!S.restAt)return 'Rest timer';const t=Math.floor((Date.now()-S.restAt)/1000);return `Rest ${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`};
@@ -862,7 +877,7 @@ function fromLink(h){
   return{k:x[1],m:(x[2]||'').split('-').filter(f=>['back','half','taper','vol','nojump','onejump'].includes(f))};
 }
 function openLink(q){
-  const w=WK[q.k];prefs.prog=w.p;if(w.l!=='*')prefs.lvl[w.p]=w.l;savePrefs();
+  const w=WK[q.k];if(prefs.on[w.p])prefs.prog=w.p;if(w.l!=='*')prefs.lvl[w.p]=w.l;savePrefs();
   autoClose();const o=openFor(q.k);
   if(o){S.cur=o;S.restAt=0;S.view='session'}else start(q.k,q.m,true);
   /* pushState, because a hash set while the page loads would replace home in the history */
@@ -879,7 +894,7 @@ function saveFile(name,text,type){
 async function exportData(){
   const list=sorted();
   if(!list.length)return note('Nothing to export yet.');
-  const json=JSON.stringify({app:'strength-log',version:2,exported:new Date().toISOString(),sessions:list},null,1);
+  const json=JSON.stringify({app:'strength-log',version:2,exported:new Date().toISOString(),prefs,sessions:list},null,1);
   const filename=`strength-log-${new Date().toLocaleDateString('en-CA')}.json`;
   if(!STANDALONE&&window.claude?.use){
     try{
@@ -899,6 +914,8 @@ async function importFile(file){
   const list=Array.isArray(data?.sessions)?data.sessions:data&&typeof data==='object'&&!Array.isArray(data)?Object.values(data):[];
   const good=list.map(sound).filter(Boolean),bad=list.length-good.length;
   if(!good.length)return note('That file has no Strength log workouts in it.');
+  /* settings come along only when this copy is empty, such as on a new phone */
+  const set=!Object.keys(S.sessions).length&&obj(data.prefs);if(set){prefs=goodPrefs(data.prefs);savePrefs()}
   let added=0,skipped=0;
   for(const raw of good){
     if(S.sessions[raw.id]){skipped++;continue}
@@ -907,7 +924,7 @@ async function importFile(file){
     if(!local)save(s);
   }
   if(local)saveLocal();
-  note(`Imported ${added} workout${added===1?'':'s'}${skipped?`, skipped ${skipped} already here`:''}${bad?`, left out ${bad} that couldn’t be read`:''}.`);
+  note(`Imported ${added} workout${added===1?'':'s'}${skipped?`, skipped ${skipped} already here`:''}${bad?`, left out ${bad} that couldn’t be read`:''}.${set?' Your settings came over too.':''}`);
 }
 $('#imp').addEventListener('change',e=>{const f=e.target.files?.[0];e.target.value='';if(f)importFile(f)});
 
@@ -940,14 +957,16 @@ app.addEventListener('input',ev=>{
   saveSoon();
 });
 app.addEventListener('change',ev=>{
-  const t=ev.target;if(t.dataset.a!=='opt'||!S.cur)return;
+  const t=ev.target;
+  if(t.dataset.a==='on'){const k=t.dataset.v;prefs=goodPrefs({...prefs,on:{...prefs.on,[k]:t.checked}});savePrefs();render();app.querySelector(`[data-a=on][data-v=${k}]`)?.focus();return}
+  if(t.dataset.a!=='opt'||!S.cur)return;
   const i=+t.dataset.x;S.cur.sl[i].opt=+t.value;reSlot(i);saveSoon();$('#opt'+i)?.focus();
 });
 app.addEventListener('click',ev=>{
   const b=ev.target.closest('button[data-a]');if(!b)return;
   const a=b.dataset.a,i=+b.dataset.x,k=+b.dataset.k,j=+b.dataset.j;
   if(a==='prog'){prefs.prog=b.dataset.v;savePrefs();render();return}
-  if(a==='lvl'){prefs.lvl[prefs.prog]=b.dataset.v;savePrefs();render();return}
+  if(a==='lvl'){prefs.lvl[prog()]=b.dataset.v;savePrefs();render();return}
   if(a==='start'){autoClose();const o=openFor(b.dataset.k);if(o){S.cur=o;S.restAt=0;return go('session')}return start(b.dataset.k)}
   if(a==='open'){S.detail=b.dataset.id;return go('detail')}
   if(a==='home'){if(S.cur)save(S.cur);S.cur=null;autoClose();return go('home')}

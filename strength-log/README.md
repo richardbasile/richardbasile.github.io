@@ -11,6 +11,7 @@ Workouts are saved in the browser on your phone; use Export on the home screen t
 
 ## Saved workouts
 Workouts are in `strlog.sessions` in the browser's storage. Two copies of the app can be open, so `mergeLocal` takes in the other copy's changes before each save. Anything that can't be read is set aside in `strlog.sessions.bad`, and Backup offers to save or delete it.
+Settings are in `strlog.prefs`. `on` holds which programs show on the Workouts screen. Backups include the settings, and they're only imported when there are no workouts yet.
 A workout left open from an earlier day closes after `IDLE` (3 hours) without a change.
 
 ## Links from the training plan

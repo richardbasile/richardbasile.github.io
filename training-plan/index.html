@@ -65,7 +65,7 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 .card .seg{background:var(--bg)}
 .seg button{flex:1;font-family:"Barlow Condensed",Barlow,sans-serif;font-size:22px;font-weight:700;background:none;padding:0 4px;line-height:1.1}
 .seg .on{background:var(--dk);color:var(--dki)}
-.seg.s button{font-family:Barlow;font-size:15px;font-weight:600}.seg.s .on{font-weight:700}
+.seg.s button{font-family:Barlow,sans-serif;font-size:15px;font-weight:600}.seg.s .on{font-weight:700}
 .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .chips button{display:grid;align-content:center;padding:8px 6px;font-weight:700;line-height:1.2;border:2px solid transparent}
 .card .chips button{background:var(--bg)}
@@ -152,7 +152,7 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 <button data-nav="layout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Weekly layout</button>
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup and export</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 41</p>
+<p class="ver">Version 42</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <script>
@@ -906,7 +906,7 @@ const pf=p=>`${Math.floor(p)}:${String(Math.round(p%1*60)).padStart(2,'0')}`;
 
 /* storage */
 let plan=null,D=null,store='Your plan is saved in this browser on this device.';
-const blank=()=>({v:1,cfg:{start:E.dow(today())===0?today():E.addD(E.monday(today()),7),vol:null,long:null,unit:'min',pace:11,rw:null,first:null,prog:'bw',lvl:'t1',lay:null,races:[],sw:{},hold:{}},frozen:[],done:{}});
+const blank=()=>({v:1,cfg:{start:E.dow(today())===0?today():E.addD(E.monday(today()),7),vol:null,long:null,unit:'min',pace:11,rw:null,first:null,prog:'bw',lvl:'t1',lay:null,log:null,races:[],sw:{},hold:{}},frozen:[],done:{}});
 let seen=null; /* the saved plan as this copy of the app last saw it */
 function save(){try{const t=JSON.stringify(plan);localStorage.setItem(KEY,t);seen=t;return true}catch(err){$('#sync').textContent='Not saved: storage unavailable';return false}}
 const isD=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&!isNaN(E.P(s));
@@ -927,6 +927,7 @@ function clean(p){
   if(c.rec&&!(isD(c.rec.from)&&isD(c.rec.date)&&[1,2,4].includes(c.rec.n)&&c.rec.V>0&&c.rec.L>0&&c.rec.mi>0))delete c.rec;if(!(Number.isInteger(c.lr)&&c.lr>=0&&c.lr<=E.LADDER.length))delete c.lr;
   if(c.next&&!(okLay(c.next.lay)&&c.next.lay.run.length===4&&[c.next.from,c.next.due].every(d=>d==null||isD(d)&&E.dow(d)===0)&&c.next.from))delete c.next;
   if(c.next&&!c.next.ed&&E.canAdd(c)){const x=E.shiftDays(l,c.prog,'up');if(x){c.next.lay=x.lay;if(x.preset)delete c.next.cu;else c.next.cu=1}}
+  if(typeof c.log!=='boolean')delete c.log; /* plans from before version 42 have none, which means yes */
   c.sw=plain(c.sw);c.hold=plain(c.hold);
   if(E.diff(c.start,E.goals(c).pop().date)>800)return null;
   const adv=Object.fromEntries(Object.entries(plain(p.adv)).filter(([k,v])=>['upAt','downAt','noUp','noDown','noNeed','drop'].includes(k)&&isD(v)));
@@ -1015,6 +1016,7 @@ function stepErr(s,c=D.cfg){
     if(!isD(c.start))return 'Pick a date for week 1.';
     if(c.start>E.monday(Arace(c).date))return 'Week 1 has to start before your A race.';
     if(E.diff(c.start,Arace(c).date)>370)return 'Plans can be up to a year long. Start later, or pick an earlier A race.';
+    if(c.log===null)return 'Do you use the Strength log?';
     {const [p,q]=E.goals(c);if(q&&E.diff(p.date,q.date)>370)return 'Two A races can be up to a year apart. Pick an earlier date for the second one.'}
   }
   if(s==='layout'){
@@ -1121,7 +1123,8 @@ function startHTML(){
   o+=`<div class="f" id="rwkf"${c.rw==null?' hidden':''}><span class="lab">Through race day</span>${seg('rwk',!!c.rwk,[[false,'Build to continuous'],[true,'Keep run/walk']],'s')}</div>`;
   if(!c.mid)o+=`<div class="f">${dateF('ws','Week 1 starts',c.start)}<small>Weeks run Monday to Sunday, so this moves to that week’s Monday.</small></div>`;
   o+=`</div><h3 class="hh">Strength program</h3><p class="sm">Pick where you are now. The plan won’t move you up; use the checks on the program page.</p>${seg('prog',c.prog,Object.entries(E.PROG).map(([k,v])=>[k,v.name]))}<div class="chips" style="margin:8px 0">${Object.entries(P.lv).map(([k,v])=>`<button data-a="lvl" data-v="${k}" class="${k===c.lvl?'on':''}" aria-pressed="${k===c.lvl}">${v}<small>${P.sub[k]}</small></button>`).join('')}</div>
-<p class="sm">${c.prog==='hv'?'New to lifting? Start with Bodyweight. ':''}<a href="../${c.prog==='hv'?'heavy':'bodyweight'}-strength-for-runners">See the ${P.name.toLowerCase()} program</a></p>`;
+<p class="sm">${c.prog==='hv'?'New to lifting? Start with Bodyweight. ':''}<a href="../${c.prog==='hv'?'heavy':'bodyweight'}-strength-for-runners">See the ${P.name.toLowerCase()} program</a></p>
+<div class="card"><span class="lab">Do you use the Strength log?</span>${seg('log',c.log===undefined?true:c.log,[[true,'Yes'],[false,'No']],'s')}<small class="sm" style="margin:0">It’s a separate app for logging sets, reps, and weights. Yes adds links to it on your strength days. Your plan works the same either way. <a href="../strength-log/" target="_blank" rel="noopener">See the Strength log</a></small></div>`;
   return o+errP();
 }
 const L7=['M','T','W','T','F','S','S'];
@@ -1197,6 +1200,7 @@ const logDo=x=>{
   return k+(f.length?'.'+f.join('-'):'');
 };
 function logLinks(d,now){
+  if(plan.cfg.log===false)return[];
   if(navigator.standalone===true)return['<span>Log it in your Strength log app</span>'];
   if(!now)return['<a href="../strength-log/">Open Strength log</a>'];
   return d.it.filter(x=>['core','ess','strength'].includes(x.t)).map(x=>`<a href="../strength-log/#do=${logDo(x)}">Log ${esc(x.n)}</a>`);
@@ -1309,7 +1313,7 @@ $('#imp').addEventListener('change',async ev=>{
 /* changes */
 function commit(){ /* save the draft over the plan, keeping finished weeks as they were */
   const old=E.anchor(cp(plan),today()),n=D.cfg,o=old.cfg,c=cp(o);
-  c.races=n.races;c.lay=n.lay;c.preset=n.preset;delete c.xtMin;c.pace=n.pace;c.unit=n.unit;c.first=n.first;c.prog=n.prog;c.lvl=n.lvl;
+  c.races=n.races;c.lay=n.lay;c.preset=n.preset;delete c.xtMin;c.pace=n.pace;c.unit=n.unit;c.first=n.first;c.log=n.log;c.prog=n.prog;c.lvl=n.lvl;
   const fit=n.vol!==o.vol||n.long!==o.long||n.rw!==o.rw;
   if(fit){c.vol=n.vol;c.long=n.long;c.rw=n.rw;c.cont=false;delete c.past;delete c.lr;delete c.z;delete c.bl;if(E.isBack(c)){delete c.bs;delete c.rec;delete c.ret}const p=lastDone(c);if(p)c.chk=p.date}
   if(E.runDays(plan.cfg.lay).length>E.runDays(c.lay).length)old.adv={...old.adv,drop:E.monday(today())};
@@ -1390,6 +1394,7 @@ app.addEventListener('click',ev=>{
     S.ed=null;S.err='';return render();
   }
   if(a==='first'){D.cfg.first=v==='true';return re()}
+  if(a==='log'){D.cfg.log=v==='true';return re()}
   if(a==='rwk'){D.cfg.rwk=v==='true';return re()}
   if(a==='unit'){D.cfg.unit=v;return re()}
   if(a==='prog'){const c=D.cfg;if(c.prog!==v){c.prog=v;c.lvl=v==='hv'?'p1':'t1';if(c.lay&&c.preset)setLay(c.preset)}return re()}
