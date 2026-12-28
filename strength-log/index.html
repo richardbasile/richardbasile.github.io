@@ -155,6 +155,7 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 .unit button{min-width:56px;min-height:38px;background:none;font-weight:600}.unit .on{background:var(--dk);color:var(--dki);font-weight:700}
 .big{min-height:52px;font-size:18px;font-weight:700;width:100%}.big.p{background:var(--acc);color:#fff}.big.s{background:none;border:2px solid var(--dk)}
 .tog{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer}.tog b,.tog small{display:block}.tog small{font-size:14px;color:var(--mut)}.tog input{width:26px;height:26px;flex:none;accent-color:var(--acc)}.togw+.togw{border-top:1px solid var(--line);padding-top:10px}
+.chips.one{grid-template-columns:minmax(0,1fr)}
 .tx{width:100%;min-height:44px;text-align:left;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 10px}textarea.tx{padding:8px 10px;line-height:1.4;resize:vertical}
 .psel{margin:4px 0 12px;font-weight:700;border:2px solid var(--acc)}.seg button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px}
 .txb{background:none;padding:0;min-height:44px;font-weight:700;color:var(--act);text-align:left}.mutb{color:var(--mut)}.txb+.txb{margin-left:20px}
@@ -192,7 +193,7 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup</button>
 <button data-nav="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Settings</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 20</p>
+<p class="ver">Version 21</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <div id="modal" class="over" hidden><div class="mc" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt"></h3><div id="md" class="tgt"></div><p id="mh" class="hwt"></p><button id="mclose">Close</button></div></div>
@@ -591,7 +592,7 @@ function pull(){
   if(!ch)return;
   const c=S.cur;if(c&&!c.draft&&(c.end||S.sessions[c.id]!==c)){clearTimeout(tmr);S.cur=null;if(S.view==='session')return go('home')}
   if(S.view==='detail'&&!S.sessions[S.detail])return go('home');
-  if(!app.contains(document.activeElement)||!['progress','program','edit','pick'].includes(S.view)){const y=scrollY;render();scrollTo(0,y)}
+  if(!app.contains(document.activeElement)||!['progress','new','program','edit','pick'].includes(S.view)){const y=scrollY;render();scrollTo(0,y)}
 }
 const wait=(ms,v)=>new Promise(r=>setTimeout(()=>r(v),ms));
 async function initStore(){
@@ -642,7 +643,7 @@ async function remove(id){
 /* views */
 const app=$('#app'),bar=$('#bar');
 /* navigation: each screen past home gets a history entry, so the phone's back gesture returns home */
-const HASH={session:'workout',history:'history',detail:'done',program:'program',edit:'edit',pick:'pick',progress:'progress',exercise:'exercise',settings:'settings',backup:'backup',install:'install'};
+const HASH={session:'workout',history:'history',detail:'done',new:'new-program',program:'program',edit:'edit',pick:'pick',progress:'progress',exercise:'exercise',settings:'settings',backup:'backup',install:'install'};
 const VIEW=Object.fromEntries(Object.entries(HASH).map(([v,h])=>[h,v]));VIEW.equipment='settings'; /* its name before version 18 */
 const drawer=$('#drawer'),menuBtn=$('#menuBtn');
 function stripHash(){try{history.replaceState(null,'',location.pathname+location.search)}catch(err){}S.d=0}
@@ -665,7 +666,7 @@ function go(v){
   else if(location.hash){unwind();return}
   render();window.scrollTo(0,0);
 }
-function showDrawer(on){drawer.hidden=!on;menuBtn.setAttribute('aria-expanded',String(on));if(on){for(const b of drawer.querySelectorAll('[data-nav]')){b.classList.toggle('on',b.dataset.nav===(S.view==='home'?'home':S.view==='exercise'?'progress':S.view==='detail'?'history':['program','edit','pick'].includes(S.view)?'settings':S.view));if(b.dataset.nav==='install')b.hidden=Install.done()}drawer.querySelector('[data-nav]')?.focus()}}
+function showDrawer(on){drawer.hidden=!on;menuBtn.setAttribute('aria-expanded',String(on));if(on){for(const b of drawer.querySelectorAll('[data-nav]')){b.classList.toggle('on',b.dataset.nav===(S.view==='home'?'home':S.view==='exercise'?'progress':S.view==='detail'?'history':['new','program','edit','pick'].includes(S.view)?'settings':S.view));if(b.dataset.nav==='install')b.hidden=Install.done()}drawer.querySelector('[data-nav]')?.focus()}}
 function openMenu(){if(!location.hash)location.hash='menu';else showDrawer(true)}
 function closeMenu(){if(location.hash==='#menu')history.back();else showDrawer(false)}
 function navTo(t){
@@ -685,7 +686,7 @@ function route(){
   if(!h||h==='menu'){leaveSession();S.view='home'}
   else{
     const v=VIEW[h];
-    if(!v||(v==='session'&&!S.cur)||(v==='detail'&&!S.sessions[S.detail])||(v==='exercise'&&!S.exName)||(v==='program'&&!myProg(S.pid))||((v==='edit'||v==='pick')&&!my.w[S.wid])){stripHash();leaveSession();S.view='home'}
+    if(!v||(v==='session'&&!S.cur)||(v==='detail'&&!S.sessions[S.detail])||(v==='exercise'&&!S.exName)||(v==='new'&&!S.nw)||(v==='program'&&!myProg(S.pid))||((v==='edit'||v==='pick')&&!my.w[S.wid])){stripHash();leaveSession();S.view='home'}
     else{if(v!=='session'&&v!=='exercise')leaveSession();S.view=v;if(v!=='pick')S.own=null}
   }
   render();
@@ -693,7 +694,7 @@ function route(){
 }
 Update.setup({busy:()=>!!S.cur||!!S.own,note:()=>S.cur?'The sets you’ve checked off are saved.':'Add your exercise first.',keep:()=>{
   if(S.cur){clearTimeout(tmr);save(S.cur);return{k:S.cur.k,m:(S.cur.m||[]).filter(x=>!(S.cur.gap&&x==='back'))}}
-  return{h:S.view==='home'?'':HASH[S.view],detail:S.detail,ex:S.exName,pid:S.pid,wid:S.wid};
+  return{h:S.view==='home'?'':HASH[S.view],detail:S.detail,ex:S.exName,pid:S.pid,wid:S.wid,nw:S.nw};
 }});
 Install.setup({name:'Strength log',key:'strlog.install',noun:'workouts',where:'Backup',hasData:()=>Object.keys(S.sessions).length>0,refresh:()=>{if(S.view==='install')render()}});
 addEventListener('hashchange',route);
@@ -706,6 +707,7 @@ function render(){
   if(S.view==='session'&&S.cur)app.innerHTML=sessionHTML();
   else if(S.view==='detail'&&S.sessions[S.detail])app.innerHTML=detailHTML();
   else if(S.view==='history')app.innerHTML=historyHTML();
+  else if(S.view==='new'&&S.nw)app.innerHTML=newHTML();
   else if(S.view==='program'&&myProg(S.pid))app.innerHTML=programHTML();
   else if(S.view==='edit'&&my.w[S.wid])app.innerHTML=editHTML();
   else if(S.view==='pick'&&my.w[S.wid]){app.innerHTML=pickHTML();loadLib()}
@@ -728,7 +730,7 @@ function homeHTML(){
     const last=fin.find(s=>s.k===w.k),open=openFor(w.k);
     return `<button class="wk${open?' live':''}" data-a="start" data-k="${esc(w.k)}"><span class="wt">${esc(w.d)}</span>${w.sub?`<span>${esc(w.sub)}</span>`:''}<span class="wl">${open?'<b>In progress</b> · started '+fmtD(open.t)+' · ':''}${w.sl.length?count(w.sl.length,'exercise'):'No exercises yet, tap to add some'} · ${last?'last done '+ago(last.t):'not done yet'}</span></button>`;
   }).join('')+(mine&&!mine.list.length?'<p class="empty">This program has no workouts yet.</p>':'')+'</div>';
-  h+=`<button class="bk" style="margin-top:8px" data-a="${mine?'m-prog':'m-copy'}" data-v="${esc(p)}">${mine?'Edit this program':'Customize this program'}</button>`;
+  h+=`<button class="bk" style="margin-top:8px" data-a="${mine?'m-prog':my.p.length<MAXP?'m-copy':'m-full'}" data-v="${esc(p)}">${mine?'Edit this program':'Customize '+PR[p].name+' '+PR[p].lv[l]}</button>`;
   h+='<h2 class="hh">Recent workouts</h2><div class="hist">';
   h+=fin.length?fin.slice(0,5).map(s=>`<button class="hr" data-a="open" data-id="${esc(s.id)}"><span class="hd">${fmtD(s.t)}</span><span><b>${esc(s.title)}</b><small>${nSets(setsDone(s))} · ${mins(s)} min</small></span></button>`).join(''):'<p class="empty">Finished workouts show up here.</p>';
   h+='</div>'+(fin.length?'<button class="big s" style="margin-top:12px" data-a="hall">See all history</button>':'');
@@ -912,7 +914,7 @@ function exerciseHTML(){
 }
 function settingsHTML(){
   const u=UN(),only=Object.values(prefs.on).filter(Boolean).length===1;
-  return `<h2 class="st">Settings</h2><h3 class="hh" style="margin-top:16px">Programs</h3><div class="card">${progIds().map(k=>`<div class="togw"><label class="tog"><span><b>${esc(progName(k))}</b><small>${PR[k]?Object.values(PR[k].lvs).join(', '):count(myProg(k).list.length,'workout')}</small></span><input type="checkbox" data-a="on" data-v="${k}"${prefs.on[k]?' checked':''}${only&&prefs.on[k]?' disabled':''}></label><button class="txb" data-a="${PR[k]?'m-copy':'m-prog'}" data-v="${k}" aria-label="${PR[k]?'Customize a copy of':'Edit'} ${esc(progName(k))}">${PR[k]?'Customize a copy':'Edit'}</button></div>`).join('')}</div>
+  return `<h2 class="st">Settings</h2><h3 class="hh" style="margin-top:16px">Programs</h3><div class="card">${progIds().map(k=>`<div class="togw"><label class="tog"><span><b>${esc(progName(k))}</b><small>${PR[k]?Object.values(PR[k].lvs).join(', '):count(myProg(k).list.length,'workout')}</small></span><input type="checkbox" data-a="on" data-v="${k}"${prefs.on[k]?' checked':''}${only&&prefs.on[k]?' disabled':''}></label><button class="txb" data-a="${PR[k]?(my.p.length<MAXP?'m-new':'m-full'):'m-prog'}" data-v="${k}" aria-label="${PR[k]?'Customize a copy of':'Edit'} ${esc(progName(k))}">${PR[k]?'Customize a copy':'Edit'}</button></div>`).join('')}</div>
 ${my.p.length<MAXP?'<button class="big s" data-a="m-new">+ Build your own program</button>':''}
 <p class="sm" style="margin-top:10px">Pick the programs you want on the Workouts screen. Turning one off only hides it, so your history stays.${only?' At least one has to stay on.':''}</p>
 <h3 class="hh">Equipment</h3><div class="card"><label for="barw" style="font-weight:700">Empty barbell weight</label>
@@ -1147,14 +1149,31 @@ const slotOf=(n,wt,r,u,sd,how,id,big)=>{const st=wt?[3,3]:[2,2];return{n,s:st,ho
 const eErr=m=>{const e=$('#eerr');if(e){e.textContent=m;if(m)e.scrollIntoView({block:'nearest'})}};
 /* add a slot to the workout being edited */
 function addSlot(sp){const r=editMy(m=>{const w=m.w[S.wid];if(!w||w.sl.length>=MAXX||w.sl.some(x=>x.n===sp.n))return false;w.sl.push(sp);return true});if(!r)eErr('That’s already in this workout, or the workout is full.');return r}
-function newProgram(list,name){
+/* a new program: every workout in a tier as written, or blank. S.nw is what's picked: from is a tier such as hv-p2, or empty */
+const tierOf=f=>{const [p,l]=(f||'').split('-');return PR[p]?.lv[l]?W.filter(w=>w.p===p&&(w.l===l||w.l==='*')):[]};
+const startName=f=>f?'My '+PR[f.split('-')[0]].name:'My program';
+function openNew(p){p=PR[p]?p:PR[prefs.prog]?prefs.prog:'hv';const from=p+'-'+prefs.lvl[p];S.nw={from,name:startName(from)};go('new')}
+function newHTML(){
+  const f=S.nw.from,l=tierOf(f),pick=(v,t,sub)=>`<button data-a="m-from" data-v="${v}" class="${v===f?'on':''}" aria-pressed="${v===f}">${t}<small>${sub}</small></button>`;
+  let h=`<button class="bk" data-a="back">← Back</button><h2 class="st">New program</h2><p class="sm">Start with every workout in a tier, or with nothing. You can change it all after.</p>`;
+  for(const p of ['hv','bw'])h+=`<h3 class="hmon">${PR[p].name}</h3><div class="chips">${Object.keys(PR[p].lv).map(t=>pick(p+'-'+t,PR[p].lv[t],PR[p].lvs[t])).join('')}</div>`;
+  h+=`<h3 class="hmon">Your own</h3><div class="chips one">${pick('','Blank program','Add workouts one at a time')}</div>`;
+  h+=`<div class="card"><div aria-live="polite"><b>${l.length?'You’ll start with '+count(l.length,'workout'):'You’ll start with no workouts'}</b><p class="sm" style="margin:2px 0 0">${l.length?esc(l.map(w=>w.d).join(', '))+'. Each one comes in as written, and you can customize, remove, or reorder them.':'Add blank ones to fill in yourself, or any from Heavy and Bodyweight.'}</p></div><label for="nn" style="font-weight:700">Program name</label><input id="nn" class="tx" data-m="nname" maxlength="24" value="${esc(S.nw.name)}" autocomplete="off"><button class="big p" data-a="m-create">Create program</button></div>`;
+  return h;
+}
+function newProgram(list,name,swap){
   if(my.p.length>=MAXP)return;const names=my.p.map(p=>p.name);let n=name,i=2;while(names.includes(n))n=name+' '+i++;
-  const id=newId();editMy(m=>{m.p.push({id,name:n,list})});prefs.on[id]=true;prefs.prog=id;savePrefs();S.pid=id;go('program');
+  const id=newId();editMy(m=>{m.p.push({id,name:n,list})});prefs.on[id]=true;prefs.prog=id;savePrefs();S.pid=id;
+  /* takes the place of the New program screen, so Done goes back past it */
+  if(swap){S.view='program';swapped=true;location.replace('#'+HASH.program)}else go('program');
 }
 function progClick(a,b){
   const v=b.dataset.v,i=+b.dataset.i,o=+b.dataset.o,redo=()=>{const y=scrollY;render();scrollTo(0,y)},inW=fn=>editMy(m=>{const w=m.w[S.wid];if(w)fn(w,m)});
+  if(a==='m-new')return openNew(v);
+  if(a==='m-from'){const own=S.nw.name.trim()&&S.nw.name!==startName(S.nw.from);S.nw={from:v,name:own?S.nw.name:startName(v)};redo();app.querySelector(`[data-a=m-from][data-v="${v}"]`)?.focus({preventScroll:true});return}
+  if(a==='m-create')return newProgram(tierOf(S.nw.from).map(w=>w.k),line(S.nw.name,24)||startName(S.nw.from),true);
   if(a==='m-copy')return newProgram(W.filter(w=>w.p===v&&(w.l==='*'||w.l===prefs.lvl[v])).map(w=>w.k),'My '+PR[v].name);
-  if(a==='m-new')return newProgram([],'My program');
+  if(a==='m-full')return arm(b,`You have the most programs allowed (${MAXP})`,()=>{});
   if(a==='m-prog'){S.pid=v;return go('program')}
   if(a==='m-edit'){S.wid=v;return go('edit')}
   if(a==='m-own'){const id=newId();editMy(m=>{const p=m.p.find(p=>p.id===S.pid),w=WK[v],at=p?p.list.indexOf(v):-1;if(at<0)return;m.w[id]={d:w.d,sub:w.sub,kind:w.p,from:v,sl:copyOf(w.sl)};p.list[at]=id});if(my.w[id]){S.wid=id;go('edit')}else redo();return}
@@ -1189,6 +1208,7 @@ function progInput(t,ev){
   /* the search box only redraws the list as you type: again on leaving it would swallow the tap on an exercise */
   if(f==='xq'||f==='xg'||f==='xe'){if((ev==='input')!==(f==='xq'))return;S[f]=t.value;const l=$('#xlist');if(l)l.innerHTML=pickList();return}
   if(f==='own'){if(S.own)S.own[t.dataset.f]=t.value;eErr('');return}
+  if(f==='nname'){if(S.nw)S.nw.name=t.value;return}
   if(f==='pname')return editMy(m=>{const p=m.p.find(p=>p.id===S.pid);if(p)p.name=t.value});
   if(f==='wname')return inW(w=>{w.d=t.value});
   if(f==='wsub')return inW(w=>{w.sub=t.value});
@@ -1299,7 +1319,7 @@ async function boot(d){
   else{ /* back to where an update left off */
     const u=Update.was;
     if(u?.k&&wk(u.k)?.sl.length)openLink({k:u.k,m:u.m||[]});
-    else if(u?.h&&VIEW[u.h]){S.detail=u.detail||null;S.exName=u.ex||null;S.pid=u.pid||null;S.wid=u.wid||null;location.hash=u.h}
+    else if(u?.h&&VIEW[u.h]){S.detail=u.detail||null;S.exName=u.ex||null;S.pid=u.pid||null;S.wid=u.wid||null;S.nw=obj(u.nw)?u.nw:null;location.hash=u.h}
   }
 }
 (async()=>{
