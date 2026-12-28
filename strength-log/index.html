@@ -155,7 +155,8 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 .unit{display:flex;gap:4px;border:1px solid var(--line);padding:3px;border-radius:10px;background:var(--bg)}
 .unit button{min-width:56px;min-height:38px;background:none;font-weight:600}.unit .on{background:var(--dk);color:var(--dki);font-weight:700}
 .big{min-height:52px;font-size:18px;font-weight:700;width:100%}.big.p{background:var(--acc);color:#fff}.big.s{background:none;border:2px solid var(--dk)}
-.tog{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer}.tog b,.tog small{display:block}.tog small{font-size:14px;color:var(--mut)}.tog input{width:26px;height:26px;flex:none;accent-color:var(--acc)}.togw+.togw{border-top:1px solid var(--line);padding-top:10px}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer}.tog b,.tog small{display:block}.tog small{font-size:14px;color:var(--mut)}.tog input{width:26px;height:26px;flex:none;accent-color:var(--acc)}.sdb{margin-top:10px}
+.togw+.togw{border-top:1px solid var(--line);padding-top:10px}
 .chips.one{grid-template-columns:minmax(0,1fr)}
 .tx{width:100%;min-height:44px;text-align:left;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 10px}textarea.tx{padding:8px 10px;line-height:1.4;resize:vertical}
 .psel{margin:4px 0 12px;font-weight:700;border:2px solid var(--acc)}.seg button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px}
@@ -194,7 +195,7 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup</button>
 <button data-nav="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Settings</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 25</p>
+<p class="ver">Version 26</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <div id="modal" class="over" hidden><div class="mc" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt"></h3><div id="md" class="tgt"></div><p id="mh" class="hwt"></p><button id="mclose">Close</button></div></div>
@@ -433,7 +434,7 @@ const PKEY='strlog.prefs';
 function goodPrefs(p){
   p=p&&typeof p==='object'?p:{};const lv=p.lvl||{},on=Object.fromEntries(progIds().map(k=>[k,p.on?.[k]!==false]));
   if(!Object.values(on).some(Boolean))for(const k in on)on[k]=true;
-  return{prog:progIds().includes(p.prog)?p.prog:'hv',lvl:{bw:PR.bw.lv[lv.bw]?lv.bw:'t1',hv:PR.hv.lv[lv.hv]?lv.hv:'p1'},two:[...new Set((Array.isArray(p.two)?p.two:[]).filter(n=>typeof n==='string'&&n.length<=60))].slice(0,200),bar:p.bar>0&&p.bar<=500?+p.bar:p.unit==='kg'?20:45,unit:p.unit==='kg'?'kg':'lb',on};
+  return{prog:progIds().includes(p.prog)?p.prog:'hv',lvl:{bw:PR.bw.lv[lv.bw]?lv.bw:'t1',hv:PR.hv.lv[lv.hv]?lv.hv:'p1'},bar:p.bar>0&&p.bar<=500?+p.bar:p.unit==='kg'?20:45,unit:p.unit==='kg'?'kg':'lb',on};
 }
 const readPrefs=()=>{try{return JSON.parse(localStorage.getItem(PKEY)||'null')}catch(err){return null}};
 let prefs=goodPrefs(readPrefs());
@@ -476,8 +477,8 @@ const bestE1=(lg,f,t)=>Math.max(0,...lg.sets.filter(z=>z.d).map(z=>e1(f&&t?conv(
 const fe=(n,u)=>u==='kg'?fw(n):String(Math.round(n));
 const hasE1=it=>loaded(it)&&it.u==='reps';
 const topW=lg=>{const w=lg.sets.filter(z=>z.d&&+z.w).map(z=>+z.w);return w.length?Math.max(...w):''};
-/* Logging each side: lg.two is on, and each set has l (left) and rt (right). r stays the weaker side, so bests, hints, and charts go by it.
-   prefs.two lists the exercises that start this way */
+/* Exercises done one side at a time log each side: lg.two is on, and each set has l (left) and rt (right). r stays the weaker side,
+   so bests, hints, and charts go by it. Workouts from before version 25 have one number for both */
 const sided=it=>has(it,'s')||has(it,'a');
 const weaker=z=>{const v=[z.l,z.rt].map(x=>String(x??'').trim()).filter(Boolean);return v.length?v.every(x=>Number.isFinite(+x))?String(Math.min(...v.map(Number))):v[0]:''};
 const rTxt=z=>z.l!=null||z.rt!=null?`L${z.l||'–'} R${z.rt||'–'}`:z.r||'–';
@@ -538,12 +539,16 @@ function target(s,sp,it){
   return dose(n?{...sp,s:[n,n]}:sp,{...it,...(n?{s:undefined}:{}),...(main&&md(s,'vol')?{r:'6–8'}:{})});
 }
 function ensureLog(s,sx,sp,it){
-  if(sx.logs[it.n])return sx.logs[it.n];
+  const had=sx.logs[it.n];
+  if(had){ /* one started before the boxes were split */
+    if(sided(it)&&!had.two&&!s.end){had.two=true;for(const z of had.sets){z.l=z.r;z.rt=z.r}}
+    return had;
+  }
   const L=lastLog(s,it.n),tw=L&&loaded(it)?topW(L.lg):'',full=tw?conv(L.lg.from||tw,sU(L.s),sU(s)):0,back=md(s,'back')&&liftOf(s);
   const ww=!tw?'':back?fw(Math.max(stepU(sU(s)),rU(full*.7,sU(s)))):fw(conv(tw,sU(L.s),sU(s)));
   const bw=kindOf(s)==='bw',cnt=bw&&L&&L.same?Math.max(isets(sp,it)[0],mostSets(s.k,it.n)):isets(sp,it)[bw?0:1]; /* heavy always opens with the program's full sets; bodyweight builds from two rounds to three, and one easy week doesn't undo that */
   const num=weekSets(s,sp,it)??cnt;
-  const two=sided(it)&&prefs.two.includes(canon(it.n));
+  const two=sided(it);
   return sx.logs[it.n]={ww,...(back&&full?{from:fw(full)}:{}),...(two?{two}:{}),wu:[],wuOn:has(it,'b'),sets:Array.from({length:num},()=>blankSet({two},ww))};
 }
 const r5=v=>Math.round(v/5)*5;
@@ -803,7 +808,6 @@ function itemHTML(i,k,it,sp,multi){
     h+=`<div class="ww"><label for="ww${id}">Working weight</label><input id="ww${id}" data-a="ww" data-x="${i}" data-k="${k}" inputmode="decimal" value="${esc(lg.ww)}" placeholder="${u}"><span>${u}</span>${hint}</div>`;
   }
   h+=`<button class="wtog" data-a="wut" data-x="${i}" data-k="${k}" aria-expanded="${!!lg.wuOn}">${lg.wuOn?'Hide warm-up sets':'+ Warm-up sets'}</button>`;
-  if(sided(it))h+=`<button class="wtog" data-a="two" data-x="${i}" data-k="${k}" aria-pressed="${!!lg.two}">${lg.two?'Log sides together':'Log each side'}</button>`;
   const uw=it.u==='reps'?'reps':it.u==='sec'?'seconds':'yards';
   if(lg.wuOn)h+=`<div class="wu" id="wu${id}">${wuHTML(i,k)}</div>`;
   h+=`<div class="sets${lg.two?' two':''}"><div class="sh"><span>Set</span><span>Weight</span><span></span>${lg.two?'<span>Left</span><span>Right</span>':`<span>${uw[0].toUpperCase()+uw.slice(1)}</span>`}<span></span></div>`;
@@ -1141,7 +1145,8 @@ function programHTML(){
   return h+`<button class="del" data-a="m-pdel">Delete this program</button><p class="sm">Your history stays, even for workouts you remove.</p>`;
 }
 const SETS=[1,2,3,4,5,6].map(n=>[n+','+n,String(n)]).concat([['1,2','1–2'],['2,3','2–3'],['3,4','3–4'],['3,5','3–5']]);
-const UNITS=[['reps','Reps'],['sec','Seconds'],['yd','Yards']],WTS=[['','None'],['w','Weights'],['b','Barbell']],SIDES=[['','Both together'],['s','Per side'],['a','Per arm']];
+const sideBox=(on,at)=>`<label class="tog sdb"><span><b>One side at a time</b><small>You’ll log left and right separately</small></span><input type="checkbox" ${at}${on?' checked':''}></label>`;
+const UNITS=[['reps','Reps'],['sec','Seconds'],['yd','Yards']],WTS=[['','None'],['w','Weights'],['b','Barbell']];
 const wtOf=f=>f.includes('b')?'b':f.includes('w')?'w':'',sdOf=f=>f.includes('a')?'a':f.includes('s')?'s':'';
 const flags=(f,wt,sd)=>(wt==='b'?'bw':wt)+(wt&&f.includes('L')?'L':'')+sd;
 /* what a workout can stand in for: its program's tier, or any tier if the program isn't based on one */
@@ -1156,7 +1161,7 @@ function editHTML(){
   h+=w.sl.map((sp,i)=>{
     const many=sp.o.length>1||sp.o[0].it.length>1,it0=sp.o[0].it[0],cs=setR(sp.s),ss=sp.s.join(',');
     const row=(it,o,k)=>`<div class="ef">${many?`<span class="efn">${esc(it.n)}</span>`:''}<label>${it.u==='reps'?'Reps':it.u==='sec'?'Seconds':'Yards'}<input class="tx" data-m="r" data-i="${i}" data-o="${o}" data-k="${k}" value="${esc(it.r)}" maxlength="9" autocomplete="off"></label><label>Counted in<select class="tx" data-m="u" data-i="${i}" data-o="${o}" data-k="${k}">${opts(UNITS,it.u)}</select></label></div>`;
-    return `<section class="ecard" id="ex${i}"><div class="etop"><div><b>${esc(sp.n)}</b></div><div class="ebt">${moveB('m-xmove',i,w.sl.length,sp.n)}</div></div><label class="efs">Sets<select class="tx" data-m="s" data-i="${i}">${opts(SETS.some(x=>x[0]===ss)?SETS:[[ss,cs],...SETS],ss)}</select></label>${sp.o.map((o,j)=>(sp.o.length>1?`<div class="eop">${j?'or ':''}${esc(o.l)}<button class="txb mutb" data-a="m-orm" data-i="${i}" data-o="${j}">Remove option</button></div>`:'')+o.it.map((it,k)=>row(it,j,k)).join('')).join('')}<details><summary>More</summary>${many?'':`<div class="ef"><label>Weight<select class="tx" data-m="wt" data-i="${i}">${opts(WTS,wtOf(it0.f))}</select></label><label>Sides<select class="tx" data-m="sd" data-i="${i}">${opts(SIDES,sdOf(it0.f))}</select></label></div><label class="efl">Short note<input class="tx" data-m="nt" data-i="${i}" value="${esc(it0.nt)}" maxlength="100" autocomplete="off"></label>`}<label class="efl">How to do it<textarea class="tx" data-m="how" data-i="${i}" rows="3" maxlength="600">${esc(sp.how)}</textarea></label></details><div class="erow"><button class="txb mutb" data-a="m-xrm" data-i="${i}">Remove</button></div></section>`;
+    return `<section class="ecard" id="ex${i}"><div class="etop"><div><b>${esc(sp.n)}</b></div><div class="ebt">${moveB('m-xmove',i,w.sl.length,sp.n)}</div></div><label class="efs">Sets<select class="tx" data-m="s" data-i="${i}">${opts(SETS.some(x=>x[0]===ss)?SETS:[[ss,cs],...SETS],ss)}</select></label>${sp.o.map((o,j)=>(sp.o.length>1?`<div class="eop">${j?'or ':''}${esc(o.l)}<button class="txb mutb" data-a="m-orm" data-i="${i}" data-o="${j}">Remove option</button></div>`:'')+o.it.map((it,k)=>row(it,j,k)).join('')).join('')}<details><summary>More</summary>${many?'':`<div class="ef"><label>Weight<select class="tx" data-m="wt" data-i="${i}">${opts(WTS,wtOf(it0.f))}</select></label></div>${sideBox(sdOf(it0.f),`data-m="sd" data-i="${i}"`)}<label class="efl">Short note<input class="tx" data-m="nt" data-i="${i}" value="${esc(it0.nt)}" maxlength="100" autocomplete="off"></label>`}<label class="efl">How to do it<textarea class="tx" data-m="how" data-i="${i}" rows="3" maxlength="600">${esc(sp.how)}</textarea></label></details><div class="erow"><button class="txb mutb" data-a="m-xrm" data-i="${i}">Remove</button></div></section>`;
   }).join('')||'<p class="empty">No exercises yet.</p>';
   h+=`<p class="err" id="eerr" role="alert"></p>${w.sl.length<MAXX?'<button class="big p" data-a="m-pick">+ Add exercises</button>':`<p class="sm">That’s the most a workout can have.</p>`}`;
   return h+(w.from?`<button class="del" data-a="m-orig">Go back to the original</button><p class="sm">Replaces this with ${esc(fullName(WK[w.from]))} as written.</p>`:'');
@@ -1188,7 +1193,7 @@ function pickList(){
 }
 function ownHTML(){
   const o=S.own;
-  return `<div class="card"><b>Your own exercise</b><label class="efl">Name<input id="on" class="tx" data-m="own" data-f="n" maxlength="60" value="${esc(o.n)}" autocomplete="off"></label><div class="ef"><label>Amount<input class="tx" data-m="own" data-f="r" maxlength="9" value="${esc(o.r)}" placeholder="8–10" autocomplete="off"></label><label>Counted in<select class="tx" data-m="own" data-f="u">${opts(UNITS,o.u)}</select></label></div><div class="ef"><label>Weight<select class="tx" data-m="own" data-f="wt">${opts(WTS,o.wt)}</select></label><label>Sides<select class="tx" data-m="own" data-f="sd">${opts(SIDES,o.sd)}</select></label></div><label class="efl">How to do it (optional)<textarea class="tx" data-m="own" data-f="how" rows="3" maxlength="600">${esc(o.how)}</textarea></label><p class="err" id="eerr" role="alert"></p><button class="big p" data-a="m-own-add">Add to workout</button><button class="big s" data-a="m-own-x">Cancel</button></div>`;
+  return `<div class="card"><b>Your own exercise</b><label class="efl">Name<input id="on" class="tx" data-m="own" data-f="n" maxlength="60" value="${esc(o.n)}" autocomplete="off"></label><div class="ef"><label>Amount<input class="tx" data-m="own" data-f="r" maxlength="9" value="${esc(o.r)}" placeholder="8–10" autocomplete="off"></label><label>Counted in<select class="tx" data-m="own" data-f="u">${opts(UNITS,o.u)}</select></label></div><div class="ef"><label>Weight<select class="tx" data-m="own" data-f="wt">${opts(WTS,o.wt)}</select></label></div>${sideBox(o.sd,'data-m="own" data-f="sd"')}<label class="efl">How to do it (optional)<textarea class="tx" data-m="own" data-f="how" rows="3" maxlength="600">${esc(o.how)}</textarea></label><p class="err" id="eerr" role="alert"></p><button class="big p" data-a="m-own-add">Add to workout</button><button class="big s" data-a="m-own-x">Cancel</button></div>`;
 }
 const slotOf=(n,wt,r,u,sd,how,id,big)=>{const st=wt?[3,3]:[2,2];return{n,s:st,how,id,o:[{l:n,it:[{n,r,f:flags(big?'L':'',wt,sd),u,nt:''}]}]}};
 const eErr=m=>{const e=$('#eerr');if(e){e.textContent=m;if(m)e.scrollIntoView({block:'nearest'})}};
@@ -1252,7 +1257,7 @@ function progInput(t,ev){
   const f=t.dataset.m,i=+t.dataset.i,o=+(t.dataset.o||0),k=+(t.dataset.k||0),inW=fn=>editMy(m=>{const w=m.w[S.wid];if(w)fn(w,w.sl[i])});
   /* the search box only redraws the list as you type: again on leaving it would swallow the tap on an exercise */
   if(f==='xq'||f==='xg'||f==='xe'){if((ev==='input')!==(f==='xq'))return;S[f]=t.value;const l=$('#xlist');if(l)l.innerHTML=pickList();return}
-  if(f==='own'){if(S.own)S.own[t.dataset.f]=t.value;eErr('');return}
+  if(f==='own'){if(S.own)S.own[t.dataset.f]=t.type==='checkbox'?(t.checked?'s':''):t.value;eErr('');return}
   if(f==='nname'){if(S.nw)S.nw.name=t.value;return}
   if(f==='pname')return editMy(m=>{const p=m.p.find(p=>p.id===S.pid);if(p)p.name=t.value});
   if(f==='wname')return inW(w=>{w.d=t.value});
@@ -1267,7 +1272,7 @@ function progInput(t,ev){
     if(u)for(const k of m.p.find(p=>p.list.includes(S.wid))?.list||[])if(k!==S.wid&&m.w[k]&&(useOf(m.w[k])===u||anyTier(useOf(m.w[k]))===u))m.w[k].use='';
     w.use=u;w.kind=(u||w.from||'hv').slice(0,2);
   });
-  if(f==='wt'||f==='sd')return inW((w,sp)=>{const it=sp?.o[0].it[0];if(it)it.f=flags(it.f,f==='wt'?t.value:wtOf(it.f),f==='sd'?t.value:sdOf(it.f))});
+  if(f==='wt'||f==='sd')return inW((w,sp)=>{const it=sp?.o[0].it[0];if(it)it.f=flags(it.f,f==='wt'?t.value:wtOf(it.f),f==='sd'?(t.checked?sdOf(it.f)||'s':''):sdOf(it.f))});
   if(f==='r'){const r=range(t.value);if(!r){t.value=my.w[S.wid]?.sl[i]?.o[o]?.it[k]?.r||'';return eErr('Use a number or a range, such as 8–10. The old value is still there.')}eErr('');t.value=r;return inW((w,sp)=>{const it=sp?.o[o]?.it[k];if(it)it.r=r})}
   if(f==='u'){inW((w,sp)=>{const it=sp?.o[o]?.it[k];if(it)it.u=t.value});t.closest('.ef').querySelector('label').firstChild.data=UNITS.find(x=>x[0]===t.value)[1]}
 }
@@ -1327,15 +1332,6 @@ app.addEventListener('click',ev=>{
     commit();const z=lg.sets[j];
     if(!z.d){if(lg.two){for(const e of ['l','rt'])if(!z[e])z[e]=$('#'+e+i+'_'+k+'_'+j)?.placeholder||'';z.r=weaker(z)}if(!z.r)z.r=$('#r'+i+'_'+k+'_'+j)?.placeholder||'';if(!z.w&&lg.ww)z.w=lg.ww;z.d=true;S.restAt=Date.now()}else z.d=false;
   }else if(a==='wu'){commit();lg.wu[j]=!lg.wu[j]}
-  else if(a==='two'){
-    const n=canon(ctx(i,k).it.n),flip=()=>{
-      if(lg.two){delete lg.two;for(const z of lg.sets){delete z.l;delete z.rt}}
-      else{lg.two=true;for(const z of lg.sets){z.l=z.r;z.rt=z.r}}
-      prefs=goodPrefs({...prefs,two:lg.two?[...prefs.two,n]:prefs.two.filter(x=>x!==n)});savePrefs();reSlot(i);saveSoon();$(`#sl${i} [data-a=two][data-k="${k}"]`)?.focus();
-    };
-    /* going back to one number keeps the weaker side, so check first if the sides differ */
-    return lg.two&&lg.sets.some(z=>z.l!==z.rt)?arm(b,'Tap again to keep only the lower side',flip):flip();
-  }
   else if(a==='wut'){lg.wuOn=!lg.wuOn}
   else if(a==='add'){lg.sets.push(blankSet(lg,lg.ww||lg.sets[lg.sets.length-1]?.w||''))}
   else if(a==='rm'){lg.sets.pop()}
