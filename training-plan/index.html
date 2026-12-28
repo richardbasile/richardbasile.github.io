@@ -340,7 +340,8 @@ function racePlan(c,weeks,r){
     near=r.pri!=='A'&&goals(c).some(a=>a.date>r.date&&diff(r.date,a.date)<7),ratio=m/e,short=m<r5(e*B_SHARE)-4;
   const own=rung!=null&&LADDER[rung]?LADDER[rung]:null;
   let mode='run',walk=null;
-  if(resting){mode='recover';walk=[2,1]}
+  /* still recovering: walk breaks after a marathon, for a run/walk runner, or for a race longer than the training behind it. Otherwise an easy jog */
+  if(resting){mode='recover';if(own||short||cls(last.mi).rec>=4)walk=[2,1]}
   else if(short){mode='breaks';walk=ratio>=.55?[5,1]:ratio>=.4?[3,1]:[2,1]}
   else if(own)mode='own';
   if(own&&(!walk||own[0]/own[1]<walk[0]/walk[1]))walk=own;
@@ -934,10 +935,10 @@ const clock=v=>{const s=Math.round(v*60);return `${Math.floor(s/60)}:${String(s%
 function racePlanRows(g,r){
   const c=plan.cfg,p=E.racePlan(c,g.weeks,r),[rn,wk]=p.walk?p.walk.map(E.mins):[],pace=clock(c.pace),big=r.mi>=9.95,A=r.pri==='A',out=[],day=g.weeks.flatMap(w=>w.days).find(d=>d.date===r.date),more=day?.it.find(i=>i.n==='Easy running');
   const relaxed=r.pri==='C'||p.mode==='recover'||p.near;
-  out.push(['Goal',p.mode==='recover'?'Enjoy it. You’re still recovering from your goal race, so jog and walk it, or skip it.':p.near?'Keep it easy. Your goal race is days away.':p.mode==='breaks'?'Finish feeling in control. This is a long day for the training you’ll have done, so nothing here is about speed.':relaxed?'Have fun and keep it relaxed. This is part of your long run, not a test.':A?'Your best race of this plan.':'Practice for your goal race: a controlled start, a steady middle, and a strong finish.']);
+  out.push(['Goal',p.mode==='recover'?'Enjoy it. You’re still recovering from your goal race, so '+(p.walk?'jog and walk it':'jog it easily')+', or skip it.':p.near?'Keep it easy. Your goal race is days away.':p.mode==='breaks'?'Finish feeling in control. This is a long day for the training you’ll have done, so nothing here is about speed.':relaxed?'Have fun and keep it relaxed. This is part of your long run, not a test.':A?'Your best race of this plan.':'Practice for your goal race: a controlled start, a steady middle, and a strong finish.']);
   out.push(['Time',`${p.mode==='run'&&!relaxed?`About ${h(p.time)} at your easy pace. You should beat that.`:`About ${h(E.r5(p.time))}${p.walk?', walk breaks included':''}.`} Your longest run or race in the month before is ${h(p.m)}.`]);
   out.push(['Walk breaks',p.walk?`Run ${rn}, walk ${wk}, and repeat. Take the first walk ${rn} into the race, while you still feel fresh, because waiting until you’re tired is too late. Walk briskly, move to the side first, and use a watch with a repeating timer.`+(p.mode==='breaks'?` Practice this on your long runs before the race.`:p.mode==='own'?' This is what you’ll be doing in training by then.':'')
-    :p.mode==='stations'?'None scheduled, but this is longer than your recent long runs. Walk for 1 min at every aid station, or every 2 miles if there aren’t any.':big?'None needed. You can walk through aid stations to drink, for up to 30 sec.':'None needed.']);
+    :p.mode==='recover'?'None scheduled. Walk whenever you want to, such as at aid stations or on hills.':p.mode==='stations'?'None scheduled, but this is longer than your recent long runs. Walk for 1 min at every aid station, or every 2 miles if there aren’t any.':big?'None needed. You can walk through aid stations to drink, for up to 30 sec.':'None needed.']);
   const easy=p.walk?`Run the running parts at ${pace} a mile or slower.`:`Run about ${pace} a mile, and no faster.`;
   const say={
     all:relaxed||p.mode==='breaks'?`${easy} You should be able to chat the whole way.`:'Start controlled, and pick it up once you’re halfway.',
@@ -945,6 +946,7 @@ function racePlanRows(g,r){
     middle:relaxed||p.mode==='breaks'?'Same effort. You should still be able to chat.'+(p.mode==='breaks'?' Keep every walk break, even when you feel good.':''):!A?'Steady: a little faster than easy, and you can still speak in sentences.':r.mi>20?'Steady: you can still speak in sentences. Save your push for the end.':r.mi<7?'Hard but controlled: only a few words at a time.':'Comfortably hard: you can say a short sentence.',
     finish:p.mode==='breaks'?'If you feel strong, skip the walk breaks and run it in at the same effort. If not, keep them.':relaxed?'Stay relaxed. Pick it up in the last half mile only if it feels easy.':!A?'Finish strong: comfortably hard, passing people without sprinting.':'Give what you have left.'};
   for(const s of p.segs){const one=s.a===s.b||Math.ceil(s.b)===s.a;out.push([s.k==='all'?'The race':(s.k==='finish'?(one&&s.b<=s.a?'Last mile':`${Math.floor(s.b)===s.a?'Mile':'Miles'} ${s.a} to the finish`):one?`Mile ${s.a}`:`Miles ${s.a}–${s.b}`),say[s.k]+(s.k==='start'||s.k==='middle'?relaxed||p.mode==='breaks'?` You’d pass mile ${s.b} at about ${h(s.t)}.`:'':'')])}
+  if(p.mode==='recover')out.push(['That morning','Walk it or skip it if you’re still sore going down stairs, or your stride feels off as you warm up.']);
   out.push(['Before',relaxed||p.mode==='breaks'||r.mi>=7?`Walk briskly for 5 min${A&&p.mode!=='breaks'&&r.mi<14?', jog for 5 min':''}, then let the first mile finish your warm-up.${more?` You also have ${h(+more.m)} of easy running to add that day. Doing 10 min of it first makes a good warm-up.`:''}`:p.walk?'Walk briskly for 5 min, then do two of your run/walk intervals.':'Jog easily for 10 min, then do 4 × 20 sec at about race effort with full recovery.']);
   out.push(['Fuel',p.time<75?'Drink if you’re thirsty. You don’t need fuel during a race this short.':`Aim for 30–60 g of carbohydrate an hour, starting about 30 min in${p.time>=90?', plus electrolytes':''}. Use only what you’ve practiced on long runs.`]);
   out.push(['If it gets hard',`Walk for 2 min, then ${p.walk&&p.walk[0]<=2?'start your intervals again, easier':'go on with 2 min of running and 1 min of walking'}. Stop for sharp pain or pain that changes your stride. Stop and get medical help for chest pain, faintness, or unusual breathlessness.`]);
