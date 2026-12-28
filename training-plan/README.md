@@ -14,6 +14,7 @@ The first script in `index.html` holds the rules and has no page code in it.
 - `CLS` – plan length, taper, longest run, and typical easy run for each goal distance, plus the least weekly running to start a marathon build from, the recovery weeks after a goal race, and the weeks needed before a second one
 - `REC_VOL` and `REC_LONG` – how much to run in the recovery weeks between two goal races
 - `B_SHARE` – how much of a B race's time the long run should reach first; `LONG_B` – miles from which a B race gets a lighter week before it
+- `racePlan` – walk breaks and effort for each race, from how much training comes before it
 - `RESTART` – where training picks up after recovery
 - `TAPER_LONG` and `TAPER_VOL` – how far runs drop in the last weeks
 - `MIN_EASY` – shortest easy run outside race week, in minutes
