@@ -193,7 +193,7 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup</button>
 <button data-nav="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Settings</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 21</p>
+<p class="ver">Version 22</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <div id="modal" class="over" hidden><div class="mc" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt"></h3><div id="md" class="tgt"></div><p id="mh" class="hwt"></p><button id="mclose">Close</button></div></div>
@@ -301,7 +301,7 @@ const H={
  spr:'Elbow under shoulder, hips lifted in a straight line. Raise the top leg without letting the hips sag.',
  pogo:'Quick, small bounces off the balls of your feet. On one leg: stiff ankle, soft knee, hips level.',
  carry:'Two dumbbells or kettlebells, one in each hand. Stand tall, shoulders back and down, and walk at a normal pace.',
- carry2:'Done last. For a suitcase carry, hold one weight and switch hands each length without leaning.',
+ carry2:' Suitcase carry: hold one weight at your side, don’t lean, and do each side.',
  back:'Squeeze your shoulder blades together on every rep.',
  row:'Hinge to about 45°, pull the bar to your lower ribs. For a pulldown, pull the bar to your upper chest.',
  dl:'Bar over midfoot, flat back, push the floor away.',
@@ -325,7 +325,7 @@ const WALL3=X('Single-leg wall sit',[2,3],'15–20','s','sec',WS+'Lift one foot 
 const BROW=X('Band row',[2,3],'10–15','','reps','Anchor the band at chest height and step back until it’s snug. Pull your hands to your ribs, squeeze your shoulder blades together, and return slowly.');
 const PRESS=(s,r,how)=>C('Dumbbell shoulder press or incline dumbbell press',s,how+' Incline: bench at 30–45°, lower to your upper chest.',O('Dumbbell shoulder press',I('Dumbbell shoulder press',r,'w')),O('Incline dumbbell press',I('Incline dumbbell press',r,'w')));
 const ROWFLY=(r,nt)=>[X('One-arm dumbbell row',2,r,'wa','reps','One hand and knee on a bench, flat back. Pull the dumbbell to your hip and lower it slowly.',nt||''),X('Reverse fly',2,'12–15','w','reps','Light dumbbells, bent over or lying face down on an incline bench. Lead with your elbows and squeeze your shoulder blades together.')];
-const CARRY=(s)=>X("Farmer's carry",s,'30–40','w','yd','Same as Lift 1. '+H.carry);
+const CARRY=(s,how=' Same as Lift 1.')=>C("Farmer's or suitcase carry",s,H.carry+how+H.carry2,O("Farmer's carry",I("Farmer's carry",'30–40','w','yd')),O('Suitcase carry',I('Suitcase carry','30–40','sw','yd')));
 const HOPS_BW=C('Pogo hops or single-leg pogo hops',2,H.pogo+' Single-leg on one of the two days at most.',O('Pogo hops',I('Pogo hops','20','','sec')),O('Single-leg pogo hops',I('Single-leg pogo hops','10','s','sec')));
 const HOPS_HV=C('Pogo hops, single-leg pogo hops, or box jumps',2,H.pogo+' Box jumps: land softly, then step down. Single-leg on one of the two days at most.',O('Pogo hops',I('Pogo hops','20','','sec')),O('Single-leg pogo hops',I('Single-leg pogo hops','10','s','sec')),O('Box jumps',I('Box jump','5','','reps','',3)));
 const DL=(r,how)=>C('Deadlift (barbell or trap bar)',3,how,O('Barbell deadlift',I('Deadlift',r,'bwL')),O('Trap bar deadlift',I('Trap bar deadlift',r,'bwL')));
@@ -350,13 +350,13 @@ const W=[
 {k:'bw-t3-b',p:'bw',l:'t3',d:'Day B',sub:'Lunges, hinges, and upper body · 2 rounds, building to 3',sl:[X('Reverse lunge to knee drive',[2,3],'10–12','s','reps',H.rl),X('Single-leg RDL',[2,3],'10–12','s','reps',H.slrdl,'3-sec lowering'),WALL3,BROW,YT('2-sec hold'),PU3([2,3])]},
 {k:'hv-rest',p:'hv',l:'*',d:'Core',sub:'Not on lifting days. One round before an easy run',sl:COREH},
 {k:'hv-ess',p:'hv',l:'*',d:'Runner essentials',sub:'Same days as Core. One round after the run',sl:[HOPS_HV,X('Full side plank with leg raise',1,'30','s','sec',H.spr,'10 raises'),X('Copenhagen plank',1,'20–30','s','sec','Side plank with the top knee (or foot, once that’s solid) on a bench and the bottom leg hanging.'),X('Calf raise, straight knee',1,'12–15','sw','reps','Single-leg off a step, holding a dumbbell. Rise high, pause, lower for 3 sec. Stop with 1–2 reps in reserve.'),X('Calf raise, bent knee',1,'12–15','sw','reps','Same as the straight-knee version, with knees bent about 20–30° to work the soleus.'),X('Tibialis raise',1,'25–30','','reps',H.tib)]},
-{k:'hv-p1-1',p:'hv',l:'p1',d:'Lift 1',sub:'Squat and row · ~3 reps in reserve, rest 60–90 sec',sl:[X('Goblet squat',3,'8–10','wL','reps','Hold one dumbbell at your chest. Hips back and down, chest tall.'),X('Two-arm dumbbell row',3,'8–10','w','reps','Hinge forward with a flat back and pull both dumbbells to your ribs.'),X('Single-leg RDL',[2,3],'10','sw','reps','Dumbbell in the hand opposite the standing leg.'),PRESS([2,3],'10','Ribs down; press straight overhead without leaning back.'),X("Farmer's carry",2,'30–40','w','yd',H.carry+' Start with about a quarter of your body weight in each hand.')]},
+{k:'hv-p1-1',p:'hv',l:'p1',d:'Lift 1',sub:'Squat and row · ~3 reps in reserve, rest 60–90 sec',sl:[X('Goblet squat',3,'8–10','wL','reps','Hold one dumbbell at your chest. Hips back and down, chest tall.'),X('Two-arm dumbbell row',3,'8–10','w','reps','Hinge forward with a flat back and pull both dumbbells to your ribs.'),X('Single-leg RDL',[2,3],'10','sw','reps','Dumbbell in the hand opposite the standing leg.'),PRESS([2,3],'10','Ribs down; press straight overhead without leaning back.'),CARRY(2,' Start with about a quarter of your body weight in each hand.')]},
 {k:'hv-p1-2',p:'hv',l:'p1',d:'Lift 2',sub:'Hinge and bench · ~3 reps in reserve, rest 60–90 sec',sl:[X('Dumbbell Romanian deadlift',3,'8–10','wL','reps','Soft knees, hinge at the hips, dumbbells slide down your thighs.'),X('Dumbbell bench press',3,'8–10','w','reps','Shoulder blades pinned back; lower to chest level.'),BSSRL([2,3],'10'),...ROWFLY('10–12'),CARRY(2)]},
 MAINT('p1','rest 60–90 sec',X('Goblet squat',2,'8–10','wL','reps',SAMEW+'Hold one dumbbell at your chest. Hips back and down, chest tall.'),X('Dumbbell Romanian deadlift',2,'8–10','wL','reps',SAMEW+'Soft knees, hinge at the hips, dumbbells slide down your thighs.'),SLM('10'),X('Dumbbell bench press',2,'8–10','w','reps',SAMEW+'Shoulder blades pinned back; lower to chest level.'),X('Two-arm dumbbell row',2,'8–10','w','reps',SAMEW+'Hinge forward with a flat back and pull both dumbbells to your ribs.')),
-{k:'hv-p2-1',p:'hv',l:'p2',d:'Lift 1',sub:'Squat and row · ~2 reps in reserve, rest about 2 min',sl:[X('Back squat',3,'6–8','bwL','reps',H.bsq),ROW('6–8'),X('Single-leg RDL',3,'8–10','sw','reps','Dumbbell in hand opposite your standing leg.'),PRESS(3,'8–10',H.ohp),X("Farmer's carry",3,'30–40','w','yd',H.carry+' Heavier than Tier 1.')]},
+{k:'hv-p2-1',p:'hv',l:'p2',d:'Lift 1',sub:'Squat and row · ~2 reps in reserve, rest about 2 min',sl:[X('Back squat',3,'6–8','bwL','reps',H.bsq),ROW('6–8'),X('Single-leg RDL',3,'8–10','sw','reps','Dumbbell in hand opposite your standing leg.'),PRESS(3,'8–10',H.ohp),CARRY(3,' Heavier than Tier 1.')]},
 {k:'hv-p2-2',p:'hv',l:'p2',d:'Lift 2',sub:'Hinge and bench · ~2 reps in reserve, rest about 2 min',sl:[DL('6–8',H.dl),X('Bench press',3,'6–8','bw','reps',H.bench),BSSRL(3,'8–10'),...ROWFLY('8–10'),CARRY(3)]},
 MAINT('p2','rest about 2 min',X('Back squat',2,'6–8','bwL','reps',SAMEW+H.bsq),DLM('6'),SLM('8–10'),X('Bench press',2,'6–8','bw','reps',SAMEW+H.bench),ROW('6–8',2)),
-{k:'hv-p3-1',p:'hv',l:'p3',d:'Lift 1',sub:'Squat and row · 1–2 reps in reserve, rest 2–3 min on main lifts, 1–2 min on the rest',sl:[X('Back squat',3,'3–5','bwL','reps','Same form as Tier 2, heavier load. '+H.bsq),ROW('6–8'),X('Single-leg RDL',3,'6–8','sw','reps','Heavy dumbbell, slow lowering.'),PRESS(3,'6–8',H.ohp),X("Farmer's carry",3,'30–40','w','yd',H.carry+' Build toward a third of your body weight or more in each hand.')]},
+{k:'hv-p3-1',p:'hv',l:'p3',d:'Lift 1',sub:'Squat and row · 1–2 reps in reserve, rest 2–3 min on main lifts, 1–2 min on the rest',sl:[X('Back squat',3,'3–5','bwL','reps','Same form as Tier 2, heavier load. '+H.bsq),ROW('6–8'),X('Single-leg RDL',3,'6–8','sw','reps','Heavy dumbbell, slow lowering.'),PRESS(3,'6–8',H.ohp),CARRY(3,' Build toward a third of your body weight or more in each hand.')]},
 {k:'hv-p3-2',p:'hv',l:'p3',d:'Lift 2',sub:'Hinge and bench · 1–2 reps in reserve, rest 2–3 min on main lifts, 1–2 min on the rest',sl:[DL('3–5','Same form as Tier 2, heavier load. '+H.dl),X('Bench press',3,'3–5','bw','reps','Same form as Tier 2, heavier load. '+H.bench),C('Bulgarian split squat or reverse lunge',3,'Heavier dumbbells.',O('Bulgarian split squat',I('Bulgarian split squat','6–8','sw')),O('Reverse lunge',I('Reverse lunge','6–8','sw'))),...ROWFLY('8–10','heavier'),CARRY(3)]},
 MAINT('p3','rest 2–3 min on main lifts, 1–2 min on the rest',X('Back squat',2,'3–5','bwL','reps',SAMEW+H.bsq),DLM('3'),SLM('6–8'),X('Bench press',2,'3–5','bw','reps',SAMEW+H.bench),ROW('6–8',2)),
 ];
@@ -464,6 +464,8 @@ const RENAMED={'Full side plank with top-leg raise':'Full side plank with leg ra
 function migrate(s){
   if(s&&typeof s.title==='string')s.title=s.title.replace(/^Heavy Phase /,'Heavy Tier ');
   if(s&&!s.sl&&Array.isArray(s.ex))s.sl=s.ex.map(x=>({n:x.n,opt:0,logs:{[x.n]:{ww:x.ww||'',wu:x.wu||[],wuOn:true,sets:x.sets||[]}}}));
+  /* the carry got a second option, so its place in the lifts has a new name */
+  if(WK[s?.k]&&Array.isArray(s.sl))for(const x of s.sl)if(obj(x)&&x.n==="Farmer's carry"&&WK[s.k].sl.some(y=>y.n==="Farmer's or suitcase carry"))x.n="Farmer's or suitcase carry";
   for(const x of Array.isArray(s?.sl)?s.sl:[])if(obj(x)){if(RENAMED[x.n])x.n=RENAMED[x.n];if(obj(x.logs))for(const a in RENAMED)if(x.logs[a]&&!x.logs[RENAMED[a]]){x.logs[RENAMED[a]]=x.logs[a];delete x.logs[a]}}
   return s;
 }
