@@ -152,7 +152,7 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 <button data-nav="layout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Weekly layout</button>
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup and export</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 42</p>
+<p class="ver">Version 43</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <script>
@@ -1037,7 +1037,7 @@ function render(){
   bar.innerHTML='';
   if(!plan&&STEPS.includes(S.view)&&!S.ed){const i=STEPS.indexOf(S.view);bar.innerHTML=`<div class="in">${i?'<button data-b="back">Back</button>':''}<button class="fin" data-b="next">${i===3?'Build my plan':'Next'}</button></div>`}
   else if(plan&&editing()&&!S.ed)bar.innerHTML='<div class="in"><button data-b="cancel">Cancel</button><button class="fin" data-b="save">Save and rebuild</button></div>';
-  const a=plan&&plan.cfg.races.filter(r=>r.date>=today()).sort((x,y)=>x.date<y.date?-1:1)[0];if(!/Not saved/.test($('#sync').textContent))$('#sync').textContent=a?`${a.name}, ${fd(a.date)}`:'5K to marathon';
+  const a=plan&&plan.cfg.races.filter(r=>r.date>=today()).sort((x,y)=>x.date<y.date?-1:1)[0];if(!/Not saved/.test($('#sync').textContent))$('#sync').textContent=a?`Next race: ${a.name}, ${fd(a.date)}`:'5K to marathon';
 }
 const errP=()=>`<p class="err" id="err" role="alert">${esc(S.err||'')}</p>`;
 const seg=(a,cur,list,cl='')=>`<div class="seg ${cl}">${list.map(([v,l])=>`<button data-a="${a}" data-v="${v}" class="${String(cur)===String(v)?'on':''}" aria-pressed="${String(cur)===String(v)}">${l}</button>`).join('')}</div>`;
