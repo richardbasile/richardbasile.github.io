@@ -363,19 +363,13 @@
       <div class="ing-card">
         <div class="ing-row">
           <div>
-            <div class="ing-name">Carbs in the drink</div>
-            <div class="ing-sub">60 g per liter at most</div>
+            <div class="ing-name">Drink strength</div>
+            <div class="ing-sub" id="aio-strength-sub">—</div>
           </div>
-          <div class="ing-val" id="aio-drink-carbs">—</div>
-        </div>
-        <div class="ing-row">
-          <div>
-            <div class="ing-name">Carbs to get from gel</div>
-            <div class="ing-sub" id="aio-gel-sub">—</div>
-          </div>
-          <div class="ing-val" id="aio-gel-carbs">—</div>
+          <div class="ing-val" id="aio-strength">—</div>
         </div>
       </div>
+      <div class="warn-box" id="aio-warn" style="display:none; margin-top:12px; color:var(--ink);"></div>
       <div class="note-box" id="aio-note" style="margin-top:12px;"></div>
 
       </div>
@@ -577,7 +571,7 @@
       return '~' + Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') + '\u202fhr';
     }
 
-    const DRINK_G_PER_L = 60;          // strongest all-in-one drink
+    const MAX_DRINK_G_PER_L = 80;      // above 8%, a drink is more likely to upset the stomach
     const GEL_WATER_PER_G = 0.7;       // ml of water per gram of carbohydrate
     const GEL_ML_PER_G = 0.7 + 0.62;   // dissolved sugar takes up about 0.62 ml per gram
     const NA_PER_EIGHTH_TSP = 287.5;   // mg of sodium in 1/8 tsp of table salt
@@ -652,27 +646,32 @@
       set('e-salt-tsp', tspFromEighths(saltEighths));
       set('aio-total-salt', tspFromEighths(saltEighths));
 
-      // ── All in One tab: carbohydrate, capped at 60 g per liter ───
-      const drinkCarbs = Math.min(totalCarbs, liters * DRINK_G_PER_L);
-      const gelCarbs = totalCarbs - drinkCarbs;
+      // ── All in One tab: the drink carries the whole carb target, no gel ──
+      const gPerL = totalCarbs / liters;
+      const strong = gPerL > MAX_DRINK_G_PER_L * 1.03;   // allow for rounding liters
       show('aio-sugar-rows', isSugar);
       show('aio-malto-rows', !isSugar);
-      set('aio-total-carb', tbspFraction(drinkCarbs / 12));
-      set('aio-total-carb-sub', fmt(drinkCarbs, 'g carbs'));
-      set('aio-malt-total', fmt(drinkCarbs * maltShare, 'g'));
-      set('aio-fruc-total', fmt(drinkCarbs * (1 - maltShare), 'g'));
+      set('aio-total-carb', tbspFraction(totalCarbs / 12));
+      set('aio-total-carb-sub', fmt(totalCarbs, 'g carbs'));
+      set('aio-malt-total', fmt(totalCarbs * maltShare, 'g'));
+      set('aio-fruc-total', fmt(totalCarbs * (1 - maltShare), 'g'));
       set('aio-malt-rate', 'for the full amount of drink');
       set('aio-fruc-rate', 'for the full amount of drink');
-      set('aio-drink-carbs', fmt(drinkCarbs, 'g'));
-      set('aio-gel-carbs', gelCarbs < 1 ? 'none' : fmt(gelCarbs, 'g'));
-      set('aio-gel-sub', gelCarbs < 1 ? 'the drink covers your target' : 'about ' + fmt(gelCarbs / h, 'g/hr') + ' on top of the drink');
+      set('aio-strength', (gPerL / 10).toFixed(0) + '%');
+      set('aio-strength-sub', Math.round(gPerL) + ' g per liter · 6–8% is easiest on the stomach');
 
-      set('aio-note', 'Drink when you\'re thirsty. Don\'t force down extra to get more carbohydrate. If you drink less than planned, make up the difference with gel. Strong drinks are more likely to upset your stomach, so this one stays at 60 g per liter or less.');
+      const easyRate = Math.floor(MAX_DRINK_G_PER_L * fluidRate / 1000 / 5) * 5;
+      set('aio-warn', 'This is a strong drink, and drinks above 8% are more likely to upset your stomach. '
+        + (easyRate >= 30 ? 'To bring it down, lower your carb target to ' + easyRate + ' g/hr. ' : 'If you drink this little, the Gels tab may suit you better. ')
+        + 'Carry more fluid only if you usually get that thirsty. If you keep it this strong, practice with it on long runs first.');
+      document.getElementById('aio-warn').style.display = strong ? 'block' : 'none';
+
+      set('aio-note', 'This drink replaces gels. It has all the carbohydrate and salt for your run. Set the fluid amount to what you usually drink. If you drink less than planned, you\'ll take in less carbohydrate. Drink when you\'re thirsty, and don\'t force down extra to get more.');
 
       const store = ' Allow to cool before filling flasks. Refrigerate for up to 5–7 days, or freeze in flasks for up to 3 months.';
       set('gel-note', (isSugar ? 'Dissolve sugar in boiled water and stir until clear.'
         : 'Use boiled water when mixing. Boiling helps the powders dissolve fully without clumping.') + store
-        + ' These amounts cover the whole run. If you\'re also using the All in One drink, make only the gel it calls for.');
+        + ' These amounts cover the whole run. If you use the All in One drink, you don\'t need gel.');
     }
 
     function tspFromEighths(eighths) {
