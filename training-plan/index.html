@@ -152,7 +152,7 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 <button data-nav="layout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Weekly layout</button>
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup and export</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 38</p>
+<p class="ver">Version 39</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <script>
@@ -252,7 +252,7 @@ const CLS=[
 const cls=mi=>CLS.find(c=>mi<=c.max);
 /* B races: the long run should reach this share of the race time first. From LONG_B miles up, the weekend before and
    race week are lighter, and afterward training drops back to where the goal race needs it, or this share of the B peak */
-const B_SHARE=.7,LONG_B=9.95,B_BACK=.8;
+const B_SHARE=.7,LONG_B=9.95,B_BACK=.8,MID_B=4.95; /* from MID_B miles up to LONG_B, three lighter days follow a B race */
 /* Easy weeks after a goal race: share of the weekly time and long run from before the taper, and days with no running after the race */
 const REC_VOL={1:[.5],2:[.35,.6],4:[0,.3,.45,.6]},REC_LONG={1:[.5],2:[.35,.55],4:[0,.25,.35,.5]},QUIET=mi=>mi<7?2:mi<15?3:7;
 /* Training restarts below the old peak, and lower after a marathon */
@@ -389,7 +389,7 @@ function racePlan(c,weeks,r){
   if(mode==='run'&&r.pri==='C'&&e>Math.max(m*1.1,m+10)+1)mode='stations';
   /* a runner who trains without breaks loses a little time to the walking */
   const time=walk&&!own?r.mi*(walk[0]+walk[1])/(walk[0]/c.pace+walk[1]/WALK_PACE):e,avg=time/r.mi;
-  const N=Math.max(1,Math.ceil(r.mi-.35)),a=Math.max(1,Math.round(r.mi*.3)),f=r.mi>20?6:Math.max(1,Math.round(r.mi*.15)),end=+r.mi.toFixed(1);
+  const N=Math.max(1,Math.floor(r.mi+.05)),a=Math.max(1,Math.round(r.mi*.3)),f=r.mi>20?6:Math.max(1,Math.round(r.mi*.15)),end=+r.mi.toFixed(1);
   const segs=N<3?[{k:'all',a:0,b:end}]:[{k:'start',a:1,b:a},{k:'middle',a:a+1,b:N-f},{k:'finish',a:N-f+1,b:end}].filter(s=>s.b>=s.a);
   for(const s of segs)s.t=Math.round(Math.min(s.b,r.mi)*avg);
   return{mode,walk,near,ready:Math.round(ratio*100),m:Math.round(m),want:Math.min(180,r5(e*B_SHARE)),time:Math.round(time),avg,segs};
@@ -621,10 +621,29 @@ function build(c,minEasy){
   };
   /* the days after a B race */
   const recover=(r,tookLong)=>{
-    const big=r.mi>=LONG_B,rec=big?clamp(Math.round(r.mi/2),5,7):Math.max(1,Math.round(r.mi/2.5));
+    const big=r.mi>=LONG_B,mid=!big&&r.mi>=MID_B,rec=big?clamp(Math.round(r.mi/2),5,7):Math.max(1,Math.round(r.mi/2.5)),light=Math.max(rec,3);
     for(let o=1;o<=rec;o++){const d=at(addD(r.date,o));if(d&&d.date<A.date&&d.it.some(isRun)){const long=d.it.some(i=>i.t==='long');if(big?!(long&&o>=5):o===1||long||d.it.some(i=>i.t==='speed'))ease(d,30)}}
     /* recovery after a long B race: half the strength, and shorter cross-training */
     if(big)for(let o=1;o<=rec;o++){const d=at(addD(r.date,o));if(d)d.it=d.it.map(i=>i.t==='cross'?{...i,m:Math.min(30,i.m)}:i.t==='strength'&&!/one round|half the sets|Skip the rest/i.test(i.d)?{...i,d:i.d+(c.prog==='hv'?' Recovery week: do half the sets.':' Recovery week: do one round.')}:i)}
+    if(mid){
+      for(let o=1;o<=light;o++){const d=at(addD(r.date,o));if(!d||d.date>=A.date)continue;
+        if(d.it.some(i=>i.t==='speed'))ease(d,30);
+        d.it=d.it.map(i=>i.t==='strength'&&!/one round|half the sets|Skip the rest/i.test(i.d)?{...i,d:i.d+` ${r.name} was ${o===1?'yesterday':NUM[o]+' days ago'}, so do ${c.prog==='hv'?'half the sets':'one round'}.`}
+          :i.t==='run'?{...i,d:i.d.replace(' '+STRIDES,'')}
+          :i.t==='ess'&&(c.prog==='hv'||c.lvl==='t3')&&!/Skip the jumps/.test(i.d)?{...i,d:i.d.replace(/ One set of jumps at most\./,'')+' Skip the jumps.'}:i)}
+      /* the next long run is no longer than the longest run in the three weeks before the race */
+      const near=s=>s<r.date&&diff(s,r.date)<=21;
+      const m=Math.max(c.past?0:diff(w0,r.date)<=21?c.long:0,...(c.past||[]).filter(p=>near(p.date)).map(p=>p.m),...flat.filter(d=>near(d.date)).flatMap(d=>d.it.filter(i=>isRun(i)||i.t==='race'&&!i.cal).map(i=>i.lr||i.m)));
+      const d=flat.find(d=>d.date>r.date&&d.date<A.date&&diff(r.date,d.date)<=10&&d.it.some(i=>i.t==='long')),l=d&&d.it.find(i=>i.t==='long');const full=l?.m;
+      /* only as far as the runs after it can still build on schedule */
+      const later=v=>{const rs=[...(c.past||[]).map(p=>({date:p.date,m:p.m})),...flat.flatMap(x=>x.it.filter(i=>isRun(i)||i.t==='race'&&!i.cal).map(i=>({date:x.date,m:i===l?v:i.lr||i.m,long:i!==l&&i.t==='long'&&x.date>d.date})))];
+        for(const x of rs)if(x.long){const w=rs.filter(y=>y.date<x.date&&diff(y.date,x.date)<=30).map(y=>y.m);if(w.length)x.m=Math.min(x.m,Math.max(15,capLong(Math.max(...w))))}
+        return rs.filter(x=>x.long).map(x=>x.m).join()};
+      /* when the plan is rebuilt after that long run, it's done already. A race takes the place of a long run within two days, or up to rec days after it */
+      let o1=Math.max(rec,2)+1;while(o1<11&&dow(addD(r.date,o1))!==lay.long)o1++;const past=addD(r.date,o1)<w0;
+      if(l&&!past&&m>0&&l.m>m){let v=r5(m);while(v<full&&later(v)!==later(full))v+=5;l.m=Math.min(v,full)}
+      if(l&&l.m<full){l.d+=` Held here this week, to recover from ${r.name}.`}
+    }
     /* no running or lifting for two days or essentials for three after a long one, and no jumps for a week */
     if(big){for(const o of [1,2])drop(at(addD(r.date,o)),'strength','run','speed');for(let o=1;o<=3;o++)drop(at(addD(r.date,o)),'ess');
       if(c.prog==='hv'||c.lvl==='t3')for(let o=4;o<=rec;o++){const d=at(addD(r.date,o));if(d)d.it=d.it.map(i=>i.t==='ess'&&!/Skip the jumps/.test(i.d)?{...i,d:i.d.replace(/ One set of jumps at most\./,'')+' Skip the jumps.'}:i)}}
@@ -1194,8 +1213,8 @@ function racePlanRows(g,r){
   out.push(['Before',relaxed||p.mode==='breaks'||r.mi>=7?`Walk briskly for 5 min${A&&p.mode!=='breaks'&&r.mi<14?', jog for 5 min':''}, then let the first mile finish your warm-up.${more?` You also have ${h(+more.m)} of easy running to add that day. Doing 10 min of it first makes a good warm-up.`:''}`:p.walk?'Walk briskly for 5 min, then do two of your run/walk intervals.':'Jog easily for 10 min, then do 4 × 20 sec at about race effort with full recovery.']);
   out.push(['Fuel',p.time<75?'Drink if you’re thirsty. You don’t need fuel during a race this short.':`Aim for 30–60 g of carbohydrate an hour, starting about 30 min in${p.time>=90?', plus electrolytes':''}. Use only what you’ve practiced on long runs.`]);
   out.push(['If it gets hard',`Walk for 2 min, then ${p.walk&&p.walk[0]<=2?'start your intervals again, easier':'go on with 2 min of running and 1 min of walking'}. Stop for sharp pain or pain that changes your stride. Stop and get medical help for chest pain, faintness, or unusual breathlessness.`]);
-  const rec=A?E.cls(r.mi).rec:0,bd=big?Math.max(5,Math.min(7,Math.round(r.mi/2))):Math.max(1,Math.round(r.mi/2.5));
-  out.push(['After',A?`${wks(rec)} of recovery before you train again.`:p.mode==='recover'?'Go back to your recovery plan.':r.pri==='B'?`${bd===1?'1 easy day':bd+' easy days'} with no speed work.${E.dow(r.date)===6?' Monday is a rest day.':''}`:E.dow(r.date)===6&&plan.cfg.lay.long!==6?'Rest on Monday, then follow your plan.':'Follow your plan the next day.']);
+  const rec=A?E.cls(r.mi).rec:0,mid=!big&&r.mi>=4.95,bd=big?Math.max(5,Math.min(7,Math.round(r.mi/2))):mid?3:Math.max(1,Math.round(r.mi/2.5));
+  out.push(['After',A?`${wks(rec)} of recovery before you train again.`:p.mode==='recover'?'Go back to your recovery plan.':r.pri==='B'?`${bd===1?'1 easy day':bd+' easy days'} with no speed work.${mid?` Until then, skip strides and jumps, and do ${c.prog==='hv'?'half the sets when you lift':'one round on strength days'}.`:''}${E.dow(r.date)===6?' Monday is a rest day.':''}`:E.dow(r.date)===6&&plan.cfg.lay.long!==6?'Rest on Monday, then follow your plan.':'Follow your plan the next day.']);
   return{p,rows:out};
 }
 function racePlansHTML(){
