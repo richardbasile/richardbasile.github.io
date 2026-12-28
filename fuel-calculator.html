@@ -54,10 +54,10 @@
         <div class="input-group">
           <span class="input-label">Carb target</span>
           <div class="num-input-wrap">
-            <input type="number" id="carbrate" min="30" max="90" value="60" step="15" oninput="update()">
+            <input type="number" id="carbrate" min="30" max="90" value="40" step="10" oninput="update()">
             <div class="spin-btns">
-              <button class="spin-btn" onclick="step('carbrate',15)">▲</button>
-              <button class="spin-btn" onclick="step('carbrate',-15)">▼</button>
+              <button class="spin-btn" onclick="step('carbrate',10)">▲</button>
+              <button class="spin-btn" onclick="step('carbrate',-10)">▼</button>
             </div>
           </div>
           <span class="input-unit">g / hr</span>
@@ -581,7 +581,7 @@
       const show = (id, on) => { document.getElementById(id).style.display = on ? '' : 'none'; };
 
       const h = durMinutes / 60;
-      const carbRate = clampInput('carbrate', 60);
+      const carbRate = clampInput('carbrate', 40);
       const flaskSize = clampInput('flasksize', 125);
       const fluidRate = clampInput('fluidrate', 500);
       const salty = document.getElementById('salt-toggle').checked;
