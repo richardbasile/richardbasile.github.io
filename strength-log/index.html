@@ -81,6 +81,7 @@ main{max-width:720px;margin:0 auto;padding:16px 16px 130px}
 .bk{background:none;padding:0 4px;font-weight:700;color:var(--acc)}
 .st{font-size:38px;margin-top:4px}
 .sm{margin:4px 0 8px;color:var(--mut)}
+.mode{border-left:6px solid #e4572e;background:var(--card);border-radius:10px;padding:12px 14px;margin:0 0 12px}.mode p{margin:0}
 </style>
 <main id="app"><p class="empty">Loading your workouts…</p></main>
 <style>
@@ -356,6 +357,20 @@ function lastFor(k,n){
   }
   return null;
 }
+const DAYS=864e5,AWAY=21; /* days without lifting that count as time off */
+const isLift=k=>/^hv-p|^bw-t\d-[ab]$/.test(k);
+/* the newest log of an exercise. If this workout's own is over three weeks older than another in the same program, use the other */
+function lastLog(k,n){
+  const L=lastFor(k,n);if(!L||!L.same)return L;
+  for(const s of finished()){
+    if(s.t-L.s.t<=AWAY*DAYS)break;
+    if(s.k===k||s.k.slice(0,2)!==k.slice(0,2))continue;
+    for(const sx of s.sl||[]){const lg=sx.logs?.[n];if(lg&&topW(lg))return{s,lg,same:false}}
+  }
+  return L;
+}
+/* m holds the week's instructions: back (after a race or time off), half, taper, vol, nojump, onejump */
+const md=(s,x)=>(s.m||[]).includes(x);
 /* most rounds done in any of the last four sessions of this workout */
 function mostSets(k,n){return Math.max(0,...finished().filter(s=>s.k===k).slice(0,4).map(s=>Math.max(0,...(s.sl||[]).map(sx=>(sx.logs?.[n]?.sets||[]).filter(z=>z.d).length))))}
 function lastOpt(k,n){
@@ -364,11 +379,25 @@ function lastOpt(k,n){
 }
 const openFor=k=>sorted().find(s=>s.k===k&&!s.end);
 function lastSession(k){return finished().find(s=>s.k===k)}
+/* sets this week when the plan calls for fewer than usual, or null */
+function weekSets(s,sp,it){
+  const n=isets(sp,it)[1],bw=s.k.startsWith('bw-');
+  if(isLift(s.k)&&md(s,'back'))return bw?1:Math.min(2,n);
+  if(isLift(s.k)&&md(s,'half'))return bw?1:Math.ceil(n/2);
+  return md(s,'onejump')&&/^(Pogo|Single-leg pogo|Box jump)/.test(it.n)?1:null;
+}
+/* what to do today, with the week's changes */
+function target(s,sp,it){
+  const n=weekSets(s,sp,it),main=/^(Back squat|Deadlift|Trap bar deadlift|Bench press)$/.test(it.n);
+  return dose(n?{...sp,s:[n,n]}:sp,{...it,...(n?{s:undefined}:{}),...(main&&md(s,'vol')?{r:'6–8'}:{})});
+}
 function ensureLog(s,sx,sp,it){
   if(sx.logs[it.n])return sx.logs[it.n];
-  const L=lastFor(s.k,it.n),tw=L&&loaded(it)?topW(L.lg):'',ww=tw?fw(conv(tw,sU(L.s),sU(s))):'';
+  const L=lastLog(s.k,it.n),tw=L&&loaded(it)?topW(L.lg):'',full=tw?conv(L.lg.from||tw,sU(L.s),sU(s)):0,back=md(s,'back')&&isLift(s.k);
+  const ww=!tw?'':back?fw(Math.max(stepU(sU(s)),rU(full*.7,sU(s)))):fw(conv(tw,sU(L.s),sU(s)));
   const bw=s.k.startsWith('bw-'),cnt=bw&&L&&L.same?Math.max(isets(sp,it)[0],mostSets(s.k,it.n)):isets(sp,it)[bw?0:1]; /* heavy always opens with the program's full sets; bodyweight builds from two rounds to three, and one easy week doesn't undo that */
-  return sx.logs[it.n]={ww,wu:[],wuOn:has(it,'b'),sets:Array.from({length:cnt},()=>({w:ww,r:'',d:false}))};
+  const num=weekSets(s,sp,it)??cnt;
+  return sx.logs[it.n]={ww,...(back&&full?{from:fw(full)}:{}),wu:[],wuOn:has(it,'b'),sets:Array.from({length:num},()=>({w:ww,r:'',d:false}))};
 }
 const r5=v=>Math.round(v/5)*5;
 function warm(it,W,bar,u){
@@ -428,7 +457,7 @@ async function initStore(){
   try{
     if(navigator.storage?.persist){
       const ok=await navigator.storage.persisted()||await navigator.storage.persist();
-      S.store=ok?'Stored locally on this phone. Chrome won’t clear it to free up space, but uninstalling or clearing site data will, so export a backup now and then.':'Saved on this phone, but Chrome may clear it if storage runs low. Installing the app usually prevents that. Export a backup now and then.';
+      S.store=ok?'Stored locally on this phone. Your browser won’t clear it to free up space, but uninstalling or clearing site data will, so export a backup now and then.':'Saved on this phone, but your browser may clear it if storage runs low. Installing the app usually prevents that. Export a backup now and then.';
       sync(ok?'Stored locally on this phone':'Saving on this phone only');
     }
   }catch(err){}
@@ -476,6 +505,7 @@ function navTo(t){
 function route(){
   const h=location.hash.slice(1);
   if(!modal.hidden)modal.hidden=true;
+  const lk=fromLink(h);if(lk){stripHash();leaveSession();S.view='home';render();return openLink(lk)}
   showDrawer(h==='menu');
   if(!h||h==='menu'){leaveSession();S.view='home'}
   else{
@@ -518,8 +548,21 @@ function homeHTML(){
 }
 function sessionHTML(){
   const s=S.cur,w=WK[s.k]||{sub:''},ls=lastSession(s.k);
-  let h=`<button class="bk" data-a="home">← Workouts</button><h2 class="st">${esc(s.title)}</h2><p class="sm">${fmtD(s.t)} · ${esc(w.sub)}${ls?' · last time '+fmtD(ls.t):''}</p>${/^hv-p/.test(s.k)?'<p class="sm">In weeks that call for fewer sets, follow your training plan.</p>':''}`;
+  let h=`<button class="bk" data-a="home">← Workouts</button><h2 class="st">${esc(s.title)}</h2><p class="sm">${fmtD(s.t)} · ${esc(w.sub)}${ls?' · last time '+fmtD(ls.t):''}</p>${/^hv-p/.test(s.k)&&!(s.m||[]).length?'<p class="sm">In weeks that call for fewer sets, follow your training plan.</p>':''}${modeHTML(s)}`;
   return h+s.sl.map((_,i)=>slotHTML(i)).join('');
+}
+function modeHTML(s){
+  const hv=s.k.startsWith('hv'),o=[];
+  if(md(s,'back')){
+    o.push(s.gap?`<b>Welcome back.</b> It’s been ${s.gap} days since your last ${hv?'lift':'strength day'}, so start lighter.`:'<b>After your race.</b> Start lighter.');
+    o.push(hv?'Do 2 sets at about 70% of your previous weights, already filled in below. Then build back over a few weeks.':'Do one round, then build back up.');
+  }
+  if(md(s,'half'))o.push(hv?'<b>Lighter week.</b> Do about half the sets at your usual weights.':'<b>Lighter week.</b> Do one round.');
+  if(md(s,'taper'))o.push(`<b>Taper.</b> ${{p1:'Do the goblet squat and Romanian deadlift for 2 × 8',p2:'Do the squat and deadlift for 2 × 6',p3:'Do the squat and deadlift for 2 × 3'}[s.k.split('-')[1]]||'Do your main lifts for 2 sets'} at your usual weights. Skip the rest if you’re tired.`);
+  if(md(s,'vol'))o.push('Do the squat, deadlift, and bench for 3 × 6–8 this week, with less weight than your sets of 3–5.');
+  if(md(s,'nojump'))o.push('No jumps this week.');
+  if(md(s,'onejump'))o.push('One set of jumps at most this week.');
+  return o.length?`<div class="mode"><p>${o.join(' ')}</p></div>`:'';
 }
 function slotHTML(i){
   const s=S.cur,sx=s.sl[i],sp=slotSpec(s,sx.n),op=curOpt(sp,sx);
@@ -529,16 +572,17 @@ function slotHTML(i){
   return h+'</section>';
 }
 function itemHTML(i,k,it,sp,multi){
-  const s=S.cur,sx=s.sl[i],lg=ensureLog(s,sx,sp,it),L=lastFor(s.k,it.n),ld=loaded(it),id=i+'_'+k,u=sU(s);
+  const s=S.cur,sx=s.sl[i],lg=ensureLog(s,sx,sp,it),L=lastLog(s.k,it.n),ld=loaded(it),id=i+'_'+k,u=sU(s);
   const lastE=L&&hasE1(it)?bestE1(L.lg,sU(L.s),u):0;
   let h=`<div class="it">`;
   if(multi)h+=`<div class="ih">${esc(it.n)}</div>`;
-  h+=`<div class="tgt">${esc(dose(sp,it))}${it.nt?` <small>· ${esc(it.nt)}</small>`:''}</div>`;
+  h+=`<div class="tgt">${esc(target(s,sp,it))}${it.nt?` <small>· ${esc(it.nt)}</small>`:''}</div>`;
   h+=L?`<button class="last" data-a="hist" data-n="${esc(canon(it.n))}"><b>Last time${L.same?'':' (in another workout)'}</b> · ${fmtD(L.s.t)}: ${esc(setsTxt(L.lg,sU(L.s),u)+uTxt(it.u))} <span class="hl">History ›</span></button>`:`<p class="last">No history yet${ld?'. Start at a weight that feels clearly easy.':''}</p>`;
+  if(ld&&L&&L.lg.from&&!lg.from)h+=`<p class="e1">Before your time off: <b>${fw(conv(L.lg.from,sU(L.s),u))} ${u}</b></p>`;
   if(lastE)h+=`<p class="e1">Est. 1RM last time: <b>${fe(lastE,u)} ${u}</b></p>`;
   if(ld){
     const lw0=L?topW(L.lg):'';let hint='';
-    if(L&&L.same&&lw0&&!/-m$/.test(s.k)){const lw=conv(lw0,sU(L.s),u),st=stepU(u),d=L.lg.sets.filter(z=>z.d);if(d.length>=isets(sp,it)[0]&&d.every(z=>+z.r>=hi(it.r)&&+z.w>=lw0))hint=`<button class="hint" data-a="hint" data-x="${i}" data-k="${k}" data-v="${fw(lw+st)}">Hit the top of the range: try ${fw(lw+st)}${has(it,'L')?'–'+fw(lw+2*st):''} ${u}</button>`}
+    if(L&&L.same&&lw0&&!/-m$/.test(s.k)&&!['back','half','vol'].some(x=>md(s,x))&&s.t-L.s.t<=AWAY*DAYS){const lw=conv(lw0,sU(L.s),u),st=stepU(u),d=L.lg.sets.filter(z=>z.d);if(d.length>=isets(sp,it)[0]&&d.every(z=>+z.r>=hi(it.r)&&+z.w>=lw0))hint=`<button class="hint" data-a="hint" data-x="${i}" data-k="${k}" data-v="${fw(lw+st)}">Hit the top of the range: try ${fw(lw+st)}${has(it,'L')?'–'+fw(lw+2*st):''} ${u}</button>`}
     h+=`<div class="ww"><label for="ww${id}">Working weight</label><input id="ww${id}" data-a="ww" data-x="${i}" data-k="${k}" inputmode="decimal" value="${esc(lg.ww)}" placeholder="${u}"><span>${u}</span>${hint}</div>`;
   }
   h+=`<button class="wtog" data-a="wut" data-x="${i}" data-k="${k}" aria-expanded="${!!lg.wuOn}">${lg.wuOn?'Hide warm-up sets':'+ Warm-up sets'}</button>`;
@@ -712,11 +756,25 @@ function autoClose(){
   if(S.cur&&S.cur.draft&&day0(S.cur.t)<today)S.cur.t=Date.now();
   return n;
 }
-function start(k){
-  const w=WK[k],id='draft',l=w.l==='*'?'':' '+PR[w.p].lv[w.l];
-  const cur={id,v:2,unit:UN(),t:Date.now(),k,title:`${PR[w.p].name}${l} · ${w.d}`,sl:w.sl.map(sp=>({n:sp.n,opt:Math.min(lastOpt(k,sp.n),sp.o.length-1),logs:{}}))};
-  cur.sl.forEach((sx,i)=>{const sp=w.sl[i];curOpt(sp,sx).it.forEach(it=>ensureLog(cur,sx,sp,it))});
-  cur.draft=true;S.cur=cur;S.restAt=0;go('session');
+function start(k,m=[],link){
+  const w=WK[k],id='draft',lp=isLift(k)?finished().find(s=>isLift(s.k)&&s.k.slice(0,2)===w.p):null,gap=lp?Math.round((day0(Date.now())-day0(lp.t))/DAYS):0;
+  const off=gap>=AWAY&&!m.includes('back');if(off)m=['back',...m.filter(x=>x==='nojump')];
+  const l=w.l==='*'?'':' '+PR[w.p].lv[w.l];
+  const cur={id,v:2,unit:UN(),t:Date.now(),k,...(m.length?{m}:{}),...(off?{gap}:{}),title:`${PR[w.p].name}${l} · ${w.d}`,sl:w.sl.filter(sp=>!(m.includes('nojump')&&/^Pogo/.test(sp.n))).map(sp=>({n:sp.n,opt:Math.min(lastOpt(k,sp.n),sp.o.length-1),logs:{}}))};
+  cur.sl.forEach(sx=>{const sp=slotSpec(cur,sx.n);curOpt(sp,sx).it.forEach(it=>ensureLog(cur,sx,sp,it))});
+  cur.draft=true;S.cur=cur;S.restAt=0;if(link)S.view='session';else go('session');
+}
+/* a link from the training plan, such as #do=hv-p2-1.half */
+function fromLink(h){
+  const x=/^#?do=([\w-]+)(?:\.([a-z-]+))?$/.exec(h||''),w=x&&WK[x[1]];if(!w)return null;
+  return{k:x[1],m:(x[2]||'').split('-').filter(f=>['back','half','taper','vol','nojump','onejump'].includes(f))};
+}
+function openLink(q){
+  const w=WK[q.k];prefs.prog=w.p;if(w.l!=='*')prefs.lvl[w.p]=w.l;savePrefs();
+  autoClose();const o=openFor(q.k);
+  if(o){S.cur=o;S.restAt=0;S.view='session'}else start(q.k,q.m,true);
+  /* pushState, because a hash set while the page loads would replace home in the history */
+  history.pushState(null,'','#'+HASH.session);render();window.scrollTo(0,0);
 }
 function arm(b,txt,fn){if(b.dataset.armed){fn();return}b.dataset.armed=1;const o=b.textContent;b.textContent=txt;setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=o}},3000)}
 
@@ -835,9 +893,10 @@ async function boot(d){
   await initStore();
   if(d&&d.cur&&d.cur.id&&!d.cur.end){const c=migrate(d.cur);if(!c.draft)S.sessions[c.id]=c;S.cur=c;S.view='session'}
   autoClose();
-  stripHash();
+  const lk=fromLink(location.hash);stripHash();
   if(S.view==='session'&&S.cur)location.hash=HASH.session;
   render();
+  if(lk&&S.view==='home')openLink(lk);
 }
 (async()=>{
   if(STANDALONE){if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}

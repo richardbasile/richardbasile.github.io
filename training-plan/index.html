@@ -582,6 +582,9 @@ function build(c,minEasy){
     for(let o=1;o<=rec;o++){const d=at(addD(r.date,o));if(d&&d.date<A.date&&d.it.some(isRun)){const long=d.it.some(i=>i.t==='long');if(big?!(long&&o>=5):o===1||long||d.it.some(i=>i.t==='speed'))ease(d,30)}}
     /* recovery after a long B race: half the strength, and shorter cross-training */
     if(big)for(let o=1;o<=rec;o++){const d=at(addD(r.date,o));if(d)d.it=d.it.map(i=>i.t==='cross'?{...i,m:Math.min(30,i.m)}:i.t==='strength'&&!/one round|half the sets|Skip the rest/i.test(i.d)?{...i,d:i.d+(c.prog==='hv'?' Recovery week: do half the sets.':' Recovery week: do one round.')}:i)}
+    /* no lifting for two days or essentials for three after a long one, and no jumps for a week */
+    if(big){drop(at(addD(r.date,2)),'strength');for(let o=1;o<=3;o++)drop(at(addD(r.date,o)),'ess');
+      if(c.prog==='hv'||c.lvl==='t3')for(let o=4;o<=rec;o++){const d=at(addD(r.date,o));if(d)d.it=d.it.map(i=>i.t==='ess'&&!/Skip the jumps/.test(i.d)?{...i,d:i.d.replace(/ One set of jumps at most\./,'')+' Skip the jumps.'}:i)}}
     drop(at(addD(r.date,1)),'strength');if(tookLong&&lay.long!==6)afterSunday(r);
     /* after 10 miles or more, the first long run back is about 60% of the long run at that point */
     if(big)for(const w of weeks){const d=w.days.find(d=>d.date>r.date&&diff(r.date,d.date)<=10&&d.it.some(i=>i.t==='long'));if(!d)continue;
@@ -958,11 +961,30 @@ function itemHTML(date,x){
   const q=x.t==='race'?`${distName(+x.mi)} · ${esc(x.pri)} race`:run?(x.rw!=null&&E.LADDER[x.rw]?`${E.rwText(x.m,x.rw)} · `:'')+`${h(+x.m)} · about ${(x.m/c.pace).toFixed(1)} mi`:x.t==='cross'?h(+x.m):'';
   return `<div class="it${x.t==='race'?' race':''}${dn?' done':''}"><div><b>${esc(x.n)}</b>${q?`<div class="q">${q}</div>`:''}<p>${esc(x.d)}</p></div><button class="chk" data-a="done" data-k="${esc(k)}" aria-pressed="${dn}" aria-label="${esc(x.n)} done, ${fd(date)}">✓</button></div>`;
 }
+/* Links that open the Strength log at that day's workout. The letters after the dot carry the week's instructions.
+   An installed iPhone app keeps its data apart from the browser, so a link from here would open an empty log */
+const logDo=x=>{
+  const c=plan.cfg,hv=c.prog==='hv',t=String(x.d),f=[];
+  const k=x.t==='core'?(hv?'hv-rest':`bw-${c.lvl}-core`):x.t==='ess'?(hv?'hv-ess':`bw-${c.lvl}-r`):`${c.prog}-${c.lvl}-${{'Lift 1':1,'Lift 2':2,'Maintenance lift':'m','Day A':'a','Day B':'b'}[x.n]}`;
+  if(x.t==='strength'){
+    if(/After your race|First week back/.test(t))f.push('back');
+    else if(/half the sets|do one round|One round, bottom/i.test(t))f.push('half');
+    else if(/Skip the rest if/.test(t))f.push('taper');
+    if(/Main lifts 3 × 6–8/.test(t))f.push('vol');
+  }
+  if(x.t==='ess'){if(/Skip the jumps/.test(t))f.push('nojump');else if(/One set of jumps/.test(t))f.push('onejump')}
+  return k+(f.length?'.'+f.join('-'):'');
+};
+function logLinks(d,now){
+  if(navigator.standalone===true)return['<span>Log it in your Strength log app</span>'];
+  if(!now)return['<a href="../strength-log/">Open Strength log</a>'];
+  return d.it.filter(x=>['core','ess','strength'].includes(x.t)).map(x=>`<a href="../strength-log/#do=${logDo(x)}">Log ${esc(x.n)}</a>`);
+}
 function weekHTML(){
   const g=E.allWeeks(plan),ws=g.weeks,ci=cur(ws);if(S.wi==null||S.wi>=ws.length)S.wi=ci;
   const i=S.wi,w=ws[i],a=nextA(plan.cfg),left=E.diff(today(),a.date),fz=(plan.frozen||[]).length,tot=ws.length;
   let o='';const done=lastDone(plan.cfg),rn=done?E.cls(done.mi).rec:0;
-  if(left<0){const end=E.addD(E.monday(a.date),7*(rn+1)),on=today()<end;o=`<div class="note"><p><b>${esc(a.name)} is behind you. Well done.</b></p><p>${on?`Your recovery runs through ${fd(E.addD(end,-1))}, and it’s in your plan.`:'Your recovery is done.'} ${on?'To keep training after that':'To keep training'}, ${E.goals(plan.cfg).length<2?'<a href="#races">add your next A race</a> or start a new plan':'start a new plan'}.</p></div>`}
+  if(left<0){const end=E.addD(E.monday(a.date),7*(rn+1)),on=today()<end;o=`<div class="note"><p><b>${esc(a.name)} is behind you. Well done.</b></p><p>${on?`Your recovery runs through ${fd(E.addD(end,-1))}, and it’s in your plan.`:'Your recovery is done.'} ${on?'To keep training after that':'To keep training'}, ${E.goals(plan.cfg).length<2?'<a href="#races">add your next A race</a> or start a new plan':'start a new plan'}.</p>${rn<3?`<p>${plan.cfg.prog==='hv'?'When you lift again, start with 2 sets at about 70% of your previous weights.':'When you go back to Day A and Day B, start with one round.'}</p>`:''}</div>`}
   else if(done&&plan.cfg.chk!==done.date){
     const back=E.addD(E.monday(done.date),7*(rn+1)),bw=ws.find(x=>x.start===back);
     if(bw&&today()<E.addD(back,7))o=`<div class="note"><p><b>Well done at ${esc(done.name)}. Next up: ${esc(a.name)}.</b></p><p>${today()<back?`You have ${wks(rn)} of recovery, and training restarts`:'Training restarts'} the week of ${fd(back)} with about ${h(+bw.run||0)} of running and a ${h(+bw.long||0)} long run. Does that fit how you’re running now?</p><div class="lk"><button data-a="chk">Yes, keep it</button><a href="#start">Update my running</a></div></div>`;
@@ -981,7 +1003,7 @@ function weekHTML(){
     if(d.it.some(x=>x.t==='race')&&plan.cfg.races.some(r=>r.date===d.date))lk.push(`<button data-a="rp" data-d="${d.date}">Open race plan</button>`);
     if(d.it.some(x=>x.t==='long'&&x.m>=75||x.lr>=75))lk.push('<a href="../fueling-the-run">How to fuel this run</a>');
     if(sw&&i>=fz&&d.date>=today())lk.push(`<button data-a="swing" data-d="${d.date}" data-v="${sw.t==='cross'?'run':'cross'}">Switch to ${sw.t==='cross'?'an easy run':'cross-training'}</button>`);
-    if(st||kc)lk.push('<a href="../strength-log/">Open Strength log</a>',`<a href="../${PAGE(plan.cfg)}#${plan.cfg.prog==='bw'?plan.cfg.lvl.replace('t','tier'):mt?plan.cfg.lvl.replace('p','tier')+'-maintenance':st?plan.cfg.lvl.replace('p','tier'):'core'}">How to</a>`);
+    if(st||kc)lk.push(...logLinks(d,i===ci),`<a href="../${PAGE(plan.cfg)}#${plan.cfg.prog==='bw'?plan.cfg.lvl.replace('t','tier'):mt?plan.cfg.lvl.replace('p','tier')+'-maintenance':st?plan.cfg.lvl.replace('p','tier'):'core'}">How to</a>`);
     o+=`<section class="day${d.date===today()?' today':''}"><div class="dh2"><h3>${E.DN[j]}, ${fd(d.date)}</h3>${d.date===today()?'<span>Today</span>':''}</div>${d.it.length?d.it.map(x=>itemHTML(d.date,x)).join(''):`<p class="rest">${d.rec?'Rest and recover.':'Rest day.'}</p>`}${lk.length?`<div class="lk">${lk.join('')}</div>`:''}</section>`;
   });
   o+='<p class="sm">Soreness is normal. Sharp pain, or pain that changes your stride, means stop that run and get it checked.</p>';

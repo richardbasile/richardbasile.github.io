@@ -9,6 +9,11 @@ Workouts are saved in the browser on your phone; use Export on the home screen t
 - `sw.js` – offline support (bump `VERSION` after you change the app)
 - `icons/` – app icons
 
+## Links from the training plan
+`#do=<workout>.<instructions>` opens a workout, such as `#do=hv-p2-1.half`. Workout keys are in `W` in `index.html`.
+Instructions are `back`, `half`, `taper`, `vol`, `nojump`, and `onejump`, joined with a dash. The training plan writes these in `logDo`.
+After `AWAY` days (21) without lifting, the app uses `back` by itself: 2 sets at about 70% of your last weights.
+
 ## Install on your phone
 Steps for iPhone and Android are at https://richardbasile.github.io/install-apps, and in the app menu under Install this app.
 The install code (`Install` in `index.html`) is the same in both apps, so change it in both.
