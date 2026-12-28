@@ -73,6 +73,17 @@
           </div>
           <span class="input-unit">ml</span>
         </div>
+        <div class="input-group">
+          <span class="input-label">Fluid to carry</span>
+          <div class="num-input-wrap">
+            <input type="number" id="fluidrate" min="200" max="800" value="500" step="100" oninput="update()">
+            <div class="spin-btns">
+              <button class="spin-btn" onclick="step('fluidrate',100)">▲</button>
+              <button class="spin-btn" onclick="step('fluidrate',-100)">▼</button>
+            </div>
+          </div>
+          <span class="input-unit">ml / hr</span>
+        </div>
       </div>
 
       <div class="inputs-row" style="margin-bottom:0.75rem; align-items:center; gap:1.5rem; flex-wrap:wrap;">
@@ -86,11 +97,11 @@
           </div>
         </div>
         <div style="margin-left:auto;">
-          <p class="section-label" style="margin-bottom:8px;">Conditions</p>
-          <label class="heat-toggle" id="heat-toggle-label">
-            <input type="checkbox" id="heat-toggle" onchange="update()">
+          <p class="section-label" style="margin-bottom:8px;">Salt</p>
+          <label class="heat-toggle" id="salt-toggle-label">
+            <input type="checkbox" id="salt-toggle" onchange="update()">
             <span class="heat-toggle-track"><span class="heat-toggle-thumb"></span></span>
-            <span class="heat-toggle-text">Hot / humid (&gt;77°F)</span>
+            <span class="heat-toggle-text">Saltier mix (1/2 tsp per liter)</span>
           </label>
         </div>
       </div>
@@ -102,19 +113,21 @@
         </div>
         <div class="metric">
           <div class="metric-val" id="m-sodium">—</div>
-          <div class="metric-lbl">sodium target</div>
+          <div class="metric-lbl">sodium in mix</div>
         </div>
         <div class="metric">
-          <div class="metric-val" id="m-potassium">—</div>
-          <div class="metric-lbl">potassium target</div>
+          <div class="metric-val" id="m-fluid">—</div>
+          <div class="metric-lbl">fluid to carry</div>
         </div>
       </div>
 
     </div>
 
     <div id="gut-warn" class="warn-box" style="display:none;">
-      90 g/hr is the ceiling and requires months of gut training. Start at 45–60 g/hr and build gradually.
+      More than 60 g/hr is for races longer than 2.5 hours, after months of practice. Most runners do well on 30–60 g/hr.
     </div>
+
+    <div id="run-note" class="note-box" style="margin:0 0 12px;"></div>
 
     <div class="tabs">
       <button class="tab active" onclick="showTab('gels', event)">Gels</button>
@@ -124,6 +137,7 @@
     </div>
 
     <div id="gels" class="panel active">
+      <div class="recipe-only">
 
       <!-- Maltodextrin/fructose gel (2:1 and 1:0.8) -->
       <div id="gel-malto-section">
@@ -179,6 +193,13 @@
             </div>
             <div class="ing-val" id="g-flasks">—</div>
           </div>
+          <div class="ing-row">
+            <div>
+              <div class="ing-name">One flask lasts</div>
+              <div class="ing-sub">take small sips every 15–20 min, with water</div>
+            </div>
+            <div class="ing-val" id="g-lasts">—</div>
+          </div>
         </div>
       </div>
 
@@ -229,30 +250,38 @@
           <div class="ing-row">
             <div>
               <div class="ing-name">Flasks needed</div>
-              <div class="ing-sub" id="g-sugar-bottle-sub">gel consistency · boil water to dissolve fully</div>
+              <div class="ing-sub" id="g-sugar-bottle-sub">—</div>
             </div>
             <div class="ing-val" id="g-sugar-bottles">—</div>
+          </div>
+          <div class="ing-row">
+            <div>
+              <div class="ing-name">One flask lasts</div>
+              <div class="ing-sub">take small sips every 15–20 min, with water</div>
+            </div>
+            <div class="ing-val" id="g-sugar-lasts">—</div>
           </div>
         </div>
       </div>
 
       <div id="ratio-note-108" class="note-box" style="margin-top:8px; display:none;">
-        The 1:0.8 ratio extracts more capacity from the GLUT5 transporter and reduces GI distress at high intake rates.
-        The practical advantage over 2:1 is modest below 80 g/hr and most meaningful at the 90 g/hr ceiling.
+        The 1:0.8 ratio works best at about 90 g/hr and up. At 60 g/hr or less, there's little reason to choose it over
+        2:1 or table sugar.
       </div>
 
-      <div id="gel-note-malto" class="note-box" style="margin-top:8px;"></div>
-      <div id="gel-note-sugar" class="note-box" style="margin-top:8px; display:none;"></div>
+      <div id="gel-note" class="note-box" style="margin-top:8px;"></div>
 
+      </div>
     </div>
 
     <div id="hydration" class="panel">
+      <div class="recipe-only">
 
       <div class="ing-card">
         <div class="ing-row">
           <div>
             <div class="ing-name">Liters to prepare</div>
-            <div class="ing-sub" id="e-liters-sub">~500 ml/hr typical sweat rate</div>
+            <div class="ing-sub" id="e-liters-sub">—</div>
           </div>
           <div class="ing-val" id="e-liters">—</div>
         </div>
@@ -263,36 +292,33 @@
           </div>
           <div class="ing-val" id="e-salt-tsp">—</div>
         </div>
-        <div class="ing-row">
-          <div>
-            <div class="ing-name">No Salt / Nu-Salt (KCl)</div>
-            <div class="ing-sub" id="e-kcl-rate">—</div>
-          </div>
-          <div style="text-align:right;">
-            <div class="ing-val" id="e-kcl-total">—</div>
-            <div class="ing-note" id="e-kcl-total-sub"></div>
-          </div>
-        </div>
       </div>
 
-      <div class="note-box" id="hydration-note-normal">
-        In hot and humid conditions above 77°F (25°C), scale sodium to ~1,725 mg/L (3/4 tsp per liter).
+      <div class="note-box">
+        Drink when you're thirsty. You don't have to finish it. You shouldn't weigh more after a run than before it.
+        Carry less if you're small, slow, or running in cool weather.
       </div>
-      <div class="note-box" id="hydration-note-hot"
-        style="display:none; background:var(--amber-wash); border-left-color:var(--amber); color:var(--amber);">
-        Hot conditions: sodium scaled to ~1,725 mg/L (3/4 tsp per liter). Sweat rate can double — drink more frequently and watch for
-        swollen hands or fingers, a sign sodium replacement is falling behind fluid intake.
+      <div class="warn-box" style="margin-top:12px; color:var(--ink);">
+        Swollen hands are often harmless, but they can mean you're drinking too much. Stop drinking until you're
+        thirsty, and don't take extra salt to fix it. Get medical help right away for confusion, vomiting, a severe
+        headache, or a seizure.
+      </div>
+      <div class="note-box">
+        Use the saltier mix only if you're a salty sweater or running for hours in the heat. If you have high blood
+        pressure, heart or kidney disease, or a low-sodium diet, ask your doctor before adding salt.
       </div>
 
+      </div>
     </div>
 
     <div id="allinone" class="panel">
+      <div class="recipe-only">
 
       <div class="ing-card">
         <div class="ing-row">
           <div>
             <div class="ing-name">Liters to prepare</div>
-            <div class="ing-sub" id="aio-liters-sub">~500 ml/hr typical sweat rate</div>
+            <div class="ing-sub" id="aio-liters-sub">—</div>
           </div>
           <div class="ing-val" id="aio-liters">—</div>
         </div>
@@ -303,16 +329,6 @@
             <div class="ing-sub" id="aio-salt-rate">—</div>
           </div>
           <div class="ing-val" id="aio-total-salt">—</div>
-        </div>
-        <div class="ing-row">
-          <div>
-            <div class="ing-name">No Salt / Nu-Salt (KCl)</div>
-            <div class="ing-sub" id="aio-kcl-rate">—</div>
-          </div>
-          <div style="text-align:right;">
-            <div class="ing-val" id="aio-kcl-total">—</div>
-            <div class="ing-note" id="aio-kcl-total-sub"></div>
-          </div>
         </div>
 
         <!-- Carb source: sugar -->
@@ -344,8 +360,25 @@
           </div>
         </div>
       </div>
+      <div class="ing-card">
+        <div class="ing-row">
+          <div>
+            <div class="ing-name">Carbs in the drink</div>
+            <div class="ing-sub">60 g per liter at most</div>
+          </div>
+          <div class="ing-val" id="aio-drink-carbs">—</div>
+        </div>
+        <div class="ing-row">
+          <div>
+            <div class="ing-name">Carbs to get from gel</div>
+            <div class="ing-sub" id="aio-gel-sub">—</div>
+          </div>
+          <div class="ing-val" id="aio-gel-carbs">—</div>
+        </div>
+      </div>
       <div class="note-box" id="aio-note" style="margin-top:12px;"></div>
 
+      </div>
     </div>
 
     <div id="flavor" class="panel">
@@ -490,20 +523,6 @@
       update();
     }
 
-    function sodiumRate(h, hot) {
-      if (h <= 0.75) return 0;
-      return hot ? 1725 : 1150;
-    }
-
-    function sodiumLabel(h, hot) {
-      if (h <= 0.75) return 'water only';
-      return hot ? '~1,725 mg/L' : '~1,150 mg/L';
-    }
-
-    function potassiumLabel(h) {
-      return h > 3 ? '~350 mg/hr' : 'optional';
-    }
-
     function pectinLabel(batches) {
       const tsps = batches * 0.25;
       if (tsps <= 0.125) return '1/8 tsp';
@@ -532,13 +551,6 @@
       update();
     }
 
-    function stepDur(id, delta, min, max) {
-      const el = document.getElementById(id);
-      const val = parseInt(el.value) + delta;
-      el.value = Math.min(max, Math.max(min, val));
-      update();
-    }
-
     function step(id, delta) {
       const el = document.getElementById(id);
       const val = parseFloat(el.value) + delta;
@@ -546,161 +558,124 @@
       update();
     }
 
-    function carbGuidance(h, carbRate) {
-      if (h <= 0.75) return { show: true, msg: 'Under 45 min: water is sufficient. Glycogen is not a limiting factor at this duration.' };
-      if (h <= 1.25) return { show: true, msg: '45–75 min: carbohydrate aids performance through a neural mechanism, not metabolism. A carb mouth rinse mid-run is sufficient — no need to swallow.' };
-      if (h <= 1.5) return { show: true, msg: '75–90 min: carbohydrate has clear metabolic benefit. Target 30–60 g/hr. A single carbohydrate source works fine at this range.' };
-      if (h <= 2.5) return { show: true, msg: '90 min – 2.5 hr: target 60 g/hr. Electrolyte replacement is necessary. Both glucose and fructose sources are recommended.' };
-      return { show: true, msg: 'Beyond 2.5 hr: the ACSM recommends up to 90 g/hr. At this level, combining glucose and fructose is required — SGLT1 saturates at 60 g/hr with glucose alone.' };
+    function carbGuidance(h) {
+      if (h <= 0.75) return 'Under 45 min: you don\'t need fuel. Drink water if you\'re thirsty.';
+      if (h <= 1.25) return '45–75 min: you don\'t need fuel, so there\'s no recipe to make. Drink water if you\'re thirsty. In a hard effort, a carbohydrate mouth rinse can help.';
+      if (h <= 1.5) return '75–90 min: target 30–60 g/hr. Any carbohydrate source works at this range.';
+      if (h <= 2.5) return '90 min – 2.5 hr: target 30–60 g/hr, starting about 30 minutes in, plus sodium.';
+      return 'Beyond 2.5 hr: 30–60 g/hr suits most runners, starting about 30 minutes in, plus sodium. Going up to 90 g/hr takes months of practice and a mix of glucose and fructose.';
     }
 
+    function clampInput(id, fallback) {
+      const el = document.getElementById(id);
+      return Math.min(parseFloat(el.max), Math.max(parseFloat(el.min), parseFloat(el.value) || fallback));
+    }
+
+    function lastsLabel(min) {
+      const m = Math.round(min / 5) * 5;
+      if (m < 60) return '~' + m + '\u202fmin';
+      return '~' + Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') + '\u202fhr';
+    }
+
+    const DRINK_G_PER_L = 60;          // strongest all-in-one drink
+    const GEL_WATER_PER_G = 0.7;       // ml of water per gram of carbohydrate
+    const GEL_ML_PER_G = 0.7 + 0.62;   // dissolved sugar takes up about 0.62 ml per gram
+    const NA_PER_EIGHTH_TSP = 287.5;   // mg of sodium in 1/8 tsp of table salt
+
     function update() {
+      const set = (id, text) => { document.getElementById(id).textContent = text; };
+      const show = (id, on) => { document.getElementById(id).style.display = on ? '' : 'none'; };
+
       const h = durMinutes / 60;
-      const carbRate = Math.min(90, Math.max(30, parseFloat(document.getElementById('carbrate').value) || 60));
-      const flaskSize = Math.max(50, parseFloat(document.getElementById('flasksize').value) || 125);
-      const hot = document.getElementById('heat-toggle').checked;
+      const carbRate = clampInput('carbrate', 60);
+      const flaskSize = clampInput('flasksize', 125);
+      const fluidRate = clampInput('fluidrate', 500);
+      const salty = document.getElementById('salt-toggle').checked;
       const isSugar = currentRatio === 'sugar';
+      const noRecipe = h <= 1.25;
 
       const totalCarbs = carbRate * h;
-      const waterMl = totalCarbs * 0.7;   // gel-thickness water
-      const totalVol = totalCarbs * 1.7;  // gel total volume
-      const flasks = Math.ceil(totalVol / flaskSize);
-      const sugarFlasks = Math.ceil(totalVol / flaskSize);
-      const liters = Math.round(h * 0.5 * 10) / 10;
-      const hot_liters = hot ? Math.round(h * 1.0 * 10) / 10 : liters;
-      const naRate = sodiumRate(h, hot);
-      const naTotal = naRate * hot_liters;
+      const maltShare = currentRatio === '2:1' ? 2 / 3 : 1 / 1.8;
+      const liters = Math.round(h * fluidRate / 100) / 10;
+      const saltEighths = Math.max(1, Math.round(liters * (salty ? 0.5 : 0.25) * 8));
 
-      // Ratio-specific malto/fruc split
-      let malt, fruc;
-      if (currentRatio === '2:1') {
-        malt = totalCarbs * (2 / 3);
-        fruc = totalCarbs * (1 / 3);
-      } else if (currentRatio === '1:0.8') {
-        malt = totalCarbs * (1 / 1.8);
-        fruc = totalCarbs * (0.8 / 1.8);
-      }
+      // ── Summary metrics and notes ────────────────────────────────
+      set('m-carbs', noRecipe ? 'n/a' : fmt(totalCarbs, 'g'));
+      set('m-sodium', noRecipe ? 'n/a' : fmt(saltEighths * NA_PER_EIGHTH_TSP, 'mg'));
+      set('m-fluid', noRecipe ? 'n/a' : fmtDec(liters, 1, 'L'));
+      set('run-note', carbGuidance(h));
+      document.getElementById('gut-warn').style.display = (!noRecipe && carbRate > 60) ? 'block' : 'none';
 
-      const noGel = h <= 0.75;
-
-      // ── Summary metrics ──────────────────────────────────────────
-      document.getElementById('m-carbs').textContent = noGel ? 'n/a' : fmt(totalCarbs, 'g');
-      document.getElementById('m-sodium').textContent = naRate === 0 ? 'n/a' : fmt(naTotal, 'mg');
-      document.getElementById('m-potassium').textContent = naRate === 0 ? 'n/a' : (h > 3 ? fmt(liters * 350, 'mg') : 'optional');
+      // No recipes for runs of 75 minutes or less
+      document.querySelectorAll('.recipe-only').forEach(el => { el.style.display = noRecipe ? 'none' : ''; });
 
       // ── Gels tab ─────────────────────────────────────────────────
-      const showMalto = !isSugar;
-      const showSugar = isSugar;
-      document.getElementById('gel-malto-section').style.display = showMalto ? '' : 'none';
-      document.getElementById('gel-sugar-section').style.display = showSugar ? '' : 'none';
-      document.getElementById('gel-note-malto').style.display = showMalto ? '' : 'none';
-      document.getElementById('gel-note-sugar').style.display = showSugar ? '' : 'none';
-      document.getElementById('ratio-note-108').style.display = (currentRatio === '1:0.8' && !noGel) ? '' : 'none';
-      if (showMalto) {
-        document.getElementById('g-malt').textContent = noGel ? '—' : fmt(malt, 'g');
-        document.getElementById('g-fruc').textContent = noGel ? '—' : fmt(fruc, 'g');
-        document.getElementById('g-pec').textContent = noGel ? '—' : pectinLabel(totalCarbs / 225);
-        document.getElementById('g-water').textContent = noGel ? '—' : fmt(waterMl, 'ml');
+      const gelVol = totalCarbs * GEL_ML_PER_G;
+      const flasks = Math.ceil(gelVol / flaskSize);
+      const flaskCarbs = totalCarbs / flasks;
+      const flaskSub = flaskSize + ' ml each · about ' + Math.round(flaskCarbs) + ' g carbs in each';
+      const flaskText = flasks + ' flask' + (flasks !== 1 ? 's' : '');
+      const lasts = lastsLabel(durMinutes / flasks);
 
-        const maltPct = currentRatio === '2:1' ? 66 : Math.round(100 / 1.8);
-        document.getElementById('ratio-bar-malt').style.width = maltPct + '%';
-        document.getElementById('ratio-bar-fruc').style.width = (100 - maltPct) + '%';
+      show('gel-malto-section', !isSugar);
+      show('gel-sugar-section', isSugar);
+      show('ratio-note-108', currentRatio === '1:0.8');
 
-        if (currentRatio === '2:1') {
-          document.getElementById('ratio-legend').innerHTML =
-            '<span><span class="ratio-legend-dot" style="background:var(--ink);"></span>Maltodextrin (2 parts)</span>' +
-            '<span><span class="ratio-legend-dot" style="background:var(--crimson);"></span>Fructose (1 part)</span>';
-        } else {
-          document.getElementById('ratio-legend').innerHTML =
-            '<span><span class="ratio-legend-dot" style="background:var(--ink);"></span>Maltodextrin (1 part)</span>' +
-            '<span><span class="ratio-legend-dot" style="background:var(--crimson);"></span>Fructose (0.8 parts)</span>';
-        }
+      set('g-malt', fmt(totalCarbs * maltShare, 'g'));
+      set('g-fruc', fmt(totalCarbs * (1 - maltShare), 'g'));
+      const maltPct = Math.round(maltShare * 100);
+      document.getElementById('ratio-bar-malt').style.width = maltPct + '%';
+      document.getElementById('ratio-bar-fruc').style.width = (100 - maltPct) + '%';
+      const parts = currentRatio === '2:1' ? ['2 parts', '1 part'] : ['1 part', '0.8 parts'];
+      document.getElementById('ratio-legend').innerHTML =
+        '<span><span class="ratio-legend-dot" style="background:var(--ink);"></span>Maltodextrin (' + parts[0] + ')</span>' +
+        '<span><span class="ratio-legend-dot" style="background:var(--crimson);"></span>Fructose (' + parts[1] + ')</span>';
+      set('g-sugar-tbsp', Math.round(totalCarbs / 12) + ' tbsp');
 
-        document.getElementById('g-vol').textContent = noGel ? '—' : fmt(totalVol, 'ml');
-        document.getElementById('g-flasks').textContent = noGel ? '—' : flasks + ' flask' + (flasks !== 1 ? 's' : '');
-        document.getElementById('g-flasks-sub').textContent = noGel ? '' : flaskSize + ' ml each';
-      }
+      ['g-', 'g-sugar-'].forEach(p => {
+        set(p + 'pec', pectinLabel(totalCarbs / 225));
+        set(p + 'water', fmt(totalCarbs * GEL_WATER_PER_G, 'ml'));
+        set(p + 'vol', fmt(gelVol, 'ml'));
+        set(p + 'lasts', lasts);
+      });
+      set('g-flasks', flaskText);
+      set('g-flasks-sub', flaskSub);
+      set('g-sugar-bottles', flaskText);
+      set('g-sugar-bottle-sub', flaskSub);
 
-      if (showSugar) {
-        document.getElementById('g-sugar-tbsp').textContent = noGel ? '—' : Math.round(totalCarbs / 12) + ' tbsp';
-        document.getElementById('g-sugar-pec').textContent = noGel ? '—' : pectinLabel(totalCarbs / 225);
-        document.getElementById('g-sugar-water').textContent = noGel ? '—' : fmt(waterMl, 'ml');
-        document.getElementById('g-sugar-vol').textContent = noGel ? '—' : fmt(totalVol, 'ml');
-        document.getElementById('g-sugar-bottles').textContent = noGel ? '—' : sugarFlasks + ' flask' + (sugarFlasks !== 1 ? 's' : '');
-      }
+      // ── Hydration and All in One tabs: water and salt ────────────
+      ['e', 'aio'].forEach(p => {
+        set(p + '-liters', fmtDec(liters, 1, 'L'));
+        set(p + '-liters-sub', fluidRate + ' ml/hr · drink when you\'re thirsty');
+        set(p + '-salt-rate', salty ? '~1,150 mg/L sodium' : '~575 mg/L sodium');
+      });
+      set('e-salt-tsp', tspFromEighths(saltEighths));
+      set('aio-total-salt', tspFromEighths(saltEighths));
 
-      // ── Hydration tab ─────────────────────────────────────────────
-      document.getElementById('e-liters').textContent = naRate === 0 ? '—' : fmtDec(hot_liters, 1, 'L');
-      document.getElementById('e-liters-sub').textContent = hot ? '~1,000 ml/hr (hot conditions)' : '~500 ml/hr typical sweat rate';
-      const saltPerL_tsp = hot ? 0.75 : 0.5;
-      const saltEighths = Math.round(hot_liters * saltPerL_tsp * 8);
-      const kclEighths = Math.round(hot_liters * 0.125 * 8);
+      // ── All in One tab: carbohydrate, capped at 60 g per liter ───
+      const drinkCarbs = Math.min(totalCarbs, liters * DRINK_G_PER_L);
+      const gelCarbs = totalCarbs - drinkCarbs;
+      show('aio-sugar-rows', isSugar);
+      show('aio-malto-rows', !isSugar);
+      set('aio-total-carb', tbspFraction(drinkCarbs / 12));
+      set('aio-total-carb-sub', fmt(drinkCarbs, 'g carbs'));
+      set('aio-malt-total', fmt(drinkCarbs * maltShare, 'g'));
+      set('aio-fruc-total', fmt(drinkCarbs * (1 - maltShare), 'g'));
+      set('aio-malt-rate', 'for the full amount of drink');
+      set('aio-fruc-rate', 'for the full amount of drink');
+      set('aio-drink-carbs', fmt(drinkCarbs, 'g'));
+      set('aio-gel-carbs', gelCarbs < 1 ? 'none' : fmt(gelCarbs, 'g'));
+      set('aio-gel-sub', gelCarbs < 1 ? 'the drink covers your target' : 'about ' + fmt(gelCarbs / h, 'g/hr') + ' on top of the drink');
 
-      const showKcl = h >= 1.5;  // show No Salt at or beyond 90 minutes
+      set('aio-note', 'Drink when you\'re thirsty. Don\'t force down extra to get more carbohydrate. If you drink less than planned, make up the difference with gel. Strong drinks are more likely to upset your stomach, so this one stays at 60 g per liter or less.');
 
-      document.getElementById('e-salt-tsp').textContent = naRate === 0 ? '—' : tspFromEighths(saltEighths);
-      document.getElementById('e-salt-rate').textContent = naRate === 0 ? '' : fmt(sodiumRate(h, hot), 'mg/L sodium');
-      document.getElementById('e-kcl-total').textContent = showKcl ? tspFromEighths(kclEighths) : '—';
-      document.getElementById('e-kcl-total-sub').textContent = (showKcl && h <= 3) ? 'optional' : '';
-      const kclRateLabel = hot ? '~350\u202fmg/hr potassium' : '~175\u202fmg/hr potassium';
-      document.getElementById('e-kcl-rate').textContent = showKcl ? (h > 3 ? kclRateLabel : kclRateLabel + ' (optional)') : '';
-      document.getElementById('hydration-note-normal').style.display = hot ? 'none' : '';
-      document.getElementById('hydration-note-hot').style.display = hot ? '' : 'none';
-
-      // ── All in One tab ────────────────────────────────────────────
-      const aioCarbPerL = carbRate;
-      const aioLiters = hot_liters;
-
-      document.getElementById('aio-sugar-rows').style.display = isSugar ? '' : 'none';
-      document.getElementById('aio-malto-rows').style.display = isSugar ? 'none' : '';
-
-      if (isSugar) {
-        const sugarTbspPerL = Math.round(aioCarbPerL / 12);
-        document.getElementById('aio-total-carb').textContent = noGel ? '—' : Math.round(sugarTbspPerL * aioLiters) + ' tbsp (' + fmt(totalCarbs, 'g') + ')';
-        document.getElementById('aio-total-carb-sub').textContent = noGel ? '' : fmt(carbRate, 'g/hr');
-      } else {
-        const ratio = currentRatio === '2:1' ? (2 / 3) : (1 / 1.8);
-        document.getElementById('aio-malt-total').textContent = noGel ? '—' : fmt(totalCarbs * ratio, 'g');
-        document.getElementById('aio-fruc-total').textContent = noGel ? '—' : fmt(totalCarbs * (1 - ratio), 'g');
-        document.getElementById('aio-malt-rate').textContent = noGel ? '' : fmt(carbRate * ratio, 'g/hr');
-        document.getElementById('aio-fruc-rate').textContent = noGel ? '' : fmt(carbRate * (1 - ratio), 'g/hr');
-      }
-
-      document.getElementById('aio-total-salt').textContent = noGel ? '—' : tspFromEighths(saltEighths);
-      document.getElementById('aio-salt-rate').textContent = noGel ? '' : fmt(sodiumRate(h, hot), 'mg/L sodium');
-      document.getElementById('aio-kcl-total').textContent = (noGel || !showKcl) ? '—' : tspFromEighths(kclEighths);
-      document.getElementById('aio-kcl-total-sub').textContent = (!noGel && showKcl && h <= 3) ? 'optional' : '';
-      document.getElementById('aio-kcl-rate').textContent = (!noGel && showKcl) ? (h > 3 ? kclRateLabel : kclRateLabel + ' (optional)') : '';
-      document.getElementById('aio-liters').textContent = noGel ? '—' : fmtDec(aioLiters, 1, 'L');
-      document.getElementById('aio-liters-sub').textContent = hot ? '~1,000 ml/hr (hot conditions)' : '~500 ml/hr typical sweat rate';
-
-      // ── Shared warnings ───────────────────────────────────────────
-      document.getElementById('gut-warn').style.display = carbRate >= 90 ? 'block' : 'none';
-
-      // ── Unified notes (guidance + static) ────────────────────────
-      const guidance = carbGuidance(h, carbRate);
-      const staticAIO = noGel ? '' : ' The all-in-one drink combines carbohydrate and electrolytes in a single bottle with no separate gel needed. Target ~6% carbohydrate concentration (60\u202fg per liter). Carbohydrate targets above 60 g/hr require gut training — build gradually over weeks, not days.'
-        + (carbRate >= 75 && isSugar ? ' At 80–90 g/hr, sweetness can suppress drinking late in a long effort. Consider the maltodextrin/fructose formula for better palatability at high concentrations.' : '');
-      document.getElementById('aio-note').textContent = guidance.msg + staticAIO;
-
-      const staticGelMalto = noGel ? '' : ' Use boiled water when mixing. Boiling helps the powders dissolve fully without clumping. Allow to cool before filling flasks. Refrigerate for up to 5–7 days, or freeze in flasks for up to 3 months.';
-      const staticGelSugar = noGel ? '' : ' Dissolve sugar in boiled water and stir until clear. Allow to cool before filling flasks. Refrigerate for up to 5–7 days, or freeze in flasks for up to 3 months.';
-      document.getElementById('gel-note-malto').textContent = guidance.msg + staticGelMalto;
-      document.getElementById('gel-note-sugar').textContent = guidance.msg + staticGelSugar;
+      const store = ' Allow to cool before filling flasks. Refrigerate for up to 5–7 days, or freeze in flasks for up to 3 months.';
+      set('gel-note', (isSugar ? 'Dissolve sugar in boiled water and stir until clear.'
+        : 'Use boiled water when mixing. Boiling helps the powders dissolve fully without clumping.') + store
+        + ' These amounts cover the whole run. If you\'re also using the All in One drink, make only the gel it calls for.');
     }
 
     function tspFromEighths(eighths) {
-      if (eighths === 0) return '0';
-      const whole = Math.floor(eighths / 8);
-      const rem = eighths % 8;
-      const fracMap = { 1: '1/8', 2: '1/4', 3: '3/8', 4: '1/2', 5: '5/8', 6: '3/4', 7: '7/8' };
-      if (rem === 0) return whole + ' tsp';
-      if (whole === 0) return fracMap[rem] + ' tsp';
-      return whole + ' ' + fracMap[rem] + ' tsp';
-    }
-
-    function tspFraction(val) {
-      const eighths = Math.round(val * 8);
       if (eighths === 0) return '0';
       const whole = Math.floor(eighths / 8);
       const rem = eighths % 8;

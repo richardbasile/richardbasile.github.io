@@ -1220,6 +1220,14 @@ tr.detail-row td { background: var(--paper); padding: 0; border-right: none !imp
 .ratio-btn:hover { color: var(--ink); background: var(--paper-warm); }
 .ratio-btn.active { background: var(--ink); color: var(--paper); }
 
+@media (max-width: 640px) {
+  .calc-card .input-group { flex-wrap: wrap; }
+  .calc-card .ratio-toggle { flex-direction: column; }
+  .calc-card .ratio-btn { padding: 11px 14px; text-align: left; border-right: none; border-bottom: 1px solid var(--paper-line); }
+  .calc-card .ratio-btn:last-child { border-bottom: none; }
+  .calc-card .inputs-row > div:not(.input-group) { width: 100%; margin-left: 0 !important; }
+}
+
 .heat-toggle { display: flex; align-items: center; gap: 9px; cursor: pointer; user-select: none; }
 .heat-toggle input { display: none; }
 .heat-toggle-track {
