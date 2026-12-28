@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#e4572e">
+<meta name="theme-color" content="#c8451f">
 <meta name="description" content="Build a training plan for a race from the 5K to the marathon, with runs, strength, core, runner essentials, and cross-training.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#141414,#f1efe9);--mut:light-dark(#5b6268,#a3a9ae);--line:light-dark(#e2e4e6,#2b3034);--card:light-dark(#f3f4f5,#1c2023);--acc:#e4572e;--dk:light-dark(#22303c,#dfe6ec);--dki:light-dark(#ffffff,#121416);--ok:light-dark(#1d7a4c,#5fd39a)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#141414,#f1efe9);--mut:light-dark(#5b6268,#a3a9ae);--line:light-dark(#e2e4e6,#2b3034);--card:light-dark(#f3f4f5,#1c2023);--acc:#c8451f;--dk:light-dark(#22303c,#dfe6ec);--dki:light-dark(#ffffff,#121416);--ok:light-dark(#1d7a4c,#5fd39a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -152,7 +152,7 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 <button data-nav="layout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Weekly layout</button>
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup and export</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 40</p>
+<p class="ver">Version 41</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <script>
@@ -907,9 +907,11 @@ const pf=p=>`${Math.floor(p)}:${String(Math.round(p%1*60)).padStart(2,'0')}`;
 /* storage */
 let plan=null,D=null,store='Your plan is saved in this browser on this device.';
 const blank=()=>({v:1,cfg:{start:E.dow(today())===0?today():E.addD(E.monday(today()),7),vol:null,long:null,unit:'min',pace:11,rw:null,first:null,prog:'bw',lvl:'t1',lay:null,races:[],sw:{},hold:{}},frozen:[],done:{}});
-function save(){try{localStorage.setItem(KEY,JSON.stringify(plan));return true}catch(err){$('#sync').textContent='Not saved: storage unavailable';return false}}
+let seen=null; /* the saved plan as this copy of the app last saw it */
+function save(){try{const t=JSON.stringify(plan);localStorage.setItem(KEY,t);seen=t;return true}catch(err){$('#sync').textContent='Not saved: storage unavailable';return false}}
 const isD=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&!isNaN(E.P(s));
 const isRace=r=>r&&typeof r.name==='string'&&isD(r.date)&&r.mi>0&&r.mi<=150&&['A','B','C'].includes(r.pri);
+const okItem=i=>i&&typeof i==='object'&&typeof i.t==='string'&&typeof i.n==='string'&&['m','rw','lr'].every(k=>i[k]==null||Number.isFinite(i[k]))&&(i.t!=='race'||i.mi>0);
 function clean(p){
   const c=p&&p.cfg,arr=a=>Array.isArray(a)&&a.every(d=>Number.isInteger(d)&&d>=0&&d<7),l=c&&c.lay;
   if(!c||!isD(c.start)||!Array.isArray(c.races)||!c.races.every(isRace)||![1,2].includes(c.races.filter(r=>r.pri==='A').length))return null;
@@ -917,7 +919,7 @@ function clean(p){
   if(!okLay(l))return null;
   if(!((c.vol>0&&c.long>0||E.isBack(c))&&c.pace>=4&&c.pace<=30)||!E.PROG[c.prog]?.lv[c.lvl]||!(c.rw==null||E.LADDER[c.rw]))return null;
   const fz=Array.isArray(p.frozen)?p.frozen:[];
-  if(!fz.every(w=>w&&isD(w.start)&&Array.isArray(w.days)&&w.days.every(d=>isD(d.date)&&Array.isArray(d.it))))return null;
+  if(!fz.every(w=>w&&isD(w.start)&&Array.isArray(w.days)&&w.days.length===7&&w.days.every(d=>d&&isD(d.date)&&Array.isArray(d.it)&&d.it.every(okItem))))return null;
   for(const w of fz)for(const d of w.days)for(const i of d.it)if(i&&typeof i.d==='string')i.d=i.d.replace(/Heavy Phase /,'Heavy Tier ');
   const plain=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
   if(c.past&&!(Array.isArray(c.past)&&c.past.every(x=>x&&isD(x.date)&&x.m>0)))delete c.past;
@@ -930,12 +932,31 @@ function clean(p){
   const adv=Object.fromEntries(Object.entries(plain(p.adv)).filter(([k,v])=>['upAt','downAt','noUp','noDown','noNeed','drop'].includes(k)&&isD(v)));
   return{v:1,cfg:c,frozen:fz,done:plain(p.done),adv};
 }
-try{plan=clean(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(err){}
+/* a saved plan that can't be read is set aside, so a new one doesn't replace it */
+const BAD=KEY+'.bad',stashed=()=>{try{return localStorage.getItem(BAD)}catch(err){return null}};
+try{seen=localStorage.getItem(KEY)}catch(err){}
+try{plan=clean(JSON.parse(seen||'null'));if(plan)E.allWeeks(plan)}catch(err){plan=null}
+if(!plan&&seen!=null&&seen!=='null')try{if(stashed()==null)localStorage.setItem(BAD,seen)}catch(err){}
+const badNote=()=>stashed()!=null?`<div class="note"><p><b>Your saved plan couldn’t be read.</b></p><p>The app set it aside on this device. If you have a backup file, <a href="#backup">import it</a>. Otherwise, build a new plan. You can save a copy of the old one first.</p><div class="lk"><button data-a="badsave">Save a copy</button><button data-a="baddel">Delete it</button></div></div>`:'';
 try{navigator.storage?.persist?.().then(ok=>{store=ok?'Your plan is stored on this device. Clearing site data will remove it, so export a backup now and then.':'Your plan is saved in this browser, which may clear it if storage runs low. Export a backup now and then.';if(S.view==='backup')render()}).catch(()=>{})}catch(err){}
 
 /* navigation: each screen gets a history entry, so the phone's back gesture works */
 const S={view:'week',wi:null,ed:null,msg:''};
 const VIEWS=['week','plan','races','start','layout','review','backup','install','raceplans'],STEPS=['races','start','layout','review'];
+/* The app can be open twice, such as in a tab and as an installed app. Take in what the other copy saved.
+   Returns true when the screen had to change, so the tap that led here is dropped */
+function pull(){
+  let t;try{t=localStorage.getItem(KEY)}catch(err){return false}
+  if(t===seen)return false;
+  let p=null;try{p=t==null?null:clean(JSON.parse(t));if(p)E.allWeeks(p)}catch(err){p=null}
+  if(t!=null&&t!=='null'&&!p)return false;
+  const cfg=x=>{try{return JSON.stringify(JSON.parse(x)?.cfg)}catch(err){return ''}},ch=cfg(t)!==cfg(seen),had=!!plan;
+  seen=t;plan=p;
+  if(had!==!!p){D=null;S.ed=null;S.wi=null;S.view='';if(location.hash==='#menu')showDrawer(false);go(p?'week':'races');return true}
+  if(D&&ch)S.stale=1;
+  if(!editing()){const y=scrollY;if(ch)S.wi=null;render();scrollTo(0,y)}
+  return false;
+}
 const drawer=$('#drawer'),menuBtn=$('#menuBtn');
 const editing=()=>['races','start','layout'].includes(S.view);
 function go(v){if(location.hash==='#'+v)route();else location.hash=v}
@@ -947,7 +968,7 @@ function route(){
   if(!plan&&['week','plan','raceplans'].includes(n))n='races';
   if(plan&&n==='review')n='plan';
   if(!plan&&!['backup','install'].includes(n)){D=D||blank();const ok=STEPS.findIndex(s=>stepErr(s));if(ok>=0&&STEPS.indexOf(n)>ok)n=STEPS[ok]}
-  else if(['races','start','layout'].includes(n)&&(S.view!==n||!D)){D=E.anchor(cp(plan),today());S.err='';if(n==='layout'&&S.sug){const x=E.shiftDays(D.cfg.lay,D.cfg.prog,S.sug);if(x){D.cfg.lay=x.lay;if(!x.keep)D.cfg.preset=x.preset;D.sug=S.sug}}S.sug=null}
+  else if(['races','start','layout'].includes(n)&&(S.view!==n||!D)){D=E.anchor(cp(plan),today());S.err='';S.stale=0;if(n==='layout'&&S.sug){const x=E.shiftDays(D.cfg.lay,D.cfg.prog,S.sug);if(x){D.cfg.lay=x.lay;if(!x.keep)D.cfg.preset=x.preset;D.sug=S.sug}}S.sug=null}
   if(S.view!==n){S.ed=null;S.err='';S.msg=''}
   if(n==='week'&&S.view!=='week'&&!S.keep)S.wi=null;S.keep=0;
   if(plan&&E.settle(plan,today()))save();
@@ -956,7 +977,9 @@ function route(){
 }
 let back='';
 function showDrawer(on){drawer.hidden=!on;menuBtn.setAttribute('aria-expanded',String(on));if(on){for(const b of drawer.querySelectorAll('[data-nav]')){b.classList.toggle('on',b.dataset.nav===S.view);b.hidden=(!plan&&['week','plan','raceplans','start','layout'].includes(b.dataset.nav))||(b.dataset.nav==='install'&&Install.done())}drawer.querySelector('nav button:not([hidden])').focus()}}
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>{if(!pull())route()});
+addEventListener('storage',ev=>{if(ev.key===KEY||ev.key===null)pull()});
+addEventListener('click',ev=>{if(pull()){ev.stopPropagation();ev.preventDefault()}},true);
 menuBtn.addEventListener('click',()=>{location.hash='menu'});
 const closeMenu=()=>{if(location.hash==='#menu')history.back();else showDrawer(false);menuBtn.focus()};
 $('#scrim').addEventListener('click',closeMenu);
@@ -1065,6 +1088,7 @@ ${errP()}${S.mkB?'<button class="big s" data-a="mkB">Make this one a B race</but
 function racesHTML(){
   const c=D.cfg,rs=c.races.map((r,i)=>({r,i})).sort((a,b)=>a.r.date<b.r.date?-1:1);
   let o=`<h2 class="st">${plan?'Races':'Which races are you running?'}</h2><p class="sm">Add every race you want on the plan. Your A race is the one you’re building to, from 5K to marathon. You can add a second A race later in the year.</p>`;
+  if(!plan)o+=badNote();
   if(S.ed)return o+raceForm();
   o+=rs.map(({r,i})=>`<div class="rc"><span class="pri ${r.pri}" role="img" aria-label="Priority ${r.pri}">${r.pri}</span><div><b>${esc(r.name)}</b><small>${long(r.date)} · ${distName(r.mi)}</small></div><div class="bt"><button data-a="raceEdit" data-i="${i}" aria-label="Edit ${esc(r.name)}">Edit</button><button data-a="raceDel" data-i="${i}" aria-label="Remove ${esc(r.name)}">✕</button></div></div>`).join('');
   return o+warnHTML(spaced(c))+`<p></p><button class="big s" data-a="raceNew">+ Add ${rs.length?'another race':'a race'}</button>${errP()}`+(plan?'':'<p class="sm">Have a backup file? <a href="#backup">Import it</a>.</p>');
@@ -1256,7 +1280,7 @@ function backupHTML(){
 <button class="big p" data-a="ics">Export to calendar</button><p class="sm">Saves a file with one all-day event per training day. If you change the plan later, delete the old events before you import again.</p>
 <button class="big s" data-a="print">Print or save as PDF</button><p class="sm"></p>
 <button class="big s" data-a="export">Export backup</button><p class="sm">Saves your plan and check-offs as a file you can move to another device.</p>`:'<p class="sm">Import a plan you exported from this app.</p>'}
-<button class="big s" data-a="import">Import backup</button><p class="sm">${plan?'Replaces the plan on this device.':''}</p>${S.msg?`<p class="bmsg" role="status">${esc(S.msg)}</p>`:''}${plan?'<button class="del" data-a="reset">Delete this plan and start a new one</button>':''}`;
+<button class="big s" data-a="import">Import backup</button><p class="sm">${plan?'Replaces the plan on this device.':''}</p>${S.msg?`<p class="bmsg" role="status">${esc(S.msg)}</p>`:''}${plan?'<button class="del" data-a="reset">Delete this plan and start a new one</button>':''}${stashed()!=null?'<h3 class="hh">Set aside</h3><p class="sm">An older plan that couldn’t be read is still on this device.</p><button class="big s" data-a="badsave">Save a copy</button><button class="del" data-a="baddel">Delete it</button>':''}`;
 }
 
 /* print and files */
@@ -1309,6 +1333,7 @@ bar.addEventListener('click',ev=>{
     const m=stepErr(S.view);if(m)return fail(m);S.err='';return go(STEPS[i+1]);
   }
   if(a==='save'){
+    if(S.stale)return fail('Your plan was changed in another tab or window. Tap Cancel, then make this change again.');
     for(const s of ['races','start','layout']){const m=stepErr(s);if(m)return fail(m)}
     commit();D=null;if(!save())return;go('plan');
   }
@@ -1404,13 +1429,15 @@ app.addEventListener('click',ev=>{
   if(a==='print')return doPrint();
   if(a==='ics'){dl('training-plan.ics',icsText(),'text/calendar');S.msg='Calendar file saved.';return re()}
   if(a==='export'){dl(`training-plan-${today()}.json`,JSON.stringify({app:'training-plan',version:1,plan},null,1),'application/json');S.msg='Backup saved.';return re()}
+  if(a==='badsave')return dl('training-plan-unreadable.txt',stashed()||'','text/plain');
+  if(a==='baddel')return arm(b,'Tap again to delete',()=>{try{localStorage.removeItem(BAD)}catch(err){}render()});
   if(a==='import')return $('#imp').click();
-  if(a==='reset')return arm(b,'Tap again to delete it for good',()=>{plan=null;D=null;S.wi=null;try{localStorage.removeItem(KEY)}catch(err){}go('races')});
+  if(a==='reset')return arm(b,'Tap again to delete it for good',()=>{plan=null;D=null;S.wi=null;try{localStorage.removeItem(KEY)}catch(err){}seen=null;go('races')});
 });
 addEventListener('beforeprint',()=>{if(plan&&!$('#print').innerHTML){const p=window.print;window.print=()=>{};doPrint();window.print=p}});
 Update.setup({busy:()=>editing()||!plan,keep:()=>({}),note:()=>plan?'Save your changes first, or they’ll be lost.':'Finish building your plan first, or you’ll start over.'});
 Install.setup({name:'Training plan',key:'trainplan.install',noun:'plan',where:'Backup and export',hasData:()=>!!plan,refresh:()=>{if(S.view==='install')render()}});
-let last=today();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&today()!==last){last=today();if(plan&&E.settle(plan,today()))save();if(S.view==='week'){S.wi=null;render()}}});
+let last=today();document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;pull();if(today()!==last){last=today();if(plan&&E.settle(plan,today()))save();if(S.view==='week'){S.wi=null;render()}}});
 route();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }

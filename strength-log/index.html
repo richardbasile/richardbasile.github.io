@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#e4572e">
+<meta name="theme-color" content="#c8451f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#141414,#f1efe9);--mut:light-dark(#5b6268,#a3a9ae);--line:light-dark(#e2e4e6,#2b3034);--card:light-dark(#f3f4f5,#1c2023);--acc:#e4572e;--dk:light-dark(#22303c,#dfe6ec);--dki:light-dark(#ffffff,#121416);--ok:light-dark(#1d7a4c,#5fd39a)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#141414,#f1efe9);--mut:light-dark(#5b6268,#a3a9ae);--line:light-dark(#e2e4e6,#2b3034);--card:light-dark(#f3f4f5,#1c2023);--acc:#c8451f;--act:light-dark(#b93d18,#ff8a65);--dk:light-dark(#22303c,#dfe6ec);--dki:light-dark(#ffffff,#121416);--ok:light-dark(#1d7a4c,#5fd39a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -79,27 +79,27 @@ main{max-width:720px;margin:0 auto;padding:16px 16px 130px}
 .hist{display:grid}
 .hr{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;text-align:left;background:none;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0}
 .hr b{display:block}.hr small{color:var(--mut);font-size:14px}
-.hd{font-weight:700;color:var(--acc)}
+.hd{font-weight:700;color:var(--act)}
 .empty{color:var(--mut)}
 .setg{display:flex;align-items:center;gap:8px;margin-top:24px;color:var(--mut);font-size:15px}
 .setg input{width:5.5em}
-.bk{background:none;padding:0 4px;font-weight:700;color:var(--acc)}
+.bk{background:none;padding:0 4px;font-weight:700;color:var(--act)}
 .st{font-size:38px;margin-top:4px}
 .sm{margin:4px 0 8px;color:var(--mut)}
-.mode{border-left:6px solid #e4572e;background:var(--card);border-radius:10px;padding:12px 14px;margin:0 0 12px}.mode p{margin:0}
+.mode{border-left:6px solid var(--acc);background:var(--card);border-radius:10px;padding:12px 14px;margin:0 0 12px}.mode p{margin:0}
 </style>
 <div id="upd" role="status" hidden></div>
 <main id="app"><p class="empty">Loading your workouts…</p></main>
 <style>
 .sl{border-top:3px solid var(--ink);padding:14px 0 18px;margin-top:10px}
 .hw{background:none;padding:0;text-align:left;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-family:"Barlow Condensed";font-size:26px;font-weight:700;line-height:1.05;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:4px}
-.hw i{font-style:normal;font-family:Barlow;font-size:13px;font-weight:700;color:var(--acc);border:2px solid var(--acc);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;flex:none;text-decoration:none}
+.hw i{font-style:normal;font-family:Barlow;font-size:13px;font-weight:700;color:var(--act);border:2px solid var(--acc);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;flex:none;text-decoration:none}
 .opts{display:flex;align-items:center;gap:8px;margin:8px 0 4px;font-weight:600;font-size:15px;color:var(--mut)}
 .opts select{flex:1;min-height:44px;font:inherit;font-size:16px;font-weight:600;color:var(--ink);background:var(--card);border:2px solid var(--acc);border-radius:10px;padding:0 10px}
 .it{margin-top:12px}
 .it+.it{border-top:1px dashed var(--line);padding-top:12px}
 .ih{font-weight:700;font-size:18px}
-.tgt{font-weight:700;color:var(--acc)}
+.tgt{font-weight:700;color:var(--act)}
 .tgt small{color:var(--mut);font-weight:500;font-size:14px}
 .last{margin:4px 0 10px;font-size:15px;color:var(--mut)}
 .last b{color:var(--ink)}
@@ -118,7 +118,7 @@ main{max-width:720px;margin:0 auto;padding:16px 16px 130px}
 .sh{font-size:13px;color:var(--mut);font-weight:600}.sh span:nth-child(2),.sh span:nth-child(4){text-align:center}
 .n{font-weight:700;text-align:center}.x{color:var(--mut);text-align:center}
 .chk{font-size:20px;font-weight:700;color:var(--mut)}
-.row.done .chk{background:var(--ok);color:#fff}
+.row.done .chk{background:var(--ok);color:light-dark(#fff,#121416)}
 .row.done input{border-color:var(--ok)}
 .sa{display:flex;gap:6px;margin-top:2px}
 .sa button{background:none;color:var(--mut);font-weight:600;padding:0 10px}
@@ -154,21 +154,21 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 .unit{display:flex;gap:4px;border:1px solid var(--line);padding:3px;border-radius:10px;background:var(--bg)}
 .unit button{min-width:56px;min-height:38px;background:none;font-weight:600}.unit .on{background:var(--dk);color:var(--dki);font-weight:700}
 .big{min-height:52px;font-size:18px;font-weight:700;width:100%}.big.p{background:var(--acc);color:#fff}.big.s{background:none;border:2px solid var(--dk)}
-.del{margin-top:22px;background:none;color:var(--acc);font-weight:700;padding:0 4px}
+.del{margin-top:22px;background:none;color:var(--act);font-weight:700;padding:0 4px}
 #bar{position:fixed;left:0;right:0;bottom:0;background:var(--dk);color:var(--dki);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
 #bar:empty{display:none}
 #bar .in{max-width:720px;margin:0 auto;display:flex;gap:8px;align-items:center}
 #rest{flex:1;font-family:"Barlow Condensed";font-size:24px;font-weight:700}
 #bar button{padding:0 16px;font-weight:700;background:transparent;color:inherit;border:1px solid currentColor}
 #bar .fin{background:var(--acc);border-color:var(--acc);color:#fff}
-#modal{position:fixed;inset:0;background:rgb(0 0 0/.55);display:grid;place-items:end center;padding:16px;z-index:9}
-#modal[hidden]{display:none}
+.over{position:fixed;inset:0;background:rgb(0 0 0/.55);display:grid;place-items:end center;padding:16px;z-index:9}
+.over[hidden]{display:none}
 .mc{background:var(--bg);color:var(--ink);border-radius:16px;padding:20px;max-width:560px;width:100%;border-top:6px solid var(--acc);max-height:80vh;overflow:auto}
 .mc h3{font-size:30px}
 .mc .tgt{margin:6px 0 0}
 .mc p.hwt{font-size:17px;margin:12px 0 16px}
-.mc button{width:100%;background:var(--dk);color:var(--dki);font-weight:700}
-@media(min-width:700px){#modal{place-items:center}}
+.mc button+button{margin-top:8px}.mc button{width:100%;background:var(--dk);color:var(--dki);font-weight:700}.mc button.alt{background:none;color:inherit;border:2px solid var(--dk)}
+@media(min-width:700px){.over{place-items:center}}
 </style>
 <div id="bar"></div>
 <div id="drawer" hidden><div class="scrim" id="scrim"></div><nav aria-label="Menu"><div class="dh"><b>Strength log</b><span>Strength for runners</span></div>
@@ -177,10 +177,11 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 <button data-nav="equipment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20"/><path d="M5 8v8M8 6v12M16 6v12M19 8v8"/></svg>Equipment</button>
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 16</p>
+<p class="ver">Version 17</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
-<div id="modal" hidden><div class="mc" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt"></h3><div id="md" class="tgt"></div><p id="mh" class="hwt"></p><button id="mclose">Close</button></div></div>
+<div id="modal" class="over" hidden><div class="mc" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt"></h3><div id="md" class="tgt"></div><p id="mh" class="hwt"></p><button id="mclose">Close</button></div></div>
+<div id="ask" class="over" hidden><div class="mc" role="dialog" aria-modal="true" aria-labelledby="askt"><h3 id="askt"></h3><p id="askp" class="hwt"></p><button data-k="yes">Count them</button><button data-k="no" class="alt">Leave them out</button><button data-k="x" class="alt">Keep going</button></div></div>
 <script>
 /* Automatic updates. The same code is in both apps, so change it in both.
    It compares the version in the menu with the one online, and reloads when nothing would be lost */
@@ -468,8 +469,48 @@ function plates(w,bar,u){
 /* storage */
 let db=null,col=null,local=false;
 const sync=t=>{$('#sync').textContent=t};
-function loadLocal(){try{S.sessions=JSON.parse(localStorage.getItem('strlog.sessions')||'{}')||{}}catch(err){S.sessions={}}for(const k in S.sessions)migrate(S.sessions[k])}
-function saveLocal(){try{localStorage.setItem('strlog.sessions',JSON.stringify(S.sessions))}catch(err){sync('Not saved: storage unavailable')}}
+const SKEY='strlog.sessions',BAD=SKEY+'.bad';
+const stash=raw=>{try{if(localStorage.getItem(BAD)==null)localStorage.setItem(BAD,raw)}catch(err){}};
+const stashed=()=>{try{return localStorage.getItem(BAD)}catch(err){return null}};
+/* a workout with everything the screens need, or null */
+const obj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+function sound(s){
+  if(!obj(s)||typeof s.id!=='string'||!/^[\w-]{1,40}$/.test(s.id)||!Number.isFinite(s.t)||typeof s.k!=='string')return null;
+  if(!s.sl&&Array.isArray(s.ex)&&!s.ex.every(obj))return null;
+  migrate(s);if(!Array.isArray(s.sl)||s.end!=null&&!Number.isFinite(s.end)||s.m!=null&&!Array.isArray(s.m)||s.gap!=null&&!Number.isFinite(s.gap))return null;
+  for(const x of s.sl){if(!obj(x)||typeof x.n!=='string')return null;x.logs=x.logs||{};if(!obj(x.logs)||!Object.values(x.logs).every(l=>obj(l)&&Array.isArray(l.sets)&&l.sets.every(obj)))return null}
+  return s;
+}
+/* what's saved in this browser. Anything unreadable is set aside, not lost */
+function readLocal(){
+  const raw=localStorage.getItem(SKEY);if(raw==null)return{};let o=null;try{o=JSON.parse(raw)}catch(err){}
+  if(!obj(o)){stash(raw);return{}}
+  const good={};let bad=false;for(const k in o){const x=sound(o[k]);if(x)good[x.id]=x;else bad=true}
+  if(bad)stash(raw);return good;
+}
+/* The app can be open twice, such as in a tab and as an installed app, so take in what the other one saved before writing.
+   known: the workouts this copy last saw saved. One that's missing now was deleted in the other copy. The newest edit (u) wins */
+let known=new Set();
+function mergeLocal(){
+  const st=readLocal(),c=S.cur;let ch=false;
+  for(const id in S.sessions)if(known.has(id)&&!st[id]&&!gone.has(id)){delete S.sessions[id];ch=true}
+  for(const id in st){
+    if(gone.has(id))continue;const m=S.sessions[id];
+    if(m&&(m.u||0)>=(st[id].u||0))continue;
+    ch=true;if(m&&m===c){for(const k in m)delete m[k];Object.assign(m,st[id])}else S.sessions[id]=st[id];
+  }
+  known=new Set(Object.keys(st));return ch;
+}
+const gone=new Set(); /* deleted here */
+function saveLocal(){try{mergeLocal();localStorage.setItem(SKEY,JSON.stringify(S.sessions));known=new Set(Object.keys(S.sessions))}catch(err){sync('Not saved: storage unavailable')}}
+function loadLocal(){try{S.sessions=readLocal();known=new Set(Object.keys(S.sessions))}catch(err){S.sessions={}}}
+/* the other copy saved something: show it */
+function pull(){
+  if(!local)return;let ch=false;try{ch=mergeLocal()}catch(err){}if(!ch)return;
+  const c=S.cur;if(c&&!c.draft&&(c.end||S.sessions[c.id]!==c)){clearTimeout(tmr);S.cur=null;if(S.view==='session')return go('home')}
+  if(S.view==='detail'&&!S.sessions[S.detail])return go('home');
+  if(!app.contains(document.activeElement)||S.view!=='progress'){const y=scrollY;render();scrollTo(0,y)}
+}
 const wait=(ms,v)=>new Promise(r=>setTimeout(()=>r(v),ms));
 async function initStore(){
   try{
@@ -492,7 +533,7 @@ async function initStore(){
     }catch(err){sync('Couldn’t load history; new sets still save')}
     return;
   }
-  local=true;loadLocal();sync('Strength for runners');
+  local=true;loadLocal();sync(stashed()!=null?'Some workouts couldn’t be read. See Backup':'Strength for runners');
   S.store='Workouts are saved in this browser on this phone. Export a backup now and then.';
   try{
     if(navigator.storage?.persist){
@@ -511,7 +552,7 @@ function save(s){
 }
 function saveSoon(){clearTimeout(tmr);const s=S.cur;tmr=setTimeout(()=>s&&save(s),700)}
 async function remove(id){
-  delete S.sessions[id];
+  delete S.sessions[id];gone.add(id);
   if(local){saveLocal();return}
   try{await (q[id]||Promise.resolve());await db.doc(col+'/'+id).delete();sync('Deleted')}catch(err){sync('Couldn’t delete: check connection')}
 }
@@ -543,7 +584,7 @@ function navTo(t){
 }
 function route(){
   const h=location.hash.slice(1);
-  if(!modal.hidden)modal.hidden=true;
+  if(!modal.hidden)modal.hidden=true;$('#ask').hidden=true;
   const lk=fromLink(h);if(lk){stripHash();leaveSession();S.view='home';render();return openLink(lk)}
   showDrawer(h==='menu');
   if(!h||h==='menu'){leaveSession();S.view='home'}
@@ -561,6 +602,7 @@ Update.setup({busy:()=>!!S.cur,note:()=>'The sets you’ve checked off are saved
 }});
 Install.setup({name:'Strength log',key:'strlog.install',noun:'workouts',where:'Backup',hasData:()=>Object.keys(S.sessions).length>0,refresh:()=>{if(S.view==='install')render()}});
 addEventListener('hashchange',route);
+addEventListener('storage',ev=>{if(ev.key===SKEY||ev.key===null)pull()});
 menuBtn.addEventListener('click',()=>drawer.hidden?openMenu():closeMenu());
 $('#scrim').addEventListener('click',closeMenu);
 drawer.addEventListener('click',ev=>{const b=ev.target.closest('[data-nav]');if(b)navTo(b.dataset.nav)});
@@ -585,7 +627,7 @@ function homeHTML(){
     return `<button class="wk${open?' live':''}" data-a="start" data-k="${w.k}"><span class="wt">${esc(w.d)}</span><span>${esc(w.sub)}</span><span class="wl">${open?'<b>In progress</b> · started '+fmtD(open.t)+' · ':''}${w.sl.length} exercises · ${last?'last done '+ago(last.t):'not done yet'}</span></button>`;
   }).join('')+'</div>';
   h+='<h2 class="hh">Recent workouts</h2><div class="hist">';
-  h+=fin.length?fin.slice(0,20).map(s=>{const n=(s.sl||[]).reduce((a,x)=>a+Object.values(x.logs||{}).reduce((b,lg)=>b+lg.sets.filter(z=>z.d).length,0),0);return `<button class="hr" data-a="open" data-id="${esc(s.id)}"><span class="hd">${fmtD(s.t)}</span><span><b>${esc(s.title)}</b><small>${n} sets · ${Math.max(1,Math.round((s.end-s.t)/6e4))} min</small></span></button>`}).join(''):'<p class="empty">Finished workouts show up here.</p>';
+  h+=fin.length?fin.slice(0,20).map(s=>{const n=(s.sl||[]).reduce((a,x)=>a+Object.values(x.logs||{}).reduce((b,lg)=>b+lg.sets.filter(z=>z.d).length,0),0);return `<button class="hr" data-a="open" data-id="${esc(s.id)}"><span class="hd">${fmtD(s.t)}</span><span><b>${esc(s.title)}</b><small>${n} set${n===1?'':'s'} · ${Math.max(1,Math.round((s.end-s.t)/6e4))} min</small></span></button>`}).join(''):'<p class="empty">Finished workouts show up here.</p>';
   h+='</div>';
   return h;
 }
@@ -743,7 +785,7 @@ function exerciseHTML(){
   if(ld){
     const ago4=e.slice().reverse().find(x=>last.t-x.t>=27*864e5),d=ago4?last.top-ago4.top:null;
     const mE=Math.max(...e.map(x=>x.e1)),pe=e.find(x=>x.e1===mE);
-    h+=`<div class="tiles"><div class="tile"><small>Top set</small><b>${fw(last.top)} ${u}</b><span>${d===null?'Last '+fmtD(last.t):(d>=0?'+':'')+fw(d)+' in 4 weeks'}</span></div>${eo&&mE?`<div class="tile"><small>Est. 1RM</small><b>${fe(last.e1||mE,u)} ${u}</b><span>PR on ${fmtD(pe.t)}</span></div>`:`<div class="tile"><small>Best</small><b>${fw(Math.max(...e.map(x=>x.top)))} ${u}</b><span>${e.length} sessions</span></div>`}</div>`;
+    h+=`<div class="tiles"><div class="tile"><small>Top set</small><b>${fw(last.top)} ${u}</b><span>${d===null?'Last '+fmtD(last.t):(d>=0?'+':'')+fw(d)+(last.t-ago4.t<=35*864e5?' in 4 weeks':' since '+new Date(ago4.t).toLocaleDateString(undefined,{month:'short',day:'numeric',...(new Date(ago4.t).getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})}))}</span></div>${eo&&mE?`<div class="tile"><small>Est. 1RM</small><b>${fe(last.e1||mE,u)} ${u}</b><span>PR on ${fmtD(pe.t)}</span></div>`:`<div class="tile"><small>Best</small><b>${fw(Math.max(...e.map(x=>x.top)))} ${u}</b><span>${e.length} sessions</span></div>`}</div>`;
   }else{
     const mb=Math.max(...e.map(x=>x.best)),pb=e.find(x=>x.best===mb);
     h+=`<div class="tiles"><div class="tile"><small>Last</small><b>${last.best} ${esc(unitWord(it))}</b><span>${fmtD(last.t)}</span></div><div class="tile"><small>Best</small><b>${mb} ${esc(unitWord(it))}</b><span>on ${fmtD(pb.t)}</span></div></div>`;
@@ -774,25 +816,32 @@ function backupHTML(){
 <p class="sm">${Object.values(S.sessions).filter(s=>s.end).length} workouts saved</p>
 <button class="big p" data-a="export">Export workouts</button><p class="sm">Saves your whole history as a file you can keep or move to another phone.</p>
 <button class="big s" data-a="import">Import workouts</button><p class="sm">Adds workouts from a backup file. Anything already here is skipped, never replaced.</p>
-${S.msg?`<p class="bmsg">${esc(S.msg)}</p>`:''}`;
+${S.msg?`<p class="bmsg" role="status">${esc(S.msg)}</p>`:''}${stashed()!=null?`<div class="mode" style="margin-top:16px"><p><b>Some saved workouts couldn’t be read.</b> The app set aside a copy of everything saved here at the time.</p></div><button class="big s" data-a="badsave">Save that copy</button><button class="del" data-a="baddel">Delete that copy</button>`:''}`;
 }
 const restTxt=()=>{if(!S.restAt)return 'Rest timer';const t=Math.floor((Date.now()-S.restAt)/1000);return `Rest ${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`};
 setInterval(()=>{const r=$('#rest');if(r)r.textContent=restTxt()},1000);
 let lastDay=day0(Date.now());
-setInterval(()=>{const t=day0(Date.now());if(t===lastDay)return;lastDay=t;const v=S.view;autoClose();if(v!=='home'&&!S.cur)go('home');else if(S.view==='home')render()},30000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;const v=S.view;autoClose();lastDay=day0(Date.now());if(v==='session'&&!S.cur)go('home')});
+setInterval(()=>{const t=day0(Date.now()),nd=t!==lastDay,v=S.view,had=!!S.cur;lastDay=t;if(nd||had&&!S.cur.draft)autoClose();if(had&&!S.cur&&v==='session')go('home');else if(nd&&v==='home')render()},30000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;pull();const v=S.view;autoClose();lastDay=day0(Date.now());if(v==='session'&&!S.cur)go('home')});
 const reSlot=i=>{const el=$('#sl'+i);if(el)el.outerHTML=slotHTML(i)};
 
 function commit(){
   const c=S.cur;if(!c||!c.draft)return;
   delete c.draft;c.t=Date.now();c.id=String(c.t);S.sessions[c.id]=c;save(c);
 }
+/* sets with reps typed in that were never checked off */
+const logsOf=s=>(s.sl||[]).flatMap(x=>Object.values(x.logs||{})),setsDone=s=>logsOf(s).reduce((a,lg)=>a+lg.sets.filter(z=>z.d).length,0);
+/* only the exercise option that's showing */
+const typed=s=>(s.sl||[]).flatMap(sx=>curOpt(slotSpec(s,sx.n),sx).it.map(it=>sx.logs?.[it.n])).filter(Boolean).flatMap(lg=>lg.sets.filter(z=>!z.d&&String(z.r??'').trim()).map(z=>[lg,z]));
+function countTyped(s){for(const [lg,z] of typed(s)){if(!z.w&&lg.ww)z.w=lg.ww;z.d=true}}
+/* close workouts left open from an earlier day, once nothing has been logged for a few hours */
+const IDLE=3*36e5;
 function autoClose(){
   const today=day0(Date.now());let n=0;
   for(const s of Object.values(S.sessions)){
-    if(s.end||day0(s.t)>=today)continue;
-    const any=(s.sl||[]).some(x=>Object.values(x.logs||{}).some(lg=>lg.sets.some(z=>z.d)));
-    if(!any){remove(s.id);continue}
+    if(s.end||day0(s.t)>=today||Date.now()-(s.u||s.t)<IDLE)continue;
+    countTyped(s); /* no one is here to ask, so keep what was typed */
+    if(!setsDone(s)){remove(s.id);continue}
     s.end=Math.max(s.t+60000,s.u||s.t);save(s);n++;
   }
   if(S.cur&&!S.cur.draft&&S.cur.end){S.cur=null;S.view='home'}
@@ -823,6 +872,10 @@ function arm(b,txt,fn){if(b.dataset.armed){fn();return}b.dataset.armed=1;const o
 
 /* backup */
 const note=m=>{S.msg=m;if(S.view==='backup')render()};
+function saveFile(name,text,type){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
 async function exportData(){
   const list=sorted();
   if(!list.length)return note('Nothing to export yet.');
@@ -835,28 +888,26 @@ async function exportData(){
     }catch(err){return note('Export was cancelled or blocked.')}
   }
   try{
-    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=filename;
-    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    saveFile(filename,json,'application/json');
     note(`Exported ${list.length} workout${list.length===1?'':'s'} to ${filename}.`);
   }catch(err){note('This browser blocked the download.')}
 }
-const valid=s=>s&&typeof s==='object'&&typeof s.id==='string'&&/^[\w-]{1,40}$/.test(s.id)&&typeof s.t==='number'&&typeof s.k==='string'&&(Array.isArray(s.sl)||Array.isArray(s.ex));
 async function importFile(file){
   let data;
   const read=f=>f.text?f.text():new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsText(f)});
   try{data=JSON.parse(await read(file))}catch(err){return note('That file isn’t a Strength log backup.')}
   const list=Array.isArray(data?.sessions)?data.sessions:data&&typeof data==='object'&&!Array.isArray(data)?Object.values(data):[];
-  const good=list.filter(valid);
+  const good=list.map(sound).filter(Boolean),bad=list.length-good.length;
   if(!good.length)return note('That file has no Strength log workouts in it.');
   let added=0,skipped=0;
   for(const raw of good){
     if(S.sessions[raw.id]){skipped++;continue}
-    const s=migrate(JSON.parse(JSON.stringify(raw)));
-    S.sessions[s.id]=s;added++;
+    const s=raw;
+    S.sessions[s.id]=s;gone.delete(s.id);known.delete(s.id);added++;
     if(!local)save(s);
   }
   if(local)saveLocal();
-  note(`Imported ${added} workout${added===1?'':'s'}${skipped?`, skipped ${skipped} already here`:''}.`);
+  note(`Imported ${added} workout${added===1?'':'s'}${skipped?`, skipped ${skipped} already here`:''}${bad?`, left out ${bad} that couldn’t be read`:''}.`);
 }
 $('#imp').addEventListener('change',e=>{const f=e.target.files?.[0];e.target.value='';if(f)importFile(f)});
 
@@ -900,6 +951,8 @@ app.addEventListener('click',ev=>{
   if(a==='start'){autoClose();const o=openFor(b.dataset.k);if(o){S.cur=o;S.restAt=0;return go('session')}return start(b.dataset.k)}
   if(a==='open'){S.detail=b.dataset.id;return go('detail')}
   if(a==='home'){if(S.cur)save(S.cur);S.cur=null;autoClose();return go('home')}
+  if(a==='badsave')return saveFile('strength-log-unreadable.txt',stashed()||'','text/plain');
+  if(a==='baddel')return arm(b,'Tap again to delete',()=>{try{localStorage.removeItem(BAD)}catch(err){}render()});
   if(a==='export')return exportData();
   if(a==='unit'){const nu=b.dataset.v,ou=UN();if(nu!==ou){const b0=barFor(ou);prefs.unit=nu;prefs.bar=nu==='kg'?(b0===45?20:conv(b0,'lb','kg')):(b0===20?45:conv(b0,'kg','lb'));savePrefs();render()}return}
   if(a==='pf'){S.pf=b.dataset.v;return render()}
@@ -925,10 +978,28 @@ app.addEventListener('click',ev=>{
   else return;
   reSlot(i);saveSoon();
 });
+async function finish(){
+  const c=S.cur;clearTimeout(tmr);S.cur=null;
+  if(setsDone(c)){c.end=Date.now();save(c)}else await remove(c.id); /* nothing was logged */
+  go('home');
+}
+const ask=$('#ask');
+function askTyped(n){
+  const one=n===1;$('#askt').textContent=one?'One set isn’t checked off':n+' sets aren’t checked off';
+  $('#askp').textContent=(one?'You typed in reps for it. ':'You typed in reps for them. ')+'Did you do '+(one?'it?':'them?');
+  ask.querySelector('[data-k=yes]').textContent=one?'Yes, count it':'Yes, count them';ask.querySelector('[data-k=no]').textContent=one?'No, leave it out':'No, leave them out';
+  ask.hidden=false;ask.querySelector('button').focus();
+}
+function askDone(k){
+  ask.hidden=true;if(!S.cur)return;if(k==='x')return bar.querySelector('.fin')?.focus();
+  if(k==='yes')countTyped(S.cur);finish();
+}
+ask.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)askDone(b.dataset.k);else if(ev.target===ask)askDone('x')});
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!ask.hidden)askDone('x')});
 bar.addEventListener('click',ev=>{
   const b=ev.target.closest('button[data-b]');if(!b||!S.cur)return;
   if(S.cur.draft){S.cur=null;return go('home')}
-  if(b.dataset.b==='finish'){clearTimeout(tmr);S.cur.end=Date.now();save(S.cur);S.cur=null;go('home')}
+  if(b.dataset.b==='finish'){const n=typed(S.cur).length;if(n)askTyped(n);else finish()}
   else arm(b,'Tap again',async()=>{const id=S.cur.id;clearTimeout(tmr);S.cur=null;await remove(id);go('home')});
 });
 

@@ -9,6 +9,9 @@ Plans are saved in the browser on your device; use Backup and export in the menu
 - `sw.js` – offline support (after you change the app, raise the number in `VERSION` here and in `Version` at the bottom of the menu in `index.html`, so they match). The app compares that number with the one online to update itself (`Update` in `index.html`, the same in both apps)
 - `icons/` – app icons
 
+## Saved plan
+The plan is in `trainplan.v1` in the browser's storage. Two copies of the app can be open, so `pull` takes in the other copy's changes. A plan that can't be read is set aside in `trainplan.v1.bad`.
+
 ## Changing the training rules
 The first script in `index.html` holds the rules and has no page code in it.
 - `CLS` – plan length, taper, longest run, and typical easy run for each goal distance, plus the least weekly running to start a marathon build from, the recovery weeks after a goal race, and the weeks needed before a second one
