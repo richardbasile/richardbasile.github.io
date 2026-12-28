@@ -106,7 +106,7 @@ main{max-width:720px;margin:0 auto;padding:16px 16px 130px}
 .ww{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-weight:600}
 .ww input{width:6em;font-weight:700}
 .hint{background:var(--acc);color:#fff;font-weight:700;padding:0 12px;font-size:15px}
-.wtog{background:none;border:1px solid var(--line);font-weight:600;font-size:15px;padding:0 12px;margin-bottom:8px}
+.wtog{background:none;border:1px solid var(--line);font-weight:600;font-size:15px;padding:0 12px;margin:0 8px 8px 0}
 .wu{display:grid;gap:6px;margin-bottom:12px}
 .wuh{margin:0;font-size:13px;font-weight:700;color:var(--mut)}
 .wur{display:grid;grid-template-columns:minmax(0,1fr) auto 28px;align-items:center;gap:8px;text-align:left;padding:6px 12px;border:1px dashed var(--line);background:none}
@@ -116,6 +116,7 @@ main{max-width:720px;margin:0 auto;padding:16px 16px 130px}
 .sets{display:grid;gap:6px}
 .sh,.row{display:grid;grid-template-columns:2em minmax(0,1fr) 1em minmax(0,1fr) 52px;gap:6px;align-items:center}
 .sh{font-size:13px;color:var(--mut);font-weight:600}.sh span:nth-child(2),.sh span:nth-child(4){text-align:center}
+.two .sh,.two .row{grid-template-columns:2em minmax(0,1.15fr) 1em minmax(0,1fr) minmax(0,1fr) 52px}.two .sh span:nth-child(5){text-align:center}
 .n{font-weight:700;text-align:center}.x{color:var(--mut);text-align:center}
 .chk{font-size:20px;font-weight:700;color:var(--mut)}
 .row.done .chk{background:var(--ok);color:light-dark(#fff,#121416)}
@@ -193,7 +194,7 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup</button>
 <button data-nav="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Settings</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 24</p>
+<p class="ver">Version 25</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <div id="modal" class="over" hidden><div class="mc" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt"></h3><div id="md" class="tgt"></div><p id="mh" class="hwt"></p><button id="mclose">Close</button></div></div>
@@ -432,7 +433,7 @@ const PKEY='strlog.prefs';
 function goodPrefs(p){
   p=p&&typeof p==='object'?p:{};const lv=p.lvl||{},on=Object.fromEntries(progIds().map(k=>[k,p.on?.[k]!==false]));
   if(!Object.values(on).some(Boolean))for(const k in on)on[k]=true;
-  return{prog:progIds().includes(p.prog)?p.prog:'hv',lvl:{bw:PR.bw.lv[lv.bw]?lv.bw:'t1',hv:PR.hv.lv[lv.hv]?lv.hv:'p1'},bar:p.bar>0&&p.bar<=500?+p.bar:p.unit==='kg'?20:45,unit:p.unit==='kg'?'kg':'lb',on};
+  return{prog:progIds().includes(p.prog)?p.prog:'hv',lvl:{bw:PR.bw.lv[lv.bw]?lv.bw:'t1',hv:PR.hv.lv[lv.hv]?lv.hv:'p1'},two:[...new Set((Array.isArray(p.two)?p.two:[]).filter(n=>typeof n==='string'&&n.length<=60))].slice(0,200),bar:p.bar>0&&p.bar<=500?+p.bar:p.unit==='kg'?20:45,unit:p.unit==='kg'?'kg':'lb',on};
 }
 const readPrefs=()=>{try{return JSON.parse(localStorage.getItem(PKEY)||'null')}catch(err){return null}};
 let prefs=goodPrefs(readPrefs());
@@ -475,7 +476,13 @@ const bestE1=(lg,f,t)=>Math.max(0,...lg.sets.filter(z=>z.d).map(z=>e1(f&&t?conv(
 const fe=(n,u)=>u==='kg'?fw(n):String(Math.round(n));
 const hasE1=it=>loaded(it)&&it.u==='reps';
 const topW=lg=>{const w=lg.sets.filter(z=>z.d&&+z.w).map(z=>+z.w);return w.length?Math.max(...w):''};
-const setsTxt=(lg,f,t)=>lg.sets.filter(z=>z.d).map(z=>(z.w?(+z.w&&f&&t?fw(conv(z.w,f,t)):z.w)+' × ':'')+(z.r||'–')).join(', ');
+/* Logging each side: lg.two is on, and each set has l (left) and rt (right). r stays the weaker side, so bests, hints, and charts go by it.
+   prefs.two lists the exercises that start this way */
+const sided=it=>has(it,'s')||has(it,'a');
+const weaker=z=>{const v=[z.l,z.rt].map(x=>String(x??'').trim()).filter(Boolean);return v.length?v.every(x=>Number.isFinite(+x))?String(Math.min(...v.map(Number))):v[0]:''};
+const rTxt=z=>z.l!=null||z.rt!=null?`L${z.l||'–'} R${z.rt||'–'}`:z.r||'–';
+const blankSet=(lg,w)=>({w,r:'',...(lg.two?{l:'',rt:''}:{}),d:false});
+const setsTxt=(lg,f,t)=>lg.sets.filter(z=>z.d).map(z=>(z.w?(+z.w&&f&&t?fw(conv(z.w,f,t)):z.w)+' × ':'')+rTxt(z)).join(', ');
 /* exercises that were renamed. Old workouts get the new name, so history stays together */
 const RENAMED={'Full side plank with top-leg raise':'Full side plank with leg raise'};
 function migrate(s){
@@ -536,7 +543,8 @@ function ensureLog(s,sx,sp,it){
   const ww=!tw?'':back?fw(Math.max(stepU(sU(s)),rU(full*.7,sU(s)))):fw(conv(tw,sU(L.s),sU(s)));
   const bw=kindOf(s)==='bw',cnt=bw&&L&&L.same?Math.max(isets(sp,it)[0],mostSets(s.k,it.n)):isets(sp,it)[bw?0:1]; /* heavy always opens with the program's full sets; bodyweight builds from two rounds to three, and one easy week doesn't undo that */
   const num=weekSets(s,sp,it)??cnt;
-  return sx.logs[it.n]={ww,...(back&&full?{from:fw(full)}:{}),wu:[],wuOn:has(it,'b'),sets:Array.from({length:num},()=>({w:ww,r:'',d:false}))};
+  const two=sided(it)&&prefs.two.includes(canon(it.n));
+  return sx.logs[it.n]={ww,...(back&&full?{from:fw(full)}:{}),...(two?{two}:{}),wu:[],wuOn:has(it,'b'),sets:Array.from({length:num},()=>blankSet({two},ww))};
 }
 const r5=v=>Math.round(v/5)*5;
 function warm(it,W,bar,u){
@@ -795,12 +803,15 @@ function itemHTML(i,k,it,sp,multi){
     h+=`<div class="ww"><label for="ww${id}">Working weight</label><input id="ww${id}" data-a="ww" data-x="${i}" data-k="${k}" inputmode="decimal" value="${esc(lg.ww)}" placeholder="${u}"><span>${u}</span>${hint}</div>`;
   }
   h+=`<button class="wtog" data-a="wut" data-x="${i}" data-k="${k}" aria-expanded="${!!lg.wuOn}">${lg.wuOn?'Hide warm-up sets':'+ Warm-up sets'}</button>`;
+  if(sided(it))h+=`<button class="wtog" data-a="two" data-x="${i}" data-k="${k}" aria-pressed="${!!lg.two}">${lg.two?'Log sides together':'Log each side'}</button>`;
+  const uw=it.u==='reps'?'reps':it.u==='sec'?'seconds':'yards';
   if(lg.wuOn)h+=`<div class="wu" id="wu${id}">${wuHTML(i,k)}</div>`;
-  h+=`<div class="sets"><div class="sh"><span>Set</span><span>Weight</span><span></span><span>${it.u==='reps'?'Reps':it.u==='sec'?'Seconds':'Yards'}</span><span></span></div>`;
+  h+=`<div class="sets${lg.two?' two':''}"><div class="sh"><span>Set</span><span>Weight</span><span></span>${lg.two?'<span>Left</span><span>Right</span>':`<span>${uw[0].toUpperCase()+uw.slice(1)}</span>`}<span></span></div>`;
   lg.sets.forEach((z,j)=>{
     const lz=L&&L.same?L.lg.sets[j]:null,ph=lz&&lz.d&&lz.r?lz.r:lo(it.r);
+    const side=(a,nm)=>`<input id="${a}${id}_${j}" data-a="${a}" data-x="${i}" data-k="${k}" data-j="${j}" inputmode="numeric" value="${esc(z[a])}" placeholder="${esc(lz&&lz.d&&lz[a]||ph)}" aria-label="Set ${j+1}, ${nm} side, ${uw}">`;
     const wph=ld?u:/band/i.test(it.n)?'band':'BW';
-    h+=`<div class="row${z.d?' done':''}"><span class="n">${j+1}</span><input id="w${id}_${j}" data-a="w" data-x="${i}" data-k="${k}" data-j="${j}" inputmode="${ld?'decimal':'text'}" value="${esc(z.w)}" placeholder="${wph}" aria-label="Set ${j+1} weight"><span class="x">×</span><input id="r${id}_${j}" data-a="r" data-x="${i}" data-k="${k}" data-j="${j}" inputmode="numeric" value="${esc(z.r)}" placeholder="${esc(ph)}" aria-label="Set ${j+1} ${it.u}"><button class="chk" data-a="chk" data-x="${i}" data-k="${k}" data-j="${j}" aria-label="Set ${j+1} done" aria-pressed="${!!z.d}">✓</button></div>`;
+    h+=`<div class="row${z.d?' done':''}"><span class="n">${j+1}</span><input id="w${id}_${j}" data-a="w" data-x="${i}" data-k="${k}" data-j="${j}" inputmode="${ld?'decimal':'text'}" value="${esc(z.w)}" placeholder="${wph}" aria-label="Set ${j+1} weight"><span class="x">×</span>${lg.two?side('l','left')+side('rt','right'):`<input id="r${id}_${j}" data-a="r" data-x="${i}" data-k="${k}" data-j="${j}" inputmode="numeric" value="${esc(z.r)}" placeholder="${esc(ph)}" aria-label="Set ${j+1} ${it.u}">`}<button class="chk" data-a="chk" data-x="${i}" data-k="${k}" data-j="${j}" aria-label="Set ${j+1} done" aria-pressed="${!!z.d}">✓</button></div>`;
   });
   h+=`<div class="sa"><button data-a="add" data-x="${i}" data-k="${k}">+ Add set</button>${lg.sets.length>1?`<button data-a="rm" data-x="${i}" data-k="${k}">− Remove set</button>`:''}</div></div>`;
   const todayE=hasE1(it)?bestE1(lg):0;
@@ -837,7 +848,7 @@ function detailHTML(){
 /* progress */
 const ALIASR=Object.fromEntries(Object.entries(ALIAS).flatMap(([n,a])=>a.map(x=>[x,n])));
 const canon=n=>ALIASR[n]||n;
-const ITEM={};for(const w of W)for(const sp of w.sl)for(const o of sp.o)for(const it of o.it){(ITEM[it.n]=ITEM[it.n]||{it,p:new Set}).p.add(w.p)}
+const ITEM={};for(const w of W)for(const sp of w.sl)for(const o of sp.o)for(const it of o.it){const x=ITEM[it.n]=ITEM[it.n]||{it,p:new Set};x.p.add(w.p);if(loaded(it)&&!loaded(x.it))x.it=it} /* the weighted version, so est. 1RM shows */
 let MYIT={};
 /* the runner's own exercises, from past workouts and the ones they have now */
 function myItems(){MYIT={};for(const sl of [...sorted().reverse().map(s=>s.spec),...Object.values(my.w).map(w=>w.sl)])for(const sp of sl||[])for(const o of sp.o)for(const it of o.it)MYIT[it.n]=it}
@@ -902,6 +913,14 @@ function chartSVG(pts,u,lab){
   const mx1=X(pts[mi].t),anc=mx1>Wd-60?'end':mx1<L+40?'start':'middle';
   return `<svg class="chart" viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="${esc(lab)} over ${pts.length} sessions, from ${fw(vs[0])} to ${fw(vs[vs.length-1])}">${g}${xl}<polyline points="${line}" fill="none" stroke="#e4572e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${dots}<text x="${mx1.toFixed(1)}" y="${(Y(mx0)-10).toFixed(1)}" text-anchor="${anc}" style="fill:light-dark(#b93d18,#ff8a65);font-weight:700">Best ${fw(mx0)}</text></svg>`;
 }
+/* left against right, for sessions with both. A side is behind when it does at least 10% less in each of the last three */
+function sidesHTML(e,it){
+  const l=e.map(x=>x.sets.map(z=>[z.raw.l,z.raw.rt].map(v=>String(v??'').trim()?+v:NaN)).filter(p=>p.every(Number.isFinite))).filter(p=>p.length).map(p=>({n:p.length,l:p.reduce((a,x)=>a+x[0],0),r:p.reduce((a,x)=>a+x[1],0)}));
+  if(!l.length)return '';
+  const last=l[l.length-1],w=unitWord(it),lo3=l.slice(-3).map(x=>Math.min(x.l,x.r)<=.9*Math.max(x.l,x.r)?(x.l<x.r?'left':'right'):''),b=l.length>2&&lo3[0]&&lo3.every(x=>x===lo3[0])?lo3[0]:'';
+  const gap=b?l.slice(-3).reduce((a,x)=>a+Math.abs(x.l-x.r),0)/l.slice(-3).reduce((a,x)=>a+x.n,0):0,g=Math.max(1,Math.round(gap));
+  return `<div class="mode"><p><b>Last time:</b> left ${last.l} ${w}, right ${last.r} ${w} in total.</p>${b?`<p style="margin-top:6px"><b>Your ${b} side has been behind in the last three workouts,</b> by about ${g} ${w==='reps'&&g===1?'rep':w} a set. Start each set with that side and match it on the other. If it hurts, get it checked.</p>`:''}</div>`;
+}
 function exerciseHTML(){
   const n=S.exName,H=histOf(),e=H[n]||[],it=specOf(n),u=UN(),ld=isLd(n,e),eo=ld&&hasE1(it);
   let h=`<button class="bk" data-a="back">← Back</button><h2 class="st">${esc(n)}</h2>`;
@@ -917,6 +936,7 @@ function exerciseHTML(){
     const mb=Math.max(...e.map(x=>x.best)),pb=e.find(x=>x.best===mb);
     h+=`<div class="tiles"><div class="tile"><small>Last</small><b>${last.best} ${esc(unitWord(it))}</b><span>${fmtD(last.t)}</span></div><div class="tile"><small>Best</small><b>${mb} ${esc(unitWord(it))}</b><span>on ${fmtD(pb.t)}</span></div></div>`;
   }
+  h+=sidesHTML(e,it);
   const mets=ld?(eo?[['top','Top set'],['e1','Est. 1RM'],['vol','Volume']]:[['top','Weight'],['vol','Volume']]):[['best','Best'],['tot','Total']];
   const met=mets.some(m=>m[0]===S.met)?S.met:mets[0][0],rng=S.rng||'6m',cut=RNG[rng]?Date.now()-RNG[rng]*864e5:0;
   h+=`<div class="seg2">${mets.map(([k,l])=>`<button data-a="met" data-v="${k}" class="${met===k?'on':''}" aria-pressed="${met===k}">${l}</button>`).join('')}</div>`;
@@ -927,7 +947,7 @@ function exerciseHTML(){
   h+='<h3 class="hh">History</h3>';
   const key=eo?'e1':ld?'top':'best';let run=0;const pr=e.map((x,i)=>{const p=i>0&&x[key]>run;run=Math.max(run,x[key]);return p});
   const rows=e.map((x,i)=>({x,pr:pr[i]})).reverse(),show=S.showAll?rows:rows.slice(0,10);
-  h+=show.map(({x,pr})=>`<div class="hrow"><div class="top"><b>${fmtD(x.t)} · ${esc(x.s.title)}</b>${pr?'<span class="pr">PR</span>':''}</div><div>${esc(x.sets.map(z=>(z.w?fw(z.w)+' × ':'')+(z.r||'–')).join(', ')+(ld?'':' '+unitWord(it))+side)}</div>${eo&&x.e1?`<small>Est. 1RM ${fe(x.e1,u)} ${u}</small>`:''}</div>`).join('');
+  h+=show.map(({x,pr})=>`<div class="hrow"><div class="top"><b>${fmtD(x.t)} · ${esc(x.s.title)}</b>${pr?'<span class="pr">PR</span>':''}</div><div>${esc(x.sets.map(z=>(z.w?fw(z.w)+' × ':'')+(z.raw.l!=null?rTxt(z.raw):z.r||'–')).join(', ')+(ld?'':' '+unitWord(it))+(x.sets.some(z=>z.raw.l!=null)?'':side))}</div>${eo&&x.e1?`<small>Est. 1RM ${fe(x.e1,u)} ${u}</small>`:''}</div>`).join('');
   if(rows.length>show.length)h+=`<button class="sa" data-a="showall" style="background:none;color:var(--mut);font-weight:600;padding:12px 0">Show ${rows.length-show.length} earlier sessions</button>`;
   return h;
 }
@@ -1263,7 +1283,7 @@ app.addEventListener('input',ev=>{
     lg.ww=t.value.trim();
     lg.sets.forEach((z,j)=>{if(!z.d){z.w=lg.ww;const el=$('#w'+i+'_'+k+'_'+j);if(el)el.value=lg.ww}});
     const wu=$('#wu'+i+'_'+k);if(wu)wu.innerHTML=wuHTML(i,k);
-  }else if(a==='w'||a==='r'){lg.sets[+t.dataset.j][a]=t.value.trim();commit()}
+  }else if(a==='w'||a==='r'||a==='l'||a==='rt'){const z=lg.sets[+t.dataset.j];z[a]=t.value.trim();if(a==='l'||a==='rt')z.r=weaker(z);commit()}
   saveSoon();
 });
 app.addEventListener('change',ev=>{
@@ -1305,10 +1325,19 @@ app.addEventListener('click',ev=>{
   const {lg}=ctx(i,k);if(!lg)return;
   if(a==='chk'){
     commit();const z=lg.sets[j];
-    if(!z.d){if(!z.r)z.r=$('#r'+i+'_'+k+'_'+j)?.placeholder||'';if(!z.w&&lg.ww)z.w=lg.ww;z.d=true;S.restAt=Date.now()}else z.d=false;
+    if(!z.d){if(lg.two){for(const e of ['l','rt'])if(!z[e])z[e]=$('#'+e+i+'_'+k+'_'+j)?.placeholder||'';z.r=weaker(z)}if(!z.r)z.r=$('#r'+i+'_'+k+'_'+j)?.placeholder||'';if(!z.w&&lg.ww)z.w=lg.ww;z.d=true;S.restAt=Date.now()}else z.d=false;
   }else if(a==='wu'){commit();lg.wu[j]=!lg.wu[j]}
+  else if(a==='two'){
+    const n=canon(ctx(i,k).it.n),flip=()=>{
+      if(lg.two){delete lg.two;for(const z of lg.sets){delete z.l;delete z.rt}}
+      else{lg.two=true;for(const z of lg.sets){z.l=z.r;z.rt=z.r}}
+      prefs=goodPrefs({...prefs,two:lg.two?[...prefs.two,n]:prefs.two.filter(x=>x!==n)});savePrefs();reSlot(i);saveSoon();$(`#sl${i} [data-a=two][data-k="${k}"]`)?.focus();
+    };
+    /* going back to one number keeps the weaker side, so check first if the sides differ */
+    return lg.two&&lg.sets.some(z=>z.l!==z.rt)?arm(b,'Tap again to keep only the lower side',flip):flip();
+  }
   else if(a==='wut'){lg.wuOn=!lg.wuOn}
-  else if(a==='add'){lg.sets.push({w:lg.ww||lg.sets[lg.sets.length-1]?.w||'',r:'',d:false})}
+  else if(a==='add'){lg.sets.push(blankSet(lg,lg.ww||lg.sets[lg.sets.length-1]?.w||''))}
   else if(a==='rm'){lg.sets.pop()}
   else if(a==='hint'){lg.ww=b.dataset.v;lg.sets.forEach(z=>{if(!z.d)z.w=lg.ww})}
   else return;

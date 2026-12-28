@@ -37,6 +37,8 @@ You don't have to do anything. The version number is at the bottom of the menu.
 3. Check off each set as you do it. That starts the rest timer.
 4. Tap **Finish**. If you typed reps but didn't check off a set, the app asks whether to count it.
 
+For single-leg and one-arm exercises, tap **Log each side** to enter left and right separately. The app remembers that for each exercise and goes by the weaker side for your bests and weight suggestions.
+
 Tap an exercise's name for how to do it. When you reach the top of the rep range on every set, the app suggests a heavier weight next time.
 
 ### Programs
@@ -83,6 +85,7 @@ An open app compares its version with the one online. If the numbers aren't rais
 ### Saved workouts
 Workouts are in `strlog.sessions` in the browser's storage. Two copies of the app can be open, so `mergeLocal` takes in the other copy's changes before each save. Anything that can't be read is set aside in `strlog.sessions.bad`, and Backup offers to save or delete it.
 Settings are in `strlog.prefs`. `on` holds which programs show on the Workouts screen. Backups include the settings, and they're only imported when there are no workouts yet.
+When each side is logged, a set has `l` and `rt`, and `r` is the lower of the two. `two` in the settings lists the exercises that start that way.
 A workout left open from an earlier day closes after `IDLE` (3 hours) without a change.
 
 ### Programs people make
