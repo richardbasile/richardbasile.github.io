@@ -20,7 +20,7 @@ A workout left open from an earlier day closes after `IDLE` (3 hours) without a 
 To rename an exercise, add the old name to `RENAMED`, so past workouts follow.
 
 ## Links from the training plan
-The link opens the runner's own copy of the workout if a program that's turned on has one. A program whose `base` matches the link's tier comes first (`mineFor`).
+The link opens the runner's own version of the workout if a program that's turned on has one (`mineFor`). That's a copy of it, or one with `use` set to it. `use` can also fit every tier, such as `hv-*-1`. If several programs fit, the one last used comes first.
 `#do=<workout>.<instructions>` opens a workout, such as `#do=hv-p2-1.half`. Workout keys are in `W` in `index.html`.
 Instructions are `back`, `half`, `taper`, `vol`, `nojump`, and `onejump`, joined with a dash. The training plan writes these in `logDo`.
 After `AWAY` days (21) without lifting, the app uses `back` by itself: 2 sets at about 70% of your last weights.

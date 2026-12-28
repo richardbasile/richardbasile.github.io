@@ -193,7 +193,7 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup</button>
 <button data-nav="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Settings</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 23</p>
+<p class="ver">Version 24</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <div id="modal" class="over" hidden><div class="mc" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt"></h3><div id="md" class="tgt"></div><p id="mh" class="hwt"></p><button id="mclose">Close</button></div></div>
@@ -385,12 +385,18 @@ function findBase(list,w){
   const t=list.map(k=>WK[k]?k:w[k]?.from).filter(k=>k&&WK[k].l!=='*').map(k=>WK[k].p+'-'+WK[k].l);
   return t.length>1&&t.every(x=>x===t[0])?t[0]:'';
 }
+/* use: the workout one of the runner's own stands in for when the training plan links to it. It's a key from W, or one that
+   fits every tier, such as hv-*-1. Empty means none, and leaving it out means the one it was copied from */
+const anyTier=k=>k.replace(/-[pt]\d-/,'-*-'),oneTier=u=>u.replace('*',u.startsWith('bw')?'t1':'p1');
+const useOk=u=>u===''||typeof u==='string'&&(Object.hasOwn(WK,u)||Object.hasOwn(WK,oneTier(u))&&anyTier(oneTier(u))===u);
+const useOf=w=>w.use??(w.from||'');
+const usedFor=(w,k)=>{const u=useOf(w);return !!u&&(u===k||u===anyTier(k))};
 const MYID=/^my-[\w-]{1,30}$/;
 function goodMy(m){
   const out={p:[],w:{}};if(!obj(m))return out;
   for(const id in obj(m.w)?m.w:{}){
     const w=m.w[id];if(!MYID.test(id)||!obj(w))continue;const names=new Set(),from=WK[w.from]?w.from:null;
-    out.w[id]={k:id,p:'my',l:'*',d:line(w.d,40)||'My workout',sub:line(w.sub,160),kind:w.kind==='bw'?'bw':'hv',...(from?{from}:{}),sl:(Array.isArray(w.sl)?w.sl:[]).map(goodSlot).filter(x=>x&&!names.has(x.n)&&names.add(x.n)).slice(0,MAXX)};
+    out.w[id]={k:id,p:'my',l:'*',d:line(w.d,40)||'My workout',sub:line(w.sub,160),kind:w.kind==='bw'?'bw':'hv',...(from?{from}:{}),...(useOk(w.use)?{use:w.use}:{}),sl:(Array.isArray(w.sl)?w.sl:[]).map(goodSlot).filter(x=>x&&!names.has(x.n)&&names.add(x.n)).slice(0,MAXX)};
   }
   const used=new Set();
   for(const p of Array.isArray(m.p)?m.p:[]){
@@ -414,10 +420,10 @@ const progIds=()=>[...Object.keys(PR),...my.p.map(p=>p.id)];
 const progName=id=>PR[id]?.name||myProg(id)?.name||'';
 const fullName=w=>w.p==='my'?w.d:PR[w.p].name+(w.l==='*'?'':' '+PR[w.p].lv[w.l])+' · '+w.d;
 /* where the training plan's link to a workout should go: a program that's turned on and has the runner's copy of it, or was
-   copied from its tier and still has it as written. The matching tier comes first, then the program last used, then one with a copy */
+   copied from its tier and still has it as written. If several fit, the program last used comes first, then one from the same tier */
 function mineFor(k){
   const w=WK[k],any=w.l==='*',fits=p=>any?p.base.split('-')[0]===w.p:p.base===w.p+'-'+w.l;
-  const l=my.p.filter(p=>prefs.on[p.id]).map(p=>{const c=p.list.find(x=>my.w[x]?.from===k&&my.w[x].sl.length);return{p:p.id,k:c||(fits(p)&&p.list.includes(k)?k:null),n:(fits(p)?4:0)+(p.id===prefs.prog?2:0)+(c?1:0)}}).filter(x=>x.k);
+  const l=my.p.filter(p=>prefs.on[p.id]).map(p=>{const c=p.list.find(x=>my.w[x]&&usedFor(my.w[x],k)&&my.w[x].sl.length);return{p:p.id,k:c||(fits(p)&&p.list.includes(k)?k:null),n:(p.id===prefs.prog?4:0)+(fits(p)?2:0)+(c?1:0)}}).filter(x=>x.k);
   return l.sort((a,b)=>b.n-a.n)[0]||null;
 }
 
@@ -454,7 +460,7 @@ const finished=()=>sorted().filter(s=>s.end);
 const slotSpec=(s,n)=>(s.spec||WK[s.k]?.sl||[]).find(x=>x.n===n)||{n,s:[1,1],how:'',o:[O(n,I(n,''))]};
 /* which rules a session follows, and whether it's a strength day. The runner's own workouts carry both */
 const kindOf=s=>s.kind||(s.k.startsWith('bw')?'bw':'hv'),liftOf=s=>s.lift??isLift(s.k),srcOf=s=>s.from||s.k;
-const liftW=w=>w.p!=='my'?isLift(w.k):w.from?isLift(w.from):w.sl.some(sp=>sp.o.some(o=>o.it.some(loaded)));
+const liftW=w=>w.p!=='my'?isLift(w.k):w.use?isLift(oneTier(w.use)):w.from?isLift(w.from):w.sl.some(sp=>sp.o.some(o=>o.it.some(loaded)));
 const curOpt=(sp,sx)=>sp.o[sx.opt]||sp.o[0];
 const KG=0.45359237;
 const UN=()=>prefs.unit==='kg'?'kg':'lb';
@@ -1109,7 +1115,7 @@ const count=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 function programHTML(){
   const p=myProg(S.pid);
   let h=`<button class="bk" data-a="back">← Done</button><h2 class="st">Your program</h2><p class="sm">${p.base?'Based on '+baseName(p.base)+'. ':''}Changes save as you make them.</p><div class="card"><label for="pn" style="font-weight:700">Program name</label><input id="pn" class="tx" data-m="pname" maxlength="24" value="${esc(p.name)}" autocomplete="off"></div><h3 class="hh">Workouts</h3>`;
-  h+=p.list.map((k,i)=>{const w=wk(k),own=!WK[k];return `<div class="ecard"><div class="etop"><div><b>${esc(w.d)}</b><small>${own?(w.from?'Yours, from '+esc(fullName(WK[w.from])):'Yours')+' · '+count(w.sl.length,'exercise'):'As written · '+esc(fullName(w).replace(/ · [^·]*$/,''))}</small></div><div class="ebt">${moveB('m-pmove',i,p.list.length,w.d)}</div></div><div class="erow"><button class="txb" data-a="${own?'m-edit':'m-own'}" data-v="${esc(k)}">${own?'Edit':'Customize'}</button><button class="txb mutb" data-a="m-prm" data-v="${esc(k)}">Remove</button></div></div>`}).join('')||'<p class="empty">Nothing here yet. Add your first workout below.</p>';
+  h+=p.list.map((k,i)=>{const w=wk(k),own=!WK[k];return `<div class="ecard"><div class="etop"><div><b>${esc(w.d)}</b><small>${own?(w.from?'Yours, from '+esc(fullName(WK[w.from])):'Yours')+' · '+count(w.sl.length,'exercise')+(useOf(w)&&useOf(w)!==w.from?' · used for '+esc(WK[oneTier(useOf(w))].d):''):'As written · '+esc(fullName(w).replace(/ · [^·]*$/,''))}</small></div><div class="ebt">${moveB('m-pmove',i,p.list.length,w.d)}</div></div><div class="erow"><button class="txb" data-a="${own?'m-edit':'m-own'}" data-v="${esc(k)}">${own?'Edit':'Customize'}</button><button class="txb mutb" data-a="m-prm" data-v="${esc(k)}">Remove</button></div></div>`}).join('')||'<p class="empty">Nothing here yet. Add your first workout below.</p>';
   const left=W.filter(w=>!p.list.includes(w.k)),grp={};for(const w of left){const g=PR[w.p].name+(w.l==='*'?', every tier':' '+PR[w.p].lv[w.l]);(grp[g]=grp[g]||[]).push(w)}
   h+=`<div class="card"><label for="padd" style="font-weight:700">Add a workout</label><select id="padd" class="tx"><option value="">A blank workout</option>${Object.entries(grp).map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(w=>`<option value="${w.k}">${esc(w.d)}</option>`).join('')}</optgroup>`).join('')}</select><button class="big p" data-a="m-padd">Add</button><p class="sm" style="margin:0">A blank one is yours to fill in. The others come in as written, and you can customize them after.</p></div>`;
   return h+`<button class="del" data-a="m-pdel">Delete this program</button><p class="sm">Your history stays, even for workouts you remove.</p>`;
@@ -1118,9 +1124,15 @@ const SETS=[1,2,3,4,5,6].map(n=>[n+','+n,String(n)]).concat([['1,2','1–2'],['2
 const UNITS=[['reps','Reps'],['sec','Seconds'],['yd','Yards']],WTS=[['','None'],['w','Weights'],['b','Barbell']],SIDES=[['','Both together'],['s','Per side'],['a','Per arm']];
 const wtOf=f=>f.includes('b')?'b':f.includes('w')?'w':'',sdOf=f=>f.includes('a')?'a':f.includes('s')?'s':'';
 const flags=(f,wt,sd)=>(wt==='b'?'bw':wt)+(wt&&f.includes('L')?'L':'')+sd;
+/* what a workout can stand in for: its program's tier, or any tier if the program isn't based on one */
+const useName=u=>!u?'Nothing':u.includes('*')?PR[u.slice(0,2)].name+' · '+WK[oneTier(u)].d:fullName(WK[u]);
+function useHTML(w){
+  const b=my.p.find(p=>p.list.includes(w.k))?.base,u=useOf(w),l=b?tierOf(b).map(x=>[x.k,x.d]):[...new Set(W.map(x=>anyTier(x.k)))].map(k=>[k,useName(k)]);
+  return `<label for="wu" style="font-weight:700">Use this for</label><select id="wu" class="tx" data-m="use">${opts([['','Nothing'],...l,...(u&&!l.some(x=>x[0]===u)?[[u,useName(u)]]:[])],u)}</select><p class="sm" style="margin:0">When your training plan links to that workout, this one opens instead.</p>`;
+}
 function editHTML(){
   const w=my.w[S.wid];
-  let h=`<button class="bk" data-a="back">← Done</button><h2 class="st">Edit workout</h2><p class="sm">Changes save as you make them.${openFor(w.k)?' The workout you have in progress stays the way it was.':''}</p><div class="card"><label for="wn" style="font-weight:700">Workout name</label><input id="wn" class="tx" data-m="wname" maxlength="40" value="${esc(w.d)}" autocomplete="off"><label for="ws" style="font-weight:700">Note</label><input id="ws" class="tx" data-m="wsub" maxlength="160" value="${esc(w.sub)}" placeholder="Such as rest 2 min between sets" autocomplete="off"></div><h3 class="hh">Exercises</h3>`;
+  let h=`<button class="bk" data-a="back">← Done</button><h2 class="st">Edit workout</h2><p class="sm">Changes save as you make them.${openFor(w.k)?' The workout you have in progress stays the way it was.':''}</p><div class="card"><label for="wn" style="font-weight:700">Workout name</label><input id="wn" class="tx" data-m="wname" maxlength="40" value="${esc(w.d)}" autocomplete="off"><label for="ws" style="font-weight:700">Note</label><input id="ws" class="tx" data-m="wsub" maxlength="160" value="${esc(w.sub)}" placeholder="Such as rest 2 min between sets" autocomplete="off">${useHTML(w)}</div><h3 class="hh">Exercises</h3>`;
   h+=w.sl.map((sp,i)=>{
     const many=sp.o.length>1||sp.o[0].it.length>1,it0=sp.o[0].it[0],cs=setR(sp.s),ss=sp.s.join(',');
     const row=(it,o,k)=>`<div class="ef">${many?`<span class="efn">${esc(it.n)}</span>`:''}<label>${it.u==='reps'?'Reps':it.u==='sec'?'Seconds':'Yards'}<input class="tx" data-m="r" data-i="${i}" data-o="${o}" data-k="${k}" value="${esc(it.r)}" maxlength="9" autocomplete="off"></label><label>Counted in<select class="tx" data-m="u" data-i="${i}" data-o="${o}" data-k="${k}">${opts(UNITS,it.u)}</select></label></div>`;
@@ -1229,6 +1241,12 @@ function progInput(t,ev){
   if(f==='how')return inW((w,sp)=>{if(sp)sp.how=t.value});
   if(ev!=='change')return;
   if(f==='s')return inW((w,sp)=>{if(!sp)return;sp.s=t.value.split(',').map(Number);for(const x of sp.o)for(const it of x.it)delete it.s});
+  /* one workout in a program stands in for each. The kind decides how lighter weeks work */
+  if(f==='use')return editMy(m=>{
+    const w=m.w[S.wid],u=t.value;if(!w||!useOk(u))return;
+    if(u)for(const k of m.p.find(p=>p.list.includes(S.wid))?.list||[])if(k!==S.wid&&m.w[k]&&(useOf(m.w[k])===u||anyTier(useOf(m.w[k]))===u))m.w[k].use='';
+    w.use=u;w.kind=(u||w.from||'hv').slice(0,2);
+  });
   if(f==='wt'||f==='sd')return inW((w,sp)=>{const it=sp?.o[0].it[0];if(it)it.f=flags(it.f,f==='wt'?t.value:wtOf(it.f),f==='sd'?t.value:sdOf(it.f))});
   if(f==='r'){const r=range(t.value);if(!r){t.value=my.w[S.wid]?.sl[i]?.o[o]?.it[k]?.r||'';return eErr('Use a number or a range, such as 8–10. The old value is still there.')}eErr('');t.value=r;return inW((w,sp)=>{const it=sp?.o[o]?.it[k];if(it)it.r=r})}
   if(f==='u'){inW((w,sp)=>{const it=sp?.o[o]?.it[k];if(it)it.u=t.value});t.closest('.ef').querySelector('label').firstChild.data=UNITS.find(x=>x[0]===t.value)[1]}
