@@ -1001,7 +1001,6 @@ function weekHTML(){
   w.days.forEach((d,j)=>{
     const sw=d.it.find(x=>x.sw),st=d.it.some(x=>x.t==='strength'),mt=d.it.some(x=>x.mt),kc=d.it.some(x=>x.t==='core'||x.t==='ess'),lk=[];
     if(d.it.some(x=>x.t==='race')&&plan.cfg.races.some(r=>r.date===d.date))lk.push(`<button data-a="rp" data-d="${d.date}">Open race plan</button>`);
-    if(d.it.some(x=>x.t==='long'&&x.m>=75||x.lr>=75))lk.push('<a href="../fueling-the-run">How to fuel this run</a>');
     if(sw&&i>=fz&&d.date>=today())lk.push(`<button data-a="swing" data-d="${d.date}" data-v="${sw.t==='cross'?'run':'cross'}">Switch to ${sw.t==='cross'?'an easy run':'cross-training'}</button>`);
     if(st||kc)lk.push(...logLinks(d,i===ci),`<a href="../${PAGE(plan.cfg)}#${plan.cfg.prog==='bw'?plan.cfg.lvl.replace('t','tier'):mt?plan.cfg.lvl.replace('p','tier')+'-maintenance':st?plan.cfg.lvl.replace('p','tier'):'core'}">How to</a>`);
     o+=`<section class="day${d.date===today()?' today':''}"><div class="dh2"><h3>${E.DN[j]}, ${fd(d.date)}</h3>${d.date===today()?'<span>Today</span>':''}</div>${d.it.length?d.it.map(x=>itemHTML(d.date,x)).join(''):`<p class="rest">${d.rec?'Rest and recover.':'Rest day.'}</p>`}${lk.length?`<div class="lk">${lk.join('')}</div>`:''}</section>`;
@@ -1041,7 +1040,7 @@ function racePlansHTML(){
   const g=E.allWeeks(plan),rs=[...plan.cfg.races].sort((a,b)=>a.date<b.date?-1:1),next=S.rp||rs.find(r=>r.date>=today())?.date;
   return `<h2 class="st">Race plans</h2><p class="sm">Each plan uses your easy pace and the training you’ll have done by then, so it updates when your plan does.</p>`+rs.map(r=>{
     const {p,rows}=racePlanRows(g,r);
-    return `<details class="rpl" id="rp-${r.date}"${r.date===next?' open':''}><summary><span class="pri ${r.pri}">${r.pri}</span><span><b>${esc(r.name)}</b><small>${long(r.date)} · ${distName(r.mi)}${p.walk?` · run ${E.mins(p.walk[0])}, walk ${E.mins(p.walk[1])}`:''}</small></span></summary><dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>`}).join('')+'<p class="sm"><a href="../fueling-the-run">Fueling the Run</a> covers what to eat and drink in more detail.</p>';
+    return `<details class="rpl" id="rp-${r.date}"${r.date===next?' open':''}><summary><span class="pri ${r.pri}">${r.pri}</span><span><b>${esc(r.name)}</b><small>${long(r.date)} · ${distName(r.mi)}${p.walk?` · run ${E.mins(p.walk[0])}, walk ${E.mins(p.walk[1])}`:''}</small></span></summary><dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>`}).join('');
 }
 function planHTML(){
   const g=E.allWeeks(plan),as=E.goals(plan.cfg),a=as[as.length-1];
