@@ -285,6 +285,34 @@ test('the README has the same numbers as the app', () => {
   }
 });
 
+test('the user guide has the same numbers as the app', () => {
+  const page = fs.readFileSync(path.join(ROOT, 'run-plan/index.html'), 'utf8');
+  const topic = name => { const m = page.match(new RegExp(`<details class="gd"[^>]*><summary>${name}</summary>(.*?)</details>`, 's')); A(m, `the guide has no topic called “${name}”`); return m[1]; };
+  const plain = html => html.replace(/<[^>]*>/g, ''), says = (name, words) => A(plain(topic(name)).includes(words), `“${name}” should say “${words}”`);
+  const item = (name, start) => { const li = topic(name).split('<li>').map(plain).find(x => x.startsWith(start + ':')); A(li, `“${name}” has no line for ${start}`); return li; };
+  const label = {'5K': '5K', '10K': '10K', '10-mile': '10 miles', 'half marathon': 'Half marathon', marathon: 'Marathon', '50K': '50K'}, mile = {'5K': 3.107, '10K': 6.214, '10-mile': 10, 'half marathon': 13.109, marathon: 26.219, '50K': 31.069};
+  const ideal = (mi, pace, long) => E.clsFor({pace, long})(mi).ideal;
+  for (const k of E.CLS) { // plan lengths, and longest runs
+    A(item('How your plan is built', label[k.name]).startsWith(`${label[k.name]}: ${k.ideal} weeks`), k.name + ' plan length');
+    const f = E.FAR[k.name], far = item('How long the long run gets', label[k.name]);
+    for (const x of f ? [E.h(f.to), f.mi && f.mi + ' miles', f.least && f.least + ' miles', f.max && E.h(f.max)].filter(Boolean) : [E.h(k.peak)]) A(far.includes(x), `${k.name} longest run: ${x} is missing from “${far}”`);
+  }
+  A.equal(ideal(10, 12, 60), 12); A.equal(ideal(10, 12, 55), 15); says('How your plan is built', '15 weeks, or 12 if your long run is already an hour');
+  A.equal(ideal(13.109, 12), 14); A.equal(ideal(13.109, 12.5), 18); says('How your plan is built', '14 weeks, or 18 if your easy pace is slower than 12:00 a mile');
+  A.equal(ideal(26.219, 13), 20); A.equal(ideal(26.219, 14.2), 22); says('How your plan is built', '20 weeks, or 22 if your easy pace is about 14:00 a mile or slower');
+  A.equal(E.capLong(50) - 50, 5); A.equal(E.capLong(85) - 85, 5); A.equal(E.capLong(90) - 90, 10); says('How your plan is built', '5 minutes at most until it reaches 1 h 30 min, then by 10 minutes or 10%');
+  for (const [name, b] of Object.entries(E.BASE)) A.equal(item('The base you need first', label[name]).split('If ')[0].trim(), `${label[name]}: ${E.h(b.v)} and ${b.vm} miles a week, with a long run of ${E.h(b.l)} and ${b.lm} miles`);
+  const min = (mi, pace) => E.baseFor({pace}, mi).min;
+  says('The base you need first', `at least ${min(13.109, 12)} weeks before a half marathon (${min(13.109, 12.5)} if your easy pace is slower than 12:00 a mile), ${min(26.219, 12)} before a marathon, or ${min(31.069, 12)} before a 50K`);
+  // from zero: the fewest weeks for each race
+  const fewest = mi => { for (let n = 8; n < 60; n++) { const g = E.generate(config(E, {vol: 0, long: 0, rw: 0, lay: E.suggest('hv', 3), races: [race(E, n, mi, mi > 10.5 ? {bq: 1} : {})]})); if (!g.thin && g.weeks[0].phase === 'start') return n; } };
+  says('Start from zero', `at least ${fewest(mile['10-mile'])} weeks for 10 miles, ${fewest(mile['half marathon'])} for a half marathon`); says('Start from zero', `about ${fewest(mile.marathon)} for a marathon`);
+  A.equal(fewest(mile['5K']), 12); A.equal(fewest(mile['10K']), 12); says('Start from zero', 'your 5K or 10K is less than 12 weeks away');
+  says('Add a fourth running day', `at least ${E.ASK.need} weeks away`);
+  says('Run/walk', `After ${E.LADDER[E.LADDER.length - 1][0]}-minute stretches`);
+  A.equal(E.FIFTH, 270); says('How long the long run gets', 'more than 4 1/2 hours at your easy pace');
+});
+
 test('suggested weeks', () => {
   for (const prog of ['hv', 'bw']) for (const n of [3, 4, 5]) A.deepEqual(E.checkLayout(E.suggest(prog, n), prog), {err: [], warn: []});
   A.deepEqual([3, 4, 5].map(n => E.suggest('hv', n).run), [[1, 3, 5], [0, 2, 3, 5], [1, 2, 3, 5, 6]]);
