@@ -32,6 +32,7 @@ These are general coaching choices, not medical advice.
   - Why 16: in a [study of 441 marathoners](https://pmc.ncbi.nlm.nih.gov/articles/PMC7496388), a longest run under 25 km (15.5 miles) went with slower finishes, though not with more injuries.
   - Why not 20 for everyone: at 14:00 a mile, that's 4 h 40 min. The 4-hour limit is a judgment call. Runs that long practice the race-day walk breaks.
   - It takes about 20 weeks, or 22 for the slowest runners.
+  - When the longest run is over 3 hours, the week before it is an easy one. Otherwise the three longest runs were on back-to-back weekends, right before the taper.
 - **An hour of running is enough for a 10K at any pace.** Same reasoning as the marathon cap.
 - **Speed work starts after the base weeks,** at four days a week, without walk breaks. Steps go up one at a time, even when a race cancels one. Long plans add light speed work every other week once the runner is ready.
 - **Finished weeks never change.** Edits rebuild from the current week on.

@@ -291,6 +291,9 @@ const clsFor=c=>mi=>{const k=cls(mi),f=FAR[k.name];if(!f)return k;const at=n=>Ma
   return{...k,peak:p,low:r5(p*k.low/k.peak),...(p>f.long?{ideal:k.ideal+f.more}:{})}};
 /* race time at easy pace, in minutes */
 const raceMin=(c,r)=>r.mi*c.pace*(r.tr?ULTRA.trail:1);
+/* When the longest run is over this many minutes, the week before it (this many weeks before the race) is an easy one, and so is every fourth week before
+   that. Shorter peaks have their last easy week three weeks before the longest run */
+const EASE={from:180,at:4};
 const cls=mi=>CLS.find(c=>mi<=c.max);
 /* B races: the long run should reach this share of the race time first. From LONG_B miles up, the weekend before and
    race week are lighter, and afterward training drops back to where the goal race needs it, or this share of the B peak */
@@ -696,7 +699,7 @@ function build(c,minEasy){
     bRaces=c.races.filter(r=>r.pri==='B'&&r.date>=w0&&diff(r.date,A.date)>=7).map(r=>{const t=Math.min(180,r5(raceMin(c,r)*B_SHARE)),x=cls(r.mi),big=r.mi>=LONG_B,at=diff(w0,monday(r.date))/7;
       return{r,t,big,at,v:t/x.peak*(x.peak+(n-1)*x.easy)}}),bWeek=w=>bRaces.some(b=>b.big&&b.at===w),bBefore=w=>w>=0&&w<pre&&bRaces.some(b=>b.big&&b.at===w+1),
     toGo=w=>N-1-w-extra,isBackWk=w=>!!k.ultra&&w<pre&&w+off>1&&toGo(w)===ULTRA.back[0]&&!bWeek(w)&&!bBefore(w),
-    isCut=w=>w<pre&&(k.ultra?ULTRA.cuts.includes(toGo(w))||toGo(w)>ULTRA.cuts[1]&&(toGo(w)-ULTRA.cuts[1])%4===0:(pre-w)%4===0)&&w+off>1&&zw(w)>2&&!bWeek(w)&&!bBefore(w)&&!bBefore(w+1),still=w=>isCut(w)||bWeek(w)||bBefore(w)||isBackWk(w);
+    isCut=w=>w<pre&&(k.ultra?ULTRA.cuts.includes(toGo(w))||toGo(w)>ULTRA.cuts[1]&&(toGo(w)-ULTRA.cuts[1])%4===0:peak>EASE.from?(toGo(w)-EASE.at)%4===0:(pre-w)%4===0)&&w+off>1&&zw(w)>2&&!bWeek(w)&&!bBefore(w)&&!bBefore(w+1),still=w=>isCut(w)||bWeek(w)||bBefore(w)||isBackWk(w);
   const peak=o0.peak||(c.pk&&A.mi<=4?c.pk:0)||Math.max(k.peak,Math.min(c.long,k.ultra?k.peak:Math.min(k.peak*1.25,ULTRA.peak))),volPeak=Math.max(peak+(n-1)*k.easy,c.vol);
   let left=0;for(let w=0;w<pre;w++)if(!still(w))left++;
   let L=c.long,V=c.vol,bL=c.bl?c.bl.L:L,bV=c.bl?c.bl.V:V,rung=c.rw==null?LADDER.length:c.rw,lrung=c.lr??rung,alt=c.alt||0,qn=c.qn||0,first=!c.cont;

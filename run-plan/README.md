@@ -97,6 +97,7 @@ The plan is in `trainplan.v1` in the browser's storage. Two copies of the app ca
 The first script in `index.html` holds the rules and has no page code in it.
 - `CLS` – plan length, taper, longest run, and typical easy run for each goal distance, plus the least weekly running to start a marathon build from, the recovery weeks after a goal race, and the weeks needed before a second one
 - `FAR` – how far the long run goes for a half marathon, marathon, and 50K, which depends on easy pace. `clsFor` applies it
+- `EASE` – when the week before the longest run is an easy one
 - `START` – the 12-week program, run for run. It has to match `beginner-runner-program.html`, so change both. `starter` decides when a plan uses it, and `startWeeks` builds the weeks
 - `START_MAX` – the longest run when training for a 5K continues after the program
 - `goalDay` – picks the day for a goal without a race (`nr` on the race). `mv` means the runner moved it

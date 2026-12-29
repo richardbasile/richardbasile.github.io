@@ -103,6 +103,17 @@ test('the long run stops at its cap', () => {
     A.equal(E.generate(config(E, {vol: 240, long: 90, pace, races: [race(E, 28, 31.069)]})).top, cap);
 });
 
+test('marathon: an easy week before the longest run, when that run is over 3 hours', () => {
+  for (const by of [undefined, 'mi']) for (const pace of [8, 9, 10, 12, 14, 15]) for (const n of [18, 20, 24]) {
+    const weeks = E.generate(config(E, {by, vol: 200, long: 90, pace, races: [race(E, n, 26.219)]})).weeks, top = n - 4, why = `pace ${pace}, ${n} weeks`; // the longest run is three weeks before race week
+    A.equal(weeks[top].long, Math.max(...weeks.map(w => w.long)), why);
+    A.equal(weeks[top - 1].cut, pace > 9, why);
+    if (pace > 9) A(weeks[top - 1].long <= weeks[top - 2].long * .75, why);
+    for (let i = 6; i < n; i++) // a plan can open with up to five weeks before its first easy one
+      A(weeks.slice(i - 4, i).some(w => w.cut || w.phase !== 'base' && w.phase !== 'build'), 'never more than three hard weeks in a row: ' + why);
+  }
+});
+
 test('50K: tired-legs runs', () => {
   const r = random(9), old5 = {run: [0, 1, 2, 3, 5], long: 5, q: 2, str: [0, 2], core: [1, 3], ess: [1, 3], xt: [4], xtMode: 'cross'};
   for (let n = 0; n < 300; n++) {
