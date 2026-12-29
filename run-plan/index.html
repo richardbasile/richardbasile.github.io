@@ -156,7 +156,7 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup and export</button>
 <button data-nav="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>User guide</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 50</p>
+<p class="ver">Version 51</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <!-- the user guide. Change it here when the app changes -->
@@ -1077,10 +1077,14 @@ function stepErr(s,c=D.cfg){
 function ensureLayout(){if(!D||!['layout','review'].includes(S.view))return;const c=D.cfg;if(!c.lay)setLay(c.vol<120?3:c.vol<240?4:5);E.fixNext(D,today())}
 function setLay(n){const c=D.cfg;c.lay=E.suggest(c.prog,n);c.preset=n}
 
+/* opened inside the installed Training Plan app, which links here with ?from=old. It looks like the new app, so say that it isn't */
+const OLD=/[?&]from=old\b/.test(location.search)&&history.length>1&&(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches);
+const oldCard=()=>'<section class="ins"><div class="insh"><b>You’re still in the old app</b></div><p>This is Run Plan running inside the old Training Plan app. To switch, install Run Plan and open it from its new icon.</p><a class="big p" href="/training-plan/">How to switch</a></section>';
+
 /* views */
 function render(){
-  const y={week:weekHTML,plan:planHTML,raceplans:racePlansHTML,races:racesHTML,start:startHTML,layout:layoutHTML,review:reviewHTML,backup:backupHTML,guide:()=>$('#guide').innerHTML,install:Install.page}[S.view]();
-  app.innerHTML=((S.view==='week'&&plan)||(S.view==='races'&&!plan&&!S.ed)?Install.card():'')+(!plan&&STEPS.includes(S.view)?`<div class="steps" role="img" aria-label="Step ${STEPS.indexOf(S.view)+1} of 4">${STEPS.map((_,i)=>`<i class="${i<=STEPS.indexOf(S.view)?'on':''}"></i>`).join('')}</div>`:'')+y;
+  const y={week:weekHTML,plan:planHTML,raceplans:racePlansHTML,races:racesHTML,start:startHTML,layout:layoutHTML,review:reviewHTML,backup:backupHTML,guide:()=>$('#guide').innerHTML,install:OLD?()=>'<h2 class="st">Install this app</h2>':Install.page}[S.view]();
+  app.innerHTML=(OLD?oldCard():(S.view==='week'&&plan)||(S.view==='races'&&!plan&&!S.ed)?Install.card():'')+(!plan&&STEPS.includes(S.view)?`<div class="steps" role="img" aria-label="Step ${STEPS.indexOf(S.view)+1} of 4">${STEPS.map((_,i)=>`<i class="${i<=STEPS.indexOf(S.view)?'on':''}"></i>`).join('')}</div>`:'')+y;
   bar.innerHTML='';
   if(!plan&&STEPS.includes(S.view)&&!S.ed){const i=STEPS.indexOf(S.view);bar.innerHTML=`<div class="in">${i?'<button data-b="back">Back</button>':''}<button class="fin" data-b="next">${i===3?'Build my plan':'Next'}</button></div>`}
   else if(plan&&editing()&&!S.ed)bar.innerHTML='<div class="in"><button data-b="cancel">Cancel</button><button class="fin" data-b="save">Save and rebuild</button></div>';
