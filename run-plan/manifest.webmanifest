@@ -1,7 +1,7 @@
 {
   "name": "Run Plan",
   "short_name": "Run Plan",
-  "description": "Race training plans from the 5K to the marathon, with strength, core, and runner essentials.",
+  "description": "Race training plans from the 5K to the 50K, with strength, core, and runner essentials.",
   "id": "/run-plan/",
   "start_url": "./",
   "scope": "./",
