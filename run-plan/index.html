@@ -140,6 +140,7 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 .rpl{border-bottom:1px solid var(--line)}.rpl summary{display:grid;grid-template-columns:44px minmax(0,1fr) 20px;gap:12px;align-items:center;padding:12px 0;cursor:pointer;list-style:none}.rpl summary::-webkit-details-marker{display:none}.rpl summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.rpl[open] summary::after{transform:rotate(225deg)}.rpl summary b{font-size:18px;display:block}.rpl small{color:var(--mut);font-size:14px}
 .rpl dl{margin:0 0 16px}.rpl dt{font-weight:700;margin-top:10px}.rpl dd{margin:2px 0 0}a.big{color:inherit;border-radius:8px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}
 .prp{break-inside:avoid;margin-top:18px}
+.cmp{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px;line-height:1.35;table-layout:fixed}.cmp th,.cmp td{text-align:left;vertical-align:top;padding:8px 8px 8px 0;border-top:1px solid var(--line);font-weight:500;overflow-wrap:break-word}.cmp thead th,.cmp thead td{border-top:0;font-weight:700}.cmp tbody th{color:var(--mut)}.cmp td:last-child{font-weight:700}
 </style>
 </head>
 <body>
@@ -158,7 +159,7 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup and export</button>
 <button data-nav="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>User guide</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 61</p>
+<p class="ver">Version 62</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <!-- the user guide. Change it here when the app changes -->
@@ -183,7 +184,7 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 <details class="gd"><summary>Strength days</summary><p>Each one shows what to do that week, with a How to link. The plan uses the tier you pick and won’t move you up by itself, so use the checks on the program page. If you use the Strength Log, this week’s strength days link to it and tell it when to go lighter.</p></details>
 <details class="gd"><summary>After your goal race</summary><p>Recovery weeks are already in the plan. To keep training, <a href="#races">add your next race or pick a distance</a>.</p></details>
 <details class="gd"><summary>Save, export, and move phones</summary><p>On an iPhone, install it before you start. Safari can erase what you save if you don’t come back for about a week, but the installed app keeps it.</p><p>Your plan is saved only on this device. <a href="#backup">Backup and export</a> can save a backup file, a calendar file, or a PDF. To move to a new phone, export a backup, send yourself the file, and import it in the app there.</p></details>
-<details class="gd"><summary>Updates and offline use</summary><p>The app works without a connection once you’ve opened it. It looks for a new version when you open it or come back to it, and updates itself. If you’re in the middle of something, it shows an Update button instead.</p><p>After an update, the app checks your saved races against the current rules. If the rules would build your plan differently now, it says how at the top of This week, and offers to rebuild it. You can keep the plan you have. If there’s nothing new, it stays quiet.</p><p> The version number is at the bottom of the menu.</p></details>
+<details class="gd"><summary>Updates and offline use</summary><p>The app works without a connection once you’ve opened it. It looks for a new version when you open it or come back to it, and updates itself. If you’re in the middle of something, it shows an Update button instead.</p><p>After an update, the app checks your saved races against the current rules. If the rules would build your plan differently now, it compares the two at the top of This week, and offers to rebuild yours. You can keep the plan you have. If there’s nothing new, it stays quiet.</p><p> The version number is at the bottom of the menu.</p></details>
 </template>
 <script>
 /* Automatic updates. The same code is in both apps, so change it in both.
@@ -1268,9 +1269,10 @@ const thinErr=(t,c)=>{const p=E.goals(c).find(r=>r.date>=today()&&r.name!==t.nam
 const VER=+document.querySelector('.ver').textContent.replace(/\D/g,'');
 const longest=p=>Math.max(0,...E.allWeeks(p).weeks.map(w=>w.long)),notes=p=>{const w=E.allWeeks(p).warn;return spaced(p.cfg,p.adv?.noNeed>=today()?w.filter(x=>!/^I’d want .* running days/.test(x)):w)},warnKey=x=>'w:'+x.replace(/\d+/g,'#');
 function noteLong(){if(plan?.rv&&plan.rv.v===VER&&!plan.rv.was)try{plan.rv.t=longest(plan)}catch(err){}}
-/* what the rules say about this plan: items have a key, k, and text, x. better is the plan with the current rules, if they would change it */
+/* what the rules say about this plan: items have a key, k, and text, x, or chg for a change that a rebuild would make. better is the plan with the
+   current rules, if they would change it, and why says how the two compare */
 function findings(p){
-  const items=[],up=E.goals(p.cfg).filter(r=>r.date>=today());if(!up.length)return{items,better:null};
+  const items=[],up=E.goals(p.cfg).filter(r=>r.date>=today());let why='';if(!up.length)return{items,better:null,why};
   let better=E.anchor(cp(p),today()),change=false;const c=better.cfg,add=(k,x)=>items.push({k,x});
   if(up.length>1){const x=gapErr({races:up});if(x)add('gap:'+up.map(r=>r.name+r.date).join(),x)}
   /* a goal race from before the base check. If the current rules would train the runner differently, offer that plan */
@@ -1283,21 +1285,19 @@ function findings(p){
     const gets=r=>{const x=E.baseFor(c,r.mi),prev=E.goals(c).filter(y=>y.date<r.date).pop(),l=a.filter(w=>w.start<=r.date&&(!prev||w.start>prev.date)&&w.phase!=='recover'),i=l.findIndex(w=>w.st.V>=x.V-2.5&&w.st.L>=x.L-2.5);return i>=0&&(l.length-i>=x.min||i===0)};
     if(thin){const r=up.find(x=>x.name===thin.name)||old[0];if(!gets(r))add(k(r),`${r.name}: a ${E.cls(r.mi).name} plan now starts from a base of at least ${baseWords(r.mi)}. Yours doesn’t get there in time, so this race isn’t a good fit yet. The earliest I’d plan it for is the week of ${fd(thin.from,{month:'long',day:'numeric',year:'numeric'})}. A later or shorter race would be safer.`)}
     else if(train(t)!==train(better)){
-      const r=old.find(x=>!gets(x))||old[0],n=b.filter(w=>w.phase==='prep').length-a.filter(w=>w.phase==='prep').length,st=b.some(w=>w.phase==='start')&&!a.some(w=>w.phase==='start'),i=b.reduce((m,w,j)=>w.phase==='start'||w.phase==='prep'?j:m,-1);
-      const how=st?`starts with the 12-week Beginner Runner Program${n>0?`, and then ${wks(n)} to build your base`:''}`:n>0?`starts with ${wks(n)} to build your base`:'is laid out differently';
-      const then=i>=0&&a[i]&&Math.abs(b[i].run-a[i].run)>=10?` By the week of ${fd(b[i].start)}, you’d run ${h(b[i].run)} a week instead of ${h(a[i].run)}.`:'';
-      add(k(r),`${r.name}: under the current rules, your plan ${how}.${then} ${gets(r)?'The plan you have gets you ready in time too, so it’s your choice.':'The plan you have gets to that base too late.'}`);better=t;change=true}
+      const r=old.find(x=>!gets(x))||old[0],nm=r.name;
+      items.push({k:k(r),chg:1});why=gets(r)?`Either way, you’ll have the base you need for ${nm}.`:`The plan you have gets to the base you need for ${nm} too late, so I’d rebuild it.`;better=t;change=true}
   }
   /* a plan that was changed after it started keeps the longest run it began with */
   const A=E.goal(better.cfg),o=better.cfg.o,top=E.clsFor(better.cfg)(A.mi).peak;
   if(o&&A.date>=today()&&o.peak<top-4&&!(better.cfg.pk&&A.mi<=4)){
     const t=cp(better),a=longest(better);t.cfg.o.peak=top;const b=longest(t);
-    if(Math.abs(b-a)>=10){add('limit:'+A.name+A.date,`${A.name}: the limit for your long run has changed. Rebuilding makes your longest one ${h(b)} instead of ${h(a)}.`);better=t;change=true}
+    if(Math.abs(b-a)>=10){items.push({k:'limit:'+A.name+A.date,chg:1});better=t;change=true}
   }
   if(p.rv?.was)add('long',`Your longest run is now ${h(longest(p))}. It was ${h(p.rv.was)}.`);
   for(const x of notes(p))add(warnKey(x),x);
   if(change)E.fixNext(better,today());
-  return{items,better:change?better:null};
+  return{items,better:change?better:null,why};
 }
 const fresh=p=>{const f=findings(p);return{...f,items:f.items.filter(i=>!p.rv.w.includes(i.k))}};
 /* once for each version */
@@ -1307,10 +1307,25 @@ function checkUp(){
   try{const t=longest(plan);plan.rv.t=t;if(was?.was)plan.rv.was=was.was;else if(was?.t&&Math.abs(was.t-t)>=10)plan.rv.was=was.t;if(fresh(plan).items.length)plan.rv.open=1}catch(err){}
   save();
 }
+/* the plan now and the plan if it's rebuilt, side by side, in the order things happen */
+function compareHTML(now,then){
+  const from=E.monday(today()),ahead=q=>E.allWeeks(q).weeks.filter(w=>w.start>=from),a=ahead(now),b=ahead(then),rows=[],row=(t,x,y)=>{if(x!==y)rows.push([t,x,y])};
+  const start=l=>{const n=k=>l.filter(w=>w.phase===k).length,o=[];if(n('start'))o.push('The 12-week Beginner Runner Program');if(n('prep'))o.push(`${wks(n('prep'))} to build your base`);
+    return o.length?o.join(', then '):l[0].days.some(d=>d.it.some(isRW))?'Run/walk, moving up a step at a time':'Easy runs that get longer'};
+  row('How it starts',start(a),start(b));
+  const i=b.reduce((m,w,j)=>w.phase==='start'||w.phase==='prep'?j:m,-1);if(i>0&&a[i])row(`Total running, week of ${fd(b[i].start)}`,wkRun(a[i]),wkRun(b[i]));
+  /* the longest run before the next race, and before the goal race */
+  const top=(l,r)=>{const w=l.filter(w=>w.start<=r.date&&w.days.some(d=>d.date<r.date&&d.it.some(x=>x.t==='long'))).sort((x,y)=>y.long-x.long)[0];return w?wkLong(w):'None'};
+  const rs=now.cfg.races.filter(r=>r.date>=today()).sort((x,y)=>x.date<y.date?-1:1),next=rs[0],goal=rs.find(r=>r.pri==='A');
+  for(const r of [...new Set([next,goal])])if(r)row(`Longest run before ${r.name}, ${fd(r.date)}`,top(a,r),top(b,r));
+  return rows.length?`<table class="cmp"><thead><tr><td></td><th scope="col">Your plan now</th><th scope="col">If you rebuild</th></tr></thead><tbody>${rows.map(([t,x,y])=>`<tr><th scope="row">${esc(t)}</th><td>${esc(x)}</td><td>${esc(y)}</td></tr>`).join('')}</tbody></table>`:'';
+}
 const seenAll=p=>{p.rv={v:VER,w:findings(p).items.map(i=>i.k)}};
 function checkHTML(){
-  if(!plan.rv?.open)return '';const {items,better}=fresh(plan);if(!items.length)return '';
-  return `<div class="note" id="rv"><p><b>Run Plan was updated, so I checked your races.</b></p><ul>${items.map(i=>`<li>${esc(i.x)}</li>`).join('')}</ul><p>${better?'Nothing changes unless you rebuild. Finished weeks and check-offs stay as they are.':'Your plan stays as it is unless you change it.'}</p><div class="lk">${better?'<button data-a="rv" data-v="go">Rebuild my plan</button>':''}<a href="#races">Open Races</a><button data-a="rv" data-v="keep">${better?'Keep it as it is':'Got it'}</button></div></div>`;
+  if(!plan.rv?.open)return '';const {items,better,why}=fresh(plan);if(!items.length)return '';const chg=better&&items.some(i=>i.chg),say=items.filter(i=>i.x);
+  const list=say.length?`<ul>${say.map(i=>`<li>${esc(i.x)}</li>`).join('')}</ul>`:'';
+  if(!chg)return `<div class="note" id="rv"><p><b>Run Plan was updated, so I checked your races.</b></p>${list}<p>Your plan stays as it is unless you change it.</p><div class="lk"><a href="#races">Open Races</a><button data-a="rv" data-v="keep">Got it</button></div></div>`;
+  return `<div class="note" id="rv"><p><b>Rebuild your plan with the new rules?</b></p><p>Run Plan was updated, and it would build your plan differently now. Your races stay the same.</p>${compareHTML(plan,better)}${why?`<p>${esc(why)}</p>`:''}${list?'<p><b>Also worth a look</b></p>'+list:''}<p>If you rebuild, your check-offs and finished weeks are kept.</p><div class="lk"><button data-a="rv" data-v="go">Rebuild my plan</button><button data-a="rv" data-v="keep">Keep the plan I have</button></div></div>`;
 }
 const goalName=mi=>distName(mi)+' goal';
 /* the 12-week program: is it how this plan starts, or would it be with three running days? */
