@@ -5,7 +5,7 @@ const E = load();
 const flat = weeks => weeks.flatMap(w => w.days), items = weeks => flat(weeks).flatMap(d => d.it);
 const isRun = i => E.RUNS.includes(i.t);
 // Written out here on purpose, so changing the rule in the app fails the test.
-const longest30 = min => Math.floor(Math.max(min * 1.1, min + (min < 50 ? 5 : 10)) / 5 + 1e-9) * 5;
+const longest30 = min => Math.floor(Math.max(min * 1.1, min + (min < 90 ? 5 : 10)) / 5 + 1e-9) * 5;
 
 test('the 12-week program matches the Beginner Runner Program page, run for run', () => {
   const html = fs.readFileSync(path.join(ROOT, 'beginner-runner-program.html'), 'utf8');
@@ -73,7 +73,7 @@ test('a goal without a race gets a sensible day', () => {
   const weeks = (o, mi) => E.diff(START, E.monday(E.goalDay(config(E, o), mi))) / 7 + 1, zero = {vol: 0, long: 0, rw: 0, lay: E.suggest('bw', 3)};
   A.deepEqual([3.107, 6.214].map(mi => weeks(zero, mi)), [12, 12]);
   A(weeks(zero, 13.109) >= 20);
-  A.deepEqual([3.107, 6.214, 13.109, 26.219].map(mi => weeks({vol: 165, long: 60}, mi)), [8, 10, 14, 20]);
+  A.deepEqual([3.107, 6.214, 13.109, 26.219].map(mi => weeks({vol: 165, long: 60}, mi)), [8, 10, 14, 22]);
 });
 
 test('from zero: the program comes first, and a later 5K keeps the long run at 45 minutes', () => {
@@ -115,7 +115,7 @@ test('marathon: an easy week before the longest run, when that run is over 3 hou
 });
 
 test('a base comes first for a half marathon or longer', () => {
-  const r = random(31), need = {13.109: [120, 10, 60, 4, 10], 26.219: [180, 15, 90, 6, 16], 31.069: [240, 20, 105, 8, 18]}; // minutes and miles a week, minutes and miles for the long run, fewest weeks after
+  const r = random(31), need = {13.109: [120, 10, 60, 4, 12], 26.219: [180, 15, 90, 6, 16], 31.069: [240, 20, 105, 8, 18]}; // minutes and miles a week, minutes and miles for the long run, fewest weeks after
   let built = 0, refused = 0;
   for (let n = 0; n < 900; n++) {
     const mi = r.pick([13.109, 26.219, 31.069]), [v, vm, l, lm, min] = need[mi], vol = r.pick([60, 90, 120, 150, 180, 240]), weeks = r.pick([16, 20, 24, 30, 40]);
@@ -147,6 +147,17 @@ test('a base comes first for a half marathon or longer', () => {
   const ok = second(44, 6.214, 26.219), at = ok.weeks.findIndex(w => w.phase === 'prep');
   A(!ok.thin && at > 12, 'with enough time, the base weeks come after recovery from the first race'); A.equal(ok.weeks[at - 1].phase, 'recover');
   const same = second(32, 13.109, 13.109, {vol: 200, long: 90}); A(!same.thin && !same.weeks.some(w => w.phase === 'prep'), 'a runner who has the base goes straight on');
+});
+
+test('the long run grows 5 minutes at a time until 1 h 30 min, while a base is built and after', () => {
+  for (const [mi, n, vol, long] of [[3.107, 12, 60, 20], [6.214, 14, 90, 30], [13.109, 30, 80, 30], [26.219, 36, 90, 40], [26.219, 30, 150, 60]]) {
+    const weeks = E.generate(config(E, {vol, long, races: [race(E, n, mi, mi > 10.5 ? {bq: 1} : {})]})).weeks; let top = long;
+    for (const w of weeks.filter(w => !w.cut && w.phase !== 'taper' && w.phase !== 'recover')) { if (top < 90) A(w.long - top <= 5, `${mi} mi: ${top} to ${w.long}`); top = Math.max(top, w.long); }
+  }
+  for (const [pace, min] of [[8, 12], [12, 12], [13, 15], [15, 15]]) { // the shortest half marathon plan still gets close to its longest run
+    A.equal(E.baseFor({pace}, 13.109).min, min);
+    for (let n = 16; n < 30; n++) { const g = E.generate(config(E, {pace, vol: 90, long: 40, races: [race(E, n, 13.109, {bq: 1})]})); if (!g.thin) A(g.top >= E.clsFor({pace})(13.109).low, `pace ${pace}, ${n} weeks: ${g.top}`); }
+  }
 });
 
 test('50K: tired-legs runs', () => {

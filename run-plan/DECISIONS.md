@@ -24,7 +24,10 @@ These are general coaching choices, not medical advice.
 - **The app picks cross-training minutes** from that week's running.
 
 ## How plans build
-- **Long runs grow 5 minutes at a time up to 50 minutes, then by 10 minutes or 10%.** A gentler rule, 5 minutes at a time up to 90, was tested. It left too many runners short on race day.
+- **Long runs grow 5 minutes at a time up to 1 h 30 min, then by 10 minutes or 10%.** It's the same rule everywhere: base weeks, race plans, and any distance.
+  - It used to change at 50 minutes. That pushed hardest when a runner was least trained: going from 50 minutes to an hour is a 20% jump.
+  - The cost is time. Building a base takes longer, and a short 5K, 10K, or 10-mile plan can peak lower. The app warns when a long run ends up short.
+  - Turned down: using the old rule as a backup when time is short. The rule should be consistent.
 - **The long run has a cap:** 1 h 15 min for a 5K, 1 h 30 min for a 10K, and 1 h 45 min for 10 miles, at any pace. Past that, the extra recovery usually costs more than the run adds.
 - **Half marathon: 2 h, or up to 2 h 30 min to reach 10 miles.** At 14:00 a mile, 2 hours is only 8 miles.
 - **Marathon: 20 miles or 3 h 30 min, whichever comes first, or up to 4 h to reach 16 miles.** The first step says so, because many runners expect 20 miles.
@@ -43,7 +46,7 @@ These are general coaching choices, not medical advice.
   - Marathon: 3 h and 15 miles a week, with a long run of 1 h 30 min and 6 miles
   - 50K: 4 h and 20 miles a week, with a long run of 1 h 45 min and 8 miles
 - **If there's time, the plan starts with weeks that build the base.** They follow the usual growth limits, with easy weeks and no speed work.
-- **If there isn't time, the app won't build it,** and says the earliest it could work. After the base, a half needs at least 10 weeks, a marathon 16, and a 50K 18. This is one of the few things the runner can't override.
+- **If there isn't time, the app won't build it,** and says the earliest it could work. After the base, a half needs at least 12 weeks (15 at a pace slower than 12:00 a mile), a marathon 16, and a 50K 18. This is one of the few things the runner can't override.
 - **From zero, a half marathon starts with the 12-week program,** which ends at an hour of running. The whole plan is about 26 weeks.
 - **It's checked for a new plan or a new goal race.** Plans already under way aren't stopped.
 - **The second of two goal races is checked too,** from where training picks up after the first. Otherwise a 10K followed by a marathon would get around it.

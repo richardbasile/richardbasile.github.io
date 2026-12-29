@@ -124,7 +124,7 @@ def base(s):
     """The base a longer race needs"""
     c = s.phone(320); g = s.open(c, APP, DAY1); add_race(g, 'Soon Marathon', '2027-04-24', '26.219'); next_step(g)
     s.check('says what base a marathon needs', '3 h and 15 miles a week, with a long run of 1 h 30 min and 6 miles' in text(g) and s.fits(g)); running(g, 90, 40); next_step(g)
-    s.check('not enough time: stops, with the earliest date', 'There isn’t enough time before Soon Marathon' in error(g) and 'June' in error(g) and s.fits(g), error(g))
+    s.check('not enough time: stops, with the earliest date', 'There isn’t enough time before Soon Marathon' in error(g) and 'July' in error(g) and s.fits(g), error(g))
     running(g, 180, 90); next_step(g); s.check('with the base, it goes on', 'Plan your week' in text(g))
     c = s.phone(320); g = s.open(c, APP, DAY1); add_race(g, 'Fall Marathon', '2027-09-25', '26.219'); next_step(g); running(g, 90, 40); next_step(g); next_step(g)
     s.check('enough time: base weeks come first', 'weeks build your base first' in text(g) and 'Building your base' in text(g) and s.fits(g)); next_step(g); g.wait_for_selector('.wn')

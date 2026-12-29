@@ -91,7 +91,7 @@ The race date sets the end of the plan, and everything is counted back from it. 
 | Marathon | 20 | 10 | 3 | 4 | 4 |
 | 50K | 24 | 10 | 3 | 4 | 4 |
 
-- A marathon at about 14:00 a mile or slower aims for 22 weeks, because the longest run takes longer to reach.
+- A half marathon at a pace slower than 12:00 a mile aims for 18 weeks, and a marathon at about 14:00 or slower aims for 22, because the longest run takes longer to reach.
 - The build is never more than about two-thirds of the weeks before the taper.
 - A race on a Monday, Tuesday, or Wednesday gets one more week of taper.
 
@@ -100,10 +100,11 @@ Both the time and the miles have to be there before the plan for a longer race s
 
 | Goal race | Each week | Long run | Fewest weeks after that |
 |---|---|---|---|
-| Half marathon | 2 h and 10 miles | 1 h and 4 miles | 10 |
+| Half marathon | 2 h and 10 miles | 1 h and 4 miles | 12 |
 | Marathon | 3 h and 15 miles | 1 h 30 min and 6 miles | 16 |
 | 50K | 4 h and 20 miles | 1 h 45 min and 8 miles | 18 |
 
+- A half marathon at a pace slower than 12:00 a mile needs at least 15 weeks after the base, because its longest run is longer.
 - **Enough time:** the plan starts with weeks that build the base.
 - **Not enough time:** the app won't build the plan, and gives the earliest week that could work.
 - **From zero:** a 5K, 10K, or half marathon starts with the 12-week program, for a runner on three days a week with enough time. Otherwise, every run starts at 20 minutes.
@@ -127,7 +128,7 @@ Both the time and the miles have to be there before the plan for a longer race s
 
 ### 4. Grow a little at a time
 - **Week 1 is close to what the runner does now.** It's less when three runs can't hold it all, because easy runs aren't longer than the long run. The app says so.
-- **The long run** grows by 5 minutes at most while it's under 50 minutes. After that, it's 10 minutes or 10%, whichever is more. It's also checked against the longest run of the last 30 days, so a missed long run can't lead to a big jump.
+- **The long run** grows by 5 minutes at most until it reaches 1 h 30 min. After that, it's 10 minutes or 10%, whichever is more. It's also checked against the longest run of the last 30 days, so a missed long run can't lead to a big jump.
 - **The weekly total** aims to grow by 10% or 15 minutes at most, whichever is more. Some weeks grow faster: when the plan began below what the runner does now, and in the 50K's tired-legs weeks.
 - With time to spare, growth is spread out evenly instead of going as fast as it can.
 - **Every fourth week is an easy one:** the long run drops to about 70% and the week to about 75%. There's no speed work.
