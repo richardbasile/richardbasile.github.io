@@ -152,7 +152,7 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 <button data-nav="layout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Weekly layout</button>
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup and export</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 43</p>
+<p class="ver">Version 44</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <script>
@@ -453,7 +453,7 @@ const recent=(ws,past)=>[...(past||[]),...ws.flatMap(w=>w.days).map(d=>({date:d.
 function afterRace(c,A,s,past){
   const n=cls(A.mi).rec,from=addD(monday(A.date),7),f=RESTART(n);
   return{...c,start:from,rec:{from,n,V:Math.round(s.V),L:s.L,date:A.date,mi:A.mi},vol:Math.round(Math.max(60,s.V*f)),long:Math.max(20,r5(s.L*f)),
-    rw:s.rung<LADDER.length?s.rung:null,lr:s.lrung,alt:s.alt,qn:0,cont:false,mid:true,bs:null,o:null,z:null,bl:null,ret:null,past};
+    rw:s.rung<LADDER.length?s.rung:null,lr:s.lrung,alt:s.alt,qn:0,sp:null,cont:false,mid:true,bs:null,o:null,z:null,bl:null,ret:null,past};
 }
 function recWeeks(c,rec,w0){
   const lay=c.lay,rd=runDays(lay),others=rd.filter(d=>d!==lay.long),weeks=[],warn=[],hops=c.prog==='hv'||c.lvl==='t3',A=goals(c).find(r=>r.date>=w0);
@@ -714,6 +714,16 @@ function build(c,minEasy){
     if(r.pri==='B'){const want=Math.min(180,r5(e*B_SHARE));if(m<want-4&&r.mi<=15)warn.push(`There’s only time to build your long run to ${h(r5(m))} before ${r.name}. I’d want about ${h(want)}, so its race plan uses walk breaks.`)}
     else if(e>Math.max(m*1.1,m+10)+1)warn.push(`${r.name} (${+r.mi.toFixed(1)} mi) is longer than any run in the 30 days before it, about ${(m/c.pace).toFixed(1)} mi. Its race plan has walk breaks. You could also make it a B race so the plan builds up to it, or skip it.`)}
 
+  /* speed workouts move up one step at a time from the last one given, since races can cancel some. sp: the step reached for each kind.
+     Plans from before version 44 have none, so go by how many workouts there were */
+  const sp=c.sp?{...c.sp}:{};if(!c.sp&&c.qn>0)for(const x of k.mix)sp[x]=Math.floor((c.qn-1)/(k.mix[0]===k.mix[1]?1:2));
+  for(const w of weeks){
+    for(const d of w.days)d.it=d.it.map(i=>{
+      if(i.t!=='speed')return i;const to=Math.min(i.i,(sp[i.k]??-1)+1);sp[i.k]=Math.max(sp[i.k]??0,to);if(to===i.i)return i;
+      const a=speedItem(i.k,i.i,i.m).d,b=speedItem(i.k,to,i.m).d;return{...i,i:to,d:i.d.startsWith(a)?b+i.d.slice(a.length):b};
+    });
+    w.st.sp={...sp};
+  }
   for(const d of flat)delete d.eased;
   for(const w of weeks){
     w.run=w.days.flatMap(d=>d.it).filter(i=>isRun(i)||i.t==='race'&&!i.cal).reduce((a,i)=>a+i.m,0);
@@ -759,7 +769,7 @@ function rebuild(plan,today){
     else Object.assign(c,{start:mon,past});
   }
   else if(sg.start===mon||sg.cfg.rec)Object.assign(c,sg.cfg,{start:mon,past}); /* recovery, or the first week of a build */
-  else Object.assign(c,sg.cfg,{past,start:mon,long:s.L,vol:Math.round(s.V),rw:s.rung<LADDER.length?s.rung:null,lr:s.lrung,alt:s.alt,qn:s.qn,bl:s.bL>0?{L:s.bL,V:s.bV}:null,cont:true,mid:true,bs:sg.bs,o:sg.o,rec:null,...(sg.z?{z:sg.z}:{})});
+  else Object.assign(c,sg.cfg,{past,start:mon,long:s.L,vol:Math.round(s.V),rw:s.rung<LADDER.length?s.rung:null,lr:s.lrung,alt:s.alt,qn:s.qn,sp:s.sp||null,bl:s.bL>0?{L:s.bL,V:s.bV}:null,cont:true,mid:true,bs:sg.bs,o:sg.o,rec:null,...(sg.z?{z:sg.z}:{})});
   c.races=races;
   return plan;
 }

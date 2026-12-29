@@ -98,5 +98,5 @@ The first script in `index.html` holds the rules and has no page code in it.
 - `SHARE` – how midweek time is split when there is a speed day (speed 25, easy 15, flexible day 10)
 - `xtFor` – cross-training minutes, set from that week’s running (15–60 min)
 - `SPREAD` – how weekday easy time is split when there is no speed day
-- `SPEED` – the speed workouts
+- `SPEED` – the speed workouts, easiest first. A runner moves up one step at a time from the last one they were given
 - `LAYOUTS` – the suggested weeks
