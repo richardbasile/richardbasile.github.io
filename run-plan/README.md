@@ -95,6 +95,7 @@ The first script in `index.html` holds the rules and has no page code in it.
 - `racePlan` – walk breaks and effort for each race, from how much training comes before it
 - `RESTART` – where training picks up after recovery
 - `ASK` – when the app suggests one running day more or fewer; `days` in `CLS` is how many a distance needs
+- `FIFTH` – how long a marathon has to take at easy pace, in minutes, before Weekly layout suggests a fifth running day
 - `HELPS` – the distance, in miles, from which a planned fourth running day is recommended; `goodWeeks` finds the weeks it can start
 - `TAPER_LONG` and `TAPER_VOL` – how far runs drop in the last weeks
 - `MIN_EASY` – shortest easy run outside race week, in minutes
