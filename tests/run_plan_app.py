@@ -1,0 +1,158 @@
+"""Run Plan in the browser. Run with: python3 tests/run_plan_app.py"""
+import json, re
+from browser import ANDROID, IPHONE, run
+
+APP, DAY1 = 'run-plan/', '2026-12-28'  # a Monday
+text = lambda g: g.inner_text('#app').replace('\xa0', ' ')
+error = lambda g: g.inner_text('#err') if g.locator('#err').count() else ''
+saved = lambda g: json.loads(g.evaluate("localStorage['trainplan.v1']"))
+
+
+def go(g, screen):
+    g.evaluate('s=>location.hash=s', screen); g.wait_for_timeout(200)
+
+
+def pick_date(g, field, iso):
+    y, m, _ = iso.split('-')
+    if g.get_attribute('#' + field, 'aria-expanded') != 'true': g.click('#' + field)
+    g.select_option(f'#{field}-c [data-cal=y]', label=y); g.select_option(f'#{field}-c [data-cal=m]', str(int(m)))
+    g.click(f'#{field}-c [data-v="{iso}"]')
+
+
+def add_race(g, name, date, distance, priority='A'):
+    g.click('[data-a=raceNew]'); g.fill('#rn', name); pick_date(g, 'rd', date); g.select_option('#rk', distance)
+    g.click(f'[data-a=pri][data-v={priority}]'); g.click('[data-a=raceSave]')
+
+
+def add_goal(g, distance):
+    g.click('[data-a=goalNew]'); g.click(f'[data-a=gk][data-v="{distance}"]'); g.click('[data-a=goalSave]')
+
+
+def next_step(g):
+    g.click('[data-b=next]'); g.wait_for_timeout(150)
+
+
+def running(g, volume, long='', pace='12:00'):
+    g.fill('#vol', str(volume))
+    if long != '': g.fill('#lng', str(long))
+    g.fill('#pace', pace); g.click('[data-a=log][data-v=true]')
+
+
+def finish_setup(g):
+    for _ in range(3): next_step(g)
+    g.wait_for_selector('.wn')
+
+
+def first_screen(s):
+    """The first screen"""
+    for name, options in (('Android', {'user_agent': ANDROID}), ('iPhone', {'user_agent': IPHONE}), ('small phone', {'user_agent': ANDROID, 'width': 320})):
+        g = s.open(s.phone(**options), APP, DAY1); y = lambda q: g.locator(q).first.bounding_box()['y']
+        s.check(f'{name}: asks what you are training for', 'What are you training for?' in text(g) and s.fits(g))
+        s.check(f'{name}: no Next until there is a goal', g.locator('[data-b=next]').count() == 0)
+        s.check(f'{name}: install card is in the right place', (y('#ins') < y('.pk')) == (name == 'iPhone'))
+    g = s.open(s.phone(installed=True), APP, DAY1)
+    s.check('installed: no install card', g.locator('#ins').count() == 0)
+
+
+def beginner(s):
+    """A first 5K from zero, without a race"""
+    c = s.phone(); g = s.open(c, APP, DAY1); add_goal(g, '3.107'); next_step(g); g.fill('#vol', '0'); note = g.inner_text('#bk')
+    s.check('explains the 12-week program and the walking check', '12-week Beginner Runner Program' in note and 'walk comfortably for 30 minutes' in note)
+    running(g, 0); next_step(g)
+    s.check('three runs are preselected', g.inner_text('[data-a=preset].on') == '3 runs')
+    g.click('[data-a=preset][data-v="4"]'); s.check('four runs: says the program needs three', 'Pick 3 runs to follow it' in text(g)); g.click('[data-a=preset][data-v="3"]')
+    next_step(g); s.check('review shows the goal day', 'goal day Sat, Mar 20, 2027' in text(g) and 'run for run' in text(g)); next_step(g); g.wait_for_selector('.wn')
+    s.check('week 1 gives the interval count', '14 × 30 sec run with 1 min walk · 20 min' in text(g) and 'That’s 30 min and about 1.7 mi in all' in text(g))
+    plan = json.dumps(saved(g)); g.close()
+
+    g = s.open(c, APP, '2027-01-20'); g.click('[data-a=hold]'); s.check('repeating a week moves the goal day back', saved(g)['cfg']['races'][0]['date'] == '2027-03-27')
+    g.click('[data-a=hold]'); s.check('undoing it moves the day back again', saved(g)['cfg']['races'][0]['date'] == '2027-03-20')
+    go(g, 'races'); g.click('[data-a=raceEdit]'); g.click('[data-a=goalRace]'); g.fill('#rn', 'Spring 5K'); pick_date(g, 'rd', '2027-05-01'); g.click('[data-a=raceSave]'); g.click('[data-b=save]'); g.wait_for_timeout(300)
+    races = saved(g)['cfg']['races']; s.check('a real race takes the place of the goal', len(races) == 1 and races[0]['name'] == 'Spring 5K' and not races[0].get('nr'), error(g))
+    g.evaluate("p=>localStorage['trainplan.v1']=p", plan); g.close()
+
+    g = s.open(c, APP, '2027-03-20'); s.check('goal day', 'Run 40 min without a break' in text(g)); g.locator('.it.race .chk').click(); g.close()
+    g = s.open(c, APP, '2027-03-31'); s.check('well done', 'You did it. You’re ready for a 5K.' in text(g)); g.click('.note a'); g.wait_for_timeout(200)
+    add_goal(g, '26.219'); s.check('a marathon has to wait', 'half marathon first' in error(g)); g.click('[data-a=gk][data-v="6.214"]'); g.click('[data-a=goalSave]'); g.click('[data-b=save]'); g.wait_for_timeout(300)
+    s.check('the next goal continues the plan', [r['mi'] for r in saved(g)['cfg']['races']] == [3.107, 6.214], error(g))
+
+
+def race_plan(s):
+    """A half marathon, with check-offs, calendar, print, and backup"""
+    c = s.phone(); g = s.open(c, APP, DAY1); add_race(g, 'Spring Half', '2027-04-24', '13.109'); add_race(g, 'Tune-up 10K', '2027-03-20', '6.214', 'C')
+    next_step(g); next_step(g); s.check('asks for your running', 'how much you run' in error(g)); running(g, 165, 60); finish_setup(g)
+    s.check('header shows the next race', 'Next race: Tune-up 10K' in g.inner_text('#sync'))
+    g.locator('.chk').first.click(); s.check('check-off is saved', len(saved(g)['done']) == 1)
+    go(g, 'raceplans'); s.check('a race plan for every race', 'Spring Half' in text(g) and 'Tune-up 10K' in text(g))
+    g.evaluate('window.print=()=>{}'); go(g, 'plan'); g.click('[data-a=print]'); page = g.evaluate("document.querySelector('#print').textContent")
+    s.check('print', 'Spring Half' in page and not re.search('undefined|NaN', page))
+    go(g, 'backup')
+    with g.expect_download() as d: g.click('[data-a=ics]')
+    cal = open(d.value.path(), newline='').read(); s.check('calendar', cal.startswith('BEGIN:VCALENDAR') and 'undefined' not in cal and all(len(l.encode()) <= 75 for l in cal.split('\r\n')))
+    with g.expect_download() as d: g.click('[data-a=export]')
+    f = s.files / 'backup.json'; d.value.save_as(f); plan = saved(g)
+    for app in ('run-plan', 'training-plan'):  # backups from before the name change still work
+        data = json.loads(f.read_text()); data['app'] = app; f.write_text(json.dumps(data))
+        n = s.open(s.phone(), APP + '#backup', DAY1); n.set_input_files('#imp', f); n.wait_for_timeout(400); s.check(f'import a {app} backup', saved(n)['cfg']['races'] == plan['cfg']['races'])
+
+
+def marathon_and_50k(s):
+    """Long-run caps, the fifth day, and the 50K"""
+    g = s.open(s.phone(), APP, DAY1); add_race(g, 'Big One', '2027-06-12', '26.219'); s.check('marathon: says the long run stops at 3 hours', 'tops out at 3 hours' in text(g)); next_step(g); running(g, 300, 90); next_step(g)
+    s.check('marathon: four runs, with five as a choice', g.inner_text('[data-a=preset].on') == '4 runs' and 'Pick 5 only if' in text(g)); s.check('slow marathon: suggests a fifth day', 'a fifth easy day would help' in text(g))
+    for width in (320, 390):
+        c = s.phone(width); g = s.open(c, APP, DAY1); g.click('[data-a=raceNew]'); s.check('no terrain question for a half', 'Where is it?' not in text(g))
+        g.fill('#rn', 'First Ultra'); pick_date(g, 'rd', '2027-06-12'); g.select_option('#rk', '31.069'); s.check('50K: asks trail or road', g.inner_text('[data-a=tr].on') == 'Trail' and s.fits(g)); g.click('[data-a=raceSave]')
+        s.check('50K: explains the plan', '20 miles or 4 hours' in text(g) and s.fits(g)); next_step(g); running(g, 0); next_step(g); s.check('50K: not from zero', 'too big a first step' in error(g)); running(g, 240, 90); next_step(g)
+        note = g.locator('.note').first
+        s.check('four days: leave Sunday open, with dates', 'leave Sunday open' in note.inner_text() and 'Apr 11 (45 min)' in note.inner_text() and s.fits(g), note.inner_text())
+    g.click('[data-k=long][data-d="3"]'); s.check('Thursday long run: leave Friday open', 'leave Friday open' in note.inner_text()); g.click('[data-a=preset][data-v="5"]'); s.check('five days: already built in', 'already in this week' in note.inner_text())
+    for d in (6, 0): g.click(f'[data-k=run][data-d="{d}"]')
+    s.check('Monday to Thursday and Saturday: takes a run off', 'takes off one of your other runs' in note.inner_text()); g.click('[data-a=preset][data-v="4"]'); next_step(g); next_step(g); g.wait_for_selector('.wn')
+    for _ in range(14): g.click('[data-a=wk][data-v="1"]')
+    s.check('tired-legs week', 'Tired-legs run' in text(g) and 'every 30 minutes' in text(g)); go(g, 'raceplans'); s.check('50K race plan', 'time on your feet' in text(g) and 'cutoff times' in text(g))
+
+
+def two_copies(s):
+    """Two copies open, a damaged plan, and old plans"""
+    c = s.phone(); g = s.open(c, APP, DAY1); add_race(g, 'Half', '2027-04-24', '13.109'); next_step(g); running(g, 120, 45); finish_setup(g); z = s.open(c, APP, DAY1)
+    g.locator('.chk').nth(1).click(); z.wait_for_timeout(300); s.check('a check-off shows in the other copy', z.locator('.it.done').count() == 1)
+    old = saved(g); old['cfg']['lay'].update(run=[0, 1, 2, 3, 5], xt=[4]); old['cfg']['preset'] = 5; del old['cfg']['log']
+    g.evaluate("p=>localStorage['trainplan.v1']=JSON.stringify(p)", old); g.reload(); g.wait_for_selector('.wn'); s.check('an older five-day week is kept', saved(g)['cfg']['lay']['run'] == [0, 1, 2, 3, 5])
+    g.evaluate("localStorage['trainplan.v1']='{oops'"); g.goto('about:blank'); g.goto(s.url + APP); g.wait_for_timeout(300); s.check('a damaged plan is set aside', g.evaluate("localStorage['trainplan.v1.bad']") == '{oops' and 'couldn’t be read' in text(g))
+
+
+def guide(s):
+    """The user guide"""
+    g = s.open(s.phone(320), APP + '#guide', DAY1)
+    for i in range(g.locator('.gd').count()):
+        if not g.locator('.gd').nth(i).evaluate('e=>e.open'): g.locator('.gd summary').nth(i).click()
+    s.check('fits a small phone with every topic open', s.fits(g))
+    for link in g.evaluate("[...document.querySelectorAll('#app a')].map(a=>a.getAttribute('href'))"):
+        if link.startswith('../'): s.check('page exists: ' + link, (s.folder / (link[3:].strip('/') + '.html')).exists() or (s.folder / link[3:]).is_dir())
+
+
+def old_address(s):
+    """The old Training Plan address"""
+    c = s.phone(); g = s.open(c, 'training-plan/#guide', DAY1); g.wait_for_timeout(400); s.check('a browser goes to the new address', g.url.endswith('/run-plan/#guide'), g.url)
+    c = s.phone(installed=True, user_agent=ANDROID); g = s.open(c, 'training-plan/', DAY1); s.check('the installed app explains how to switch', 'Training Plan is now Run Plan' in g.inner_text('body') and 'open Chrome' in g.inner_text('body') and s.fits(g))
+    c.add_init_script("Object.defineProperty(navigator,'standalone',{get:()=>true})"); g = s.open(c, 'training-plan/', DAY1); g.evaluate("""localStorage['trainplan.v1']='{"cfg":{}}'"""); g.reload(); g.wait_for_timeout(200)
+    with g.expect_download() as d: g.click('#save')
+    s.check('an iPhone can export a backup first', d.value.suggested_filename.startswith('run-plan-'))
+
+
+def updates(s):
+    """Automatic updates"""
+    c = s.phone(); g = s.open(c, APP, DAY1); add_race(g, 'Half', '2027-04-24', '13.109'); next_step(g); running(g, 120, 45); finish_setup(g); before = saved(g)
+    page = s.folder / 'run-plan/index.html'; original = page.read_text(); now = int(re.search(r'>Version (\d+)<', original)[1]); back = "document.dispatchEvent(new Event('visibilitychange'))"
+    s.check('version numbers match', f"run-plan-v{now}'" in (s.folder / 'run-plan/sw.js').read_text())
+    page.write_text(original.replace(f'>Version {now}<', f'>Version {now + 1}<')); at = lambda t: g.clock.set_fixed_time(f'2026-12-28T{t}:00-05:00')
+    try:
+        g.evaluate(back); g.wait_for_timeout(500); s.check('not checked within the hour', f'Version {now}' in g.locator('.ver').text_content())
+        at('14:30'); g.evaluate(back); g.wait_for_timeout(1500); s.check('updates by itself, and keeps the plan', f'Version {now + 1}' in g.locator('.ver').text_content() and saved(g) == before)
+        go(g, 'layout'); page.write_text(original.replace(f'>Version {now}<', f'>Version {now + 2}<')); at('17:00'); g.evaluate(back); g.wait_for_timeout(1000)
+        s.check('asks first during a change', f'Version {now + 1}' in g.locator('.ver').text_content() and g.is_visible('#updGo'))
+    finally: page.write_text(original)
+
+
+run([first_screen, beginner, race_plan, marathon_and_50k, two_copies, guide, old_address, updates])

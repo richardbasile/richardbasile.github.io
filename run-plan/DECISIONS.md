@@ -1,0 +1,68 @@
+# Run Plan decisions
+
+What was decided, why, and what was turned down. Read this before changing how plans are built. The [README](README.md) covers how the app works and where each rule lives in the code.
+
+These are general coaching choices, not medical advice.
+
+## How to work on it
+- Explain a change to the training rules and get a yes before building it. Small wording fixes can go straight in.
+- Test, raise the version number in both places, and push straight to `master`.
+- If the runner can decide something, suggest it and let them choose. The app doesn't switch things on its own.
+- Write for a new runner: plain words, no jargon, and the reason in one line.
+
+## How runs are written
+- **Plans are in minutes.** Time and effort are what the body responds to, and a mile-based plan asks much more of slower runners. Runners can enter their current running in miles.
+- **Turned down: plans built in miles, adding a mile a week.** A mile is 8 minutes for one runner and 15 for another, it would build too fast, and every rule would need a second version.
+- **Run/walk days give an interval count,** such as "14 × 30 sec run with 1 min walk," so it can go into a watch. The miles include the walking, at 20 minutes a mile.
+- **The app picks cross-training minutes** from that week's running.
+
+## How plans build
+- **Long runs grow 5 minutes at a time up to 50 minutes, then by 10 minutes or 10%.** A gentler rule, 5 minutes at a time up to 90, was tested. It left too many runners short on race day.
+- **The long run has a cap at any pace:** 1 h 15 min for a 5K, 1 h 30 min for a 10K, 1 h 45 min for 10 miles, 2 h for a half, and 3 h for a marathon. Past that, the extra recovery usually costs more than the run adds. The marathon cap is explained on the first step, because many runners expect 20 miles.
+- **An hour of running is enough for a 10K at any pace.** Same reasoning as the marathon cap.
+- **Speed work starts after the base weeks,** at four days a week, without walk breaks. Steps go up one at a time, even when a race cancels one. Long plans add light speed work every other week once the runner is ready.
+- **Finished weeks never change.** Edits rebuild from the current week on.
+
+## Races
+- **A, B, and C.** The plan builds to an A race. A B race gets a short taper and recovery. A C race counts toward the long run and is run relaxed.
+- **Two A races at most,** with a minimum gap. Once both have passed, the older one makes room for another.
+- **Every race gets its own race plan.**
+- **Two races on one day aren't allowed.** Races that are close together get a warning, not a block.
+- **C is a good choice for a race soon after starting from zero.** Lungs come back faster than tendons do.
+- **After a B race of 5 to 10 miles,** three lighter days.
+- **Turned down: choosing races from a list in the app.**
+
+## Running days
+- **Three days: Tuesday, Thursday, and Saturday,** with cross-training on Monday after lifting.
+- **Four days: Monday, Wednesday, Thursday, and Saturday,** with cross-training on Tuesday. Never more than two running days in a row, and the day before the long run is a full rest day.
+- **Five days: Tuesday, Wednesday, Thursday, Saturday, and Sunday,** with cross-training on Monday and rest on Friday.
+- **The app preselects three or four, never five.** Five is for people who already run five days, or have handled four well.
+- **A fourth day can be planned ahead.** The year is built as if it happens, and the app asks when that week comes: start it, not yet, or stay at three.
+- **A slow marathoner on four days gets a suggestion to add a fifth,** when the race would take more than 4 1/2 hours at easy pace. It helps more than a longer long run. It's never required.
+
+## Starting from zero
+- **A 5K or 10K starts with the 12-week Beginner Runner Program, run for run.** The app used to take 14 weeks and build to 75 minutes, which was too much for a first 5K and didn't match the web page. The two have to match.
+- **Be able to walk comfortably for 30 minutes first.**
+- **If the race is later than 12 weeks,** the program comes first. For a 5K, the long run then stops at 45 minutes.
+- **No marathon or 50K from zero** without building up first. A marathon with a real race date gets a warning. A 50K is refused.
+
+## Training without a race
+- The runner picks a distance, and the app picks a goal day with enough time to build up. It can be moved, and a real A race takes its place.
+- Up to the marathon. A 50K needs a race.
+
+## The 50K
+It's a marathon plan with a longer long run, plus runs on tired legs the day after the long run.
+- **For a first 50K only.** Longer ultras need a different plan.
+- **The long run stops at 20 miles or 4 hours,** whichever comes first.
+- **Tired-legs runs go on the day after the long run,** whichever day that is. With a Sunday long run, it's Saturday instead, since most people work on Monday.
+- **On four days, it's added three times,** about nine, seven, and four weeks out, at 45, 60, and 90 minutes. A runner new to five days shouldn't add one every week while building to 4 hours.
+- **On the standard five-day week, the Sunday run is the tired-legs run,** and it gets longer in those same weeks. Don't tell a five-day runner to drop to four.
+- **On another five-day week,** one weekday run comes off in those weeks.
+- **The longest Saturday and longest Sunday are never in the same week.** Those weeks have no speed work, there's no running the day after, and lifting that day is half the sets.
+- **The minutes and the 15% for trail miles are estimates.** Change them if a real plan shows better ones.
+
+## The app
+- **The name says what it does.** It was Training Plan until version 49, which sounded like a web page. Run Log was turned down because it doesn't record runs. The old address has to keep working.
+- **It updates itself,** checking at most once an hour, and asks first if something would be lost.
+- **The Strength Log is optional.** Turning it off only hides the links.
+- **The first screen asks "What are you training for?"** On Android the install card comes after it. On an iPhone it comes first, because a plan started in Safari doesn't carry over.

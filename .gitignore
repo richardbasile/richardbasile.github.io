@@ -16,3 +16,5 @@
 
 # Logs or temporary files
 *.log
+# Python
+__pycache__/

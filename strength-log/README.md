@@ -74,6 +74,10 @@ There's no build step. The app is one HTML file.
 - `manifest.webmanifest` – name, colors, and icons for installing
 - `icons/` – app icons
 
+### Before you change anything
+- **[DECISIONS.md](DECISIONS.md)** has what was decided and why, including ideas that were turned down.
+- **[Tests](../tests/)** check both apps. Run `sh tests/run.sh` before you push.
+
 ### Releasing a version
 Pushing to `master` publishes the site through GitHub Pages. For every change to the app, raise the number in both places so they match:
 - `VERSION` in `sw.js`

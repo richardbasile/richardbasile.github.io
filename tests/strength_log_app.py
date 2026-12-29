@@ -1,0 +1,121 @@
+"""The Strength Log in the browser. Run with: python3 tests/strength_log_app.py"""
+import json, re, time
+from browser import run
+
+APP, DAY, NOW = 'strength-log/', 864e5, int(time.time() * 1000)
+text = lambda g: g.inner_text('#app')
+title = lambda g: g.inner_text('.st')
+wait = lambda g, ms=250: g.wait_for_timeout(ms)
+stored = lambda g, key: json.loads(g.evaluate("k=>localStorage['strlog.'+k]||'{}'", key))
+history = lambda g: [w for w in stored(g, 'sessions').values() if w.get('end') and not w.get('gone')]
+
+
+def go(g, screen):
+    g.click('#menuBtn'); g.click(f'[data-nav={screen}]'); wait(g)
+
+
+def twice(g, button):
+    """buttons that ask you to tap again"""
+    g.click(button); g.click(button); wait(g)
+
+
+def workout(days_ago, key, name, exercise, sets):
+    """a finished workout. sets are (weight, reps)"""
+    t = int(NOW - days_ago * DAY)
+    return {'id': str(t), 'v': 2, 'unit': 'lb', 't': t, 'end': t + 2400000, 'k': key, 'title': name,
+            'sl': [{'n': exercise, 'opt': 0, 'logs': {exercise: {'ww': '', 'wu': [], 'sets': [{'w': w, 'r': r, 'd': True} for w, r in sets]}}}]}
+
+
+def start(s, *past, phone=None):
+    """the log on Heavy Tier 2, with these workouts in it"""
+    g = s.open(phone or s.phone(), APP)
+    g.evaluate("""x=>{localStorage['strlog.sessions']=JSON.stringify(Object.fromEntries(x.map(w=>[w.id,w])));
+      localStorage['strlog.prefs']=JSON.stringify({prog:'hv',lvl:{bw:'t1',hv:'p2'},bar:45,unit:'lb'})}""", list(past))
+    g.reload(); wait(g, 400); return g
+
+
+def link(g, s, code):
+    g.goto('about:blank'); g.goto(s.url + APP + '#do=' + code); wait(g, 400)
+
+
+SQUATS = workout(5, 'hv-p2-1', 'Heavy Tier 2 · Lift 1', 'Back squat', [('135', '8')] * 3)
+
+
+def logging(s):
+    """Logging a workout"""
+    c = s.phone(); g = start(s, SQUATS, phone=c); s.check('home fits', s.fits(g)); g.click('[data-k=hv-p2-1]'); wait(g)
+    s.check('starts from the last weights', g.input_value('#ww0_0') == '135', g.input_value('#ww0_0')); g.locator('#sl0 [data-a=chk]').first.click(); wait(g, 900)
+    g.reload(); wait(g, 400); s.check('an open workout survives a reload', 'In progress' in g.inner_text('[data-k=hv-p2-1]')); g.click('[data-k=hv-p2-1]'); wait(g); s.check('with its sets', g.locator('.row.done').count() == 1)
+    g.click('[data-b=finish]'); wait(g, 400)
+    if g.locator('#ask [data-k=no]').count() and g.is_visible('#ask'): g.click('#ask [data-k=no]'); wait(g, 400)
+    s.check('finished workout is in history', len(history(g)) == 2, len(history(g)))
+    g.click('[data-k=hv-p2-1]'); wait(g)
+    for i in range(3): g.fill(f'#w0_0_{i}', '140'); g.fill(f'#r0_0_{i}', '8')
+    g.click('[data-b=finish]'); wait(g); s.check('asks about sets typed but not checked', g.is_visible('#ask')); g.click('#ask [data-k=yes]'); wait(g, 400); s.check('counts them', len(history(g)) == 3)
+
+
+def each_side(s):
+    """Left and right"""
+    g = start(s, workout(4, 'hv-p2-1', 'Heavy Tier 2 · Lift 1', 'Single-leg RDL', [('35', '8')] * 3)); g.click('[data-k=hv-p2-1]'); wait(g); q = '#sl2 '
+    s.check('one-leg lifts have L and R', g.locator(q + '[data-a=l]').count() == g.locator(q + '[data-a=rt]').count() == 3); s.check('two-leg lifts have one box', g.locator('#sl0 [data-a=l]').count() == 0 and g.locator('#sl0 [data-a=r]').count() == 3)
+    g.locator(q + '[data-a=chk]').first.click(); s.check('one tap logs both sides', g.input_value('#l2_0_0') == g.input_value('#rt2_0_0') == '8')
+    g.fill('#l2_0_1', '10'); g.fill('#rt2_0_1', '7'); g.locator(q + '[data-a=chk]').nth(1).click(); g.click('[data-b=finish]'); wait(g, 400)
+    if g.is_visible('#ask'): g.click('#ask [data-k=no]'); wait(g, 400)
+    go(g, 'history'); s.check('history shows each side', 'L10 R7' in text(g)); weak = [x for w in history(g) for e in w['sl'] for l in e['logs'].values() for x in l['sets'] if x.get('l') == '10']
+    s.check('the weaker side is the one that counts', weak and weak[0]['r'] == '7', weak)
+
+
+def links_from_run_plan(s):
+    """Links from Run Plan"""
+    g = start(s, SQUATS)
+    for code, name, words in (('hv-p2-1', 'Heavy Tier 2 · Lift 1', ''), ('hv-p2-1.half', 'Heavy Tier 2 · Lift 1', 'Lighter week'), ('hv-ess.nojump', 'Heavy · Runner essentials', ''), ('bw-t2-a.half', 'Bodyweight Tier 2 · Day A', '')):
+        link(g, s, code); s.check(code, title(g) == name and words in text(g), title(g))
+        if code == 'hv-ess.nojump': s.check('no jumps when it says so', 'Pogo' not in text(g))
+        g.click('[data-b=discard]'); wait(g)
+    page = (s.folder / 'run-plan/index.html').read_text(); keys = set(re.findall(r"k:'((?:hv|bw)-[a-z0-9-]+)'", (s.folder / 'strength-log/index.html').read_text()))
+    s.check('Run Plan still links here', 'logDo' in page and len(keys) > 5, len(keys))
+
+
+def own_programs(s):
+    """Copying a program, building one, and the exercise list"""
+    c = s.phone(); g = start(s, SQUATS, phone=c); g.click('[data-a=m-copy]'); wait(g)
+    s.check('a copy has every workout, and the tier in its name', g.locator('.ecard').count() == 5 and g.input_value('#pn') == 'My Heavy Tier 2'); s.check('the tier is in the data too', stored(g, 'my')['p'][0]['base'] == 'hv-p2')
+    g.locator('.ecard').nth(2).locator('[data-a=m-own]').click(); wait(g); g.locator('#ex0 [data-m=s]').select_option('4,4'); g.fill('#ex0 [data-m=r]', '5-7'); g.locator('#ex0 [data-m=r]').blur()
+    g.click('[data-a=m-pick]'); g.wait_for_selector('.xr'); count = len(json.loads((s.folder / 'strength-log/exercises.json').read_text())['list'])
+    s.check('the whole exercise list', g.locator('.xr').count() == count and s.fits(g), g.locator('.xr').count()); g.fill('#xq', 'goblet sq'); s.check('search', g.locator('.xr').count() == 1); g.fill('#xq', '')
+    g.click('[data-a=m-own-new]'); g.fill('#on', 'Sled <b>lunge'); g.fill('[data-f=r]', '8'); g.locator('[data-f=sd]').check(); g.click('[data-a=m-own-add]'); wait(g); g.click('[data-a=back]'); wait(g); g.click('[data-a=back]'); wait(g); g.click('[data-a=back]'); wait(g)
+    g.locator('.wk').nth(2).click(); wait(g); s.check('uses the change', '4 × 5–7' in g.inner_text('#sl0 .tgt') and title(g) == 'My Heavy Tier 2 · Lift 1', title(g)); s.check('your own exercise, one side at a time', 'Sled <b>lunge' in text(g) and g.locator('.sl').last.locator('[data-a=l]').count() > 0); g.click('[data-b=discard]'); wait(g)
+    link(g, s, 'hv-p2-1.half'); s.check('a Run Plan link opens your version', title(g) == 'My Heavy Tier 2 · Lift 1', title(g)); g.click('[data-b=discard]'); wait(g); link(g, s, 'hv-ess'); s.check('and the original when you haven’t changed it', title(g) == 'Heavy · Runner essentials'); g.click('[data-b=discard]'); wait(g)
+    go(g, 'settings'); g.click('.big[data-a=m-new]'); wait(g); g.click('[data-a=m-from][data-v=""]'); g.fill('#nn', 'Travel'); g.click('[data-a=m-create]'); wait(g); s.check('a blank program', g.locator('.ecard').count() == 0 and g.input_value('#pn') == 'Travel')
+    g.set_viewport_size({'width': 320, 'height': 700}); s.check('fits a small phone', s.fits(g))
+
+
+def settings_and_history(s):
+    """Settings, history, progress, and backup"""
+    c = s.phone(); g = start(s, SQUATS, workout(9, 'bw-t1-r', 'Bodyweight Tier 1 · Runner essentials', 'Full side plank with top-leg raise', [('', '30')]), phone=c)
+    go(g, 'settings'); g.locator('[data-a=on][data-v=bw]').uncheck(); wait(g); s.check('the last program can’t be turned off', g.locator('[data-a=on][data-v=hv]').is_disabled())
+    go(g, 'history'); s.check('history keeps programs that are off', 'Bodyweight Tier 1' in text(g) and s.fits(g)); s.check('a renamed exercise follows', 'Full side plank with leg raise' in text(g) and 'top-leg' not in text(g)); go(g, 'progress'); s.check('progress', 'Back squat' in text(g)); go(g, 'backup')
+    with g.expect_download() as d: g.click('[data-a=export]')
+    f = s.files / 'log.json'; d.value.save_as(f); n = s.open(s.phone(), APP); go(n, 'backup'); n.set_input_files('#imp', f); wait(n, 500); s.check('import a backup', len(history(n)) == 2); n.set_input_files('#imp', f); wait(n, 500); s.check('no doubles', len(history(n)) == 2)
+    many = [workout(i, 'hv-p2-1', 'Heavy Tier 2 · Lift 1', 'Back squat', [('135', '8')] * 3) for i in range(1, 700, 2)]; g = start(s, *many); t = time.time(); go(g, 'history'); s.check('350 workouts open quickly', time.time() - t < 3, round(time.time() - t, 1))
+
+
+def two_copies(s):
+    """Two copies open, and damaged data"""
+    c = s.phone(); a = start(s, phone=c); z = s.open(c, APP); z.locator('[data-a=start]').first.click(); z.locator('[data-a=chk]').first.click(); z.click('[data-b=finish]'); wait(z, 400)
+    if z.is_visible('#ask'): z.click('#ask [data-k=no]')
+    wait(z, 700); a.locator('[data-a=start]').nth(1).click(); a.locator('[data-a=chk]').first.click(); wait(a, 900); s.check('both copies’ workouts are kept', len(stored(a, 'sessions')) == 2, len(stored(a, 'sessions')))
+    g = start(s, SQUATS); g.evaluate("localStorage['strlog.my']='{oops'"); g.reload(); wait(g, 400); s.check('damaged programs are set aside', g.evaluate("localStorage['strlog.my.bad']") == '{oops' and g.locator('.wk').count() > 0)
+
+
+def offline_and_guide(s):
+    """Offline use, the guide, and version numbers"""
+    c = s.phone(worker=True); g = s.open(c, APP); g.evaluate('navigator.serviceWorker.ready.then(()=>1)'); wait(g, 1500); g.reload(); wait(g, 500); c.set_offline(True); g.reload(); wait(g, 600); s.check('opens offline', g.locator('.wk').count() > 0)
+    g.click('[data-a=m-copy]'); wait(g); g.locator('[data-a=m-own]').nth(2).click(); wait(g); g.click('[data-a=m-pick]'); wait(g, 700); s.check('exercise list works offline', g.locator('.xr').count() > 100)
+    g = s.open(s.phone(320), APP); go(g, 'guide')
+    for i in range(g.locator('.gd').count()):
+        if not g.locator('.gd').nth(i).evaluate('e=>e.open'): g.locator('.gd summary').nth(i).click()
+    s.check('guide fits a small phone', s.fits(g)); n = re.search(r'>Version (\d+)<', (s.folder / 'strength-log/index.html').read_text())[1]; s.check('version numbers match', f"strength-log-v{n}'" in (s.folder / 'strength-log/sw.js').read_text())
+
+
+run([logging, each_side, links_from_run_plan, own_programs, settings_and_history, two_copies, offline_and_guide])
