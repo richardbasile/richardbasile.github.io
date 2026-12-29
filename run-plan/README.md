@@ -38,10 +38,12 @@ The app has its own guide: open the menu and tap **User guide**. It's in `<templ
    - **A** is a goal race. The plan builds to it. You can have two if there's enough time between them.
    - **B** is a training race. The plan builds up enough to finish it comfortably, with a short taper and recovery.
    - **C** is a fun race. It counts toward your long run, and the plan doesn't build up to it.
-2. **Current running:** enter your weekly volume, long run, and easy pace, or zeros if you're coming back from time off. Choose run/walk or continuous running, and your strength program and tier.
+   - **No race yet?** Pick a 5K, 10K, half marathon, or marathon, and the app picks a goal day. You can move it, or swap in a real race later.
+2. **Current running:** enter your weekly volume, long run, and easy pace, or zeros if you're starting from zero. Choose run/walk or continuous running, and your strength program and tier.
 3. **Weekly layout:** start with a suggested week of 3, 4, or 5 runs, then move anything you like.
 
 ### What the plan does
+- **Starts beginners with the 12-week [Beginner Runner Program](https://richardbasile.github.io/beginner-runner-program).** That applies when you start from zero for a 5K or 10K, run three days a week, and have at least 12 weeks. If the race is later, the plan builds from there.
 - **Builds from what you do now.** Runs get longer a little at a time, with easier weeks along the way, a taper before goal races, and recovery after them.
 - **Writes runs in minutes.** Your easy pace is used to estimate miles.
 - **Adds speed work** once the base weeks are done, if you run at least four days a week. Long plans add a light one every other week before that, once you're ready.
@@ -89,6 +91,9 @@ The plan is in `trainplan.v1` in the browser's storage. Two copies of the app ca
 ### Changing the training rules
 The first script in `index.html` holds the rules and has no page code in it.
 - `CLS` – plan length, taper, longest run, and typical easy run for each goal distance, plus the least weekly running to start a marathon build from, the recovery weeks after a goal race, and the weeks needed before a second one
+- `START` – the 12-week program, run for run. It has to match `beginner-runner-program.html`, so change both. `starter` decides when a plan uses it, and `startWeeks` builds the weeks
+- `START_MAX` – the longest run when training for a 5K continues after the program
+- `goalDay` – picks the day for a goal without a race (`nr` on the race). `mv` means the runner moved it
 - `REC_VOL` and `REC_LONG` – how much to run in the recovery weeks after each goal race
 - `B_SHARE` – how much of a B race's time the long run should reach first; `LONG_B` – miles from which a B race gets a lighter week before it; `MID_B` – miles from which three lighter days follow one
 - `SPACE` – how far apart B races should be from each other, from a goal race, and from C races, and how many fit before a goal race; `raceWarn` writes the warnings
