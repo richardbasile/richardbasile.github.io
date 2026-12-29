@@ -37,6 +37,16 @@ These are general coaching choices, not medical advice.
 - **Speed work starts after the base weeks,** at four days a week, without walk breaks. Steps go up one at a time, even when a race cancels one. Long plans add light speed work every other week once the runner is ready.
 - **Finished weeks never change.** Edits rebuild from the current week on.
 
+## The base before a longer race
+- **A half marathon, marathon, or 50K plan needs a base first, in both time and miles.** Starting too low means bigger jumps from week to week, and slower runners don't reach their longest run.
+  - Half marathon: 2 h and 10 miles a week, with a long run of 1 h and 4 miles
+  - Marathon: 3 h and 15 miles a week, with a long run of 1 h 30 min and 6 miles
+  - 50K: 4 h and 20 miles a week, with a long run of 1 h 45 min and 8 miles
+- **If there's time, the plan starts with weeks that build the base.** They follow the usual growth limits, with easy weeks and no speed work.
+- **If there isn't time, the app won't build it,** and says the earliest it could work. After the base, a half needs at least 10 weeks, a marathon 16, and a 50K 18. This is one of the few things the runner can't override.
+- **From zero, a half marathon starts with the 12-week program,** which ends at an hour of running. The whole plan is about 26 weeks.
+- **It's checked for a new plan or a new goal race.** Plans already under way aren't stopped, and neither is the second of two goal races.
+
 ## Races
 - **A, B, and C.** The plan builds to an A race. A B race gets a short taper and recovery. A C race counts toward the long run and is run relaxed.
 - **Two A races at most,** with a minimum gap. Once both have passed, the older one makes room for another.
@@ -58,7 +68,7 @@ These are general coaching choices, not medical advice.
 - **A 5K or 10K starts with the 12-week Beginner Runner Program, run for run.** The app used to take 14 weeks and build to 75 minutes, which was too much for a first 5K and didn't match the web page. The two have to match.
 - **Be able to walk comfortably for 30 minutes first.**
 - **If the race is later than 12 weeks,** the program comes first. For a 5K, the long run then stops at 45 minutes.
-- **No marathon or 50K from zero** without building up first. A marathon with a real race date gets a warning. A 50K is refused.
+- **No marathon or 50K from zero** without building up first. A marathon needs a real race date, with enough time to build a base. A 50K is refused.
 
 ## Training without a race
 - The runner picks a distance, and the app picks a goal day with enough time to build up. It can be moved, and a real A race takes its place.

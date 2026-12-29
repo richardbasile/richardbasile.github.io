@@ -43,7 +43,8 @@ The app has its own guide: open the menu and tap **User guide**. It's in `<templ
 3. **Weekly layout:** start with a suggested week of 3, 4, or 5 runs, then move anything you like. The app suggests 3 or 4, and always 4 for a 50K.
 
 ### What the plan does
-- **Starts beginners with the 12-week [Beginner Runner Program](https://richardbasile.github.io/beginner-runner-program).** That applies when you start from zero for a 5K or 10K, run three days a week, and have at least 12 weeks. If the race is later, the plan builds from there.
+- **Starts beginners with the 12-week [Beginner Runner Program](https://richardbasile.github.io/beginner-runner-program).** That applies when you start from zero for a 5K, 10K, or half marathon, run three days a week, and have enough time. If the race is later, the plan builds from there.
+- **Asks for a base before a longer race.** If you're training for a half marathon, marathon, or 50K and don't run enough yet, the plan starts with weeks that build your base. If there isn't time for that, it says so.
 - **Builds from what you do now.** Runs get longer a little at a time, with easier weeks along the way, a taper before goal races, and recovery after them.
 - **Prepares you for a first 50K** with a marathon-style plan, a long run of up to 22 miles or 4 hours, and easy runs on tired legs the day after the long run.
 - **Writes runs in minutes.** For a half marathon, marathon, or 50K, you can pick whole miles instead. It's the same training either way. Miles come from your easy pace, and run/walk days and speed workouts stay in minutes.
@@ -98,6 +99,7 @@ The first script in `index.html` holds the rules and has no page code in it.
 - `CLS` – plan length, taper, longest run, and typical easy run for each goal distance, plus the least weekly running to start a marathon build from, the recovery weeks after a goal race, and the weeks needed before a second one
 - `FAR` – how far the long run goes for a half marathon, marathon, and 50K, which depends on easy pace. `clsFor` applies it
 - `EASE` – when the week before the longest run is an easy one
+- `BASE` – the running needed before a half marathon, marathon, or 50K plan, and the fewest weeks after it. `bq` on a goal race means it's checked, and those weeks have the phase `prep`
 - `START` – the 12-week program, run for run. It has to match `beginner-runner-program.html`, so change both. `starter` decides when a plan uses it, and `startWeeks` builds the weeks
 - `START_MAX` – the longest run when training for a 5K continues after the program
 - `goalDay` – picks the day for a goal without a race (`nr` on the race). `mv` means the runner moved it

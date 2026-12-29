@@ -114,6 +114,36 @@ test('marathon: an easy week before the longest run, when that run is over 3 hou
   }
 });
 
+test('a base comes first for a half marathon or longer', () => {
+  const r = random(31), need = {13.109: [120, 10, 60, 4, 10], 26.219: [180, 15, 90, 6, 16], 31.069: [240, 20, 105, 8, 18]}; // minutes and miles a week, minutes and miles for the long run, fewest weeks after
+  let built = 0, refused = 0;
+  for (let n = 0; n < 900; n++) {
+    const mi = r.pick([13.109, 26.219, 31.069]), [v, vm, l, lm, min] = need[mi], vol = r.pick([60, 90, 120, 150, 180, 240]), weeks = r.pick([16, 20, 24, 30, 40]);
+    const c = config(E, {vol, long: Math.round(vol * r.pick([.35, .5])), pace: r.pick([8, 10, 12, 14, 15]), lay: E.suggest('hv', r.pick([3, 4, 5])), by: r.pick([undefined, 'mi']), races: [race(E, weeks, mi, {bq: 1})]}), why = JSON.stringify(c);
+    const V = Math.max(v, vm * c.pace), L = Math.max(l, lm * c.pace), g = E.generate(copy(c)), prep = g.weeks.filter(w => w.phase === 'prep'), met = c.vol >= V - 2.5 && c.long >= L - 5;
+    if (c.vol >= V && c.long >= L + 5) A.equal(prep.length, 0, 'no extra weeks for someone who has the base: ' + why);
+    if (!met) A(prep.length || g.thin, why);
+    if (g.thin) { refused++; A(g.thin.from > E.monday(c.races[0].date), 'the date it suggests is later: ' + why); continue; }
+    if (!prep.length) continue;
+    built++;
+    const last = prep[prep.length - 1].st;
+    A(last.V >= V - 2.5 && last.L >= L - 2.5, 'the base is there when the plan starts: ' + why);
+    A(weeks - prep.length >= min, why);
+    A(!items(prep).some(i => i.t === 'speed'), 'no speed work yet');
+    A(!g.weeks.slice(prep.length).some(w => w.phase === 'prep'), 'the base weeks come first');
+    // rebuilt partway through, it stays the same plan
+    const at = r.int(weeks - 3) + 1, plan = E.anchor({v: 1, cfg: copy(c), frozen: [], done: {}}, E.addD(START, 7 * at)), again = E.allWeeks(E.clean(copy(plan))).weeks;
+    A.deepEqual(again.map(w => w.phase), g.weeks.map(w => w.phase), why);
+    again.forEach((w, i) => A(Math.abs(w.long - g.weeks[i].long) <= 10, `week ${i + 1}: ${g.weeks[i].long} to ${w.long}. ${why}`));
+  }
+  A(built > 200 && refused > 100, `${built} built, ${refused} refused`);
+  const zero = {vol: 0, long: 0, rw: 0, lay: E.suggest('bw', 3)}, phases = E.generate(config(E, {...zero, races: [race(E, 28, 13.109, {bq: 1})]})).weeks.map(w => w.phase);
+  A.equal(phases.filter(p => p === 'start').length, 12, 'from zero, a half starts with the 12-week program');
+  A.equal(E.diff(START, E.monday(E.goalDay(config(E, zero), 13.109, 1))) / 7 + 1, 26, 'and takes 26 weeks');
+  const two = E.generate(config(E, {vol: 90, long: 40, races: [race(E, 12, 6.214), race(E, 30, 13.109, {name: 'Second'})]}));
+  A(!two.thin && !two.weeks.some(w => w.phase === 'prep'), 'a race without the mark is not checked');
+});
+
 test('50K: tired-legs runs', () => {
   const r = random(9), old5 = {run: [0, 1, 2, 3, 5], long: 5, q: 2, str: [0, 2], core: [1, 3], ess: [1, 3], xt: [4], xtMode: 'cross'};
   for (let n = 0; n < 300; n++) {

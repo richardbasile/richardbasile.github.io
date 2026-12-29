@@ -120,6 +120,20 @@ def miles(s):
     s.check('a 5K has no choice of miles', g.locator('[data-a=by]').count() == 0)
 
 
+def base(s):
+    """The base a longer race needs"""
+    c = s.phone(320); g = s.open(c, APP, DAY1); add_race(g, 'Soon Marathon', '2027-04-24', '26.219'); next_step(g)
+    s.check('says what base a marathon needs', '3 h and 15 miles a week, with a long run of 1 h 30 min and 6 miles' in text(g) and s.fits(g)); running(g, 90, 40); next_step(g)
+    s.check('not enough time: stops, with the earliest date', 'There isn’t enough time before Soon Marathon' in error(g) and 'June' in error(g) and s.fits(g), error(g))
+    running(g, 180, 90); next_step(g); s.check('with the base, it goes on', 'Plan your week' in text(g))
+    c = s.phone(320); g = s.open(c, APP, DAY1); add_race(g, 'Fall Marathon', '2027-09-25', '26.219'); next_step(g); running(g, 90, 40); next_step(g); next_step(g)
+    s.check('enough time: base weeks come first', 'weeks build your base first' in text(g) and 'Building your base' in text(g) and s.fits(g)); next_step(g); g.wait_for_selector('.wn')
+    s.check('week 1 says so', 'Building your base' in text(g)); go(g, 'races'); g.click('[data-a=raceNew]'); g.fill('#rn', 'Spring Half'); pick_date(g, 'rd', '2027-03-20'); g.select_option('#rk', '13.109'); g.click('[data-a=pri][data-v=A]'); g.click('[data-a=raceSave]'); before = saved(g); g.click('[data-b=save]'); g.wait_for_timeout(300)
+    s.check('a new goal too soon is refused, and the plan is kept', 'There isn’t enough time before Spring Half' in error(g) and saved(g) == before, error(g))
+    g = s.open(s.phone(), APP, DAY1); add_goal(g, '13.109'); next_step(g); running(g, 0); s.check('a half from zero starts with the 12-week program', '12-week Beginner Runner Program' in g.inner_text('#bk')); next_step(g); next_step(g)
+    s.check('and the goal day leaves time for both', 'Sat, Jun 26, 2027' in text(g), text(g)[:400])
+
+
 def marathon_and_50k(s):
     """Long-run caps, the fifth day, and the 50K"""
     g = s.open(s.phone(), APP, DAY1); add_race(g, 'Big One', '2027-06-12', '26.219'); s.check('marathon: says where the long run stops', 'tops out at 20 miles or 3 1/2 hours' in text(g)); next_step(g); running(g, 300, 90); next_step(g)
@@ -179,4 +193,4 @@ def updates(s):
     finally: page.write_text(original)
 
 
-run([first_screen, beginner, race_plan, miles, marathon_and_50k, two_copies, guide, old_address, updates])
+run([first_screen, beginner, race_plan, miles, base, marathon_and_50k, two_copies, guide, old_address, updates])

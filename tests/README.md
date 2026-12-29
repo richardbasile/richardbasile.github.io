@@ -15,9 +15,9 @@ sh tests/run.sh rules    # only Run Plan's training rules, a few seconds
 ## What's here
 | File | What it checks |
 |---|---|
-| `run-plan-engine.test.js` | The training rules: the 12-week program matches its web page, long runs grow safely and stop at their caps, finished weeks never change, a plan in miles is the same training as one in minutes, and the 50K's tired-legs runs land on the right days |
+| `run-plan-engine.test.js` | The training rules: the 12-week program matches its web page, long runs grow safely and stop at their caps, finished weeks never change, a plan in miles is the same training as one in minutes, longer races get base weeks first, and the 50K's tired-legs runs land on the right days |
 | `run-plan-compare.js` | Not a pass or fail. It shows which plans a rule change alters, compared with an earlier commit |
-| `run_plan_app.py` | Run Plan's screens: setup, races, goals, miles, the 50K, weekly layout, backups, calendar, the old address, and updates |
+| `run_plan_app.py` | Run Plan's screens: setup, races, goals, miles, the base a longer race needs, the 50K, weekly layout, backups, calendar, the old address, and updates |
 | `strength_log_app.py` | The Strength Log's screens: logging, left and right, links from Run Plan, custom programs, history, backups, and offline use |
 | `engine.js`, `browser.py` | Shared code |
 
