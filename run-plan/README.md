@@ -54,7 +54,7 @@ The app has its own guide: open the menu and tap **User guide**. It's in `<templ
 - **Warns you** about things like races too close together or not enough time to build.
 
 ### While you train
-- **Check off** runs and workouts as you do them. Check-offs help the app decide when to suggest adding or dropping a running day.
+- **Log your runs.** One tap checks off a run as planned. If you ran more or less, tap the time and enter your minutes, or miles if the run is in miles. Race plans use what you logged. Check-offs also help the app decide when to suggest adding or dropping a running day.
 - **Repeat a week** if it was rough, or switch a cross-training day to an easy run.
 - **Change anything later.** Finished weeks stay as they were, and the plan rebuilds from the current week.
 - **Plan a fourth running day** ahead of time. The app asks if you're ready when that week comes.
@@ -129,7 +129,7 @@ Both the time and the miles have to be there before the plan for a longer race s
 
 ### 4. Grow a little at a time
 - **Week 1 is close to what the runner does now.** It's less when three runs can't hold it all, because easy runs aren't longer than the long run. The app says so.
-- **The long run** grows by 5 minutes at most until it reaches 1 h 30 min. After that, it's 10 minutes or 10%, whichever is more. It's also checked against the longest run of the last 30 days, so a missed long run can't lead to a big jump. The 12-week program is the one exception. It keeps its own steps, which match the web page.
+- **The long run** grows by 5 minutes at most until it reaches 1 h 30 min. After that, it's 10 minutes or 10%, whichever is more. It's also checked against the longest run scheduled in the last 30 days, so a race or an easy week can't lead to a big jump. It doesn't use what was logged, so missed runs don't change the training weeks. The runner can repeat a week or update their current running. The 12-week program is the one exception. It keeps its own steps, which match the web page.
 - **The weekly total** aims to grow by 10% or 15 minutes at most, whichever is more. Some weeks grow faster: when the plan began below what the runner does now, and in the 50K's tired-legs weeks.
 - With time to spare, growth is spread out evenly instead of going as fast as it can.
 - **Every fourth week is an easy one:** the long run drops to about 70% and the week to about 75%. There's no speed work.
@@ -157,6 +157,7 @@ Both the time and the miles have to be there before the plan for a longer race s
 - **C races** take the place of a long run within two days, or of that day's run.
 - **A second goal race** needs time for recovery from the first, plus at least 3 weeks for a 5K, 4 for a 10K, 5 for 10 miles, 6 for a half, 8 for a marathon, or 12 for a 50K. A half or longer also needs its base (rule 2), and more weeks if that has to be built.
 - **Walk breaks on race day** are planned when the longest run of the last 30 days is under 70% of the race time at easy pace. The shorter it is, the more often the breaks come. An hour of running is enough for a 10K at any pace. Everyone walks some of a 50K.
+- **Race plans use what was logged** once three runs are checked off in the last three weeks. From the first check-off on, a run that isn't checked off counts as missed. Runs still to come count as planned. Someone who doesn't log gets a race plan based on the schedule.
 - **50K:** easy runs on tired legs go the day after the long run, about nine, seven, and four weeks before the race.
 
 ### 8. Write it in minutes or miles

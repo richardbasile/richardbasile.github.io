@@ -97,8 +97,11 @@ It's a marathon plan with a longer long run, plus runs on tired legs the day aft
 - **The minutes and the 15% for trail miles are estimates.** Change them if a real plan shows better ones.
 
 ## The app
-- **The name says what it does.** It was Training Plan until version 49, which sounded like a web page. Run Log was turned down because it doesn't record runs. The old address has to keep working.
+- **The name says what it does.** It was Training Plan until version 49, which sounded like a web page. Run Log was turned down because the app didn't record runs then. Since version 65 it logs minutes or miles, but it's still a plan first. The old address has to keep working.
 - **It updates itself,** checking at most once an hour, and asks first if something would be lost.
 - **After an update, it checks the saved races** against the current rules. If they'd build a different plan, it offers a rebuild and shows the plan now and the rebuilt plan side by side. The rows go in the order things happen, so the next race comes before the goal race. It never changes the plan by itself, even for a rule that would refuse a new race. The runner is already training for it, so they decide. When the saved plan would still get them ready, the card says that too. Turned down: staying quiet in that case, because it hid a rebuild the runner would have wanted.
+- **Runs are logged in one tap.** A check mark means it went as planned, and the runner only types a number when it didn't. A check mark alone couldn't tell a 60-minute run from a 30-minute one.
+- **Race plans use logged runs,** so they don't tell someone who missed the training that they're ready. Someone who never logs isn't treated as having missed everything.
+- **Missed minutes are never made up.** They aren't added to later runs.
 - **The Strength Log is optional.** Turning it off only hides the links.
 - **The first screen asks "What are you training for?"** On Android the install card comes after it. On an iPhone it comes first, because a plan started in Safari doesn't carry over.

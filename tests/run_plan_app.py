@@ -96,6 +96,38 @@ def race_plan(s):
         n = s.open(s.phone(), APP + '#backup', DAY1); n.set_input_files('#imp', f); n.wait_for_timeout(400); s.check(f'import a {app} backup', saved(n)['cfg']['races'] == plan['cfg']['races'])
 
 
+def logging(s):
+    """Logging what was run"""
+    c = s.phone(); g = s.open(c, APP, DAY1); add_race(g, 'Spring Half', '2027-04-24', '13.109'); next_step(g); running(g, 165, 60); finish_setup(g)
+    s.check('future runs can be checked off but not timed', g.locator('button.q').count() <= 1)
+    g = s.open(c, APP, '2027-01-03'); run = g.locator('button.q').first; key = run.get_attribute('data-k'); planned = run.inner_text()
+    run.click(); s.check('asks how long, filled in with the plan', 'How long did you run?' in text(g) and g.input_value('#ranv').isdigit() and g.evaluate("document.activeElement.id") == 'ranv' and s.fits(g))
+    g.fill('#ranv', 'abc'); g.click('[data-a=ranSave]'); s.check('asks again for something else', 'such as 45' in g.inner_text('#ranerr') and key not in saved(g)['done'])
+    g.fill('#ranv', '0'); g.click('[data-a=ranSave]'); s.check('zero is a missed run', 'leave it unchecked' in g.inner_text('#ranerr'))
+    g.fill('#ranv', '12'); g.keyboard.press('Enter'); one = g.locator(f'button.q[data-k="{key}"]')
+    s.check('saves the minutes and checks it off', saved(g)['ran'] == {key: {'m': 12}} and saved(g)['done'] == {key: 1} and 'Ran 12 min · planned' in one.inner_text())
+    g.reload(); g.wait_for_selector('.wn'); s.check('kept after a reload', 'Ran 12 min' in text(g))
+    one.click(); g.keyboard.press('Escape'); s.check('Escape closes it', g.locator('#ranv').count() == 0 and 'Ran 12 min' in text(g))
+    go(g, 'backup')
+    with g.expect_download() as d: g.click('[data-a=export]')
+    f = s.files / 'logged.json'; d.value.save_as(f); n = s.open(s.phone(), APP + '#backup', DAY1); n.set_input_files('#imp', f); n.wait_for_timeout(400); s.check('a backup keeps it', saved(n)['ran'] == {key: {'m': 12}})
+    go(g, 'week'); g.locator(f'.chk[data-k="{key}"]').click(); s.check('unchecking clears it', saved(g)['done'] == {} and not saved(g).get('ran') and one.inner_text() == planned)
+    # race week, after short long runs
+    g.evaluate("""()=>{const p=JSON.parse(localStorage['trainplan.v1']),ws=Engine.allWeeks(p).weeks;p.done={};p.ran={};
+      for(const d of ws.flatMap(w=>w.days))for(const i of d.it)if(d.date<'2027-04-19'&&Engine.RUNS.includes(i.t)){const k=d.date+'|'+i.t;p.done[k]=1;if(i.t==='long')p.ran[k]={m:45}}localStorage['trainplan.v1']=JSON.stringify(p)}""")
+    g = s.open(c, APP + '#raceplans', '2027-04-19'); t = text(g)
+    s.check('the race plan uses it, and says so', 'That counts what you’ve logged so far' in t and 'and repeat.' in t)
+    # miles
+    c = s.phone(); g = s.open(c, APP, DAY1); add_race(g, 'Spring Half', '2027-04-24', '13.109'); next_step(g); running(g, 165, 60); finish_setup(g)
+    g.evaluate("()=>{const p=JSON.parse(localStorage['trainplan.v1']);p.cfg.by='mi';localStorage['trainplan.v1']=JSON.stringify(p)}")
+    g = s.open(c, APP, '2027-01-03'); q = g.locator('button.q').last; k = q.get_attribute('data-k'); q.click(); full = g.input_value('#ranv')
+    g.fill('#ranv', '2.5'); g.click('[data-a=ranSave]'); s.check('miles', saved(g)['ran'][k] == {'m': 30, 'mi': 2.5} and 'Ran 2.5 mi · planned' in text(g))
+    g.locator(f'button.q[data-k="{k}"]').click(); g.fill('#ranv', full); g.click('[data-a=ranSave]'); s.check('the planned distance is a plain check-off', k not in saved(g).get('ran', {}) and saved(g)['done'][k] == 1)
+    g = s.open(s.phone(width=320), APP, DAY1); add_race(g, 'Spring Half', '2027-04-24', '13.109'); next_step(g); running(g, 165, 60); finish_setup(g)
+    if g.locator('button.q').count(): g.locator('button.q').first.click()
+    s.check('fits a small phone', s.fits(g))
+
+
 def miles(s):
     """A plan in miles"""
     c = s.phone(320); g = s.open(c, APP, DAY1); add_race(g, 'Spring Half', '2027-04-24', '13.109'); add_race(g, 'Tune-up 10K', '2027-03-20', '6.214', 'C'); next_step(g)
@@ -234,4 +266,4 @@ def updates(s):
     finally: page.write_text(original)
 
 
-run([first_screen, beginner, race_plan, miles, base, run_walk, marathon_and_50k, two_copies, after_update, guide, old_address, updates])
+run([first_screen, beginner, race_plan, logging, miles, base, run_walk, marathon_and_50k, two_copies, after_update, guide, old_address, updates])

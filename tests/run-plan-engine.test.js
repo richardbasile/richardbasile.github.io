@@ -330,3 +330,51 @@ test('a planned fourth day only starts in an easy week, clear of races and run/w
     A.equal(JSON.stringify(plan.weeks.filter(x => x.start < from).map(x => x.days)), JSON.stringify(before.weeks.filter(x => x.start < from).map(x => x.days)));
   }
 });
+
+test('race plans use what was logged', () => {
+  const key = (d, i) => d.date + '|' + i.t + (i.t === 'race' ? '|' + i.n : '');
+  const made = (c, today, ran) => { // ran says what happened on each past run: true, minutes, or nothing
+    const plan = {cfg: copy(c), frozen: [], done: {}, ran: {}};
+    for (const d of flat(E.generate(copy(c)).weeks)) for (const i of d.it) if (d.date < today && isRun(i)) { const v = ran(d, i); if (v) plan.done[key(d, i)] = 1; if (v > 1) plan.ran[key(d, i)] = {m: v}; }
+    return plan;
+  };
+  const of = (plan, today) => { const g = E.allWeeks(plan, today), r = plan.cfg.races[0]; return E.racePlan(plan.cfg, g.weeks, r, g.log); };
+  const c = config(E, {long: 60, lay: E.suggest('hv', 3), races: [race(E, 16, 13.109)]}), sched = E.racePlan(c, E.generate(copy(c)).weeks, c.races[0]);
+  const day = week => E.addD(START, 7 * (week - 1)), late = day(12);
+  A.equal(sched.walk, null); A.equal(sched.less, false);
+
+  const none = of(made(c, day(16), () => false), day(16)), all = of(made(c, day(16), () => true), day(16));
+  A.deepEqual(none, sched, 'someone who never logs keeps the race plan from the schedule'); A.deepEqual(all, sched, 'every run as planned changes nothing');
+
+  const half = of(made(c, day(16), (d, i) => i.t === 'long' && d.date >= late ? Math.round(i.m / 2) : true), day(16));
+  A(half.less && half.walk && half.mode === 'breaks', 'half of each long run adds walk breaks'); A(half.m <= 70 && half.m >= 40);
+  const missed = of(made(c, day(16), (d, i) => i.t !== 'long' || d.date < late), day(16));
+  A(missed.less && missed.walk, 'long runs that were not checked off count as missed');
+  const more = of(made(c, day(16), (d, i) => i.t === 'long' ? i.m + 20 : true), day(16));
+  A.equal(more.m, sched.m + 20); A.equal(more.less, false);
+
+  const early = of(made(c, day(6), (d, i) => i.t === 'long' ? 20 : true), day(6));
+  A.equal(early.less, false, 'runs still to come count as planned'); A.equal(early.walk, null);
+  const two = made(c, day(16), () => false); let n = 0;
+  for (const d of flat(E.generate(copy(c)).weeks)) for (const i of d.it) if (isRun(i) && d.date > late && n < 2) { two.done[key(d, i)] = 1; two.ran[key(d, i)] = {m: 10}; n++; }
+  A.deepEqual(of(two, day(16)), sched, 'two check-offs are too few to go by');
+
+  // finished weeks are stored, and give the same answer
+  const plan = made(c, day(16), (d, i) => i.t === 'long' && d.date >= late ? 45 : true), stored = E.anchor(copy(plan), day(16));
+  A(stored.frozen.length > 10); A.equal(of(stored, day(16)).m, of(plan, day(16)).m); A.deepEqual(of(stored, day(16)).walk, of(plan, day(16)).walk);
+
+  // the 12-week program: going 30 minutes without a break has to have happened
+  const z = config(E, {vol: 0, long: 0, rw: 0, lay: E.suggest('hv', 3), races: [race(E, 14, 3.107)]}), eve = E.addD(z.races[0].date, -1);
+  const ok = of(made(z, eve, () => true), eve), short = of(made(z, eve, (d, i) => i.iv ? 10 : i.t === 'long' ? 10 : 10), eve);
+  A.equal(ok.walk, null); A(short.walk, 'a runner who only did 10 minutes at a time gets walk breaks');
+
+  // logging never changes the training
+  const train = p => JSON.stringify(flat(E.allWeeks(p, day(12)).weeks).map(d => d.it.map(i => [i.t, i.m, i.rw])));
+  A.equal(train(made(c, day(12), (d, i) => i.t === 'long' ? 20 : i.t === 'run')), train({cfg: copy(c), frozen: [], done: {}}));
+});
+
+test('a saved plan keeps what was logged, and drops anything that is not a run', () => {
+  const c = config(E, {races: [race(E, 16, 13.109)]}), k = '2027-01-09|long';
+  const p = E.clean({v: 1, cfg: c, frozen: [], done: {[k]: 1}, ran: {[k]: {m: 72, mi: 6, x: 1}, '2027-01-05|run': {m: 30}, bad: {m: 'x'}}});
+  A.deepEqual(p.ran, {[k]: {m: 72, mi: 6}}); A.equal(E.clean({v: 1, cfg: c, frozen: [], done: {}}).ran, undefined);
+});
