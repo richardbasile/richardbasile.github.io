@@ -54,7 +54,7 @@ The app has its own guide: open the menu and tap **User guide**. It's in `<templ
 - **Warns you** about things like races too close together or not enough time to build.
 
 ### While you train
-- **Log your runs.** One tap checks off a run as planned. If you ran more or less, tap the time and enter your minutes, or miles if the run is in miles. Race plans use what you logged. Check-offs also help the app decide when to suggest adding or dropping a running day.
+- **Log your runs.** One tap checks off a run as planned. If you ran more or less, tap the time and enter your minutes, or miles if the run is in miles. Race plans use what you logged, and the app offers to adjust your plan if you fall behind. Check-offs also help the app decide when to suggest adding or dropping a running day.
 - **Repeat a week** if it was rough, or switch a cross-training day to an easy run.
 - **Change anything later.** Finished weeks stay as they were, and the plan rebuilds from the current week.
 - **Plan a fourth running day** ahead of time. The app asks if you're ready when that week comes.
@@ -129,7 +129,7 @@ Both the time and the miles have to be there before the plan for a longer race s
 
 ### 4. Grow a little at a time
 - **Week 1 is close to what the runner does now.** It's less when three runs can't hold it all, because easy runs aren't longer than the long run. The app says so.
-- **The long run** grows by 5 minutes at most until it reaches 1 h 30 min. After that, it's 10 minutes or 10%, whichever is more. It's also checked against the longest run scheduled in the last 30 days, so a race or an easy week can't lead to a big jump. It doesn't use what was logged, so missed runs don't change the training weeks. The runner can repeat a week or update their current running. The 12-week program is the one exception. It keeps its own steps, which match the web page.
+- **The long run** grows by 5 minutes at most until it reaches 1 h 30 min. After that, it's 10 minutes or 10%, whichever is more. It's also checked against the longest run scheduled in the last 30 days, so a race or an easy week can't lead to a big jump. Runs that were missed or cut short are handled in rule 9. The 12-week program is the one exception. It keeps its own steps, which match the web page.
 - **The weekly total** aims to grow by 10% or 15 minutes at most, whichever is more. Some weeks grow faster: when the plan began below what the runner does now, and in the 50K's tired-legs weeks.
 - With time to spare, growth is spread out evenly instead of going as fast as it can.
 - **Every fourth week is an easy one:** the long run drops to about 70% and the week to about 75%. There's no speed work.
@@ -163,6 +163,30 @@ Both the time and the miles have to be there before the plan for a longer race s
 ### 8. Write it in minutes or miles
 - Every plan is built in minutes. Miles are worked out at the end from the runner's easy pace, so the training is the same.
 - Miles are only for a half marathon or longer. Long runs round down and grow one mile at a time, so a few plans peak a mile or more short. Easy runs round to the nearest mile, and make up the difference.
+
+### 9. Adjust when runs are missed or cut short
+This only applies to a runner who logs: three runs checked off in the last four weeks. From the first check-off on, a run that isn't checked off counts as missed. The app offers a change and shows both plans side by side. The runner decides.
+
+**It offers to adjust the plan when either is true:**
+- **Less than 80% of the planned time** was run over the last three weeks.
+- **The next long run is more than 20% longer** than the longest run in the last three weeks, and that run was shorter than planned.
+
+**The adjusted plan starts from what was run:**
+- **The long run** is one normal step (rule 4) past the longest run in the last three weeks. It's never longer than the plan already had.
+- **The weekly total** is the average of the last three weeks, not counting easy weeks or weeks without a run.
+- **After two weeks without a run,** both start at about 75% of the last full week.
+- From there it builds by the same rules as any plan. If there isn't time to reach the usual longest run, the app says so, and the race plan may add walk breaks.
+
+**In the 12-week program,** the weeks are fixed, so the app suggests repeating instead:
+- It asks when two or more of last week's runs were missed or cut to less than 80%. The program picks up at the first week that was missed.
+- After two weeks without a run, it goes back to the last week that was finished.
+- Without a race, the goal day moves back by the same number of weeks.
+
+**It stays out of the way:**
+- Missed minutes are never added to later runs, and running more than planned doesn't speed up the plan.
+- If the runner keeps the plan, it doesn't ask again for three weeks, or one week in the program.
+- It doesn't ask during a taper, recovery, or the three weeks after an adjustment.
+- A run cut to less than 80% doesn't count as finished when the app decides whether to suggest adding or dropping a running day.
 
 ### What the app refuses, and what it warns about
 - **It won't build** a longer race without time for a base, a 50K from zero, a marathon from zero without a race date, a goal race longer than a 50K, more than two goal races, two goal races too close together, or two races on one day.
@@ -229,4 +253,6 @@ The first script in `index.html` holds the rules and has no page code in it.
 - `SPREAD` – how weekday easy time is split when there is no speed day
 - `SPEED` – the speed workouts, easiest first. A runner moves up one step at a time from the last one they were given
 - `LIGHT` – light speed work during a long base: when it can start, how often it comes, and how far it stays from races
+- `BEHIND` – when to offer a plan built from what the runner logged (rule 9). `behind` checks for it and builds the plan. `adv.noBack` is the day it can ask again
+- `FULL` – how much of a run has to be done for it to count as finished
 - `LAYOUTS` – the suggested weeks

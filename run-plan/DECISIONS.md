@@ -102,6 +102,9 @@ It's a marathon plan with a longer long run, plus runs on tired legs the day aft
 - **After an update, it checks the saved races** against the current rules. If they'd build a different plan, it offers a rebuild and shows the plan now and the rebuilt plan side by side. The rows go in the order things happen, so the next race comes before the goal race. It never changes the plan by itself, even for a rule that would refuse a new race. The runner is already training for it, so they decide. When the saved plan would still get them ready, the card says that too. Turned down: staying quiet in that case, because it hid a rebuild the runner would have wanted.
 - **Runs are logged in one tap.** A check mark means it went as planned, and the runner only types a number when it didn't. A check mark alone couldn't tell a 60-minute run from a 30-minute one.
 - **Race plans use logged runs,** so they don't tell someone who missed the training that they're ready. Someone who never logs isn't treated as having missed everything.
-- **Missed minutes are never made up.** They aren't added to later runs.
+- **Missed minutes are never made up.** They aren't added to later runs. When enough of them add up, the plan starts from what the runner did and builds from there.
+- **There are two checks, because one isn't enough.** Someone who cuts every long run in half can still log more than 80% of their time.
+- **The long-run check is a percentage of the run, 20%.** Turned down: a fixed 10 minutes, which is a big jump from a 40-minute run and a small one from 2 hours. Also turned down: 10% and 15%, which ask too often after one missed run, and 25%, which would let someone go from 2 h 30 min to 3 h 7 min.
+- **Someone regaining fitness still grows by 5 minutes a week.** Allowing 10 would only raise the longest run by about 10 minutes.
 - **The Strength Log is optional.** Turning it off only hides the links.
 - **The first screen asks "What are you training for?"** On Android the install card comes after it. On an iPhone it comes first, because a plan started in Safari doesn't carry over.
