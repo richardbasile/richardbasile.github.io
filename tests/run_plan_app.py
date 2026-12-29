@@ -172,10 +172,13 @@ def after_update(s):
         p = saved(g); p['cfg']['races'][0]['mi'] = float(distance)  # a goal from before the base check has no mark on it
         del p['rv']
         g.evaluate("p=>localStorage['trainplan.v1']=JSON.stringify(p)", p); g.close(); return c, s.open(c, APP, day), p
-    for volume, long in ((0, 0), (80, 30), (165, 60)):
-        c, g, p = setup('2027-11-13', volume, long); s.check(f'{volume} min a week: no card when the plan gets to the base in time', g.locator('#rv').count() == 0, g.locator('#rv').count() and g.inner_text('#rv'))
+    c, g, p = setup('2027-11-13', 0, 0); card = g.inner_text('#rv')
+    s.check('from zero: offers the 12-week program, and says what changes', 'starts with the 12-week Beginner Runner Program' in card and 'instead of' in card and 'it’s your choice' in card and s.fits(g), card)
+    g.click('[data-a=rv][data-v=go]'); g.wait_for_timeout(200); s.check('rebuilding starts the program', '12-week program' in text(g) and g.locator('#rv').count() == 0)
+    c, g, p = setup('2027-11-13', 80, 30); s.check('below the base: offers base weeks', re.search(r'starts with \d+ weeks to build your base', g.inner_text('#rv')) is not None, g.inner_text('#rv'))
+    c, g, p = setup('2027-11-13', 165, 60); s.check('with the base, the plan is the same, so no card', g.locator('#rv').count() == 0, g.locator('#rv').count() and g.inner_text('#rv'))
     c, g, p = setup('2027-10-23', 45, 15, '31.069', '2027-01-13', '8:00'); g.locator('.chk').first.click(); card = g.inner_text('#rv')
-    s.check('a plan that gets there too late: offers more weeks to build it', 'I checked your races' in card and re.search(r'gives you \d+ weeks to build that first', card) is not None and s.fits(g), card)
+    s.check('a plan that gets there too late: offers more weeks to build it', 'I checked your races' in card and re.search(r'starts with \d+ weeks to build your base', card) is not None and 'too late' in card and s.fits(g), card)
     s.check('nothing has changed yet', saved(g)['cfg'] == p['cfg']); done = saved(g)['done']; g.click('[data-a=rv][data-v=go]'); g.wait_for_timeout(200); q = saved(g)
     s.check('updating adds base weeks, and keeps finished weeks and check-offs', 'Building your base' in text(g) and len(q['frozen']) == 2 and q['done'] == done and g.locator('#rv').count() == 0)
     g.close(); g = s.open(c, APP, '2027-01-13'); s.check('the card is gone for good', g.locator('#rv').count() == 0)

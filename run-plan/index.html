@@ -158,7 +158,7 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup and export</button>
 <button data-nav="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>User guide</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 60</p>
+<p class="ver">Version 61</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <!-- the user guide. Change it here when the app changes -->
@@ -183,7 +183,7 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 <details class="gd"><summary>Strength days</summary><p>Each one shows what to do that week, with a How to link. The plan uses the tier you pick and won’t move you up by itself, so use the checks on the program page. If you use the Strength Log, this week’s strength days link to it and tell it when to go lighter.</p></details>
 <details class="gd"><summary>After your goal race</summary><p>Recovery weeks are already in the plan. To keep training, <a href="#races">add your next race or pick a distance</a>.</p></details>
 <details class="gd"><summary>Save, export, and move phones</summary><p>On an iPhone, install it before you start. Safari can erase what you save if you don’t come back for about a week, but the installed app keeps it.</p><p>Your plan is saved only on this device. <a href="#backup">Backup and export</a> can save a backup file, a calendar file, or a PDF. To move to a new phone, export a backup, send yourself the file, and import it in the app there.</p></details>
-<details class="gd"><summary>Updates and offline use</summary><p>The app works without a connection once you’ve opened it. It looks for a new version when you open it or come back to it, and updates itself. If you’re in the middle of something, it shows an Update button instead.</p><p>After an update, the app checks your saved races against the current rules. If it finds something, it tells you at the top of This week, and you choose whether to update your plan. If it finds nothing new, it stays quiet.</p><p> The version number is at the bottom of the menu.</p></details>
+<details class="gd"><summary>Updates and offline use</summary><p>The app works without a connection once you’ve opened it. It looks for a new version when you open it or come back to it, and updates itself. If you’re in the middle of something, it shows an Update button instead.</p><p>After an update, the app checks your saved races against the current rules. If the rules would build your plan differently now, it says how at the top of This week, and offers to rebuild it. You can keep the plan you have. If there’s nothing new, it stays quiet.</p><p> The version number is at the bottom of the menu.</p></details>
 </template>
 <script>
 /* Automatic updates. The same code is in both apps, so change it in both.
@@ -1273,20 +1273,26 @@ function findings(p){
   const items=[],up=E.goals(p.cfg).filter(r=>r.date>=today());if(!up.length)return{items,better:null};
   let better=E.anchor(cp(p),today()),change=false;const c=better.cfg,add=(k,x)=>items.push({k,x});
   if(up.length>1){const x=gapErr({races:up});if(x)add('gap:'+up.map(r=>r.name+r.date).join(),x)}
-  /* a goal race from before the base check. It's fine if the plan gets to the base by itself, with enough weeks left after that */
-  const ws=E.allWeeks(better).weeks,gets=r=>{const b=E.baseFor(c,r.mi),prev=E.goals(c).filter(x=>x.date<r.date).pop(),l=ws.filter(w=>w.start<=r.date&&w.start>=E.monday(today())&&(!prev||w.start>prev.date)&&w.phase!=='recover'),i=l.findIndex(w=>w.st.V>=b.V-2.5&&w.st.L>=b.L-2.5);return i>=0&&(l.length-i>=b.min||i===0)};
-  const old=up.filter(r=>r.mi>10.5&&!r.bq&&!gets(r)),count=(q,k)=>E.allWeeks(q).weeks.filter(w=>w.phase===k&&w.start>=E.monday(today())).length;
+  /* a goal race from before the base check. If the current rules would train the runner differently, offer that plan */
+  const from=E.monday(today()),ahead=q=>E.allWeeks(q).weeks.filter(w=>w.start>=from),train=q=>JSON.stringify(ahead(q).map(w=>w.days.map(d=>d.it.map(x=>[x.t,x.m,x.rw]))));
+  const old=up.filter(r=>r.mi>10.5&&!r.bq),k=r=>'base:'+r.name+r.date;
   if(old.length){
     const t=cp(better);for(const r of t.cfg.races)if(old.some(x=>x.name===r.name&&x.date===r.date))r.bq=1;if(t.cfg.o)delete t.cfg.o.pe;
-    const thin=E.generate(t.cfg).thin,n=count(t,'prep')-count(better,'prep'),s=count(t,'start')-count(better,'start'),k=r=>'base:'+r.name+r.date;
-    if(thin){const r=up.find(x=>x.name===thin.name)||old[0];add(k(r),`${r.name}: a ${E.cls(r.mi).name} plan now starts from a base of at least ${baseWords(r.mi)}. Yours doesn’t get there in time, so this race isn’t a good fit yet. The earliest I’d plan it for is the week of ${fd(thin.from,{month:'long',day:'numeric',year:'numeric'})}. A later or shorter race would be safer.`)}
-    else if(n+s>0){const r=old[0];add(k(r),`${r.name}: a ${E.cls(r.mi).name} plan now starts from a base of at least ${baseWords(r.mi)}, and yours gets there too late. Updating your plan gives you ${wks(n+s)} to build that first.`);better=t;change=true}
+    const a=ahead(better),b=ahead(t),thin=E.generate(t.cfg).thin;
+    /* does the plan get to the base by itself, with enough weeks left after that? */
+    const gets=r=>{const x=E.baseFor(c,r.mi),prev=E.goals(c).filter(y=>y.date<r.date).pop(),l=a.filter(w=>w.start<=r.date&&(!prev||w.start>prev.date)&&w.phase!=='recover'),i=l.findIndex(w=>w.st.V>=x.V-2.5&&w.st.L>=x.L-2.5);return i>=0&&(l.length-i>=x.min||i===0)};
+    if(thin){const r=up.find(x=>x.name===thin.name)||old[0];if(!gets(r))add(k(r),`${r.name}: a ${E.cls(r.mi).name} plan now starts from a base of at least ${baseWords(r.mi)}. Yours doesn’t get there in time, so this race isn’t a good fit yet. The earliest I’d plan it for is the week of ${fd(thin.from,{month:'long',day:'numeric',year:'numeric'})}. A later or shorter race would be safer.`)}
+    else if(train(t)!==train(better)){
+      const r=old.find(x=>!gets(x))||old[0],n=b.filter(w=>w.phase==='prep').length-a.filter(w=>w.phase==='prep').length,st=b.some(w=>w.phase==='start')&&!a.some(w=>w.phase==='start'),i=b.reduce((m,w,j)=>w.phase==='start'||w.phase==='prep'?j:m,-1);
+      const how=st?`starts with the 12-week Beginner Runner Program${n>0?`, and then ${wks(n)} to build your base`:''}`:n>0?`starts with ${wks(n)} to build your base`:'is laid out differently';
+      const then=i>=0&&a[i]&&Math.abs(b[i].run-a[i].run)>=10?` By the week of ${fd(b[i].start)}, you’d run ${h(b[i].run)} a week instead of ${h(a[i].run)}.`:'';
+      add(k(r),`${r.name}: under the current rules, your plan ${how}.${then} ${gets(r)?'The plan you have gets you ready in time too, so it’s your choice.':'The plan you have gets to that base too late.'}`);better=t;change=true}
   }
   /* a plan that was changed after it started keeps the longest run it began with */
   const A=E.goal(better.cfg),o=better.cfg.o,top=E.clsFor(better.cfg)(A.mi).peak;
   if(o&&A.date>=today()&&o.peak<top-4&&!(better.cfg.pk&&A.mi<=4)){
     const t=cp(better),a=longest(better);t.cfg.o.peak=top;const b=longest(t);
-    if(Math.abs(b-a)>=10){add('limit:'+A.name+A.date,`${A.name}: the limit for your long run has changed. Updating your plan makes your longest one ${h(b)} instead of ${h(a)}.`);better=t;change=true}
+    if(Math.abs(b-a)>=10){add('limit:'+A.name+A.date,`${A.name}: the limit for your long run has changed. Rebuilding makes your longest one ${h(b)} instead of ${h(a)}.`);better=t;change=true}
   }
   if(p.rv?.was)add('long',`Your longest run is now ${h(longest(p))}. It was ${h(p.rv.was)}.`);
   for(const x of notes(p))add(warnKey(x),x);
@@ -1304,7 +1310,7 @@ function checkUp(){
 const seenAll=p=>{p.rv={v:VER,w:findings(p).items.map(i=>i.k)}};
 function checkHTML(){
   if(!plan.rv?.open)return '';const {items,better}=fresh(plan);if(!items.length)return '';
-  return `<div class="note" id="rv"><p><b>Run Plan was updated, so I checked your races.</b></p><ul>${items.map(i=>`<li>${esc(i.x)}</li>`).join('')}</ul><p>${better?'Nothing changes unless you update your plan. Finished weeks stay as they are.':'Your plan stays as it is unless you change it.'}</p><div class="lk">${better?'<button data-a="rv" data-v="go">Update my plan</button>':''}<a href="#races">Open Races</a><button data-a="rv" data-v="keep">${better?'Keep it as it is':'Got it'}</button></div></div>`;
+  return `<div class="note" id="rv"><p><b>Run Plan was updated, so I checked your races.</b></p><ul>${items.map(i=>`<li>${esc(i.x)}</li>`).join('')}</ul><p>${better?'Nothing changes unless you rebuild. Finished weeks and check-offs stay as they are.':'Your plan stays as it is unless you change it.'}</p><div class="lk">${better?'<button data-a="rv" data-v="go">Rebuild my plan</button>':''}<a href="#races">Open Races</a><button data-a="rv" data-v="keep">${better?'Keep it as it is':'Got it'}</button></div></div>`;
 }
 const goalName=mi=>distName(mi)+' goal';
 /* the 12-week program: is it how this plan starts, or would it be with three running days? */
