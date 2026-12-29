@@ -28,7 +28,7 @@ You don't have to do anything. The version number is at the bottom of the menu.
 - **When you open it,** the app loads the newest version from the website. If the site doesn't answer within 3 seconds, or you're offline, it opens the copy saved on your device.
 - **While it's open,** it checks for a new version when you come back to it or get your connection back, at most once an hour.
 - **When there's a new version,** it reloads by itself if nothing would be lost. If you're setting up a plan or making a change, it shows an **Update** button instead.
-- **After an update, it checks your saved races** against the current rules. If the rules would build your plan differently now, a card on This week compares the two, side by side, and offers to rebuild it. You can keep the plan you have. If there's nothing new, you won't see anything.
+- **An update can change upcoming weeks** when the training rules change. For the base before a longer race, or a higher limit on the longest run, it asks first: a card on This week compares the plan with a rebuilt one, side by side, and you can keep the plan you have. The card also covers new warnings, and a longest run that changes by 10 minutes or more.
 - **Your plan stays on your device.** Updates don't change where it's saved.
 
 ## How it works
