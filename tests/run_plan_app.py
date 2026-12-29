@@ -130,6 +130,10 @@ def base(s):
     s.check('enough time: base weeks come first', 'weeks build your base first' in text(g) and 'Building your base' in text(g) and s.fits(g)); next_step(g); g.wait_for_selector('.wn')
     s.check('week 1 says so', 'Building your base' in text(g)); go(g, 'races'); g.click('[data-a=raceNew]'); g.fill('#rn', 'Spring Half'); pick_date(g, 'rd', '2027-03-20'); g.select_option('#rk', '13.109'); g.click('[data-a=pri][data-v=A]'); g.click('[data-a=raceSave]'); before = saved(g); g.click('[data-b=save]'); g.wait_for_timeout(300)
     s.check('a new goal too soon is refused, and the plan is kept', 'There isn’t enough time before Spring Half' in error(g) and saved(g) == before, error(g))
+    for date, name in (('2027-06-26', 'soon'), ('2027-12-04', 'later')):  # a 10K first doesn't get around it
+        g = s.open(s.phone(320), APP, DAY1); add_race(g, 'Spring 10K', '2027-03-20', '6.214'); add_race(g, 'Big Marathon', date, '26.219'); next_step(g); running(g, 120, 45); next_step(g)
+        if name == 'soon': s.check('a marathon too soon after a 10K is refused', 'enough time between Spring 10K and Big Marathon' in error(g) and s.fits(g), error(g))
+        else: next_step(g); s.check('with enough time, base weeks come before the second race', 'your base before Big Marathon' in text(g) and s.fits(g), error(g) or text(g)[:500])
     g = s.open(s.phone(), APP, DAY1); add_goal(g, '13.109'); next_step(g); running(g, 0); s.check('a half from zero starts with the 12-week program', '12-week Beginner Runner Program' in g.inner_text('#bk')); next_step(g); next_step(g)
     s.check('and the goal day leaves time for both', 'Sat, Jun 26, 2027' in text(g), text(g)[:400])
 

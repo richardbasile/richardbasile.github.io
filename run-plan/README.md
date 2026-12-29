@@ -106,7 +106,8 @@ Both the time and the miles have to be there before the plan for a longer race s
 - **Enough time:** the plan starts with weeks that build the base.
 - **Not enough time:** the app won't build the plan, and gives the earliest week that could work.
 - **From zero:** a 5K, 10K, or half marathon starts with the 12-week program, for a runner on three days a week with enough time. Otherwise, every run starts at 20 minutes.
-- Only the next goal race is checked, when it's added. The second of two goal races isn't.
+- **Two goal races:** the second one is checked too, from where training picks up after recovery from the first.
+- Races are checked when they're added. Goal races added before version 59 aren't.
 
 ### 3. Set the longest run
 
@@ -150,7 +151,7 @@ Both the time and the miles have to be there before the plan for a longer race s
 ### 7. Fit in the other races
 - **B races:** the long run reaches 70% of the race time first. A B race of 10 miles or more gets a lighter week before it and 5–7 easy days after. From 5 to 10 miles, it's three lighter days.
 - **C races** take the place of a long run within two days, or of that day's run.
-- **A second goal race** needs time for recovery from the first, plus at least 3 weeks for a 5K, 4 for a 10K, 5 for 10 miles, 6 for a half, 8 for a marathon, or 12 for a 50K.
+- **A second goal race** needs time for recovery from the first, plus at least 3 weeks for a 5K, 4 for a 10K, 5 for 10 miles, 6 for a half, 8 for a marathon, or 12 for a 50K. A half or longer also needs its base (rule 2), and more weeks if that has to be built.
 - **Walk breaks on race day** are planned when the longest run of the last 30 days is under 70% of the race time at easy pace. The shorter it is, the more often the breaks come. An hour of running is enough for a 10K at any pace. Everyone walks some of a 50K.
 - **50K:** easy runs on tired legs go the day after the long run, about nine, seven, and four weeks before the race.
 

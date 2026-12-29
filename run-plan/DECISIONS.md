@@ -45,7 +45,8 @@ These are general coaching choices, not medical advice.
 - **If there's time, the plan starts with weeks that build the base.** They follow the usual growth limits, with easy weeks and no speed work.
 - **If there isn't time, the app won't build it,** and says the earliest it could work. After the base, a half needs at least 10 weeks, a marathon 16, and a 50K 18. This is one of the few things the runner can't override.
 - **From zero, a half marathon starts with the 12-week program,** which ends at an hour of running. The whole plan is about 26 weeks.
-- **It's checked for a new plan or a new goal race.** Plans already under way aren't stopped, and neither is the second of two goal races.
+- **It's checked for a new plan or a new goal race.** Plans already under way aren't stopped.
+- **The second of two goal races is checked too,** from where training picks up after the first. Otherwise a 10K followed by a marathon would get around it.
 
 ## Races
 - **A, B, and C.** The plan builds to an A race. A B race gets a short taper and recovery. A C race counts toward the long run and is run relaxed.

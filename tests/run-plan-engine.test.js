@@ -142,6 +142,11 @@ test('a base comes first for a half marathon or longer', () => {
   A.equal(E.diff(START, E.monday(E.goalDay(config(E, zero), 13.109, 1))) / 7 + 1, 26, 'and takes 26 weeks');
   const two = E.generate(config(E, {vol: 90, long: 40, races: [race(E, 12, 6.214), race(E, 30, 13.109, {name: 'Second'})]}));
   A(!two.thin && !two.weeks.some(w => w.phase === 'prep'), 'a race without the mark is not checked');
+  const second = (week, first, mi, o) => E.generate(config(E, {vol: 120, long: 45, ...o, races: [race(E, 12, first, {name: 'First', ...(first > 10.5 ? {bq: 1} : {})}), race(E, week, mi, {name: 'Second', bq: 1})]}));
+  A.equal(second(24, 6.214, 26.219).thin?.name, 'Second', 'a marathon 12 weeks after a 10K is refused');
+  const ok = second(44, 6.214, 26.219), at = ok.weeks.findIndex(w => w.phase === 'prep');
+  A(!ok.thin && at > 12, 'with enough time, the base weeks come after recovery from the first race'); A.equal(ok.weeks[at - 1].phase, 'recover');
+  const same = second(32, 13.109, 13.109, {vol: 200, long: 90}); A(!same.thin && !same.weeks.some(w => w.phase === 'prep'), 'a runner who has the base goes straight on');
 });
 
 test('50K: tired-legs runs', () => {
