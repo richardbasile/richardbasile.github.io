@@ -1273,13 +1273,14 @@ function findings(p){
   const items=[],up=E.goals(p.cfg).filter(r=>r.date>=today());if(!up.length)return{items,better:null};
   let better=E.anchor(cp(p),today()),change=false;const c=better.cfg,add=(k,x)=>items.push({k,x});
   if(up.length>1){const x=gapErr({races:up});if(x)add('gap:'+up.map(r=>r.name+r.date).join(),x)}
-  /* a goal race from before the base check */
-  const old=up.filter(r=>r.mi>10.5&&!r.bq),count=(q,k)=>E.allWeeks(q).weeks.filter(w=>w.phase===k&&w.start>=E.monday(today())).length;
+  /* a goal race from before the base check. It's fine if the plan gets to the base by itself, with enough weeks left after that */
+  const ws=E.allWeeks(better).weeks,gets=r=>{const b=E.baseFor(c,r.mi),prev=E.goals(c).filter(x=>x.date<r.date).pop(),l=ws.filter(w=>w.start<=r.date&&w.start>=E.monday(today())&&(!prev||w.start>prev.date)&&w.phase!=='recover'),i=l.findIndex(w=>w.st.V>=b.V-2.5&&w.st.L>=b.L-2.5);return i>=0&&(l.length-i>=b.min||i===0)};
+  const old=up.filter(r=>r.mi>10.5&&!r.bq&&!gets(r)),count=(q,k)=>E.allWeeks(q).weeks.filter(w=>w.phase===k&&w.start>=E.monday(today())).length;
   if(old.length){
     const t=cp(better);for(const r of t.cfg.races)if(old.some(x=>x.name===r.name&&x.date===r.date))r.bq=1;if(t.cfg.o)delete t.cfg.o.pe;
     const thin=E.generate(t.cfg).thin,n=count(t,'prep')-count(better,'prep'),s=count(t,'start')-count(better,'start'),k=r=>'base:'+r.name+r.date;
-    if(thin){const r=up.find(x=>x.name===thin.name)||old[0];add(k(r),`${r.name}: a ${E.cls(r.mi).name} plan now starts from a base of at least ${baseWords(r.mi)}. There isn’t time to build that first, so this race isn’t a good fit yet. The earliest I’d plan it for is the week of ${fd(thin.from,{month:'long',day:'numeric',year:'numeric'})}. A later or shorter race would be safer.`)}
-    else if(n>0||s>0){const r=old[0];add(k(r),`${r.name}: a ${E.cls(r.mi).name} plan now starts from a base of at least ${baseWords(r.mi)}. Updating your plan ${s>0?'starts you with the 12-week Beginner Runner Program':`gives you ${wks(n)} to build that first`}.`);better=t;change=true}
+    if(thin){const r=up.find(x=>x.name===thin.name)||old[0];add(k(r),`${r.name}: a ${E.cls(r.mi).name} plan now starts from a base of at least ${baseWords(r.mi)}. Yours doesn’t get there in time, so this race isn’t a good fit yet. The earliest I’d plan it for is the week of ${fd(thin.from,{month:'long',day:'numeric',year:'numeric'})}. A later or shorter race would be safer.`)}
+    else if(n+s>0){const r=old[0];add(k(r),`${r.name}: a ${E.cls(r.mi).name} plan now starts from a base of at least ${baseWords(r.mi)}, and yours gets there too late. Updating your plan gives you ${wks(n+s)} to build that first.`);better=t;change=true}
   }
   /* a plan that was changed after it started keeps the longest run it began with */
   const A=E.goal(better.cfg),o=better.cfg.o,top=E.clsFor(better.cfg)(A.mi).peak;

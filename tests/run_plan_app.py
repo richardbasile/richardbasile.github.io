@@ -166,25 +166,23 @@ def two_copies(s):
 
 def after_update(s):
     """Saved races are checked after an update"""
-    def setup(date, volume, long, distance='13.109', old=True, day=DAY1):
-        c = s.phone(320); g = s.open(c, APP, DAY1); add_race(g, 'Fall Half', date, '6.214'); next_step(g); running(g, volume, long); finish_setup(g)
+    def setup(date, volume, long, distance='13.109', day=DAY1, pace='12:00'):
+        c = s.phone(320); g = s.open(c, APP, DAY1); add_race(g, 'Fall Half', date, '6.214'); next_step(g); running(g, volume, long, pace); finish_setup(g)
         s.check('a new plan shows no card', g.locator('#rv').count() == 0)
         p = saved(g); p['cfg']['races'][0]['mi'] = float(distance)  # a goal from before the base check has no mark on it
-        if old: del p['rv']
+        del p['rv']
         g.evaluate("p=>localStorage['trainplan.v1']=JSON.stringify(p)", p); g.close(); return c, s.open(c, APP, day), p
-    c, g, p = setup('2027-11-13', 0, 0); card = g.inner_text('#rv')
-    s.check('from zero: offers the 12-week program', 'I checked your races' in card and 'Fall Half' in card and '12-week Beginner Runner Program' in card and s.fits(g), card)
-    s.check('nothing has changed yet', saved(g)['cfg'] == p['cfg']); g.click('[data-a=rv][data-v=go]'); g.wait_for_timeout(200)
-    s.check('updating starts the program', '14 × 30 sec run' in text(g) and '12-week program' in text(g) and g.locator('#rv').count() == 0, text(g)[:300])
-    g.close(); g = s.open(c, APP, DAY1); s.check('the card is gone for good', g.locator('#rv').count() == 0)
-    c, g, p = setup('2027-08-21', 80, 30, day='2027-01-13'); g.locator('.chk').first.click(); s.check('partway in: offers base weeks', re.search(r'gives you \d+ weeks to build that first', g.inner_text('#rv')) is not None, g.inner_text('#rv'))
-    before = text(g); done = saved(g)['done']; g.click('[data-a=rv][data-v=go]'); g.wait_for_timeout(200); q = saved(g)
-    s.check('base weeks are added, and finished weeks and check-offs are kept', 'Building your base' in text(g) and len(q['frozen']) == 2 and q['done'] == done)
+    for volume, long in ((0, 0), (80, 30), (165, 60)):
+        c, g, p = setup('2027-11-13', volume, long); s.check(f'{volume} min a week: no card when the plan gets to the base in time', g.locator('#rv').count() == 0, g.locator('#rv').count() and g.inner_text('#rv'))
+    c, g, p = setup('2027-10-23', 45, 15, '31.069', '2027-01-13', '8:00'); g.locator('.chk').first.click(); card = g.inner_text('#rv')
+    s.check('a plan that gets there too late: offers more weeks to build it', 'I checked your races' in card and re.search(r'gives you \d+ weeks to build that first', card) is not None and s.fits(g), card)
+    s.check('nothing has changed yet', saved(g)['cfg'] == p['cfg']); done = saved(g)['done']; g.click('[data-a=rv][data-v=go]'); g.wait_for_timeout(200); q = saved(g)
+    s.check('updating adds base weeks, and keeps finished weeks and check-offs', 'Building your base' in text(g) and len(q['frozen']) == 2 and q['done'] == done and g.locator('#rv').count() == 0)
+    g.close(); g = s.open(c, APP, '2027-01-13'); s.check('the card is gone for good', g.locator('#rv').count() == 0)
     c, g, p = setup('2027-03-20', 80, 30); s.check('too soon: says so, and doesn’t offer an update', 'isn’t a good fit yet' in g.inner_text('#rv') and g.locator('[data-v=go]').count() == 0 and s.fits(g), g.inner_text('#rv'))
     g.click('[data-a=rv][data-v=keep]'); q = saved(g); s.check('the runner can keep the plan', q['cfg'] == p['cfg'] and g.locator('#rv').count() == 0)
     q['rv']['v'] -= 1; g.evaluate("p=>localStorage['trainplan.v1']=JSON.stringify(p)", q); g.close(); g = s.open(c, APP, DAY1); s.check('the next update doesn’t repeat it', g.locator('#rv').count() == 0 and saved(g)['rv']['v'] > q['rv']['v'])
     q['rv']['t'] -= 30; g.evaluate("p=>localStorage['trainplan.v1']=JSON.stringify(p)", q); g.close(); g = s.open(c, APP, DAY1); s.check('says when an update changed the longest run', 'Your longest run is now' in g.inner_text('#rv'))
-    c, g, p = setup('2027-11-13', 165, 60); s.check('a runner with the base sees nothing', g.locator('#rv').count() == 0, g.locator('#rv').count() and g.inner_text('#rv'))
 
 
 def guide(s):

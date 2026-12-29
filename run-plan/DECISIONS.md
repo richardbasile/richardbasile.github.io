@@ -89,6 +89,6 @@ It's a marathon plan with a longer long run, plus runs on tired legs the day aft
 ## The app
 - **The name says what it does.** It was Training Plan until version 49, which sounded like a web page. Run Log was turned down because it doesn't record runs. The old address has to keep working.
 - **It updates itself,** checking at most once an hour, and asks first if something would be lost.
-- **After an update, it checks the saved races** against the current rules, and says so only when there's something new. It never changes the plan by itself, even for a rule that would refuse a new race. The runner is already training for it, so they decide.
+- **After an update, it checks the saved races** against the current rules, and says so only when there's something new. It never changes the plan by itself, even for a rule that would refuse a new race. The runner is already training for it, so they decide. It also stays quiet when a saved plan already gets to the base in time, even if a new plan would be laid out differently.
 - **The Strength Log is optional.** Turning it off only hides the links.
 - **The first screen asks "What are you training for?"** On Android the install card comes after it. On an iPhone it comes first, because a plan started in Safari doesn't carry over.

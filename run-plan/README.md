@@ -188,7 +188,7 @@ An open app compares its version with the one online. If the numbers aren't rais
 `Update` (automatic updates) and `Install` (install help) in `index.html` are the same in both apps, so change them in both.
 
 ### Checking saved plans after an update
-`checkUp` runs once for each version, when This week opens. `findings` lists what the current rules say about the plan: a missing base, a longest run that would change, goal races too close together, and the usual warnings. Only things the runner hasn't seen show up. `rv` in the saved plan keeps track of that. If you add or change a rule that can affect a saved race, and the plan doesn't already warn about it, add it to `findings`.
+`checkUp` runs once for each version, when This week opens. `findings` lists what the current rules say about the plan: a base that the plan won't reach in time, a longest run that would change, goal races too close together, and the usual warnings. Only things the runner hasn't seen show up. `rv` in the saved plan keeps track of that. If you add or change a rule that can affect a saved race, and the plan doesn't already warn about it, add it to `findings`.
 
 ### The old name
 This app was called Training Plan, at `/training-plan/`, through version 49. That folder now sends people here. On a phone with the old app installed, it explains how to switch and can export a backup. Its `Version` number tells open copies of the old app to reload, so leave it at 50 or higher. Saved plans, calendar event IDs, and backups from the old app still work, so keep `trainplan.v1`, the `-training-plan@` IDs, and the `training-plan` check in the import.
