@@ -158,7 +158,7 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup and export</button>
 <button data-nav="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>User guide</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 57</p>
+<p class="ver">Version 58</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <!-- the user guide. Change it here when the app changes -->
@@ -1296,7 +1296,7 @@ function goalForm(){
 ${known?`<div class="f">${dateF('rd','Goal day',r.date)}</div>`:''}${errP()}<button class="big p" data-a="goalSave">${r.i==null?'Set this goal':'Update goal'}</button>${r.i==null?'':'<button class="big s" data-a="goalRace">I found a race</button>'}<button class="big s" data-a="raceCancel">Cancel</button></div>`;
 }
 /* what a new runner sees first */
-const firstHTML=()=>'<h2 class="st">What are you training for?</h2><p class="sm">Your plan builds from what you run now, even if that’s nothing.</p>'+badNote()+'<button class="pk" data-a="raceNew">I have a race<small>Add its date, and your plan builds to it, up to a 50K.</small></button><button class="pk" data-a="goalNew">I don’t have a race yet<small>Pick a distance, from a 5K to a marathon.</small></button><p class="sm">New here? <a href="#guide">Read the guide</a>. Have a backup file? <a href="#backup">Import it</a>.</p>'+errP();
+const firstHTML=()=>'<h2 class="st">What are you training for?</h2><p class="sm">Build a time-based training plan for any distance from the 5K to the 50K. Your runs are in minutes, so the plan fits your pace. It starts from what you run now, even if that’s zero.</p>'+badNote()+'<button class="pk" data-a="raceNew">I have a race<small>Add its date, and your plan builds to it.</small></button><button class="pk" data-a="goalNew">I don’t have a race yet<small>Pick a distance, from a 5K to a marathon.</small></button><p class="sm">New here? <a href="#guide">Read the guide</a>. Have a backup file? <a href="#backup">Import it</a>.</p>'+errP();
 function racesHTML(){
   if(!plan&&!D.cfg.races.length)return S.ed?S.ed.nr?'<h2 class="st">Pick a distance</h2>'+goalForm():'<h2 class="st">Add your race</h2><p class="sm">Start with the one that matters most. You can add others next.</p>'+raceForm():firstHTML();
   const c=D.cfg,rs=c.races.map((r,i)=>({r,i})).sort((a,b)=>a.r.date<b.r.date?-1:1);
