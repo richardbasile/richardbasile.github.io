@@ -12,18 +12,26 @@ These are general coaching choices, not medical advice.
 
 ## How runs are written
 - **Plans are in minutes.** Time and effort are what the body responds to, and a mile-based plan asks much more of slower runners. Runners can enter their current running in miles.
-- **Runners can have the plan written in miles.** It's the same plan: the app builds it in minutes, then turns each run into miles at their easy pace. The estimated time is next to the miles, so a runner can tell when the pace they entered is off.
+- **Runners training for a half marathon, marathon, or 50K can have the plan written in miles.** It's the same plan: the app builds it in minutes, then turns each run into miles at their easy pace. The estimated time is next to the miles, so a runner can tell when the pace they entered is off.
   - Minutes are preselected, and plans made before this stay in minutes.
-  - Miles round to the nearest half, and long runs round down so they stay within their caps. Whole miles moved runs too far, especially for slower runners.
-  - After rounding, a long run can grow about 3 minutes past the usual limit, or by one half mile. Without that room, some slower runners' long runs ended up 30 minutes or more short.
-  - Run/walk days, speed workouts, and the 12-week program stay in minutes.
+  - **5K, 10K, and 10-mile plans are in minutes only.** Those runs are short, so rounding changes them too much.
+  - **Whole miles.** Half miles were tried first and turned down.
+  - Long runs round down, and go up one mile at a time. For a slower runner, a mile can be more than the usual 10 minutes, so some weeks repeat a distance.
+  - Easy runs make up for the rounding, so the week's total stays close.
+  - Run/walk days and speed workouts stay in minutes.
 - **Turned down: plans built in miles, adding a mile a week.** A mile is 8 minutes for one runner and 15 for another, it would build too fast, and every rule would need a second version.
 - **Run/walk days give an interval count,** such as "14 × 30 sec run with 1 min walk," so it can go into a watch. The miles include the walking, at 20 minutes a mile.
 - **The app picks cross-training minutes** from that week's running.
 
 ## How plans build
 - **Long runs grow 5 minutes at a time up to 50 minutes, then by 10 minutes or 10%.** A gentler rule, 5 minutes at a time up to 90, was tested. It left too many runners short on race day.
-- **The long run has a cap at any pace:** 1 h 15 min for a 5K, 1 h 30 min for a 10K, 1 h 45 min for 10 miles, 2 h for a half, and 3 h for a marathon. Past that, the extra recovery usually costs more than the run adds. The marathon cap is explained on the first step, because many runners expect 20 miles.
+- **The long run has a cap:** 1 h 15 min for a 5K, 1 h 30 min for a 10K, and 1 h 45 min for 10 miles, at any pace. Past that, the extra recovery usually costs more than the run adds.
+- **Half marathon: 2 h, or up to 2 h 30 min to reach 10 miles.** At 14:00 a mile, 2 hours is only 8 miles.
+- **Marathon: 20 miles or 3 h 30 min, whichever comes first, or up to 4 h to reach 16 miles.** The first step says so, because many runners expect 20 miles.
+  - It used to be 3 h at any pace. That left a 14:00 runner at about 13 miles, so race day was double the longest run. In a [study of 5,205 runners](https://pmc.ncbi.nlm.nih.gov/articles/PMC12421110), running more than double the longest run of the last 30 days came with the biggest jump in injury risk.
+  - Why 16: in a [study of 441 marathoners](https://pmc.ncbi.nlm.nih.gov/articles/PMC7496388), a longest run under 25 km (15.5 miles) went with slower finishes, though not with more injuries.
+  - Why not 20 for everyone: at 14:00 a mile, that's 4 h 40 min. The 4-hour limit is a judgment call. Runs that long practice the race-day walk breaks.
+  - It takes about 20 weeks, or 22 for the slowest runners.
 - **An hour of running is enough for a 10K at any pace.** Same reasoning as the marathon cap.
 - **Speed work starts after the base weeks,** at four days a week, without walk breaks. Steps go up one at a time, even when a race cancels one. Long plans add light speed work every other week once the runner is ready.
 - **Finished weeks never change.** Edits rebuild from the current week on.
@@ -58,7 +66,7 @@ These are general coaching choices, not medical advice.
 ## The 50K
 It's a marathon plan with a longer long run, plus runs on tired legs the day after the long run.
 - **For a first 50K only.** Longer ultras need a different plan.
-- **The long run stops at 20 miles or 4 hours,** whichever comes first.
+- **The long run stops at 22 miles or 4 hours,** whichever comes first. It was 20 miles until the marathon got a 20-mile limit, and a 50K should go a little farther. It stays at 4 hours because the tired-legs run adds up to 90 minutes the next day. Runners who won't get far in 4 hours are told to check the cutoff times.
 - **Tired-legs runs go on the day after the long run,** whichever day that is. With a Sunday long run, it's Saturday instead, since most people work on Monday.
 - **On four days, it's added three times,** about nine, seven, and four weeks out, at 45, 60, and 90 minutes. A runner new to five days shouldn't add one every week while building to 4 hours.
 - **On the standard five-day week, the Sunday run is the tired-legs run,** and it gets longer in those same weeks. Don't tell a five-day runner to drop to four.

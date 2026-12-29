@@ -73,7 +73,7 @@ test('a goal without a race gets a sensible day', () => {
   const weeks = (o, mi) => E.diff(START, E.monday(E.goalDay(config(E, o), mi))) / 7 + 1, zero = {vol: 0, long: 0, rw: 0, lay: E.suggest('bw', 3)};
   A.deepEqual([3.107, 6.214].map(mi => weeks(zero, mi)), [12, 12]);
   A(weeks(zero, 13.109) >= 20);
-  A.deepEqual([3.107, 6.214, 13.109, 26.219].map(mi => weeks({vol: 165, long: 60}, mi)), [8, 10, 14, 18]);
+  A.deepEqual([3.107, 6.214, 13.109, 26.219].map(mi => weeks({vol: 165, long: 60}, mi)), [8, 10, 14, 20]);
 });
 
 test('from zero: the program comes first, and a later 5K keeps the long run at 45 minutes', () => {
@@ -94,9 +94,12 @@ test('an hour of running is enough for a 10K at any pace', () => {
 });
 
 test('the long run stops at its cap', () => {
-  for (const [mi, cap] of [[3.107, 75], [6.214, 90], [10, 105], [13.109, 120], [26.219, 180]])
+  for (const [mi, cap] of [[3.107, 75], [6.214, 90], [10, 105], [13.109, 120], [26.219, 210]])
     A.equal(E.generate(config(E, {vol: 240, long: 60, races: [race(E, 40, mi)]})).top, cap);
-  for (const [pace, cap] of [[8, 160], [10, 200], [12, 240], [15, 240]]) // 20 miles or 4 hours
+  const top = (mi, pace) => E.generate(config(E, {vol: 240, long: 60, pace, races: [race(E, 40, mi)]})).top;
+  A.deepEqual([8, 12, 13, 14, 15, 17].map(p => top(13.109, p)), [120, 120, 130, 140, 150, 150]); // 2 hours, or 10 miles in up to 2 1/2
+  A.deepEqual([8, 9, 10, 12, 13, 14, 15, 17].map(p => top(26.219, p)), [160, 180, 200, 210, 210, 225, 240, 240]); // 20 miles or 3 1/2 hours, or 16 miles in up to 4
+  for (const [pace, cap] of [[8, 180], [10, 220], [12, 240], [15, 240]]) // 22 miles or 4 hours
     A.equal(E.generate(config(E, {vol: 240, long: 90, pace, races: [race(E, 28, 31.069)]})).top, cap);
 });
 
@@ -123,37 +126,47 @@ test('50K: tired-legs runs', () => {
   }
 });
 
-test('miles: the same training as a plan in minutes, written in half miles', () => {
+test('miles: the same training as a plan in minutes, written in whole miles', () => {
   const r = random(17), minutes = ws => JSON.stringify(items(ws).map(i => [i.t, i.n, i.m, i.rw]));
-  let runs = 0, off = 0;
+  let planned = 0, off = 0;
   for (let n = 0; n < 800; n++) {
-    const ultra = r.chance(.1) ? {vol: 240, long: 90, races: [race(E, r.pick([24, 30]), 31.069)]} : {}, c = runner(E, r, {pace: 7 + r.int(100) / 10, ...ultra}), why = JSON.stringify(c);
-    const plain = E.generate(copy(c)).weeks, weeks = E.generate({...copy(c), by: 'mi'}).weeks;
+    const mi = r.pick([3.107, 6.214, 10, 13.109, 26.219, 31.069]), ultra = mi > 27;
+    const c = runner(E, r, {pace: 7 + r.int(90) / 10, ...(ultra ? {vol: 240, long: 90, rw: null} : {})}); c.races[0] = race(E, ultra ? 28 : r.pick([14, 20, 28]), mi); c.races = c.races.filter(x => x.date <= c.races[0].date);
+    const why = JSON.stringify(c), plain = E.generate(copy(c)).weeks, weeks = E.generate({...copy(c), by: 'mi'}).weeks;
     A.equal(minutes(weeks), minutes(plain), 'the plan itself has to stay the same: ' + why);
     A(!items(plain).some(i => i.dm), 'no miles unless the runner asks');
-    const seen = c.long ? [{date: E.addD(START, -1), m: c.long}] : [];
-    for (const w of weeks) for (const d of w.days) {
-      for (const i of d.it) {
-        A.equal(!!i.dm, ['run', 'long'].includes(i.t) && i.rw == null && !i.iv, 'only easy and long runs without walk breaks: ' + why);
-        if (!i.dm) continue;
-        A.equal(i.dm * 2 % 1, 0); runs++; off += Math.abs(i.dt - i.m);
-        if (i.t !== 'long') continue;
-        A(i.dt <= i.m + (ultra.races ? 3 : 1.5), `${d.date}: longer than planned, ${i.dt} for ${i.m}. ${why}`);
-        const longest = Math.max(0, ...seen.filter(x => E.diff(x.date, d.date) <= 30).map(x => x.m)); // 3 minutes to spare, or one half mile
-        if (longest) A(i.dt <= Math.max(longest * 1.1, longest + (longest < 50 ? 5 : 10), longest + c.pace / 2) + 4, `${d.date}: ${longest} to ${i.dt}. ${why}`);
+    if (mi < 10.5) { A(!items(weeks).some(i => i.dm), 'shorter races stay in minutes: ' + why); continue; }
+    const seen = c.long ? [{date: E.addD(START, -1), mi: c.long / c.pace}] : [];
+    for (const w of weeks) {
+      const long = items([w]).find(i => i.t === 'long' && i.dm); let a = 0, b = 0;
+      for (const d of w.days) {
+        for (const i of d.it) {
+          A.equal(!!i.dm, ['run', 'long'].includes(i.t) && i.rw == null && !i.iv, 'only easy and long runs without walk breaks: ' + why);
+          if (!i.dm) continue;
+          A(Number.isInteger(i.dm) && i.dm > 0); a += i.dt; b += i.m;
+          if (long && i.m <= long.m) A(i.dm <= long.dm, 'no easy run is longer than the long run: ' + why);
+          if (i !== long || i.m / c.pace < 2) continue;
+          A(i.dm <= i.m / c.pace + .16, `${d.date}: longer than planned, ${i.dm} mi for ${i.m} min. ${why}`);
+          const longest = Math.max(0, ...seen.filter(x => E.diff(x.date, d.date) <= 30).map(x => x.mi));
+          if (longest) A(i.dm <= longest + 1.16, `${d.date}: ${longest} to ${i.dm} mi. ${why}`);
+        }
+        const m = Math.max(0, ...d.it.filter(i => isRun(i) || i.t === 'race').map(i => (i.dt || i.lr || i.m) / c.pace)); if (m) seen.push({date: d.date, mi: m});
       }
-      const m = Math.max(0, ...d.it.filter(i => isRun(i) || i.t === 'race').map(i => i.dt || i.lr || i.m)); if (m) seen.push({date: d.date, m});
+      planned += b; off += Math.abs(a - b);
     }
   }
-  A(off / runs < 2, 'rounding moves a run by less than 2 minutes on average');
-  for (const pace of [9.7, 10, 10.3, 11.25, 12]) // a 50K still gets its 20 miles
-    A.equal(Math.max(...E.generate(config(E, {by: 'mi', vol: 240, long: 90, pace, races: [race(E, 28, 31.069)]})).weeks.map(w => E.longMi(w) || 0)), 20, 'pace ' + pace);
+  A(off / planned < .03, 'a week stays within 3% of its planned time on average');
+});
+
+test('miles: only the weeks before a half marathon or longer, when a shorter goal race comes first', () => {
+  const weeks = E.generate(config(E, {by: 'mi', races: [race(E, 10, 6.214, {name: 'First'}), race(E, 24, 13.109)]})).weeks, miles = w => items([w]).some(i => i.dm);
+  A(!weeks.slice(0, 10).some(miles)); A(weeks.slice(11).some(miles));
 });
 
 test('miles: finished weeks keep their miles when the pace or the unit changes', () => {
   const r = random(23);
   for (let n = 0; n < 60; n++) {
-    let plan = {v: 1, cfg: runner(E, r, {by: 'mi'}), frozen: [], done: {}};
+    let plan = {v: 1, cfg: runner(E, r, {by: 'mi', races: [race(E, 20, r.pick([13.109, 26.219]))]}), frozen: [], done: {}};
     const today = E.addD(START, 7 * (2 + r.int(5)) + r.int(7)), before = E.allWeeks(plan).weeks, past = before.filter(w => w.start < E.monday(today));
     plan = E.anchor(copy(plan), today);
     A.equal(JSON.stringify(E.allWeeks(E.clean(copy(plan))).weeks), JSON.stringify(E.allWeeks(plan).weeks), 'miles are saved and read back');

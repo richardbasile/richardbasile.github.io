@@ -116,18 +116,18 @@ def miles(s):
     for _ in range(2): g.click('[data-a=wk][data-v="-1"]')
     s.check('finished weeks keep their miles', '6 mi · about 1 h' in text(g)); go(g, 'start'); g.click('[data-a=by][data-v=min]'); g.click('[data-b=save]'); g.wait_for_timeout(300); go(g, 'week')
     s.check('switching back to minutes', 'by' not in saved(g)['cfg'] and re.search(r'\d min · about [\d.]+ mi', text(g)) is not None and text(g) != now)
-    g = s.open(s.phone(), APP, DAY1); add_goal(g, '3.107'); next_step(g); running(g, 0); g.click('[data-a=by][data-v=mi]'); finish_setup(g)
-    s.check('the 12-week program stays in minutes', '14 × 30 sec run with 1 min walk · 20 min' in text(g))
+    g = s.open(s.phone(), APP, DAY1); add_goal(g, '3.107'); next_step(g); running(g, 0)
+    s.check('a 5K has no choice of miles', g.locator('[data-a=by]').count() == 0)
 
 
 def marathon_and_50k(s):
     """Long-run caps, the fifth day, and the 50K"""
-    g = s.open(s.phone(), APP, DAY1); add_race(g, 'Big One', '2027-06-12', '26.219'); s.check('marathon: says the long run stops at 3 hours', 'tops out at 3 hours' in text(g)); next_step(g); running(g, 300, 90); next_step(g)
+    g = s.open(s.phone(), APP, DAY1); add_race(g, 'Big One', '2027-06-12', '26.219'); s.check('marathon: says where the long run stops', 'tops out at 20 miles or 3 1/2 hours' in text(g)); next_step(g); running(g, 300, 90); next_step(g)
     s.check('marathon: four runs, with five as a choice', g.inner_text('[data-a=preset].on') == '4 runs' and 'Pick 5 only if' in text(g)); s.check('slow marathon: suggests a fifth day', 'a fifth easy day would help' in text(g))
     for width in (320, 390):
         c = s.phone(width); g = s.open(c, APP, DAY1); g.click('[data-a=raceNew]'); s.check('no terrain question for a half', 'Where is it?' not in text(g))
         g.fill('#rn', 'First Ultra'); pick_date(g, 'rd', '2027-06-12'); g.select_option('#rk', '31.069'); s.check('50K: asks trail or road', g.inner_text('[data-a=tr].on') == 'Trail' and s.fits(g)); g.click('[data-a=raceSave]')
-        s.check('50K: explains the plan', '20 miles or 4 hours' in text(g) and s.fits(g)); next_step(g); running(g, 0); next_step(g); s.check('50K: not from zero', 'too big a first step' in error(g)); running(g, 240, 90); next_step(g)
+        s.check('50K: explains the plan', '22 miles or 4 hours' in text(g) and s.fits(g)); next_step(g); running(g, 0); next_step(g); s.check('50K: not from zero', 'too big a first step' in error(g)); running(g, 240, 90); next_step(g)
         note = g.locator('.note').first
         s.check('four days: leave Sunday open, with dates', 'leave Sunday open' in note.inner_text() and 'Apr 11 (45 min)' in note.inner_text() and s.fits(g), note.inner_text())
     g.click('[data-k=long][data-d="3"]'); s.check('Thursday long run: leave Friday open', 'leave Friday open' in note.inner_text()); g.click('[data-a=preset][data-v="5"]'); s.check('five days: already built in', 'already in this week' in note.inner_text())

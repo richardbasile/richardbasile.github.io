@@ -45,8 +45,8 @@ The app has its own guide: open the menu and tap **User guide**. It's in `<templ
 ### What the plan does
 - **Starts beginners with the 12-week [Beginner Runner Program](https://richardbasile.github.io/beginner-runner-program).** That applies when you start from zero for a 5K or 10K, run three days a week, and have at least 12 weeks. If the race is later, the plan builds from there.
 - **Builds from what you do now.** Runs get longer a little at a time, with easier weeks along the way, a taper before goal races, and recovery after them.
-- **Prepares you for a first 50K** with a marathon-style plan, a long run of up to 20 miles or 4 hours, and easy runs on tired legs the day after the long run.
-- **Writes runs in minutes, or in miles if you'd rather.** It's the same training either way. Miles come from your easy pace, and run/walk days, speed workouts, and the 12-week program stay in minutes.
+- **Prepares you for a first 50K** with a marathon-style plan, a long run of up to 22 miles or 4 hours, and easy runs on tired legs the day after the long run.
+- **Writes runs in minutes.** For a half marathon, marathon, or 50K, you can pick whole miles instead. It's the same training either way. Miles come from your easy pace, and run/walk days and speed workouts stay in minutes.
 - **Adds speed work** once the base weeks are done, if you run at least four days a week. Long plans add a light one every other week before that, once you're ready.
 - **Gives every race its own plan,** with a goal, effort, walk breaks if you need them, and fueling.
 - **Warns you** about things like races too close together or not enough time to build.
@@ -96,6 +96,7 @@ The plan is in `trainplan.v1` in the browser's storage. Two copies of the app ca
 ### Changing the training rules
 The first script in `index.html` holds the rules and has no page code in it.
 - `CLS` – plan length, taper, longest run, and typical easy run for each goal distance, plus the least weekly running to start a marathon build from, the recovery weeks after a goal race, and the weeks needed before a second one
+- `FAR` – how far the long run goes for a half marathon, marathon, and 50K, which depends on easy pace. `clsFor` applies it
 - `START` – the 12-week program, run for run. It has to match `beginner-runner-program.html`, so change both. `starter` decides when a plan uses it, and `startWeeks` builds the weeks
 - `START_MAX` – the longest run when training for a 5K continues after the program
 - `goalDay` – picks the day for a goal without a race (`nr` on the race). `mv` means the runner moved it
@@ -112,7 +113,7 @@ The first script in `index.html` holds the rules and has no page code in it.
 - `TAPER_LONG` and `TAPER_VOL` – how far runs drop in the last weeks
 - `MIN_EASY` – shortest easy run outside race week, in minutes
 - `capLong` – how fast the long run may grow
-- `inMiles` – writes the miles on a finished plan when the runner picks miles (`by` in the settings). `m` on a run is always the planned minutes. `dm` is the miles to show, and `dt` is how long they take. `MILE` is how far rounding can stretch a long run
+- `inMiles` – writes the miles on a finished plan when the runner picks miles (`by` in the settings). `m` on a run is always the planned minutes. `dm` is the miles to show, and `dt` is how long they take. `MILES` is the distance a goal race has to be longer than, and `SPARE` is how much a long run can round up, in miles
 - `LADDER` – the run/walk steps; long runs stay one step behind the weekday runs
 - `SHARE` – how midweek time is split when there is a speed day (speed 25, easy 15, flexible day 10)
 - `xtFor` – cross-training minutes, set from that week’s running (15–60 min)
