@@ -156,7 +156,7 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup and export</button>
 <button data-nav="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>User guide</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 48</p>
+<p class="ver">Version 49</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <!-- the user guide. Change it here when the app changes -->
@@ -165,7 +165,7 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 <details class="gd"><summary>A, B, and C races</summary><ul><li><b>A:</b> a goal race. The plan builds to it, tapers before it, and gives you recovery after. You can have two if there’s enough time between them.</li><li><b>B:</b> a training race. The plan builds up enough to finish it comfortably, with a short taper and recovery.</li><li><b>C:</b> a fun race. It counts toward your long run, and the plan doesn’t build up to it.</li></ul><p>Every race gets its own plan with a goal, effort, walk breaks if you need them, and fueling. Find them under <a href="#raceplans">Race plans</a>.</p></details>
 <details class="gd"><summary>Read your week</summary><ul><li><b>Easy run:</b> easy enough to chat. Most of your running should feel like this.</li><li><b>Long run:</b> your longest run of the week, also easy.</li><li><b>Strides:</b> 4 × 20 seconds of relaxed, fast running at the end of an easy run.</li><li><b>Cross-training:</b> easy effort on a bike, in a pool, or walking. You can switch it to an easy run.</li><li><b>Core and Runner essentials:</b> short routines before and after a run.</li></ul><p>Runs are in minutes. Miles are estimated from your easy pace. An easy week comes about every fourth week, so you can absorb the training.</p></details>
 <details class="gd"><summary>Speed workouts</summary><p>You get one a week when all of these are true:</p><ul><li>You run at least four days a week and picked a speed day</li><li>You run without walk breaks</li><li>You’re past the base weeks</li></ul><p>Go by effort. <b>Hard</b> means you can say a few words, <b>comfortably hard</b> means a short sentence, and <b>marathon effort</b> is steady enough to hold for hours. Long plans add a few light ones earlier.</p></details>
-<details class="gd"><summary>Run/walk</summary><p>A day might say “Run 30 sec, walk 1 min · repeat for 20 min.” Walk 5 minutes to warm up, then alternate until 20 minutes are up. A watch with a repeating timer makes it easy. Walk 5 more minutes to cool down. The miles count all of it, with walking at 20 minutes a mile.</p><p>Your interval moves up one step at a time until you run continuously, and long runs stay one step behind. If you’d rather keep your walk breaks, choose Keep run/walk under <a href="#start">Current running</a>. Every run then stays easy.</p></details>
+<details class="gd"><summary>Run/walk</summary><p>A day might say “14 × 30 sec run with 1 min walk · 20 min.” To set up a Garmin or other watch, add a 5-minute warm-up walk, 14 repeats of a 30-second run and a 1-minute walk, and a 5-minute cool-down walk. The last walk break can count toward the cool-down. Some days end with a shorter run, such as “then run 6 min.” Add it as one more step after the repeats. The miles count all of it, with walking at 20 minutes a mile.</p><p>Your interval moves up one step at a time until you run continuously, and long runs stay one step behind. If you’d rather keep your walk breaks, choose Keep run/walk under <a href="#start">Current running</a>. Every run then stays easy.</p></details>
 <details class="gd"><summary>Missed runs and rough weeks</summary><ul><li><b>Missed a run?</b> Skip it and pick up with the next one. Don’t squeeze it in later.</li><li><b>Rough week?</b> Tap Repeat this week at the bottom of the week. Your race date doesn’t move.</li><li><b>Sick, hurt, or away for a week or more?</b> Update <a href="#start">Current running</a> with what you can do now, and the plan rebuilds.</li></ul><p>Soreness is normal. Sharp pain, or pain that changes your stride, means stop that run and get it checked.</p></details>
 <details class="gd"><summary>Check things off</summary><p>Tap each run or workout when it’s done. The app uses your check-offs to decide when to suggest adding or dropping a running day, so keep them up to date.</p></details>
 <details class="gd"><summary>Add a fourth running day</summary><p>If you run three days, you can plan a fourth under <a href="#layout">Weekly layout</a>. The plan is built around it, and the app asks when that week comes:</p><ul><li><b>Start it</b> if you’re running steadily with no pain.</li><li><b>Not yet</b> moves it to the next good week.</li><li><b>Stay at 3</b> takes it out of the plan.</li></ul></details>
@@ -314,10 +314,16 @@ const LADDER=[[.5,1],[1,1],[2,1],[3,1],[5,1],[8,1],[10,1],[15,2],[20,2]];
 const mins=v=>v<1?v*60+' sec':v+' min';
 const rwName=i=>`Run ${mins(LADDER[i][0])}, walk ${mins(LADDER[i][1])}`;
 /* Full intervals, then a shorter last one, so the total matches the planned minutes */
-/* a run/walk session in words, and in miles with the 5-minute walks before and after. One interval or less is a plain run */
-const rwText=(m,i,by=' · repeat for ')=>m<=LADDER[i][0]?`Run ${mins(m)}`:rwName(i)+by+mins(m);
+/* a run/walk session as a repeat count a watch can be set to. Whole intervals when they land within a minute of the plan
+   (the last walk can run into the cool-down), otherwise full intervals and a shorter last run. n: repeats, x: last run, t: minutes, run: minutes running */
+const rwPlan=(m,i)=>{const [r,w]=LADDER[i],k=r+w;if(m<=r)return {n:0,x:m,t:m,run:m};
+  let b=null;for(const n of [Math.floor(m/k+1e-9),Math.floor(m/k+1e-9)+1]){if(!n)continue;const t=Math.min(Math.max(m,n*k-w),n*k),d=Math.abs(t-m);if(!b||d<b.d-1e-9)b={n,t,d}}
+  if(b.d<=1+1e-9)return b.n===1?{n:0,x:r,t:r,run:r}:{n:b.n,x:0,t:b.t,run:b.n*r};
+  const n=Math.floor(m/k+1e-9),x=m-n*k;return {n,x,t:m,run:n*r+x}};
+const rwText=(m,i,by=' · ')=>{const [r,w]=LADDER[i],p=rwPlan(m,i);if(!p.n)return `Run ${mins(p.x)}`;
+  return (p.n===1?`Run ${mins(r)}, walk ${mins(w)}, run ${mins(p.x)}`:`${p.n} × ${mins(r)} run with ${mins(w)} walk${p.x?`, then run ${mins(p.x)}`:''}`)+by+mins(p.t)};
 const RW_WALK=5;
-const rwMiles=(m,i,pace)=>{const [r,w]=LADDER[i],n=Math.floor(m/(r+w)+1e-9),run=n*r+Math.min(r,m-n*(r+w));return run/pace+(m-run+2*RW_WALK)/WALK_PACE};
+const rwMiles=(m,i,pace)=>{const p=rwPlan(m,i);return p.run/pace+(p.t-p.run+2*RW_WALK)/WALK_PACE};
 
 /* Speed workouts: [what to do, minutes including the easy parts]. At least 10 minutes easy goes before and after. */
 const SPEED={
@@ -929,7 +935,7 @@ function kept(plan,today){
   const did=k.filter(x=>plan.done[x]).length;return{did,of:k.length,ok:k.length>0&&did/k.length>=ASK.up};
 }
 const allWeeks=plan=>{const g=generate(plan.cfg);return{...g,weeks:[...(plan.frozen||[]),...g.weeks]}};
-return{P,F,addD,diff,dow,monday,CLS,cls,LADDER,rwName,rwText,rwMiles,RW_WALK,PROG,suggest,runDays,checkLayout,generate,anchor,allWeeks,h,r5,DN,RUNS,capLong,isBack,goals,goal,gap,sameDay,raceWarn,racePlan,mins,NUM,settle,fixNext,startNext,delayNext,goodWeeks,bestWeek,canAdd,kept,HELPS,advise,shiftDays,fewer};
+return{P,F,addD,diff,dow,monday,CLS,cls,LADDER,rwName,rwText,rwPlan,rwMiles,RW_WALK,PROG,suggest,runDays,checkLayout,generate,anchor,allWeeks,h,r5,DN,RUNS,capLong,isBack,goals,goal,gap,sameDay,raceWarn,racePlan,mins,NUM,settle,fixNext,startNext,delayNext,goodWeeks,bestWeek,canAdd,kept,HELPS,advise,shiftDays,fewer};
 })();
 </script>
 <script>
@@ -1223,10 +1229,10 @@ const cur=ws=>{const i=ws.findIndex(w=>E.addD(w.start,6)>=today());return i<0?ws
 const PAGE=c=>c.prog==='hv'?'heavy-strength-for-runners':'bodyweight-strength-for-runners';
 /* the note under a run. Run/walk days add up the whole outing, since the plan counts only the time between the walks */
 const isRW=x=>E.RUNS.includes(x.t)&&x.rw!=null&&!!E.LADDER[x.rw];
-const note=x=>isRW(x)?String(x.d).replace('Walk 5 min before and after.',`Walk 5 min before and after. That’s ${h(+x.m+2*E.RW_WALK)} and about ${E.rwMiles(+x.m,x.rw,plan.cfg.pace).toFixed(1)} mi in all.`):x.d;
+const note=x=>isRW(x)?String(x.d).replace('Walk 5 min before and after.',`Walk 5 min before and after. That’s ${h(E.rwPlan(+x.m,x.rw).t+2*E.RW_WALK)} and about ${E.rwMiles(+x.m,x.rw,plan.cfg.pace).toFixed(1)} mi in all.`):x.d;
 function itemHTML(date,x){
   const c=plan.cfg,k=date+'|'+x.t+(x.t==='race'?'|'+x.n:''),dn=!!plan.done[k],run=E.RUNS.includes(x.t);
-  const q=x.t==='race'?`${distName(+x.mi)} · ${esc(x.pri)} race`:run?isRW(x)?E.rwText(+x.m,x.rw):`${h(+x.m)} · about ${(x.m/c.pace).toFixed(1)} mi`:x.t==='cross'?h(+x.m):'';
+  const q=x.t==='race'?`${distName(+x.mi)} · ${esc(x.pri)} race`:run?isRW(x)?E.rwText(+x.m,x.rw).replace(/ (min|sec)/g,'\u00a0$1'):`${h(+x.m)} · about ${(x.m/c.pace).toFixed(1)} mi`:x.t==='cross'?h(+x.m):'';
   return `<div class="it${x.t==='race'?' race':''}${dn?' done':''}"><div><b>${esc(x.n)}</b>${q?`<div class="q">${q}</div>`:''}<p>${esc(note(x))}</p></div><button class="chk" data-a="done" data-k="${esc(k)}" aria-pressed="${dn}" aria-label="${esc(x.n)} done, ${fd(date)}">✓</button></div>`;
 }
 /* Links that open the Strength log at that day's workout. The letters after the dot carry the week's instructions.
@@ -1332,7 +1338,7 @@ function backupHTML(){
 }
 
 /* print and files */
-const short=(x)=>{const m=x.m?h(+x.m):'';return x.t==='race'?`${x.n} (${distName(+x.mi)}, ${x.pri} race)`:E.RUNS.includes(x.t)?`${x.n}: ${isRW(x)?E.rwText(+x.m,x.rw,', repeated for ').replace(/^R/,'r'):m}`:x.t==='cross'?`${x.n}: ${m}`:x.n};
+const short=(x)=>{const m=x.m?h(+x.m):'';return x.t==='race'?`${x.n} (${distName(+x.mi)}, ${x.pri} race)`:E.RUNS.includes(x.t)?`${x.n}: ${isRW(x)?E.rwText(+x.m,x.rw,', ').replace(/^R/,'r'):m}`:x.t==='cross'?`${x.n}: ${m}`:x.n};
 function doPrint(){
   const g=E.allWeeks(plan);
   $('#print').innerHTML=`<h1>Training plan</h1><p>${goalLine(E.goals(plan.cfg))}</p>${g.next?`<p>Four running days start ${fd(g.next)}.</p>`:''}<table><thead><tr><th>Week</th>${E.DN.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${g.weeks.map((w,i)=>`<tr><th>${i+1}<br>${fd(w.start)}<br>${PH[w.phase]||''}${w.cut?', easy':''}</th>${w.days.map(d=>`<td>${d.it.map(x=>`<div>${x.t==='race'?'<b>':''}${esc(short(x))}${x.t==='race'?'</b>':''}${x.t==='speed'?`<br>${esc(String(x.d).split('. ')[0])}`:''}</div>`).join('')||'Rest'}</td>`).join('')}</tr>`).join('')}</tbody></table>`+[...plan.cfg.races].sort((a,b)=>a.date<b.date?-1:1).map(r=>`<section class="prp"><h2>${esc(r.name)}</h2><p>${r.pri} race · ${long(r.date)} · ${distName(r.mi)}</p><table>${racePlanRows(g,r).rows.map(([k,v])=>`<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join('')}</table></section>`).join('');
