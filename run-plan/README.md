@@ -28,6 +28,7 @@ You don't have to do anything. The version number is at the bottom of the menu.
 - **When you open it,** the app loads the newest version from the website. If the site doesn't answer within 3 seconds, or you're offline, it opens the copy saved on your device.
 - **While it's open,** it checks for a new version when you come back to it or get your connection back, at most once an hour.
 - **When there's a new version,** it reloads by itself if nothing would be lost. If you're setting up a plan or making a change, it shows an **Update** button instead.
+- **After an update, it checks your saved races** against the current rules. If something doesn't fit or there's a new warning, a card on This week says so, and you choose whether to update your plan. If there's nothing new, you won't see anything.
 - **Your plan stays on your device.** Updates don't change where it's saved.
 
 ## How it works
@@ -107,7 +108,7 @@ Both the time and the miles have to be there before the plan for a longer race s
 - **Not enough time:** the app won't build the plan, and gives the earliest week that could work.
 - **From zero:** a 5K, 10K, or half marathon starts with the 12-week program, for a runner on three days a week with enough time. Otherwise, every run starts at 20 minutes.
 - **Two goal races:** the second one is checked too, from where training picks up after recovery from the first.
-- Races are checked when they're added. Goal races added before version 59 aren't.
+- Races are checked when they're added. After an update, races already in a plan are checked too, but the runner decides whether to change the plan.
 
 ### 3. Set the longest run
 
@@ -185,6 +186,9 @@ An open app compares its version with the one online. If the numbers aren't rais
 
 ### Shared code
 `Update` (automatic updates) and `Install` (install help) in `index.html` are the same in both apps, so change them in both.
+
+### Checking saved plans after an update
+`checkUp` runs once for each version, when This week opens. `findings` lists what the current rules say about the plan: a missing base, a longest run that would change, goal races too close together, and the usual warnings. Only things the runner hasn't seen show up. `rv` in the saved plan keeps track of that. If you add or change a rule that can affect a saved race, and the plan doesn't already warn about it, add it to `findings`.
 
 ### The old name
 This app was called Training Plan, at `/training-plan/`, through version 49. That folder now sends people here. On a phone with the old app installed, it explains how to switch and can export a backup. Its `Version` number tells open copies of the old app to reload, so leave it at 50 or higher. Saved plans, calendar event IDs, and backups from the old app still work, so keep `trainplan.v1`, the `-training-plan@` IDs, and the `training-plan` check in the import.

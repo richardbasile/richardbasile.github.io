@@ -164,6 +164,29 @@ def two_copies(s):
     g.evaluate("localStorage['trainplan.v1']='{oops'"); g.goto('about:blank'); g.goto(s.url + APP); g.wait_for_timeout(300); s.check('a damaged plan is set aside', g.evaluate("localStorage['trainplan.v1.bad']") == '{oops' and 'couldn’t be read' in text(g))
 
 
+def after_update(s):
+    """Saved races are checked after an update"""
+    def setup(date, volume, long, distance='13.109', old=True, day=DAY1):
+        c = s.phone(320); g = s.open(c, APP, DAY1); add_race(g, 'Fall Half', date, '6.214'); next_step(g); running(g, volume, long); finish_setup(g)
+        s.check('a new plan shows no card', g.locator('#rv').count() == 0)
+        p = saved(g); p['cfg']['races'][0]['mi'] = float(distance)  # a goal from before the base check has no mark on it
+        if old: del p['rv']
+        g.evaluate("p=>localStorage['trainplan.v1']=JSON.stringify(p)", p); g.close(); return c, s.open(c, APP, day), p
+    c, g, p = setup('2027-11-13', 0, 0); card = g.inner_text('#rv')
+    s.check('from zero: offers the 12-week program', 'I checked your races' in card and 'Fall Half' in card and '12-week Beginner Runner Program' in card and s.fits(g), card)
+    s.check('nothing has changed yet', saved(g)['cfg'] == p['cfg']); g.click('[data-a=rv][data-v=go]'); g.wait_for_timeout(200)
+    s.check('updating starts the program', '14 × 30 sec run' in text(g) and '12-week program' in text(g) and g.locator('#rv').count() == 0, text(g)[:300])
+    g.close(); g = s.open(c, APP, DAY1); s.check('the card is gone for good', g.locator('#rv').count() == 0)
+    c, g, p = setup('2027-08-21', 80, 30, day='2027-01-13'); g.locator('.chk').first.click(); s.check('partway in: offers base weeks', re.search(r'gives you \d+ weeks to build that first', g.inner_text('#rv')) is not None, g.inner_text('#rv'))
+    before = text(g); done = saved(g)['done']; g.click('[data-a=rv][data-v=go]'); g.wait_for_timeout(200); q = saved(g)
+    s.check('base weeks are added, and finished weeks and check-offs are kept', 'Building your base' in text(g) and len(q['frozen']) == 2 and q['done'] == done)
+    c, g, p = setup('2027-03-20', 80, 30); s.check('too soon: says so, and doesn’t offer an update', 'isn’t a good fit yet' in g.inner_text('#rv') and g.locator('[data-v=go]').count() == 0 and s.fits(g), g.inner_text('#rv'))
+    g.click('[data-a=rv][data-v=keep]'); q = saved(g); s.check('the runner can keep the plan', q['cfg'] == p['cfg'] and g.locator('#rv').count() == 0)
+    q['rv']['v'] -= 1; g.evaluate("p=>localStorage['trainplan.v1']=JSON.stringify(p)", q); g.close(); g = s.open(c, APP, DAY1); s.check('the next update doesn’t repeat it', g.locator('#rv').count() == 0 and saved(g)['rv']['v'] > q['rv']['v'])
+    q['rv']['t'] -= 30; g.evaluate("p=>localStorage['trainplan.v1']=JSON.stringify(p)", q); g.close(); g = s.open(c, APP, DAY1); s.check('says when an update changed the longest run', 'Your longest run is now' in g.inner_text('#rv'))
+    c, g, p = setup('2027-11-13', 165, 60); s.check('a runner with the base sees nothing', g.locator('#rv').count() == 0, g.locator('#rv').count() and g.inner_text('#rv'))
+
+
 def guide(s):
     """The user guide"""
     g = s.open(s.phone(320), APP + '#guide', DAY1)
@@ -191,10 +214,11 @@ def updates(s):
     page.write_text(original.replace(f'>Version {now}<', f'>Version {now + 1}<')); at = lambda t: g.clock.set_fixed_time(f'2026-12-28T{t}:00-05:00')
     try:
         g.evaluate(back); g.wait_for_timeout(500); s.check('not checked within the hour', f'Version {now}' in g.locator('.ver').text_content())
-        at('14:30'); g.evaluate(back); g.wait_for_timeout(1500); s.check('updates by itself, and keeps the plan', f'Version {now + 1}' in g.locator('.ver').text_content() and saved(g) == before)
+        at('14:30'); g.evaluate(back); g.wait_for_timeout(1500); s.check('updates by itself, and keeps the plan', f'Version {now + 1}' in g.locator('.ver').text_content() and all(saved(g)[k] == before[k] for k in ('cfg', 'frozen', 'done')))
+        s.check('nothing to report, so no card', g.locator('#rv').count() == 0)
         go(g, 'layout'); page.write_text(original.replace(f'>Version {now}<', f'>Version {now + 2}<')); at('17:00'); g.evaluate(back); g.wait_for_timeout(1000)
         s.check('asks first during a change', f'Version {now + 1}' in g.locator('.ver').text_content() and g.is_visible('#updGo'))
     finally: page.write_text(original)
 
 
-run([first_screen, beginner, race_plan, miles, base, marathon_and_50k, two_copies, guide, old_address, updates])
+run([first_screen, beginner, race_plan, miles, base, marathon_and_50k, two_copies, after_update, guide, old_address, updates])

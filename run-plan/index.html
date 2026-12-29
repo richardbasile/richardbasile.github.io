@@ -158,7 +158,7 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup and export</button>
 <button data-nav="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>User guide</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 59</p>
+<p class="ver">Version 60</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <!-- the user guide. Change it here when the app changes -->
@@ -183,7 +183,7 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 <details class="gd"><summary>Strength days</summary><p>Each one shows what to do that week, with a How to link. The plan uses the tier you pick and won’t move you up by itself, so use the checks on the program page. If you use the Strength Log, this week’s strength days link to it and tell it when to go lighter.</p></details>
 <details class="gd"><summary>After your goal race</summary><p>Recovery weeks are already in the plan. To keep training, <a href="#races">add your next race or pick a distance</a>.</p></details>
 <details class="gd"><summary>Save, export, and move phones</summary><p>On an iPhone, install it before you start. Safari can erase what you save if you don’t come back for about a week, but the installed app keeps it.</p><p>Your plan is saved only on this device. <a href="#backup">Backup and export</a> can save a backup file, a calendar file, or a PDF. To move to a new phone, export a backup, send yourself the file, and import it in the app there.</p></details>
-<details class="gd"><summary>Updates and offline use</summary><p>The app works without a connection once you’ve opened it. It looks for a new version when you open it or come back to it, and updates itself. If you’re in the middle of something, it shows an Update button instead. The version number is at the bottom of the menu.</p></details>
+<details class="gd"><summary>Updates and offline use</summary><p>The app works without a connection once you’ve opened it. It looks for a new version when you open it or come back to it, and updates itself. If you’re in the middle of something, it shows an Update button instead.</p><p>After an update, the app checks your saved races against the current rules. If it finds something, it tells you at the top of This week, and you choose whether to update your plan. If it finds nothing new, it stays quiet.</p><p> The version number is at the bottom of the menu.</p></details>
 </template>
 <script>
 /* Automatic updates. The same code is in both apps, so change it in both.
@@ -1161,7 +1161,7 @@ const pf=p=>`${Math.floor(p)}:${String(Math.round(p%1*60)).padStart(2,'0')}`;
 let plan=null,D=null,store='Your plan is saved in this browser on this device.';
 const blank=()=>({v:1,cfg:{start:E.dow(today())===0?today():E.addD(E.monday(today()),7),vol:null,long:null,unit:'min',pace:11,rw:null,prog:'bw',lvl:'t1',lay:null,log:null,races:[],sw:{},hold:{}},frozen:[],done:{}});
 let seen=null; /* the saved plan as this copy of the app last saw it */
-function save(){try{const t=JSON.stringify(plan);localStorage.setItem(KEY,t);seen=t;return true}catch(err){$('#sync').textContent='Not saved: storage unavailable';return false}}
+function save(){noteLong();try{const t=JSON.stringify(plan);localStorage.setItem(KEY,t);seen=t;return true}catch(err){$('#sync').textContent='Not saved: storage unavailable';return false}}
 const isD=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&!isNaN(E.P(s));
 const isRace=r=>r&&typeof r.name==='string'&&isD(r.date)&&r.mi>0&&r.mi<=150&&['A','B','C'].includes(r.pri);
 const okItem=i=>i&&typeof i==='object'&&typeof i.t==='string'&&typeof i.n==='string'&&['m','rw','lr','dm','dt'].every(k=>i[k]==null||Number.isFinite(i[k]))&&(i.t!=='race'||i.mi>0)&&(i.iv==null||Array.isArray(i.iv)&&i.iv.length>0&&i.iv.every(x=>Array.isArray(x)&&x.length===3&&x[0]>0&&x[1]>0&&x[2]>=0))&&(i.wu==null||Number.isFinite(i.wu));
@@ -1185,7 +1185,8 @@ function clean(p){
   c.sw=plain(c.sw);c.hold=plain(c.hold);
   if(E.diff(c.start,E.goals(c).pop().date)>800)return null;
   const adv=Object.fromEntries(Object.entries(plain(p.adv)).filter(([k,v])=>['upAt','downAt','noUp','noDown','noNeed','drop'].includes(k)&&isD(v)));
-  return{v:1,cfg:c,frozen:fz,done:plain(p.done),adv};
+  const rv=plain(p.rv),keep=rv.v>0&&Array.isArray(rv.w)?{rv:{v:rv.v,w:rv.w.filter(x=>typeof x==='string'),...(rv.t>0?{t:rv.t}:{}),...(rv.was>0?{was:rv.was}:{}),...(rv.open?{open:1}:{})}}:{};
+  return{v:1,cfg:c,frozen:fz,done:plain(p.done),adv,...keep};
 }
 /* a saved plan that can't be read is set aside, so a new one doesn't replace it */
 const BAD=KEY+'.bad',stashed=()=>{try{return localStorage.getItem(BAD)}catch(err){return null}};
@@ -1227,6 +1228,7 @@ function route(){
   if(S.view!==n){S.ed=null;S.err='';S.msg=''}
   if(n==='week'&&S.view!=='week'&&!S.keep)S.wi=null;S.keep=0;
   if(plan&&E.settle(plan,today()))save();
+  if(n==='week')checkUp();
   S.view=n;ensureLayout();render();window.scrollTo(0,0);
   if(n==='raceplans'){if(S.rp)document.getElementById('rp-'+S.rp)?.scrollIntoView();S.rp=null}
 }
@@ -1260,6 +1262,49 @@ function syncGoal(){
 const needsBase=(mi,old)=>mi>10.5&&(!old||old.pri!=='A'||!!old.bq||mi>old.mi+.1)?{bq:1}:{};
 const baseWords=mi=>{const b=E.BASE[E.cls(mi).name];return `${h(b.v)} and ${b.vm} miles a week, with a long run of ${h(b.l)} and ${b.lm} miles`};
 const thinErr=(t,c)=>{const p=E.goals(c).find(r=>r.date>=today()&&r.name!==t.name&&r.date<t.from&&r.date<E.goals(c).find(x=>x.name===t.name).date);return `There isn’t enough time ${p?`between ${p.name} and`:'before'} ${t.name}. Before a ${E.cls(t.mi).name} plan starts, you should be running at least ${baseWords(t.mi)}. Building to that and then training would take until at least the week of ${fd(t.from,{month:'long',day:'numeric',year:'numeric'})}. ${p?'Pick a later or shorter race for the second one.':'Pick a later race, or train for a shorter one first.'}`};
+/* After an update, the saved races are checked against the current rules. The runner decides what to do: nothing changes by itself.
+   plan.rv: v is the version that last checked, w the findings already seen, open that the card is showing, t the longest run in the plan, and was
+   what that was before an update changed it */
+const VER=+document.querySelector('.ver').textContent.replace(/\D/g,'');
+const longest=p=>Math.max(0,...E.allWeeks(p).weeks.map(w=>w.long)),notes=p=>{const w=E.allWeeks(p).warn;return spaced(p.cfg,p.adv?.noNeed>=today()?w.filter(x=>!/^I’d want .* running days/.test(x)):w)},warnKey=x=>'w:'+x.replace(/\d+/g,'#');
+function noteLong(){if(plan?.rv&&plan.rv.v===VER&&!plan.rv.was)try{plan.rv.t=longest(plan)}catch(err){}}
+/* what the rules say about this plan: items have a key, k, and text, x. better is the plan with the current rules, if they would change it */
+function findings(p){
+  const items=[],up=E.goals(p.cfg).filter(r=>r.date>=today());if(!up.length)return{items,better:null};
+  let better=E.anchor(cp(p),today()),change=false;const c=better.cfg,add=(k,x)=>items.push({k,x});
+  if(up.length>1){const x=gapErr({races:up});if(x)add('gap:'+up.map(r=>r.name+r.date).join(),x)}
+  /* a goal race from before the base check */
+  const old=up.filter(r=>r.mi>10.5&&!r.bq),count=(q,k)=>E.allWeeks(q).weeks.filter(w=>w.phase===k&&w.start>=E.monday(today())).length;
+  if(old.length){
+    const t=cp(better);for(const r of t.cfg.races)if(old.some(x=>x.name===r.name&&x.date===r.date))r.bq=1;if(t.cfg.o)delete t.cfg.o.pe;
+    const thin=E.generate(t.cfg).thin,n=count(t,'prep')-count(better,'prep'),s=count(t,'start')-count(better,'start'),k=r=>'base:'+r.name+r.date;
+    if(thin){const r=up.find(x=>x.name===thin.name)||old[0];add(k(r),`${r.name}: a ${E.cls(r.mi).name} plan now starts from a base of at least ${baseWords(r.mi)}. There isn’t time to build that first, so this race isn’t a good fit yet. The earliest I’d plan it for is the week of ${fd(thin.from,{month:'long',day:'numeric',year:'numeric'})}. A later or shorter race would be safer.`)}
+    else if(n>0||s>0){const r=old[0];add(k(r),`${r.name}: a ${E.cls(r.mi).name} plan now starts from a base of at least ${baseWords(r.mi)}. Updating your plan ${s>0?'starts you with the 12-week Beginner Runner Program':`gives you ${wks(n)} to build that first`}.`);better=t;change=true}
+  }
+  /* a plan that was changed after it started keeps the longest run it began with */
+  const A=E.goal(better.cfg),o=better.cfg.o,top=E.clsFor(better.cfg)(A.mi).peak;
+  if(o&&A.date>=today()&&o.peak<top-4&&!(better.cfg.pk&&A.mi<=4)){
+    const t=cp(better),a=longest(better);t.cfg.o.peak=top;const b=longest(t);
+    if(Math.abs(b-a)>=10){add('limit:'+A.name+A.date,`${A.name}: the limit for your long run has changed. Updating your plan makes your longest one ${h(b)} instead of ${h(a)}.`);better=t;change=true}
+  }
+  if(p.rv?.was)add('long',`Your longest run is now ${h(longest(p))}. It was ${h(p.rv.was)}.`);
+  for(const x of notes(p))add(warnKey(x),x);
+  if(change)E.fixNext(better,today());
+  return{items,better:change?better:null};
+}
+const fresh=p=>{const f=findings(p);return{...f,items:f.items.filter(i=>!p.rv.w.includes(i.k))}};
+/* once for each version */
+function checkUp(){
+  if(!plan||plan.rv?.v===VER)return;
+  const was=plan.rv;plan.rv={v:VER,w:was?.w||[]};
+  try{const t=longest(plan);plan.rv.t=t;if(was?.was)plan.rv.was=was.was;else if(was?.t&&Math.abs(was.t-t)>=10)plan.rv.was=was.t;if(fresh(plan).items.length)plan.rv.open=1}catch(err){}
+  save();
+}
+const seenAll=p=>{p.rv={v:VER,w:findings(p).items.map(i=>i.k)}};
+function checkHTML(){
+  if(!plan.rv?.open)return '';const {items,better}=fresh(plan);if(!items.length)return '';
+  return `<div class="note" id="rv"><p><b>Run Plan was updated, so I checked your races.</b></p><ul>${items.map(i=>`<li>${esc(i.x)}</li>`).join('')}</ul><p>${better?'Nothing changes unless you update your plan. Finished weeks stay as they are.':'Your plan stays as it is unless you change it.'}</p><div class="lk">${better?'<button data-a="rv" data-v="go">Update my plan</button>':''}<a href="#races">Open Races</a><button data-a="rv" data-v="keep">${better?'Keep it as it is':'Got it'}</button></div></div>`;
+}
 const goalName=mi=>distName(mi)+' goal';
 /* the 12-week program: is it how this plan starts, or would it be with three running days? */
 const in12=c=>nextOr(c)&&!!E.starter({...c,lay:c.lay||E.suggest(c.prog,3)}),nextOr=c=>c.races.some(r=>r.pri==='A');
@@ -1529,7 +1574,7 @@ function logLinks(d,now){
 function weekHTML(){
   const g=E.allWeeks(plan),ws=g.weeks,ci=cur(ws);if(S.wi==null||S.wi>=ws.length)S.wi=ci;
   const i=S.wi,w=ws[i],a=nextA(plan.cfg),left=E.diff(today(),a.date),fz=(plan.frozen||[]).length,tot=ws.length;
-  let o='';const done=lastDone(plan.cfg),rn=done?E.cls(done.mi).rec:0;
+  let o='';const done=lastDone(plan.cfg),rn=done?E.cls(done.mi).rec:0,rv=i===ci?checkHTML():'';
   if(left<0){const end=E.addD(E.monday(a.date),7*(rn+1)),on=today()<end;const rd12=ws.flatMap(w=>w.days).find(d=>d.date===a.date)?.it.find(x=>x.gr),did=rd12&&plan.done[a.date+'|race|'+rd12.n];o=`<div class="note"><p><b>${a.nr?rd12?did?`You did it. You’re ready for a ${distName(a.mi)}.`:'You’ve reached the end of the program.':'Your goal day is behind you. Well done.':`${esc(a.name)} is behind you. Well done.`}</b></p>${rd12&&!did?`<p>If you finished your ${h(+rd12.m)} goal run, you’re ready for a ${distName(a.mi)}. If not, repeat the last few weeks’ runs until you can.</p>`:''}<p>${on?`Your recovery runs through ${fd(E.addD(end,-1))}, and it’s in your plan.`:'Your recovery is done.'} What’s next? <a href="#races">Add a race or pick your next distance</a>, and your plan continues from here.</p>${rn<3?`<p>${plan.cfg.prog==='hv'?'When you lift again, start with 2 sets at about 70% of your previous weights.':'When you go back to Day A and Day B, start with one round.'}</p>`:''}</div>`}
   else if(done&&plan.cfg.chk!==done.date){
     const back=E.addD(E.monday(done.date),7*(rn+1)),bw=ws.find(x=>x.start===back);
@@ -1546,7 +1591,7 @@ function weekHTML(){
       :v.k==='flex'?`<p><b>Would a lighter week fit better?</b></p><p>You checked off ${v.did} of ${v.of} runs on your set days in the last three weeks. Start by turning your flexible run on ${fl} back into cross-training, which you can skip. Your set running days stay the same. If you ran and didn’t check them off, ignore this.</p><p>Been sick, hurt, or away? <a href="#start">Update your current running</a> instead.</p>`
       :`<p><b>Would ${v.n} running days fit better?</b></p><p>You checked off ${v.did} of ${v.of} runs in the last three weeks. ${v.n} runs you can keep up with will do more for you than ${now} you can’t. If you ran and didn’t check them off, ignore this.</p><p>Been sick, hurt, or away? <a href="#start">Update your current running</a> instead.</p>`}<div class="lk">${bt(v.k,v.k==='flex'?'See the lighter week':`See the ${v.n}-day week`)}${bt('later','Ask me later')}${bt('no',v.k==='flex'||v.fx?'Keep my week':`Stay at ${now}`)}</div></div>`}
   }
-  o+=`<div class="wn"><button data-a="wk" data-v="-1" aria-label="Previous week"${i?'':' disabled'}>‹</button><div><h2>Week ${i+1} of ${tot}</h2><p>${fd(w.start)} – ${fd(E.addD(w.start,6))} · ${PH[w.phase]||''}${w.cut?' · easy week':''}${w.hold?' · repeat':''}</p></div><button data-a="wk" data-v="1" aria-label="Next week"${i<tot-1?'':' disabled'}>›</button></div>`;
+  o=rv+o+`<div class="wn"><button data-a="wk" data-v="-1" aria-label="Previous week"${i?'':' disabled'}>‹</button><div><h2>Week ${i+1} of ${tot}</h2><p>${fd(w.start)} – ${fd(E.addD(w.start,6))} · ${PH[w.phase]||''}${w.cut?' · easy week':''}${w.hold?' · repeat':''}</p></div><button data-a="wk" data-v="1" aria-label="Next week"${i<tot-1?'':' disabled'}>›</button></div>`;
   o+=`<div class="tiles"><div class="tile"><small>Running</small><b>${wkRun(w)}</b></div><div class="tile"><small>Long run</small><b>${w.long?wkLong(w):'None'}</b></div><div class="tile"><small>${a.nr?'To goal day':'To goal race'}</small><b>${left<0?'Done':left===0?'Today':left<14?left+' day'+(left===1?'':'s'):Math.floor(left/7)+' weeks'}</b></div></div>`;
   if(nx?.from===w.start&&!nx.due)o+='<p class="sm">Your fourth running day is planned to start this week. The app will check that you’re ready.</p>';
   if(i!==ci)o+='<div class="lk"><button data-a="now">Go to this week</button></div>';
@@ -1662,7 +1707,7 @@ bar.addEventListener('click',ev=>{
   if(a==='back')return go(STEPS[i-1]);
   if(a==='cancel'){D=null;return go('week')}
   if(a==='next'){
-    if(i===3){plan=cp(D);E.fixNext(plan,today());D=null;save();return location.replace('#week')}
+    if(i===3){plan=cp(D);E.fixNext(plan,today());seenAll(plan);D=null;save();return location.replace('#week')}
     const m=stepErr(S.view);if(m)return fail(m);S.err='';return go(STEPS[i+1]);
   }
   if(a==='save'){
@@ -1671,6 +1716,8 @@ bar.addEventListener('click',ev=>{
     const was=cp(plan),as=c=>JSON.stringify(E.goals(c).filter(r=>r.date>=today()).map(r=>[r.name,r.mi,r.nr&&!r.mv||r.date])),g0=as(plan.cfg);commit();
     /* a new goal without time to build a base. A plan under way isn't stopped by other changes */
     if(as(plan.cfg)!==g0){const t=E.generate(plan.cfg).thin;if(t){const m=thinErr(t,plan.cfg);plan=was;return fail(m)}}
+    /* the plan page shows its notes */
+    if(plan.rv)plan.rv.w=[...new Set([...plan.rv.w,...notes(plan).map(warnKey)])];
     D=null;if(!save())return;go('plan');
   }
 });
@@ -1774,6 +1821,10 @@ app.addEventListener('click',ev=>{
   if(a==='open'){S.wi=i;S.keep=1;return go('week')}
   if(a==='wk'){S.wi+=+v;render();return scrollTo(0,0)}
   if(a==='rp'){S.rp=b.dataset.d;return go('raceplans')}
+  if(a==='rv'){
+    if(v==='go'){const {better}=findings(plan);if(better){better.done=plan.done;plan=better}}
+    seenAll(plan);save();S.wi=null;render();return scrollTo(0,0);
+  }
   if(a==='chk'){plan.cfg.chk=lastDone(plan.cfg)?.date;save();return render()}
   if(a==='now'){S.wi=null;render();return scrollTo(0,0)}
   if(a==='done'){const k=b.dataset.k;if(plan.done[k])delete plan.done[k];else plan.done[k]=1;save();return re()}
