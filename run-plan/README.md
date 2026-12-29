@@ -66,6 +66,102 @@ Everything is saved in the browser on your device. There's no account, and what 
 
 The plan is general guidance, not medical advice.
 
+## How plans are built
+These are the rules the app follows, in the order it uses them. The reasons, and ideas that were turned down, are in [DECISIONS.md](DECISIONS.md). They're general coaching rules of thumb for the average runner, not medical advice or a replacement for a coach.
+
+### 1. Work back from the goal race
+The race date sets the end of the plan, and everything is counted back from it. A plan can have these parts, in this order:
+
+| Part | What it's for |
+|---|---|
+| 12-week program | Gets someone from zero to running without a break |
+| Building your base | Gets a runner to the base a longer race needs |
+| Base | Longer easy runs, with no weekly speed work |
+| Build | Keeps growing, and adds weekly speed work |
+| Taper | Less running, so the runner is rested on race day |
+| Recovery | Easy weeks after the race |
+
+| Goal race | Weeks to aim for | Weeks with speed work, at most | Taper, with race week | Recovery weeks | Running days wanted |
+|---|---|---|---|---|---|
+| 5K | 8 | 5 | 1 | 1 | 3 |
+| 10K | 10 | 6 | 1 | 1 | 3 |
+| 10-mile | 12 | 7 | 2 | 2 | 3 |
+| Half marathon | 14 | 8 | 2 | 2 | 3 |
+| Marathon | 20 | 10 | 3 | 4 | 4 |
+| 50K | 24 | 10 | 3 | 4 | 4 |
+
+- A marathon at about 14:00 a mile or slower aims for 22 weeks, because the longest run takes longer to reach.
+- The build is never more than about two-thirds of the weeks before the taper.
+- A race on a Monday, Tuesday, or Wednesday gets one more week of taper.
+
+### 2. Check the base
+Both the time and the miles have to be there before the plan for a longer race starts.
+
+| Goal race | Each week | Long run | Fewest weeks after that |
+|---|---|---|---|
+| Half marathon | 2 h and 10 miles | 1 h and 4 miles | 10 |
+| Marathon | 3 h and 15 miles | 1 h 30 min and 6 miles | 16 |
+| 50K | 4 h and 20 miles | 1 h 45 min and 8 miles | 18 |
+
+- **Enough time:** the plan starts with weeks that build the base.
+- **Not enough time:** the app won't build the plan, and gives the earliest week that could work.
+- **From zero:** a 5K, 10K, or half marathon starts with the 12-week program, for a runner on three days a week with enough time. Otherwise, every run starts at 20 minutes.
+- Only the next goal race is checked, when it's added. The second of two goal races isn't.
+
+### 3. Set the longest run
+
+| Goal race | Longest run |
+|---|---|
+| 5K | 1 h 15 min, or 45 min after the 12-week program |
+| 10K | 1 h 30 min |
+| 10-mile | 1 h 45 min |
+| Half marathon | 2 h, or up to 2 h 30 min to reach 10 miles |
+| Marathon | 20 miles or 3 h 30 min, whichever comes first, or up to 4 h to reach 16 miles |
+| 50K | 22 miles or 4 h, whichever comes first |
+
+- The longest run is in the last week before the taper.
+- A runner whose long run is already longer keeps some of that, up to a quarter more than the limit and never more than 4 hours. A 50K keeps its limit.
+- The weekly total aims for the longest run plus a typical easy run on each other running day: 40 min for a 5K, 45 for a 10K, 50 for 10 miles or a half, and 60 for a marathon or 50K.
+
+### 4. Grow a little at a time
+- **Week 1 is close to what the runner does now.** It's less when three runs can't hold it all, because easy runs aren't longer than the long run. The app says so.
+- **The long run** grows by 5 minutes at most while it's under 50 minutes. After that, it's 10 minutes or 10%, whichever is more. It's also checked against the longest run of the last 30 days, so a missed long run can't lead to a big jump.
+- **The weekly total** aims to grow by 10% or 15 minutes at most, whichever is more. Some weeks grow faster: when the plan began below what the runner does now, and in the 50K's tired-legs weeks.
+- With time to spare, growth is spread out evenly instead of going as fast as it can.
+- **Every fourth week is an easy one:** the long run drops to about 70% and the week to about 75%. There's no speed work.
+- **When a marathon's longest run is over 3 hours,** the week before it is an easy week. A 50K has its own easy weeks near the race.
+
+### 5. Fill in the week
+- **Easy runs** are 20 to 90 minutes. They're shorter next to the long run, on strength days, and after speed work. They can be 15 minutes in race week, or when the runner's weekly time is spread thin.
+- **Speed work** is once a week in the build, for a runner on four or more days who picked a speed day, runs without walk breaks, and averages at least 25 minutes on weekdays.
+  - The kind depends on the race: short, hard repeats and comfortably hard ones for a 5K, 10K, or 10-mile, comfortably hard for a half, and comfortably hard and marathon effort for a marathon or 50K.
+  - Workouts move up one step at a time, with at least 10 easy minutes before and after.
+  - Long plans add a light one every other week during the base, after 12 weeks of running without walk breaks and four weeks at four days.
+- **Strides** go on one easy run a week from week 3, once weekday runs have no walk breaks.
+- **Run/walk** moves up one step each week that isn't easy, from 30 seconds of running to 20 minutes. Long runs stay one step behind.
+- **Cross-training** is about as long as that week's average weekday run, from 15 to 60 minutes.
+- **Strength** is half the sets in an easy week. The heavy program changes to one maintenance lift a week for up to the last six weeks before the taper, and stops the week of the race.
+
+### 6. Taper, race, and recover
+- **Taper:** compared with the last full week, the first taper week is about two-thirds to three-quarters as much running. A marathon's or 50K's second one is about half to 60%. Race week is about 20–35%, not counting the race. The day before the race is rest.
+- **Recovery:** the first run back is at least 2 days after a 5K or 10K, 3 days after 10 miles or a half, and more than a week after a marathon or 50K. Runs are short and easy.
+- **Training starts again** at about 75% of where it was, or 65% after a marathon or 50K.
+
+### 7. Fit in the other races
+- **B races:** the long run reaches 70% of the race time first. A B race of 10 miles or more gets a lighter week before it and 5–7 easy days after. From 5 to 10 miles, it's three lighter days.
+- **C races** take the place of a long run within two days, or of that day's run.
+- **A second goal race** needs time for recovery from the first, plus at least 3 weeks for a 5K, 4 for a 10K, 5 for 10 miles, 6 for a half, 8 for a marathon, or 12 for a 50K.
+- **Walk breaks on race day** are planned when the longest run of the last 30 days is under 70% of the race time at easy pace. The shorter it is, the more often the breaks come. An hour of running is enough for a 10K at any pace. Everyone walks some of a 50K.
+- **50K:** easy runs on tired legs go the day after the long run, about nine, seven, and four weeks before the race.
+
+### 8. Write it in minutes or miles
+- Every plan is built in minutes. Miles are worked out at the end from the runner's easy pace, so the training is the same.
+- Miles are only for a half marathon or longer. Long runs round down and grow one mile at a time, so a few plans peak a mile or more short. Easy runs round to the nearest mile, and make up the difference.
+
+### What the app refuses, and what it warns about
+- **It won't build** a longer race without time for a base, a 50K from zero, a marathon from zero without a race date, a goal race longer than a 50K, more than two goal races, two goal races too close together, or two races on one day.
+- **It warns about** a short plan, too few running days, races close together, a B race that's a marathon or longer, and a race that will take much longer than the longest run. The runner decides.
+
 ## For developers
 There's no build step. The app is one HTML file.
 
@@ -76,6 +172,7 @@ There's no build step. The app is one HTML file.
 
 ### Before you change anything
 - **[DECISIONS.md](DECISIONS.md)** has what was decided and why, including ideas that were turned down.
+- **[How plans are built](#how-plans-are-built)** has the rules. If you change one, change it there and in the app's guide too.
 - **[Tests](../tests/)** check both apps. Run `sh tests/run.sh` before you push.
 
 ### Releasing a version
@@ -94,7 +191,7 @@ This app was called Training Plan, at `/training-plan/`, through version 49. Tha
 ### Saved plan
 The plan is in `trainplan.v1` in the browser's storage. Two copies of the app can be open, so `pull` takes in the other copy's changes. A plan that can't be read is set aside in `trainplan.v1.bad`.
 
-### Changing the training rules
+### Where the training rules are
 The first script in `index.html` holds the rules and has no page code in it.
 - `CLS` – plan length, taper, longest run, and typical easy run for each goal distance, plus the least weekly running to start a marathon build from, the recovery weeks after a goal race, and the weeks needed before a second one
 - `FAR` – how far the long run goes for a half marathon, marathon, and 50K, which depends on easy pace. `clsFor` applies it

@@ -25,7 +25,8 @@ sh tests/run.sh rules    # only Run Plan's training rules, a few seconds
 1. Make the change in `run-plan/index.html`.
 2. Run `node tests/run-plan-compare.js`. It builds 1,500 random plans with the old and new rules, and shows how many changed and a few examples. Only the plans you meant to change should.
 3. Run `sh tests/run.sh`.
-4. If the change is a decision, add it to that app's `DECISIONS.md`.
+4. Update How plans are built in `run-plan/README.md`, and the guide in the app. A test checks the README's main numbers.
+5. If the change is a decision, add it to that app's `DECISIONS.md`.
 
 ## Good to know
 - The browser tests use a temporary copy of the site, so they can't change your files.

@@ -1,6 +1,6 @@
 # Run Plan decisions
 
-What was decided, why, and what was turned down. Read this before changing how plans are built. The [README](README.md) covers how the app works and where each rule lives in the code.
+What was decided, why, and what was turned down. Read this before changing how plans are built. The [README](README.md) has the rules themselves, under How plans are built, and where each one lives in the code.
 
 These are general coaching choices, not medical advice.
 

@@ -219,6 +219,17 @@ test('miles: finished weeks keep their miles when the pace or the unit changes',
   }
 });
 
+test('the README has the same numbers as the app', () => {
+  const text = fs.readFileSync(path.join(ROOT, 'run-plan/README.md'), 'utf8'), rows = name => [...text.matchAll(new RegExp(`^\\| ${name} \\|(.*)\\|$`, 'gmi'))].map(m => m[1].split('|').map(x => x.trim()));
+  for (const k of E.CLS) {
+    const [plan, ...rest] = rows(k.name);
+    A.deepEqual(plan.map(Number), [k.ideal, k.build, k.taper, k.rec, k.days], k.name);
+    const b = E.BASE[k.name]; if (b) A.deepEqual(rest[0], [`${E.h(b.v)} and ${b.vm} miles`, `${E.h(b.l)} and ${b.lm} miles`, String(b.min)], k.name);
+    const f = E.FAR[k.name], last = rest[rest.length - 1][0];
+    for (const x of f ? [E.h(f.to), f.mi && f.mi + ' miles', f.least && f.least + ' miles', f.max && E.h(f.max)].filter(Boolean) : [E.h(k.peak)]) A(last.includes(x), `${k.name}: ${x} is missing from “${last}”`);
+  }
+});
+
 test('suggested weeks', () => {
   for (const prog of ['hv', 'bw']) for (const n of [3, 4, 5]) A.deepEqual(E.checkLayout(E.suggest(prog, n), prog), {err: [], warn: []});
   A.deepEqual([3, 4, 5].map(n => E.suggest('hv', n).run), [[1, 3, 5], [0, 2, 3, 5], [1, 2, 3, 5, 6]]);
