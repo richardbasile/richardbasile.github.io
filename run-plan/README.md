@@ -40,12 +40,12 @@ The app has its own guide: open the menu and tap **User guide**. It's in `<templ
    - **C** is a fun race. It counts toward your long run, and the plan doesn't build up to it.
    - **No race yet?** Pick a 5K, 10K, half marathon, or marathon, and the app picks a goal day. You can move it, or swap in a real race later.
 2. **Current running:** enter your weekly volume, long run, and easy pace, or zeros if you're starting from zero. Choose run/walk or continuous running, and your strength program and tier.
-3. **Weekly layout:** start with a suggested week of 3, 4, or 5 runs, then move anything you like. The app suggests 3 or 4, and a 50K is planned on 4.
+3. **Weekly layout:** start with a suggested week of 3, 4, or 5 runs, then move anything you like. The app suggests 3 or 4, and always 4 for a 50K.
 
 ### What the plan does
 - **Starts beginners with the 12-week [Beginner Runner Program](https://richardbasile.github.io/beginner-runner-program).** That applies when you start from zero for a 5K or 10K, run three days a week, and have at least 12 weeks. If the race is later, the plan builds from there.
 - **Builds from what you do now.** Runs get longer a little at a time, with easier weeks along the way, a taper before goal races, and recovery after them.
-- **Prepares you for a first 50K** with a marathon-style plan, a long run of up to 20 miles or 4 hours, and three easy runs on tired legs near the end.
+- **Prepares you for a first 50K** with a marathon-style plan, a long run of up to 20 miles or 4 hours, and easy runs on tired legs the day after the long run.
 - **Writes runs in minutes.** Your easy pace is used to estimate miles.
 - **Adds speed work** once the base weeks are done, if you run at least four days a week. Long plans add a light one every other week before that, once you're ready.
 - **Gives every race its own plan,** with a goal, effort, walk breaks if you need them, and fueling.
