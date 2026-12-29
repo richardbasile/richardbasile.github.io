@@ -1,5 +1,5 @@
 // Run Plan offline support. Bump VERSION when you change the app files.
-const VERSION = 'run-plan-v53';
+const VERSION = 'run-plan-v54';
 const WAIT = 3000; // how long to wait for the site before opening the saved copy, in ms
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 

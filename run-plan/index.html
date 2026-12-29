@@ -79,6 +79,8 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 .rc .bt{display:flex}.rc .bt button{background:none;font-weight:600;color:var(--mut);padding:0 8px;min-width:44px}
 .pri{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:"Barlow Condensed",Barlow,sans-serif;font-size:26px;font-weight:700;border:2px solid var(--dk);flex:none}
 .pri.A{background:var(--acc);border-color:var(--acc);color:#fff}.pri.B{background:var(--dk);color:var(--dki)}
+.pk{position:relative;display:block;width:100%;text-align:left;padding:14px 44px 14px 16px;margin:0 0 12px;background:none;border:2px solid var(--dk);border-radius:12px;font-weight:700;font-size:19px;line-height:1.3}.pk small{display:block;font-weight:400;font-size:16px;line-height:1.4;color:var(--mut);margin-top:2px}
+.pk::after{content:'';position:absolute;right:20px;top:50%;width:10px;height:10px;border:solid var(--acc);border-width:3px 3px 0 0;transform:translateY(-50%) rotate(45deg)}#app>button.big+button.big{margin-top:12px}
 .big{min-height:52px;font-size:18px;font-weight:700;width:100%}.big.p{background:var(--acc);color:#fff}.big.s{background:none;border:2px solid var(--dk)}
 .big+.sm{margin-top:6px}
 .note{border-left:6px solid var(--acc);background:var(--card);border-radius:10px;padding:12px 14px;margin:0 0 12px}.note p{margin:0}.note p+p,.note ul{margin:6px 0 0}.note ul{padding-left:18px}.note .lk{row-gap:0}h2.st+.note{margin-top:12px}
@@ -156,7 +158,7 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup and export</button>
 <button data-nav="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>User guide</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 53</p>
+<p class="ver">Version 54</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <!-- the user guide. Change it here when the app changes -->
@@ -1183,12 +1185,15 @@ function setLay(n){const c=D.cfg;c.lay=E.suggest(c.prog,n);c.preset=n}
 const OLD=/[?&]from=old\b/.test(location.search)&&history.length>1&&(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches);
 const oldCard=()=>'<section class="ins"><div class="insh"><b>You’re still in the old app</b></div><p>This is Run Plan running inside the old Training Plan app. To switch, install Run Plan and open it from its new icon.</p><a class="big p" href="/training-plan/">How to switch</a></section>';
 
+/* On Android a plan started in the browser carries over to the installed app, so setup comes before the install card. On an iPhone it doesn't */
+const cardLast=/Android/.test(navigator.userAgent);
+
 /* views */
 function render(){
   const y={week:weekHTML,plan:planHTML,raceplans:racePlansHTML,races:racesHTML,start:startHTML,layout:layoutHTML,review:reviewHTML,backup:backupHTML,guide:()=>$('#guide').innerHTML,install:OLD?()=>'<h2 class="st">Install this app</h2>':Install.page}[S.view]();
-  app.innerHTML=(OLD?oldCard():(S.view==='week'&&plan)||(S.view==='races'&&!plan&&!S.ed)?Install.card():'')+(!plan&&STEPS.includes(S.view)?`<div class="steps" role="img" aria-label="Step ${STEPS.indexOf(S.view)+1} of 4">${STEPS.map((_,i)=>`<i class="${i<=STEPS.indexOf(S.view)?'on':''}"></i>`).join('')}</div>`:'')+y;
+  app.innerHTML=(OLD?oldCard():(S.view==='week'&&plan)||(S.view==='races'&&!plan&&!S.ed&&!cardLast)?Install.card():'')+(!plan&&STEPS.includes(S.view)?`<div class="steps" role="img" aria-label="Step ${STEPS.indexOf(S.view)+1} of 4">${STEPS.map((_,i)=>`<i class="${i<=STEPS.indexOf(S.view)?'on':''}"></i>`).join('')}</div>`:'')+y+(S.view==='races'&&!plan&&!S.ed&&!OLD&&cardLast?'<p></p>'+Install.card():'');
   bar.innerHTML='';
-  if(!plan&&STEPS.includes(S.view)&&!S.ed){const i=STEPS.indexOf(S.view);bar.innerHTML=`<div class="in">${i?'<button data-b="back">Back</button>':''}<button class="fin" data-b="next">${i===3?'Build my plan':'Next'}</button></div>`}
+  if(!plan&&STEPS.includes(S.view)&&!S.ed&&!(S.view==='races'&&!D.cfg.races.length)){const i=STEPS.indexOf(S.view);bar.innerHTML=`<div class="in">${i?'<button data-b="back">Back</button>':''}<button class="fin" data-b="next">${i===3?'Build my plan':'Next'}</button></div>`}
   else if(plan&&editing()&&!S.ed)bar.innerHTML='<div class="in"><button data-b="cancel">Cancel</button><button class="fin" data-b="save">Save and rebuild</button></div>';
   const a=plan&&plan.cfg.races.filter(r=>r.date>=today()).sort((x,y)=>x.date<y.date?-1:1)[0];if(!/Not saved/.test($('#sync').textContent))$('#sync').textContent=a?a.nr?`Goal day: ${distName(a.mi)}, ${fd(a.date)}`:`Next race: ${a.name}, ${fd(a.date)}`:'5K to marathon';
 }
@@ -1246,9 +1251,12 @@ function goalForm(){
   return `<div class="card"><div class="f"><span class="lab">What do you want to train for?</span>${seg('gk',r.k,DIST.slice(0,4),'w')}<small>${known?'You can move your goal day. If you change the distance, the app picks a new day.':plan?'The app picks a goal day that leaves enough time to build up. You can move it later.':'The app picks a goal day after you tell it about your running. You can move it later.'}</small></div>
 ${known?`<div class="f">${dateF('rd','Goal day',r.date)}</div>`:''}${errP()}<button class="big p" data-a="goalSave">${r.i==null?'Set this goal':'Update goal'}</button>${r.i==null?'':'<button class="big s" data-a="goalRace">I found a race</button>'}<button class="big s" data-a="raceCancel">Cancel</button></div>`;
 }
+/* what a new runner sees first */
+const firstHTML=()=>'<h2 class="st">What are you training for?</h2><p class="sm">Your plan builds from what you run now, even if that’s nothing.</p>'+badNote()+'<button class="pk" data-a="raceNew">I have a race<small>Add its date, and your plan builds to it.</small></button><button class="pk" data-a="goalNew">I don’t have a race yet<small>Pick a distance, from a 5K to a marathon.</small></button><p class="sm">New here? <a href="#guide">Read the guide</a>. Have a backup file? <a href="#backup">Import it</a>.</p>'+errP();
 function racesHTML(){
+  if(!plan&&!D.cfg.races.length)return S.ed?S.ed.nr?'<h2 class="st">Pick a distance</h2>'+goalForm():'<h2 class="st">Add your race</h2><p class="sm">Start with the one that matters most. You can add others next.</p>'+raceForm():firstHTML();
   const c=D.cfg,rs=c.races.map((r,i)=>({r,i})).sort((a,b)=>a.r.date<b.r.date?-1:1);
-  let o=`<h2 class="st">${plan?'Races':'Which races are you running?'}</h2><p class="sm">Add every race you want on the plan. Your A race is the one you’re building to, from 5K to marathon. You can add a second A race later in the year.${plan?'':' No race yet? Pick a distance instead.'}</p>`;
+  let o=`<h2 class="st">${plan?'Races':'Your races'}</h2><p class="sm">Add every race you want on the plan. Your A race is the one you’re building to, from 5K to marathon. You can add a second A race later in the year.</p>`;
   if(!plan)o+=badNote();
   if(S.ed)return o+(S.ed.nr?goalForm():raceForm());
   o+=rs.map(({r,i})=>`<div class="rc"><span class="pri ${r.pri}" role="img" aria-label="Priority ${r.pri}">${r.pri}</span><div><b>${esc(r.name)}</b><small>${r.nr?(plan||c.vol!=null?'Goal day '+long(r.date):'No race yet'):`${long(r.date)} · ${distName(r.mi)}`}</small></div><div class="bt"><button data-a="raceEdit" data-i="${i}" aria-label="Edit ${esc(r.name)}">Edit</button><button data-a="raceDel" data-i="${i}" aria-label="Remove ${esc(r.name)}">✕</button></div></div>`).join('');
