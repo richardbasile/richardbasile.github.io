@@ -138,6 +138,18 @@ def base(s):
     s.check('and the goal day leaves time for both', 'Sat, Jun 26, 2027' in text(g), text(g)[:400])
 
 
+def run_walk(s):
+    """Three days from zero, and keeping walk breaks"""
+    g = s.open(s.phone(320), APP, DAY1); add_race(g, 'Fall Half', '2027-07-10', '13.109'); next_step(g); running(g, 0); s.check('from zero: says a fourth day can come later', 'add it after the program' in g.inner_text('#bk')); next_step(g)
+    s.check('from zero: three runs are preselected', g.inner_text('[data-a=preset].on') == '3 runs'); g.click('[data-a=preset][data-v="4"]'); next_step(g)
+    s.check('from zero: four runs are stopped, and it says why', 'uses three running days' in error(g) and s.fits(g), error(g)); g.click('[data-a=preset][data-v="3"]'); s.check('a fourth day can be planned for later', 'Add a fourth running day later?' in text(g))
+    g.click('[data-a=nx][data-v=yes]'); next_step(g); s.check('and the plan is built around it', 'Four running days start' in text(g) or 'four' in text(g).lower(), text(g)[:400]); next_step(g); g.wait_for_selector('.wn'); s.check('it still starts with the program', '12-week program' in text(g))
+    g = s.open(s.phone(320), APP, DAY1); add_race(g, 'Spring Half', '2027-04-24', '13.109'); next_step(g); running(g, 150, 60); g.select_option('#rw', '4')
+    s.check('run/walk: keeps the breaks unless you say so', g.inner_text('[data-a=rwk].on') == 'Keep run/walk' and 'stays the same through race day' in g.inner_text('#rwh') and s.fits(g))
+    g.click('[data-a=rwk][data-v=false]'); s.check('building to continuous is a choice', 'moves up one interval' in g.inner_text('#rwh')); g.click('[data-a=rwk][data-v=true]'); finish_setup(g); s.check('the plan uses the interval', 'run with 1 min walk' in text(g) and saved(g)['cfg']['rwk'] is True)
+    g = s.open(s.phone(), APP, DAY1); add_race(g, 'Spring Half', '2027-07-10', '13.109'); next_step(g); g.select_option('#rw', '0'); running(g, 0); s.check('zero after picking an interval still gives the program', '12-week Beginner Runner Program' in g.inner_text('#bk') and g.inner_text('[data-a=rwk].on') == 'Build to continuous', g.inner_text('#bk')[:200])
+
+
 def marathon_and_50k(s):
     """Long-run caps, the fifth day, and the 50K"""
     g = s.open(s.phone(), APP, DAY1); add_race(g, 'Big One', '2027-06-12', '26.219'); s.check('marathon: says where the long run stops', 'tops out at 20 miles or 3 1/2 hours' in text(g)); next_step(g); running(g, 300, 90); next_step(g)
@@ -222,4 +234,4 @@ def updates(s):
     finally: page.write_text(original)
 
 
-run([first_screen, beginner, race_plan, miles, base, marathon_and_50k, two_copies, after_update, guide, old_address, updates])
+run([first_screen, beginner, race_plan, miles, base, run_walk, marathon_and_50k, two_copies, after_update, guide, old_address, updates])

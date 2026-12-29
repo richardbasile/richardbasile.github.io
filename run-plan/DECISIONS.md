@@ -71,8 +71,11 @@ These are general coaching choices, not medical advice.
 
 ## Starting from zero
 - **A 5K or 10K starts with the 12-week Beginner Runner Program, run for run.** The app used to take 14 weeks and build to 75 minutes, which was too much for a first 5K and didn't match the web page. The two have to match.
-- **A 10-mile starts with it too, with at least 22 weeks.** The first 20 weeks have the same long runs as a half marathon, so a new runner can start before choosing. Without it, long runs went from 20-minute stretches one week to 65 minutes without a break the next.
+- **It's three running days, even for someone who wants four.** They add the fourth after the program. The app's own run/walk steps made the long run longer and the stretches longer at the same time, so long runs went from 20-minute stretches one week to over an hour without a break the next. The program holds the long run steady while the stretches catch up.
+- **A 10-mile starts with it too, with at least 14 weeks.** The first 20 weeks of a longer plan have the same long runs as a half marathon, so a new runner can start before choosing.
 - **The program is an exception to the 5-minute rule.** Three of its long runs grow by more: weeks 6, 7, and 12. Most of them have walk breaks, and changing them would mean the app no longer matches the web page.
+- **Someone who already uses run/walk keeps it by default.** They race the way they train. They can choose to build to continuous instead. Before, the app took the breaks away by itself, and a marathoner could go from 20-minute stretches to 2 h 30 min without a break.
+- **Turned down: only adding longer steps before the walk breaks end.** It smoothed the last jump but left the cause. Those steps are still there for someone who chooses to build to continuous.
 - **Be able to walk comfortably for 30 minutes first.**
 - **If the race is later than 12 weeks,** the program comes first. For a 5K, the long run then stops at 45 minutes.
 - **No marathon or 50K from zero** without building up first. A marathon needs a real race date, with enough time to build a base. A 50K is refused.

@@ -23,7 +23,7 @@ function random(seed) {
 
 const START = '2027-01-04'; // a Monday
 const copy = o => JSON.parse(JSON.stringify(o));
-const config = (E, o = {}) => ({start: START, vol: 150, long: 60, rw: null, rwk: false, unit: 'min', pace: 12, prog: 'hv', lvl: 'p2',
+const config = (E, o = {}) => ({start: START, vol: 150, long: 60, rw: null, rwk: false, rs: 2, unit: 'min', pace: 12, prog: 'hv', lvl: 'p2',
   lay: E.suggest('hv', 4), sw: {}, hold: {}, races: [], ...o});
 const race = (E, week, mi, o = {}) => ({name: 'Goal', date: E.addD(START, 7 * (week - 1) + 5), mi, pri: 'A', ...o}); // Saturday of that week
 

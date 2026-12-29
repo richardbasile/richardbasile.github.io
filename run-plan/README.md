@@ -44,7 +44,7 @@ The app has its own guide: open the menu and tap **User guide**. It's in `<templ
 3. **Weekly layout:** start with a suggested week of 3, 4, or 5 runs, then move anything you like. The app suggests 3 or 4, and always 4 for a 50K.
 
 ### What the plan does
-- **Starts beginners with the 12-week [Beginner Runner Program](https://richardbasile.github.io/beginner-runner-program).** That applies when you start from zero for a 5K, 10K, 10-mile, half marathon, or marathon, run three days a week, and have enough time. If the race is later, the plan builds from there.
+- **Starts beginners with the 12-week [Beginner Runner Program](https://richardbasile.github.io/beginner-runner-program).** That applies when you start from zero for a 5K, 10K, 10-mile, half marathon, or marathon, and have enough time. It uses three running days, and you can add a fourth after it. If the race is later, the plan builds from there.
 - **Asks for a base before a longer race.** If you're training for a half marathon, marathon, or 50K and don't run enough yet, the plan starts with weeks that build your base. If there isn't time for that, it says so.
 - **Builds from what you do now.** Runs get longer a little at a time, with easier weeks along the way, a taper before goal races, and recovery after them.
 - **Prepares you for a first 50K** with a marathon-style plan, a long run of up to 22 miles or 4 hours, and easy runs on tired legs the day after the long run.
@@ -108,7 +108,7 @@ Both the time and the miles have to be there before the plan for a longer race s
 - A half marathon at a pace slower than 12:00 a mile needs at least 15 weeks after the base, because its longest run is longer.
 - **Enough time:** the plan starts with weeks that build the base.
 - **Not enough time:** the app won't build the plan, and gives the earliest week that could work.
-- **From zero:** the plan starts with the 12-week program, for a runner on three days a week with enough time: 12 weeks for a 5K or 10K, 22 for 10 miles, 24 for a half (more at a pace slower than 12:00), and longer for a marathon. Otherwise, every run starts at 20 minutes.
+- **From zero:** the plan starts with the 12-week program, for a runner on three days a week with enough time: 12 weeks for a 5K or 10K, 14 for 10 miles, 24 for a half (more at a pace slower than 12:00), and longer for a marathon. Otherwise, every run starts at 20 minutes. A fourth day can start in the first easy week after the program, if the race is at least 8 weeks away.
 - **Two goal races:** the second one is checked too, from where training picks up after recovery from the first.
 - Races are checked when they're added. After an update, races already in a plan are checked too, but the runner decides whether to rebuild the plan.
 
@@ -142,7 +142,9 @@ Both the time and the miles have to be there before the plan for a longer race s
   - Workouts move up one step at a time, with at least 10 easy minutes before and after.
   - Long plans add a light one every other week during the base, after 12 weeks of running without walk breaks and four weeks at four days.
 - **Strides** go on one easy run a week from week 3, once weekday runs have no walk breaks.
-- **Run/walk** moves up one step each week that isn't easy, from 30 seconds of running to 20 minutes. Long runs stay one step behind.
+- **Run/walk:** someone who already runs with walk breaks keeps the same interval through race day, unless they choose to build to continuous.
+  - Building moves up one step each week that isn't easy, from 30 seconds of running to 50 minutes. Long runs stay one step behind.
+  - Long runs that are past 1 h 20 min when the steps run out keep a walk break every 50 minutes.
 - **Cross-training** is about as long as that week's average weekday run, from 15 to 60 minutes.
 - **Strength** is half the sets in an easy week. The heavy program changes to one maintenance lift a week for up to the last six weeks before the taper, and stops the week of the race.
 
@@ -221,7 +223,7 @@ The first script in `index.html` holds the rules and has no page code in it.
 - `MIN_EASY` – shortest easy run outside race week, in minutes
 - `capLong` – how fast the long run may grow
 - `inMiles` – writes the miles on a finished plan when the runner picks miles (`by` in the settings). `m` on a run is always the planned minutes. `dm` is the miles to show, and `dt` is how long they take. `MILES` is the distance a goal race has to be longer than, and `SPARE` is how much a long run can round up, in miles
-- `LADDER` – the run/walk steps; long runs stay one step behind the weekday runs
+- `LADDER` and `nextLong` – the run/walk steps for someone building to continuous. Saved plans store a step by its number, and one past the end means continuous. If you add or remove steps, move saved plans along in `clean` (see `rs`)
 - `SHARE` – how midweek time is split when there is a speed day (speed 25, easy 15, flexible day 10)
 - `xtFor` – cross-training minutes, set from that week’s running (15–60 min)
 - `SPREAD` – how weekday easy time is split when there is no speed day

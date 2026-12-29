@@ -84,7 +84,7 @@ test('from zero: the program comes first, and a later 5K keeps the long run at 4
   A.equal(plan(11, 3.107).filter(w => w.phase === 'start').length, 0, 'too soon for the program');
   A.equal(plan(18, 3.107, {rw: 3}).filter(w => w.phase === 'start').length, 0, 'a longer interval skips it');
   A.equal(plan(24, 13.109).filter(w => w.phase === 'start').length, 0, 'a half needs the base check');
-  A.equal(plan(21, 10).filter(w => w.phase === 'start').length, 0, 'too soon for the program and then a 10-mile plan');
+  A.equal(plan(13, 10).filter(w => w.phase === 'start').length, 0, 'too soon for the program and then a 10-mile plan'); A.equal(plan(14, 10).filter(w => w.phase === 'start').length, 12);
   const ten = plan(22, 10), half = plan(26, 13.109, {races: [race(E, 26, 13.109, {bq: 1})]});
   A.deepEqual(ten.slice(0, 12).map(w => w.days), half.slice(0, 12).map(w => w.days), 'a 10-mile and a half have the same 12 weeks');
   A.deepEqual(ten.slice(0, 20).map(w => w.long), half.slice(0, 20).map(w => w.long), 'and the same long runs through week 20');
@@ -170,6 +170,32 @@ test('the recommended length gets a typical runner far enough', () => {
   for (const [mi, name] of [[3.107, '5K'], [6.214, '10K'], [10, '10-mile'], [13.109, 'half marathon'], [26.219, 'marathon'], [31.069, '50K']]) for (const [vol, long] of start[name]) for (const pace of [10, 12, 13]) {
     const n = E.clsFor({pace, long})(mi).ideal, g = E.generate(config(E, {vol, long, pace, races: [race(E, n, mi)]}));
     A(!g.warn.some(w => /only time to build|I’d want about \d+ for/.test(w)), `${name} from ${vol}/${long} at ${pace}, ${n} weeks: ${g.warn}`);
+  }
+});
+
+test('run/walk: no big jump when the walk breaks end, and breaks stay when the runner keeps them', () => {
+  const longest = (i, L = E.LADDER) => i.rw != null && L[i.rw] ? Math.min(i.m, L[i.rw][0]) : i.m; // minutes without a break
+  for (const [vol, long, rw, mi, n] of [[0, 0, 0, 6.214, 11], [100, 40, 4, 6.214, 14], [150, 60, 6, 13.109, 18], [200, 90, 4, 26.219, 22], [200, 90, 8, 26.219, 24]]) {
+    const c = config(E, {vol, long, rw, races: [race(E, n, mi)]}), why = `${long} min long run, step ${rw}, ${mi} mi`; let top = 0;
+    for (const w of E.generate(c).weeks) for (const i of items([w]).filter(i => i.t === 'long')) {
+      if (top) A(longest(i) <= Math.max(top + 10, top < 50 ? 0 : 85), `${why}: ${top} to ${longest(i)}`);
+      top = Math.max(top, longest(i));
+    }
+    const kept = E.generate({...copy(c), rwk: true}).weeks;
+    A(items(kept).filter(i => isRun(i)).every(i => i.rw === rw), why + ': keeps the same interval'); A(!items(kept).some(i => i.t === 'speed'));
+    A.deepEqual(kept.map(w => w.long), E.generate(c).weeks.map(w => w.long), why + ': the long runs are as long either way');
+  }
+  const old = {v: 1, cfg: config(E, {rw: null, lr: 9, races: [race(E, 14, 13.109)]}), frozen: [], done: {}}; delete old.cfg.rs; // saved when there were 9 steps
+  A.equal(E.clean(copy(old)).cfg.lr, E.LADDER.length, 'a plan that was past the last step still is'); A.equal(E.clean(E.clean(copy(old))).cfg.lr, E.LADDER.length);
+  A.equal(E.clean({...copy(old), cfg: {...copy(old.cfg), rs: 2}}).cfg.lr, 9, 'a new plan on step 9 stays there');
+});
+
+test('from zero: a fourth day can start in the first easy week after the program', () => {
+  for (const [mi, n] of [[6.214, 28], [13.109, 28], [26.219, 40]]) {
+    const c = config(E, {vol: 0, long: 0, rw: 0, lay: E.suggest('hv', 3), races: [race(E, n, mi, mi > 10.5 ? {bq: 1} : {})]}), first = E.goodWeeks({cfg: c, frozen: []}, E.addD(START, 7))[0], at = E.diff(START, first) / 7;
+    A(at >= 12 && at < 20, `${mi} mi: week ${at + 1}`); A(E.diff(first, c.races[0].date) >= 56);
+    const weeks = E.generate({...c, next: {from: first, lay: E.suggest('hv', 4)}}).weeks, days = w => w.days.filter(d => d.it.some(i => isRun(i) && !i.sw)).length;
+    A.equal(weeks.filter(w => w.phase === 'start').length, 12); A.equal(days(weeks[at - 1]), 3); A.equal(days(weeks[at]), 4);
   }
 });
 
