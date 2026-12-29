@@ -31,6 +31,8 @@ You don't have to do anything. The version number is at the bottom of the menu.
 - **Your workouts, programs, and settings stay on your device.** Updates don't change where they're saved.
 
 ## How it works
+The app has its own guide: open the menu and tap **User guide**. It's in `<template id="guide">` in `index.html`, so update it when the app changes.
+
 ### Logging a workout
 1. Pick a program, a tier, and a workout.
 2. Enter your working weight. The app fills in last time's weight and works out warm-up sets, with plates per side for a barbell.

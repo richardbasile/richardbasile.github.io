@@ -55,7 +55,10 @@ input,select{text-align:left}
 .calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}.calg i{font-style:normal;font-size:13px;font-weight:600;color:var(--mut);padding:4px 0}
 .calg button{padding:0;background:none;border:2px solid transparent}.calg .now{border-color:var(--line)}.calg .on{background:var(--dk);color:var(--dki);border-color:var(--dk);font-weight:700}
 select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 8px;width:100%}
-.st{font-size:38px;margin-top:4px}.hh{font-size:26px;margin:28px 0 8px}
+.st{font-size:38px;margin-top:4px}.bk{background:none;padding:0 4px;font-weight:700;color:light-dark(#b93d18,#ff8a65)}
+.gd{border-bottom:1px solid var(--line)}.gd summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:18px;font-weight:700;cursor:pointer;list-style:none}.gd summary::-webkit-details-marker{display:none}
+.gd summary::after{content:"+";font-size:24px;font-weight:600;color:light-dark(#b93d18,#ff8a65)}.gd[open] summary::after{content:"−"}.gd p{margin:0 0 10px}.gd ul,.gd ol{margin:0 0 14px;padding-left:22px}.gd li{margin-bottom:6px}
+.hh{font-size:26px;margin:28px 0 8px}
 .sm{margin:4px 0 12px;color:var(--mut)}.empty{color:var(--mut)}
 .steps{display:flex;gap:6px;margin:0 0 14px}.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--acc)}
 .card{background:var(--card);border-radius:12px;padding:14px 16px;display:grid;gap:12px;margin-bottom:14px}
@@ -151,10 +154,27 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 <button data-nav="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>Current running</button>
 <button data-nav="layout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Weekly layout</button>
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup and export</button>
+<button data-nav="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>User guide</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 46</p>
+<p class="ver">Version 47</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
+<!-- the user guide. Change it here when the app changes -->
+<template id="guide"><button class="bk gbk" data-a="gback">← Back</button><h2 class="st">User guide</h2><p class="sm">How to build a plan, follow it, and change it. Tap a topic to open it.</p>
+<details class="gd" open><summary>Build your plan</summary><ol><li><b>Races:</b> add every race you’re running this season. At least one has to be an A race.</li><li><b>Current running:</b> enter a typical recent week, not your best one. If you’re back from time off, enter 0 for both. Then pick your strength program and tier.</li><li><b>Weekly layout:</b> start with a suggested week, then move days to fit your life.</li><li><b>Review:</b> read any notes under “Worth a look,” then build it.</li></ol><p>Weeks run Monday to Sunday.</p></details>
+<details class="gd"><summary>A, B, and C races</summary><ul><li><b>A:</b> a goal race. The plan builds to it, tapers before it, and gives you recovery after. You can have two if there’s enough time between them.</li><li><b>B:</b> a training race. The plan builds up enough to finish it comfortably, with a short taper and recovery.</li><li><b>C:</b> a fun race. It counts toward your long run, and the plan doesn’t build up to it.</li></ul><p>Every race gets its own plan with a goal, effort, walk breaks if you need them, and fueling. Find them under <a href="#raceplans">Race plans</a>.</p></details>
+<details class="gd"><summary>Read your week</summary><ul><li><b>Easy run:</b> easy enough to chat. Most of your running should feel like this.</li><li><b>Long run:</b> your longest run of the week, also easy.</li><li><b>Strides:</b> 4 × 20 seconds of relaxed, fast running at the end of an easy run.</li><li><b>Cross-training:</b> easy effort on a bike, in a pool, or walking. You can switch it to an easy run.</li><li><b>Core and Runner essentials:</b> short routines before and after a run.</li></ul><p>Runs are in minutes. Miles are estimated from your easy pace. An easy week comes about every fourth week, so you can absorb the training.</p></details>
+<details class="gd"><summary>Speed workouts</summary><p>You get one a week when all of these are true:</p><ul><li>You run at least four days a week and picked a speed day</li><li>You run without walk breaks</li><li>You’re past the base weeks</li></ul><p>Go by effort. <b>Hard</b> means you can say a few words, <b>comfortably hard</b> means a short sentence, and <b>marathon effort</b> is steady enough to hold for hours. Long plans add a few light ones earlier.</p></details>
+<details class="gd"><summary>Run/walk</summary><p>Your interval moves up one step at a time until you run continuously, and long runs stay one step behind. If you’d rather keep your walk breaks, choose Keep run/walk under <a href="#start">Current running</a>. Every run then stays easy.</p></details>
+<details class="gd"><summary>Missed runs and rough weeks</summary><ul><li><b>Missed a run?</b> Skip it and pick up with the next one. Don’t squeeze it in later.</li><li><b>Rough week?</b> Tap Repeat this week at the bottom of the week. Your race date doesn’t move.</li><li><b>Sick, hurt, or away for a week or more?</b> Update <a href="#start">Current running</a> with what you can do now, and the plan rebuilds.</li></ul><p>Soreness is normal. Sharp pain, or pain that changes your stride, means stop that run and get it checked.</p></details>
+<details class="gd"><summary>Check things off</summary><p>Tap each run or workout when it’s done. The app uses your check-offs to decide when to suggest adding or dropping a running day, so keep them up to date.</p></details>
+<details class="gd"><summary>Add a fourth running day</summary><p>If you run three days, you can plan a fourth under <a href="#layout">Weekly layout</a>. The plan is built around it, and the app asks when that week comes:</p><ul><li><b>Start it</b> if you’re running steadily with no pain.</li><li><b>Not yet</b> moves it to the next good week.</li><li><b>Stay at 3</b> takes it out of the plan.</li></ul></details>
+<details class="gd"><summary>Change your plan</summary><p>Change your races, running, or layout from the menu at any time. Finished weeks stay as they were, and everything from this week on is rebuilt.</p></details>
+<details class="gd"><summary>Strength days</summary><p>Each one shows what to do that week, with a How to link. The plan uses the tier you pick and won’t move you up by itself, so use the checks on the program page. If you use the Strength log, this week’s strength days link to it and tell it when to go lighter.</p></details>
+<details class="gd"><summary>After your goal race</summary><p>Recovery weeks are already in the plan. To keep training, <a href="#races">add your next A race</a>.</p></details>
+<details class="gd"><summary>Save, export, and move phones</summary><p>On an iPhone, install it before you start. Safari can erase what you save if you don’t come back for about a week, but the installed app keeps it.</p><p>Your plan is saved only on this device. <a href="#backup">Backup and export</a> can save a backup file, a calendar file, or a PDF. To move to a new phone, export a backup, send yourself the file, and import it in the app there.</p></details>
+<details class="gd"><summary>Updates and offline use</summary><p>The app works without a connection once you’ve opened it. It looks for a new version when you open it or come back to it, and updates itself. If you’re in the middle of something, it shows an Update button instead. The version number is at the bottom of the menu.</p></details>
+</template>
 <script>
 /* Automatic updates. The same code is in both apps, so change it in both.
    It compares the version in the menu with the one online, and reloads when nothing would be lost */
@@ -961,7 +981,7 @@ try{navigator.storage?.persist?.().then(ok=>{store=ok?'Your plan is stored on th
 
 /* navigation: each screen gets a history entry, so the phone's back gesture works */
 const S={view:'week',wi:null,ed:null,msg:''};
-const VIEWS=['week','plan','races','start','layout','review','backup','install','raceplans'],STEPS=['races','start','layout','review'];
+const VIEWS=['week','plan','races','start','layout','review','backup','guide','install','raceplans'],STEPS=['races','start','layout','review'];
 /* The app can be open twice, such as in a tab and as an installed app. Take in what the other copy saved.
    Returns true when the screen had to change, so the tap that led here is dropped */
 function pull(){
@@ -986,7 +1006,7 @@ function route(){
   let n=VIEWS.includes(v)?v:'week';
   if(!plan&&['week','plan','raceplans'].includes(n))n='races';
   if(plan&&n==='review')n='plan';
-  if(!plan&&!['backup','install'].includes(n)){D=D||blank();const ok=STEPS.findIndex(s=>stepErr(s));if(ok>=0&&STEPS.indexOf(n)>ok)n=STEPS[ok]}
+  if(!plan&&!['backup','guide','install'].includes(n)){D=D||blank();const ok=STEPS.findIndex(s=>stepErr(s));if(ok>=0&&STEPS.indexOf(n)>ok)n=STEPS[ok]}
   else if(['races','start','layout'].includes(n)&&(S.view!==n||!D)){D=E.anchor(cp(plan),today());S.err='';S.stale=0;if(n==='layout'&&S.sug){const x=E.shiftDays(D.cfg.lay,D.cfg.prog,S.sug);if(x){D.cfg.lay=x.lay;if(!x.keep)D.cfg.preset=x.preset;D.sug=S.sug}}S.sug=null}
   if(S.view!==n){S.ed=null;S.err='';S.msg=''}
   if(n==='week'&&S.view!=='week'&&!S.keep)S.wi=null;S.keep=0;
@@ -1050,7 +1070,7 @@ function setLay(n){const c=D.cfg;c.lay=E.suggest(c.prog,n);c.preset=n}
 
 /* views */
 function render(){
-  const y={week:weekHTML,plan:planHTML,raceplans:racePlansHTML,races:racesHTML,start:startHTML,layout:layoutHTML,review:reviewHTML,backup:backupHTML,install:Install.page}[S.view]();
+  const y={week:weekHTML,plan:planHTML,raceplans:racePlansHTML,races:racesHTML,start:startHTML,layout:layoutHTML,review:reviewHTML,backup:backupHTML,guide:()=>$('#guide').innerHTML,install:Install.page}[S.view]();
   app.innerHTML=((S.view==='week'&&plan)||(S.view==='races'&&!plan&&!S.ed)?Install.card():'')+(!plan&&STEPS.includes(S.view)?`<div class="steps" role="img" aria-label="Step ${STEPS.indexOf(S.view)+1} of 4">${STEPS.map((_,i)=>`<i class="${i<=STEPS.indexOf(S.view)?'on':''}"></i>`).join('')}</div>`:'')+y;
   bar.innerHTML='';
   if(!plan&&STEPS.includes(S.view)&&!S.ed){const i=STEPS.indexOf(S.view);bar.innerHTML=`<div class="in">${i?'<button data-b="back">Back</button>':''}<button class="fin" data-b="next">${i===3?'Build my plan':'Next'}</button></div>`}
@@ -1111,7 +1131,7 @@ function racesHTML(){
   if(!plan)o+=badNote();
   if(S.ed)return o+raceForm();
   o+=rs.map(({r,i})=>`<div class="rc"><span class="pri ${r.pri}" role="img" aria-label="Priority ${r.pri}">${r.pri}</span><div><b>${esc(r.name)}</b><small>${long(r.date)} · ${distName(r.mi)}</small></div><div class="bt"><button data-a="raceEdit" data-i="${i}" aria-label="Edit ${esc(r.name)}">Edit</button><button data-a="raceDel" data-i="${i}" aria-label="Remove ${esc(r.name)}">✕</button></div></div>`).join('');
-  return o+warnHTML(spaced(c))+`<p></p><button class="big s" data-a="raceNew">+ Add ${rs.length?'another race':'a race'}</button>${errP()}`+(plan?'':'<p class="sm">Have a backup file? <a href="#backup">Import it</a>.</p>');
+  return o+warnHTML(spaced(c))+`<p></p><button class="big s" data-a="raceNew">+ Add ${rs.length?'another race':'a race'}</button>${errP()}`+(plan?'':'<p class="sm">New here? <a href="#guide">Read the guide</a>. Have a backup file? <a href="#backup">Import it</a>.</p>');
 }
 const show=(v,c)=>v==null?'':c.unit==='mi'?String(+(v/c.pace).toFixed(1)):String(Math.round(v));
 const rwHint=c=>c.rw==null?'':c.rwk?'Your interval stays the same through race day. Runs still get longer, and every run stays easy, with no speed work or strides.':'Run/walk moves up one interval each build week until you’re running continuously. Long runs stay one step behind.';
@@ -1452,6 +1472,7 @@ app.addEventListener('click',ev=>{
   if(a==='print')return doPrint();
   if(a==='ics'){dl('training-plan.ics',icsText(),'text/calendar');S.msg='Calendar file saved.';return re()}
   if(a==='export'){dl(`training-plan-${today()}.json`,JSON.stringify({app:'training-plan',version:1,plan},null,1),'application/json');S.msg='Backup saved.';return re()}
+  if(a==='gback')return history.length>1?history.back():go(plan?'week':'races');
   if(a==='badsave')return dl('training-plan-unreadable.txt',stashed()||'','text/plain');
   if(a==='baddel')return arm(b,'Tap again to delete',()=>{try{localStorage.removeItem(BAD)}catch(err){}render()});
   if(a==='import')return $('#imp').click();

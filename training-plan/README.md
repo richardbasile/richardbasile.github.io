@@ -31,6 +31,8 @@ You don't have to do anything. The version number is at the bottom of the menu.
 - **Your plan stays on your device.** Updates don't change where it's saved.
 
 ## How it works
+The app has its own guide: open the menu and tap **User guide**. It's in `<template id="guide">` in `index.html`, so update it when the app changes.
+
 ### Setting up a plan
 1. **Races:** add every race you're running and give each one a priority.
    - **A** is a goal race. The plan builds to it. You can have two if there's enough time between them.
