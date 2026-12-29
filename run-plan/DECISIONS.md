@@ -71,6 +71,8 @@ These are general coaching choices, not medical advice.
 
 ## Starting from zero
 - **A 5K or 10K starts with the 12-week Beginner Runner Program, run for run.** The app used to take 14 weeks and build to 75 minutes, which was too much for a first 5K and didn't match the web page. The two have to match.
+- **A 10-mile starts with it too, with at least 22 weeks.** The first 20 weeks have the same long runs as a half marathon, so a new runner can start before choosing. Without it, long runs went from 20-minute stretches one week to 65 minutes without a break the next.
+- **The program is an exception to the 5-minute rule.** Three of its long runs grow by more: weeks 6, 7, and 12. Most of them have walk breaks, and changing them would mean the app no longer matches the web page.
 - **Be able to walk comfortably for 30 minutes first.**
 - **If the race is later than 12 weeks,** the program comes first. For a 5K, the long run then stops at 45 minutes.
 - **No marathon or 50K from zero** without building up first. A marathon needs a real race date, with enough time to build a base. A 50K is refused.

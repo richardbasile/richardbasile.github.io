@@ -44,7 +44,7 @@ The app has its own guide: open the menu and tap **User guide**. It's in `<templ
 3. **Weekly layout:** start with a suggested week of 3, 4, or 5 runs, then move anything you like. The app suggests 3 or 4, and always 4 for a 50K.
 
 ### What the plan does
-- **Starts beginners with the 12-week [Beginner Runner Program](https://richardbasile.github.io/beginner-runner-program).** That applies when you start from zero for a 5K, 10K, or half marathon, run three days a week, and have enough time. If the race is later, the plan builds from there.
+- **Starts beginners with the 12-week [Beginner Runner Program](https://richardbasile.github.io/beginner-runner-program).** That applies when you start from zero for a 5K, 10K, 10-mile, half marathon, or marathon, run three days a week, and have enough time. If the race is later, the plan builds from there.
 - **Asks for a base before a longer race.** If you're training for a half marathon, marathon, or 50K and don't run enough yet, the plan starts with weeks that build your base. If there isn't time for that, it says so.
 - **Builds from what you do now.** Runs get longer a little at a time, with easier weeks along the way, a taper before goal races, and recovery after them.
 - **Prepares you for a first 50K** with a marathon-style plan, a long run of up to 22 miles or 4 hours, and easy runs on tired legs the day after the long run.
@@ -108,7 +108,7 @@ Both the time and the miles have to be there before the plan for a longer race s
 - A half marathon at a pace slower than 12:00 a mile needs at least 15 weeks after the base, because its longest run is longer.
 - **Enough time:** the plan starts with weeks that build the base.
 - **Not enough time:** the app won't build the plan, and gives the earliest week that could work.
-- **From zero:** a 5K, 10K, or half marathon starts with the 12-week program, for a runner on three days a week with enough time. Otherwise, every run starts at 20 minutes.
+- **From zero:** the plan starts with the 12-week program, for a runner on three days a week with enough time: 12 weeks for a 5K or 10K, 22 for 10 miles, 24 for a half (more at a pace slower than 12:00), and longer for a marathon. Otherwise, every run starts at 20 minutes.
 - **Two goal races:** the second one is checked too, from where training picks up after recovery from the first.
 - Races are checked when they're added. After an update, races already in a plan are checked too, but the runner decides whether to rebuild the plan.
 
@@ -129,7 +129,7 @@ Both the time and the miles have to be there before the plan for a longer race s
 
 ### 4. Grow a little at a time
 - **Week 1 is close to what the runner does now.** It's less when three runs can't hold it all, because easy runs aren't longer than the long run. The app says so.
-- **The long run** grows by 5 minutes at most until it reaches 1 h 30 min. After that, it's 10 minutes or 10%, whichever is more. It's also checked against the longest run of the last 30 days, so a missed long run can't lead to a big jump.
+- **The long run** grows by 5 minutes at most until it reaches 1 h 30 min. After that, it's 10 minutes or 10%, whichever is more. It's also checked against the longest run of the last 30 days, so a missed long run can't lead to a big jump. The 12-week program is the one exception. It keeps its own steps, which match the web page.
 - **The weekly total** aims to grow by 10% or 15 minutes at most, whichever is more. Some weeks grow faster: when the plan began below what the runner does now, and in the 50K's tired-legs weeks.
 - With time to spare, growth is spread out evenly instead of going as fast as it can.
 - **Every fourth week is an easy one:** the long run drops to about 70% and the week to about 75%. There's no speed work.

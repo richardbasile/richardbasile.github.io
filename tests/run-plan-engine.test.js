@@ -83,7 +83,12 @@ test('from zero: the program comes first, and a later 5K keeps the long run at 4
   A.equal(Math.max(...plan(24, 6.214).map(w => w.long)), 90);
   A.equal(plan(11, 3.107).filter(w => w.phase === 'start').length, 0, 'too soon for the program');
   A.equal(plan(18, 3.107, {rw: 3}).filter(w => w.phase === 'start').length, 0, 'a longer interval skips it');
-  A.equal(plan(24, 13.109).filter(w => w.phase === 'start').length, 0, 'only for a 5K or 10K');
+  A.equal(plan(24, 13.109).filter(w => w.phase === 'start').length, 0, 'a half needs the base check');
+  A.equal(plan(21, 10).filter(w => w.phase === 'start').length, 0, 'too soon for the program and then a 10-mile plan');
+  const ten = plan(22, 10), half = plan(26, 13.109, {races: [race(E, 26, 13.109, {bq: 1})]});
+  A.deepEqual(ten.slice(0, 12).map(w => w.days), half.slice(0, 12).map(w => w.days), 'a 10-mile and a half have the same 12 weeks');
+  A.deepEqual(ten.slice(0, 20).map(w => w.long), half.slice(0, 20).map(w => w.long), 'and the same long runs through week 20');
+  A.equal(Math.max(...ten.map(w => w.long)), 100);
 });
 
 test('an hour of running is enough for a 10K at any pace', () => {
