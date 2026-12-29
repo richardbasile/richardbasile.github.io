@@ -40,7 +40,7 @@ The app has its own guide: open the menu and tap **User guide**. It's in `<templ
    - **C** is a fun race. It counts toward your long run, and the plan doesn't build up to it.
    - **No race yet?** Pick a 5K, 10K, half marathon, or marathon, and the app picks a goal day. You can move it, or swap in a real race later.
 2. **Current running:** enter your weekly volume, long run, and easy pace, or zeros if you're starting from zero. Choose run/walk or continuous running, and your strength program and tier.
-3. **Weekly layout:** start with a suggested week of 3, 4, or 5 runs, then move anything you like.
+3. **Weekly layout:** start with a suggested week of 3, 4, or 5 runs, then move anything you like. The app suggests 3 or 4, and a 50K is planned on 4.
 
 ### What the plan does
 - **Starts beginners with the 12-week [Beginner Runner Program](https://richardbasile.github.io/beginner-runner-program).** That applies when you start from zero for a 5K or 10K, run three days a week, and have at least 12 weeks. If the race is later, the plan builds from there.
@@ -103,6 +103,7 @@ The first script in `index.html` holds the rules and has no page code in it.
 - `RESTART` – where training picks up after recovery
 - `ASK` – when the app suggests one running day more or fewer; `days` in `CLS` is how many a distance needs
 - `FIFTH` – how long a marathon has to take at easy pace, in minutes, before Weekly layout suggests a fifth running day
+- `startDays` – the running days suggested during setup
 - `HELPS` – the distance, in miles, from which a planned fourth running day is recommended; `goodWeeks` finds the weeks it can start
 - `TAPER_LONG` and `TAPER_VOL` – how far runs drop in the last weeks
 - `MIN_EASY` – shortest easy run outside race week, in minutes
