@@ -143,8 +143,7 @@ Both the time and the miles have to be there before the plan for a longer race s
   - Long plans add a light one every other week during the base, after 12 weeks of running without walk breaks and four weeks at four days.
 - **Strides** go on one easy run a week from week 3, once weekday runs have no walk breaks.
 - **Run/walk:** someone who already runs with walk breaks keeps the same interval through race day, unless they choose to build to continuous.
-  - Building moves up one step each week that isn't easy, from 30 seconds of running to 50 minutes. Long runs stay one step behind.
-  - Long runs that are past 1 h 20 min when the steps run out keep a walk break every 50 minutes.
+  - Building moves up one step each week that isn't easy, from 30 seconds of running to 40 minutes, and then the walk breaks end. Long runs stay one step behind.
 - **Cross-training** is about as long as that week's average weekday run, from 15 to 60 minutes.
 - **Strength** is half the sets in an easy week. The heavy program changes to one maintenance lift a week for up to the last six weeks before the taper, and stops the week of the race.
 
@@ -223,7 +222,7 @@ The first script in `index.html` holds the rules and has no page code in it.
 - `MIN_EASY` – shortest easy run outside race week, in minutes
 - `capLong` – how fast the long run may grow
 - `inMiles` – writes the miles on a finished plan when the runner picks miles (`by` in the settings). `m` on a run is always the planned minutes. `dm` is the miles to show, and `dt` is how long they take. `MILES` is the distance a goal race has to be longer than, and `SPARE` is how much a long run can round up, in miles
-- `LADDER` and `nextLong` – the run/walk steps for someone building to continuous. Saved plans store a step by its number, and one past the end means continuous. If you add or remove steps, move saved plans along in `clean` (see `rs`)
+- `LADDER` – the run/walk steps for someone building to continuous. Saved plans store a step by its number, and one past the end means continuous. If you add or remove steps, move saved plans along in `clean` (see `rs`)
 - `SHARE` – how midweek time is split when there is a speed day (speed 25, easy 15, flexible day 10)
 - `xtFor` – cross-training minutes, set from that week’s running (15–60 min)
 - `SPREAD` – how weekday easy time is split when there is no speed day

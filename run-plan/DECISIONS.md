@@ -75,7 +75,8 @@ These are general coaching choices, not medical advice.
 - **A 10-mile starts with it too, with at least 14 weeks.** The first 20 weeks of a longer plan have the same long runs as a half marathon, so a new runner can start before choosing.
 - **The program is an exception to the 5-minute rule.** Three of its long runs grow by more: weeks 6, 7, and 12. Most of them have walk breaks, and changing them would mean the app no longer matches the web page.
 - **Someone who already uses run/walk keeps it by default.** They race the way they train. They can choose to build to continuous instead. Before, the app took the breaks away by itself, and a marathoner could go from 20-minute stretches to 2 h 30 min without a break.
-- **Turned down: only adding longer steps before the walk breaks end.** It smoothed the last jump but left the cause. Those steps are still there for someone who chooses to build to continuous.
+- **Turned down: only adding longer steps before the walk breaks end.** It smoothed the last jump but left the cause. Steps of 30 and 40 minutes are still there for someone who chooses to build to continuous.
+- **After a 40-minute stretch, walk breaks end.** The program does the same. Turned down: a 50-minute step, and keeping a break every 50 minutes on very long runs. Past that point, more breaks aren't necessary.
 - **Be able to walk comfortably for 30 minutes first.**
 - **If the race is later than 12 weeks,** the program comes first. For a 5K, the long run then stops at 45 minutes.
 - **No marathon or 50K from zero** without building up first. A marathon needs a real race date, with enough time to build a base. A 50K is refused.

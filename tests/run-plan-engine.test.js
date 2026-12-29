@@ -173,12 +173,12 @@ test('the recommended length gets a typical runner far enough', () => {
   }
 });
 
-test('run/walk: no big jump when the walk breaks end, and breaks stay when the runner keeps them', () => {
+test('run/walk: stretches build to 40 minutes before the walk breaks end, and breaks stay when the runner keeps them', () => {
   const longest = (i, L = E.LADDER) => i.rw != null && L[i.rw] ? Math.min(i.m, L[i.rw][0]) : i.m; // minutes without a break
   for (const [vol, long, rw, mi, n] of [[0, 0, 0, 6.214, 11], [100, 40, 4, 6.214, 14], [150, 60, 6, 13.109, 18], [200, 90, 4, 26.219, 22], [200, 90, 8, 26.219, 24]]) {
     const c = config(E, {vol, long, rw, races: [race(E, n, mi)]}), why = `${long} min long run, step ${rw}, ${mi} mi`; let top = 0;
     for (const w of E.generate(c).weeks) for (const i of items([w]).filter(i => i.t === 'long')) {
-      if (top) A(longest(i) <= Math.max(top + 10, top < 50 ? 0 : 85), `${why}: ${top} to ${longest(i)}`);
+      if (top) A(top >= 40 || longest(i) <= Math.max(top + 10, 20), `${why}: ${top} to ${longest(i)}`); // after 40 minutes, no more walk breaks
       top = Math.max(top, longest(i));
     }
     const kept = E.generate({...copy(c), rwk: true}).weeks;
