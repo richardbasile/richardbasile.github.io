@@ -1,10 +1,10 @@
-# Strength log
+# Strength Log
 
 A web app for logging strength workouts, made for runners. It comes with two programs, Heavy and Bodyweight, each with three tiers. You can use them as written, customize a copy, or build your own.
 
 **Open it:** https://richardbasile.github.io/strength-log/
 
-It works by itself or with the [Training plan](../training-plan/).
+It works by itself or with [Run Plan](../run-plan/).
 
 ## Install it
 It's free, needs no account, and isn't in the App Store or Google Play. You add it to your phone from the web page.
@@ -57,8 +57,8 @@ Turn programs on or off in **Settings**. Turning one off only hides it.
 ### Lighter weeks
 After three weeks or more without lifting, the app starts you lighter: 2 sets at about 70% of your previous weights for Heavy, or one round for Bodyweight.
 
-### With the Training plan
-The plan can link straight to a workout and pass along that week's instructions, such as half the sets. If you've made your own version of that workout, the link opens yours. For a workout you built from scratch, set **Use this for** on its edit screen.
+### With Run Plan
+Run Plan can link straight to a workout and pass along that week's instructions, such as half the sets. If you've made your own version of that workout, the link opens yours. For a workout you built from scratch, set **Use this for** on its edit screen.
 
 ### Your data
 Everything is saved in the browser on your device. There's no account, and what you enter isn't sent anywhere. **Backup** in the menu exports your history, programs, and settings as a file. Export one now and then, and use it to move to a new phone.
@@ -94,8 +94,8 @@ A workout left open from an earlier day closes after `IDLE` (3 hours) without a 
 `strlog.my` holds them: `p` lists programs, and `w` holds the workouts that aren't as written. A program lists workouts by key, from `W` or from `my.w`. Its `base` is the program and tier it was copied from, such as `hv-p2`, or empty for a blank one. A customized workout's `from` is the workout it was copied from. A finished workout keeps its own copy of the plan (`spec`), so later changes don't affect history.
 To rename an exercise, add the old name to `RENAMED`, so past workouts follow.
 
-### Links from the training plan
+### Links from Run Plan
 The link opens the runner's own version of the workout if a program that's turned on has one (`mineFor`). That's a copy of it, or one with `use` set to it. `use` can also fit every tier, such as `hv-*-1`. If several programs fit, the one last used comes first.
 `#do=<workout>.<instructions>` opens a workout, such as `#do=hv-p2-1.half`. Workout keys are in `W` in `index.html`.
-Instructions are `back`, `half`, `taper`, `vol`, `nojump`, and `onejump`, joined with a dash. The training plan writes these in `logDo`.
+Instructions are `back`, `half`, `taper`, `vol`, `nojump`, and `onejump`, joined with a dash. Run Plan writes these in `logDo`.
 After `AWAY` days (21) without lifting, the app uses `back` by itself: 2 sets at about 70% of your last weights.

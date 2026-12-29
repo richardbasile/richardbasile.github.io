@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<title>Strength log</title>
+<title>Strength Log</title>
 <meta name="claude:search" content="A workout tracker for two strength programs for runners: a bodyweight program in three tiers and a heavy lifting program in three tiers. Pick a workout, choose between exercise options, log weight and reps for each set, see what you did last time, add calculated warm-up sets, and tap an exercise for how to do it. Looks like a bold gym logbook with condensed headings and track-orange accents. Also called a lifting log, gym tracker, or training journal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -57,7 +57,7 @@ header .in{align-items:center;justify-content:flex-start;flex-wrap:nowrap}
 header p{margin:2px 0 0;font-size:15px}
 #sync{font-size:14px;font-weight:600;opacity:.95}
 </style>
-<header><div class="in"><button id="menuBtn" class="mbtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="hb"><h1>Strength log</h1><p id="sync">Loading…</p></div></div></header>
+<header><div class="in"><button id="menuBtn" class="mbtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="hb"><h1>Strength Log</h1><p id="sync">Loading…</p></div></div></header>
 <style>
 main{max-width:720px;margin:0 auto;padding:16px 16px 130px}
 .seg{display:flex;gap:6px;background:var(--card);padding:5px;border-radius:12px;margin:4px 0 12px}
@@ -190,7 +190,7 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 @media(min-width:700px){.over{place-items:center}}
 </style>
 <div id="bar"></div>
-<div id="drawer" hidden><div class="scrim" id="scrim"></div><nav aria-label="Menu"><div class="dh"><b>Strength log</b><span>Strength for runners</span></div>
+<div id="drawer" hidden><div class="scrim" id="scrim"></div><nav aria-label="Menu"><div class="dh"><b>Strength Log</b><span>Strength for runners</span></div>
 <button data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Workouts</button>
 <button data-nav="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>History</button>
 <button data-nav="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M5 16l5-5 4 3 6-7"/></svg>Progress</button>
@@ -198,7 +198,7 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 <button data-nav="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Settings</button>
 <button data-nav="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>User guide</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 27</p>
+<p class="ver">Version 28</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <div id="modal" class="over" hidden><div class="mc" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt"></h3><div id="md" class="tgt"></div><p id="mh" class="hwt"></p><button id="mclose">Close</button></div></div>
@@ -212,7 +212,7 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 <details class="gd"><summary>Add, remove, or skip sets</summary><p>Use + Add set and − Remove set for today only. Next time, you’ll see the usual number again. To change it for good, customize the workout. Sets you don’t check off aren’t counted.</p></details>
 <details class="gd"><summary>Customize a program</summary><ol><li>On the Workouts page, tap Customize under the workout list. You get a copy of that tier.</li><li>Tap Customize on any workout you want to change. The rest stay as written.</li><li>Change the sets, reps, order, or exercises. Everything saves as you go.</li></ol><p>Go back to the original at any time from the workout’s edit screen.</p></details>
 <details class="gd"><summary>Build your own</summary><p>Tap + Build your own program in <a href="#settings">Settings</a>. Start from a tier or a blank program, then add exercises from the list or your own. Turn on One side at a time for an exercise to log left and right.</p></details>
-<details class="gd"><summary>Use it with the Training plan</summary><p>The plan’s links open the right workout and set it up for that week, such as half the sets before a race. If you’ve customized that workout, your version opens. For one you built from scratch, set Use this for on its edit screen.</p><p>If you change tiers here, change it in the Training plan too.</p></details>
+<details class="gd"><summary>Use it with Run Plan</summary><p>Links in Run Plan open the right workout and set it up for that week, such as half the sets before a race. If you’ve customized that workout, your version opens. For one you built from scratch, set Use this for on its edit screen.</p><p>If you change tiers here, change it in Run Plan too.</p></details>
 <details class="gd"><summary>Time off</summary><p>After three weeks or more without lifting, the app starts you lighter: 2 sets at about 70% of your previous weights for Heavy, or one round for Bodyweight.</p></details>
 <details class="gd"><summary>History and progress</summary><p><a href="#history">History</a> shows every workout by date. Tap a highlighted day to jump to it. <a href="#progress">Progress</a> has a chart and your bests for each exercise.</p><p><b>Est. 1RM</b> is an estimate of the most you could lift once, based on your weight and reps. Use it to see your trend, not as a weight to try.</p><p>You can delete a finished workout, but you can’t edit it.</p></details>
 <details class="gd"><summary>Hide a program</summary><p>Turn programs on or off in <a href="#settings">Settings</a>. Turning one off only hides it. Your history stays.</p></details>
@@ -406,7 +406,7 @@ function findBase(list,w){
   const t=list.map(k=>WK[k]?k:w[k]?.from).filter(k=>k&&WK[k].l!=='*').map(k=>WK[k].p+'-'+WK[k].l);
   return t.length>1&&t.every(x=>x===t[0])?t[0]:'';
 }
-/* use: the workout one of the runner's own stands in for when the training plan links to it. It's a key from W, or one that
+/* use: the workout one of the runner's own stands in for when Run Plan links to it. It's a key from W, or one that
    fits every tier, such as hv-*-1. Empty means none, and leaving it out means the one it was copied from */
 const anyTier=k=>k.replace(/-[pt]\d-/,'-*-'),oneTier=u=>u.replace('*',u.startsWith('bw')?'t1':'p1');
 const useOk=u=>u===''||typeof u==='string'&&(Object.hasOwn(WK,u)||Object.hasOwn(WK,oneTier(u))&&anyTier(oneTier(u))===u);
@@ -440,7 +440,7 @@ const myProg=id=>my.p.find(p=>p.id===id);
 const progIds=()=>[...Object.keys(PR),...my.p.map(p=>p.id)];
 const progName=id=>PR[id]?.name||myProg(id)?.name||'';
 const fullName=w=>w.p==='my'?w.d:PR[w.p].name+(w.l==='*'?'':' '+PR[w.p].lv[w.l])+' · '+w.d;
-/* where the training plan's link to a workout should go: a program that's turned on and has the runner's copy of it, or was
+/* where Run Plan's link to a workout should go: a program that's turned on and has the runner's copy of it, or was
    copied from its tier and still has it as written. If several fit, the program last used comes first, then one from the same tier */
 function mineFor(k){
   const w=WK[k],any=w.l==='*',fits=p=>any?p.base.split('-')[0]===w.p:p.base===w.p+'-'+w.l;
@@ -747,7 +747,7 @@ Update.setup({busy:()=>!!S.cur||!!S.own,note:()=>S.cur?'The sets you’ve checke
   if(S.cur){clearTimeout(tmr);save(S.cur);return{k:S.cur.k,m:(S.cur.m||[]).filter(x=>!(S.cur.gap&&x==='back'))}}
   return{h:S.view==='home'?'':HASH[S.view],detail:S.detail,ex:S.exName,pid:S.pid,wid:S.wid,nw:S.nw};
 }});
-Install.setup({name:'Strength log',key:'strlog.install',noun:'workouts',where:'Backup',hasData:()=>Object.keys(S.sessions).length>0,refresh:()=>{if(S.view==='install')render()}});
+Install.setup({name:'Strength Log',key:'strlog.install',noun:'workouts',where:'Backup',hasData:()=>Object.keys(S.sessions).length>0,refresh:()=>{if(S.view==='install')render()}});
 addEventListener('hashchange',route);
 addEventListener('storage',ev=>{if(ev.key===SKEY||ev.key===PKEY||ev.key===MYKEY||ev.key===null)pull()});
 menuBtn.addEventListener('click',()=>drawer.hidden?openMenu():closeMenu());
@@ -1033,7 +1033,7 @@ function start(k,m=[],link){
   cur.sl.forEach(sx=>{const sp=slotSpec(cur,sx.n);curOpt(sp,sx).it.forEach(it=>ensureLog(cur,sx,sp,it))});
   cur.draft=true;S.cur=cur;S.restAt=0;if(link)S.view='session';else go('session');
 }
-/* a link from the training plan, such as #do=hv-p2-1.half */
+/* a link from Run Plan, such as #do=hv-p2-1.half */
 function fromLink(h){
   const x=/^#?do=([\w-]+)(?:\.([a-z-]+))?$/.exec(h||''),w=x&&WK[x[1]];if(!w)return null;
   return{k:x[1],m:(x[2]||'').split('-').filter(f=>['back','half','taper','vol','nojump','onejump'].includes(f))};
@@ -1074,11 +1074,11 @@ async function exportData(){
 async function importFile(file){
   let data;
   const read=f=>f.text?f.text():new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsText(f)});
-  try{data=JSON.parse(await read(file))}catch(err){return note('That file isn’t a Strength log backup.')}
+  try{data=JSON.parse(await read(file))}catch(err){return note('That file isn’t a Strength Log backup.')}
   const list=Array.isArray(data?.sessions)?data.sessions:data&&typeof data==='object'&&!Array.isArray(data)?Object.values(data):[];
   const good=list.map(sound).filter(Boolean),bad=list.length-good.length;
   const im=goodMy(data?.my);
-  if(!good.length&&!im.p.length)return note('That file has no Strength log workouts in it.');
+  if(!good.length&&!im.p.length)return note('That file has no Strength Log workouts in it.');
   /* settings come along only when this copy is empty, such as on a new phone */
   const set=!Object.keys(S.sessions).length&&obj(data.prefs);
   const ids=new Set(readMy().p.map(p=>p.id)),np=im.p.filter(p=>!ids.has(p.id)).slice(0,Math.max(0,MAXP-ids.size));
@@ -1173,7 +1173,7 @@ const flags=(f,wt,sd)=>(wt==='b'?'bw':wt)+(wt&&f.includes('L')?'L':'')+sd;
 const useName=u=>!u?'Nothing':u.includes('*')?PR[u.slice(0,2)].name+' · '+WK[oneTier(u)].d:fullName(WK[u]);
 function useHTML(w){
   const b=my.p.find(p=>p.list.includes(w.k))?.base,u=useOf(w),l=b?tierOf(b).map(x=>[x.k,x.d]):[...new Set(W.map(x=>anyTier(x.k)))].map(k=>[k,useName(k)]);
-  return `<label for="wu" style="font-weight:700">Use this for</label><select id="wu" class="tx" data-m="use">${opts([['','Nothing'],...l,...(u&&!l.some(x=>x[0]===u)?[[u,useName(u)]]:[])],u)}</select><p class="sm" style="margin:0">When your training plan links to that workout, this one opens instead.</p>`;
+  return `<label for="wu" style="font-weight:700">Use this for</label><select id="wu" class="tx" data-m="use">${opts([['','Nothing'],...l,...(u&&!l.some(x=>x[0]===u)?[[u,useName(u)]]:[])],u)}</select><p class="sm" style="margin:0">When Run Plan links to that workout, this one opens instead.</p>`;
 }
 function editHTML(){
   const w=my.w[S.wid];
