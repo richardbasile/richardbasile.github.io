@@ -152,7 +152,7 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 <button data-nav="layout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Weekly layout</button>
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup and export</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 44</p>
+<p class="ver">Version 45</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <script>
@@ -302,6 +302,9 @@ const SPEED={
  T:[['3 × 5 min comfortably hard with 2 min easy between',21],['3 × 6 min comfortably hard with 2 min easy between',24],['3 × 8 min comfortably hard with 2 min easy between',30],['2 × 12 min comfortably hard with 3 min easy between',30],['3 × 10 min comfortably hard with 2 min easy between',36],['2 × 15 min comfortably hard with 3 min easy between',36]],
  S:[['2 × 10 min at marathon effort with 3 min easy between',26],['2 × 15 min at marathon effort with 3 min easy between',36],['3 × 12 min at marathon effort with 3 min easy between',45],['2 × 20 min at marathon effort with 3 min easy between',46]]};
 const FEEL={I:'Hard: you can say a few words at a time.',T:'Comfortably hard: you can say a short sentence.',S:'Marathon effort: steady, and you could hold it for hours.'};
+/* Light speed work in a long base: weeks of continuous running first, weeks at four running days first, how many weeks apart,
+   the kinds to alternate (always the easiest step), and the days to stay clear before a race, after one, and after a long B race */
+const LIGHT={cont:12,days:4,every:2,kinds:'IT',pre:6,post:5,big:13,txt:' This one is light, so stop feeling like you could do more.'};
 const STRIDES='Finish with 4 × 20 sec relaxed strides.';
 
 const PROG={bw:{name:'Bodyweight',lv:{t1:'Tier 1',t2:'Tier 2',t3:'Tier 3'},sub:{t1:'Foundation',t2:'Build',t3:'Strength & power'},days:['Day A','Day B'],about:['Squats, step-ups, and push-ups','Lunges, hinges, and upper body']},
@@ -453,7 +456,7 @@ const recent=(ws,past)=>[...(past||[]),...ws.flatMap(w=>w.days).map(d=>({date:d.
 function afterRace(c,A,s,past){
   const n=cls(A.mi).rec,from=addD(monday(A.date),7),f=RESTART(n);
   return{...c,start:from,rec:{from,n,V:Math.round(s.V),L:s.L,date:A.date,mi:A.mi},vol:Math.round(Math.max(60,s.V*f)),long:Math.max(20,r5(s.L*f)),
-    rw:s.rung<LADDER.length?s.rung:null,lr:s.lrung,alt:s.alt,qn:0,sp:null,cont:false,mid:true,bs:null,o:null,z:null,bl:null,ret:null,past};
+    rw:s.rung<LADDER.length?s.rung:null,lr:s.lrung,alt:s.alt,qn:0,sp:null,lt:s.lt?{...s.lt,s:LIGHT.every}:null,cont:false,mid:true,bs:null,o:null,z:null,bl:null,ret:null,past};
 }
 function recWeeks(c,rec,w0){
   const lay=c.lay,rd=runDays(lay),others=rd.filter(d=>d!==lay.long),weeks=[],warn=[],hops=c.prog==='hv'||c.lvl==='t3',A=goals(c).find(r=>r.date>=w0);
@@ -517,6 +520,7 @@ function build(c,minEasy){
   const peak=o0.peak||Math.max(k.peak,Math.min(c.long,k.peak*1.25)),volPeak=Math.max(peak+(n-1)*k.easy,c.vol);
   let left=0;for(let w=0;w<pre;w++)if(!still(w))left++;
   let L=c.long,V=c.vol,bL=c.bl?c.bl.L:L,bV=c.bl?c.bl.V:V,rung=c.rw==null?LADDER.length:c.rw,lrung=c.lr??rung,alt=c.alt||0,qn=c.qn||0,first=!c.cont;
+  const lt={c:0,d:0,s:LIGHT.every,n:0,...c.lt}; /* weeks of continuous running, weeks at four days, weeks since a light speed workout, and how many so far */
   const keepWeeks=o0.keep??Math.min(6,Math.floor(pre/2)),weeks=[];
 
   for(let w=0;w<N;w++){
@@ -549,6 +553,10 @@ function build(c,minEasy){
       const s=SPEED[kind][idx];sp={t:'speed',n:'Speed workout',m:s[1]+20,main:s};sp.kind=kind;sp.idx=idx;
       if(!hold)qn++;
     }
+    const lit=phase==='base'&&!cut&&!hold&&lt.c>=LIGHT.cont&&lt.d>=LIGHT.days&&lt.s>=LIGHT.every&&lay.q>=0&&lay.q!==lay.long&&lay.run.includes(lay.q)&&n>=4&&rw==null&&avg>=25
+      &&!c.races.some(r=>{const x=diff(addD(start,lay.q),r.date);return x<=LIGHT.pre&&x>=-(r.pri==='B'&&r.mi>=LONG_B?LIGHT.big:LIGHT.post)});
+    if(lit){const kind=LIGHT.kinds[lt.n%LIGHT.kinds.length];sp={m:SPEED[kind][0][1]+20,kind,idx:0,lit:1};lt.n++;lt.s=0}
+    lt.c=rw==null&&lrw==null?lt.c+1:0;lt.d=n>=4?lt.d+1:0;lt.s++;
     const nEasy=others.length-(sp?1:0);
     let ez=e===0&&taper?clamp(r5(v/n),15,40):clamp(r5((v-l-(sp?sp.m:0))/Math.max(1,nEasy)),LOW_EASY,Math.min(90,Math.max(L,LOW_EASY)));
     const easy=(m,add)=>({t:'run',n:'Easy run',m,rw,d:(rw!=null?'Walk 5 min before and after.':'Easy enough to chat.')+(add?' '+add:'')});
@@ -563,7 +571,7 @@ function build(c,minEasy){
       if(sp)sp.m=ezMin[lay.q];
     }else ezMin=spread(ezDays,ez*ezDays.length,LOW_EASY,cap);
     for(const d in ezMin)ezMin[d]=Math.max(ezMin[d],lo); /* adds time to short runs, without taking it from longer ones */
-    if(sp){sp=speedItem(sp.kind,sp.idx,sp.m)}
+    if(sp){const x=speedItem(sp.kind,sp.idx,sp.m);if(sp.lit)x.d+=LIGHT.txt;sp=x}
     /* strides: one easy run a week from week 3, once weekday runs are continuous */
     let sDay=-1;
     if(rw==null&&w+off>=2){const ok=ezDays.filter(d=>lay.run.includes(d));sDay=!sp&&ok.includes(lay.q)?lay.q:ok.length?ok[0]:-1}
@@ -602,7 +610,7 @@ function build(c,minEasy){
       }
       days.push({date,it});
     }
-    weeks.push({start,phase,cut,hold,days,st:{L,V,bL,bV,rung,lrung,alt,qn},single});
+    weeks.push({start,phase,cut,hold,days,st:{L,V,bL,bV,rung,lrung,alt,qn,lt:{...lt}},single});
   }
 
   /* races change the days around them */
@@ -769,7 +777,7 @@ function rebuild(plan,today){
     else Object.assign(c,{start:mon,past});
   }
   else if(sg.start===mon||sg.cfg.rec)Object.assign(c,sg.cfg,{start:mon,past}); /* recovery, or the first week of a build */
-  else Object.assign(c,sg.cfg,{past,start:mon,long:s.L,vol:Math.round(s.V),rw:s.rung<LADDER.length?s.rung:null,lr:s.lrung,alt:s.alt,qn:s.qn,sp:s.sp||null,bl:s.bL>0?{L:s.bL,V:s.bV}:null,cont:true,mid:true,bs:sg.bs,o:sg.o,rec:null,...(sg.z?{z:sg.z}:{})});
+  else Object.assign(c,sg.cfg,{past,start:mon,long:s.L,vol:Math.round(s.V),rw:s.rung<LADDER.length?s.rung:null,lr:s.lrung,alt:s.alt,qn:s.qn,sp:s.sp||null,lt:s.lt||null,bl:s.bL>0?{L:s.bL,V:s.bV}:null,cont:true,mid:true,bs:sg.bs,o:sg.o,rec:null,...(sg.z?{z:sg.z}:{})});
   c.races=races;
   return plan;
 }
@@ -1151,14 +1159,14 @@ function laterHTML(){
   o+='</div>';
   if(!n)return o;
   const q=n.lay,ck=E.checkLayout(q,c.prog),w=[...(E.runDays(q).length!==4?['Pick four running days.']:[]),...ck.err,...ck.warn];
-  o+=`<h3 class="hh">Your four-day week</h3><div class="card mx" style="gap:0">${mrow('run','Running days',q.run.length+' days','',true)}${mrow('long','Long run','Pick one','',true)}${mrow('q','Speed day','Optional, pick one','Starts after the base weeks. Leave it off to keep that day easy.',true)}${mrow('str','Strength','Up to two days','',true)}${mrow('core','Core','2–3 days, before a run','',true)}${mrow('ess','Runner essentials','2 days, same as core','',true)}${mrow('xt','Cross-training or easy run','Up to two days','',true)}</div>`;
+  o+=`<h3 class="hh">Your four-day week</h3><div class="card mx" style="gap:0">${mrow('run','Running days',q.run.length+' days','',true)}${mrow('long','Long run','Pick one','',true)}${mrow('q','Speed day','Optional, pick one','Starts after the base weeks, with a few light ones earlier in a long plan. Leave it off to keep that day easy.',true)}${mrow('str','Strength','Up to two days','',true)}${mrow('core','Core','2–3 days, before a run','',true)}${mrow('ess','Runner essentials','2 days, same as core','',true)}${mrow('xt','Cross-training or easy run','Up to two days','',true)}</div>`;
   return o+(w.length?`<div class="note"><p><b>${ck.err.length||E.runDays(q).length!==4?'Fix this before you go on':'Worth a look'}</b></p><ul>${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'');
 }
 const nextLine=from=>from?`<div class="note"><p><b>Four running days start ${fd(from)}.</b></p><p>Your plan is built around it. The app will check that you’re ready that week.</p></div>`:'';
 function layoutHTML(){
   const c=D.cfg,l=c.lay,ck=E.checkLayout(l,c.prog);
   let o=`<h2 class="st">${plan?'Weekly layout':'Plan your week'}</h2><p class="sm">Start with a suggested week, then tap days to change it.</p>${seg('preset',c.preset,[[3,'3 runs'],[4,'4 runs'],[5,'5 runs']])}<p></p>
-<div class="card mx" style="gap:0">${mrow('run','Running days',l.run.length+' days'+(l.xtMode==='run'&&l.xt.length?' + '+l.xt.length+' flexible':''))}${mrow('long','Long run','Pick one')}${(E.runDays(l).length<4?mrow('q','Speed day','Needs 4 running days'):mrow('q','Speed day','Optional, pick one','Starts after the base weeks. Leave it off to keep that day easy.'))}${mrow('str','Strength','Up to two days')}${mrow('core','Core','2–3 days, before a run')}${mrow('ess','Runner essentials','2 days, same as core')}${mrow('xt','Cross-training or easy run','Up to two days')}</div>
+<div class="card mx" style="gap:0">${mrow('run','Running days',l.run.length+' days'+(l.xtMode==='run'&&l.xt.length?' + '+l.xt.length+' flexible':''))}${mrow('long','Long run','Pick one')}${(E.runDays(l).length<4?mrow('q','Speed day','Needs 4 running days'):mrow('q','Speed day','Optional, pick one','Starts after the base weeks, with a few light ones earlier in a long plan. Leave it off to keep that day easy.'))}${mrow('str','Strength','Up to two days')}${mrow('core','Core','2–3 days, before a run')}${mrow('ess','Runner essentials','2 days, same as core')}${mrow('xt','Cross-training or easy run','Up to two days')}</div>
 <div class="card"><div class="f"><span class="lab">On that flexible day, plan for</span>${seg('xtMode',l.xtMode,[['cross','Cross-training'],['run','Easy run']],'s')}<small>This is on top of your running days. The plan sets the minutes, building with your running and easing off in cutback and race weeks. You can switch any single week later.</small></div></div>`;
   if(D.sug)o=o.replace('<p class="sm">',`<div class="note"><p><b>${D.sug==='flex'?'Here’s your lighter week.':`Here’s your week with ${l.run.length} running days.`}</b></p><p>Nothing changes until you save. ${D.sug==='up'?'Your weekly total stays about the same at first, split into shorter runs, and then builds.'+(Object.entries(c.sw).some(([d,v])=>d>=today()&&v==='run')?` Any ${xtDays(l)} you’d switched to a run goes back to cross-training.`:''):'Each run stays about as long as it is now, so your weekly total drops.'}</p></div><p class="sm">`);
   const go4=nextA(c),kd=go4&&E.cls(go4.mi),rn=E.runDays(l).length,w=[...ck.err,...ck.warn];

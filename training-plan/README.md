@@ -42,7 +42,7 @@ You don't have to do anything. The version number is at the bottom of the menu.
 ### What the plan does
 - **Builds from what you do now.** Runs get longer a little at a time, with easier weeks along the way, a taper before goal races, and recovery after them.
 - **Writes runs in minutes.** Your easy pace is used to estimate miles.
-- **Adds speed work** once the base weeks are done, if you run at least four days a week.
+- **Adds speed work** once the base weeks are done, if you run at least four days a week. Long plans add a light one every other week before that, once you're ready.
 - **Gives every race its own plan,** with a goal, effort, walk breaks if you need them, and fueling.
 - **Warns you** about things like races too close together or not enough time to build.
 
@@ -99,4 +99,5 @@ The first script in `index.html` holds the rules and has no page code in it.
 - `xtFor` – cross-training minutes, set from that week’s running (15–60 min)
 - `SPREAD` – how weekday easy time is split when there is no speed day
 - `SPEED` – the speed workouts, easiest first. A runner moves up one step at a time from the last one they were given
+- `LIGHT` – light speed work during a long base: when it can start, how often it comes, and how far it stays from races
 - `LAYOUTS` – the suggested weeks
