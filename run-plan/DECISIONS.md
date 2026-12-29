@@ -27,6 +27,7 @@ These are general coaching choices, not medical advice.
 - **Long runs grow 5 minutes at a time up to 1 h 30 min, then by 10 minutes or 10%.** It's the same rule everywhere: base weeks, race plans, and any distance.
   - It used to change at 50 minutes. That pushed hardest when a runner was least trained: going from 50 minutes to an hour is a 20% jump.
   - The cost is time. Building a base takes longer, and a short 5K, 10K, or 10-mile plan can peak lower. The app warns when a long run ends up short.
+  - Because of it, a 10-mile plan went from 12 weeks to 15, unless the long run is already an hour. A 5K long run of 45 minutes is enough not to warn about, down from an hour.
   - Turned down: using the old rule as a backup when time is short. The rule should be consistent.
 - **The long run has a cap:** 1 h 15 min for a 5K, 1 h 30 min for a 10K, and 1 h 45 min for 10 miles, at any pace. Past that, the extra recovery usually costs more than the run adds.
 - **Half marathon: 2 h, or up to 2 h 30 min to reach 10 miles.** At 14:00 a mile, 2 hours is only 8 miles.

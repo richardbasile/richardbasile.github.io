@@ -86,11 +86,12 @@ The race date sets the end of the plan, and everything is counted back from it. 
 |---|---|---|---|---|---|
 | 5K | 8 | 5 | 1 | 1 | 3 |
 | 10K | 10 | 6 | 1 | 1 | 3 |
-| 10-mile | 12 | 7 | 2 | 2 | 3 |
+| 10-mile | 15 | 7 | 2 | 2 | 3 |
 | Half marathon | 14 | 8 | 2 | 2 | 3 |
 | Marathon | 20 | 10 | 3 | 4 | 4 |
 | 50K | 24 | 10 | 3 | 4 | 4 |
 
+- A 10-mile plan aims for 12 weeks if the long run is already an hour. It has no base to meet first, so other runners need the longer one.
 - A half marathon at a pace slower than 12:00 a mile aims for 18 weeks, and a marathon at about 14:00 or slower aims for 22, because the longest run takes longer to reach.
 - The build is never more than about two-thirds of the weeks before the taper.
 - A race on a Monday, Tuesday, or Wednesday gets one more week of taper.

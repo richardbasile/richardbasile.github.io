@@ -160,6 +160,14 @@ test('the long run grows 5 minutes at a time until 1 h 30 min, while a base is b
   }
 });
 
+test('the recommended length gets a typical runner far enough', () => {
+  const start = {'5K': [[60, 20], [90, 30]], '10K': [[90, 30], [120, 40]], '10-mile': [[120, 40], [150, 60]], 'half marathon': [[165, 60]], marathon: [[200, 90]], '50K': [[270, 120]]};
+  for (const [mi, name] of [[3.107, '5K'], [6.214, '10K'], [10, '10-mile'], [13.109, 'half marathon'], [26.219, 'marathon'], [31.069, '50K']]) for (const [vol, long] of start[name]) for (const pace of [10, 12, 13]) {
+    const n = E.clsFor({pace, long})(mi).ideal, g = E.generate(config(E, {vol, long, pace, races: [race(E, n, mi)]}));
+    A(!g.warn.some(w => /only time to build|I’d want about \d+ for/.test(w)), `${name} from ${vol}/${long} at ${pace}, ${n} weeks: ${g.warn}`);
+  }
+});
+
 test('50K: tired-legs runs', () => {
   const r = random(9), old5 = {run: [0, 1, 2, 3, 5], long: 5, q: 2, str: [0, 2], core: [1, 3], ess: [1, 3], xt: [4], xtMode: 'cross'};
   for (let n = 0; n < 300; n++) {
