@@ -24,6 +24,7 @@ main{padding:16px}
 li{margin:0 0 10px}
 .b{display:block;width:100%;min-height:48px;margin:12px 0;padding:12px;border:0;border-radius:10px;font:700 17px/1.4 system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;background:var(--card);color:var(--ink)}
 .p{background:var(--acc);color:#fff}
+.sm a{color:inherit;display:inline-block;padding:10px 0}
 .sm{color:var(--mut);font-size:15px}
 [hidden]{display:none}
 </style>
@@ -35,11 +36,10 @@ li{margin:0 0 10px}
 <div id="ios" hidden>
 <div id="has" hidden><p><b>Save your plan first.</b> The new app starts empty, and deleting this icon can delete your plan.</p>
 <button class="b p" id="save">Export backup</button><p id="ok" role="status" hidden>Backup exported. Make sure you can find the file before you go on.</p></div>
-<ol><li>Open <b>richardbasile.github.io/run-plan</b> in Safari.</li><li>Tap <b>Share</b>, then <b>Add to Home Screen</b>.</li><li id="imp" hidden>Open Run Plan from its new icon. In the menu, tap <b>Backup and export</b> and import your file.</li><li>Check that <span id="what">Run Plan opens</span>, then delete this old icon.</li></ol>
+<ol><li>Open Run Plan in Safari. If the button doesn’t work, open Safari and go to <b>richardbasile.github.io/run-plan</b>.<a class="b p" id="saf" href="https://richardbasile.github.io/run-plan/" target="_blank" rel="noopener">Open Run Plan in Safari</a></li><li>Tap <b>Share</b>, then <b>Add to Home Screen</b>.</li><li id="imp" hidden>Open Run Plan from its new icon. In the menu, tap <b>Backup and export</b> and import your file.</li><li>Check that <span id="what">Run Plan opens</span>, then delete this old icon.</li></ol>
 </div>
-<div id="other" hidden><ol><li>Open <b>richardbasile.github.io/run-plan</b> in the browser you used to install this app.</li><li>Install it from there. Your plan will already be in it.</li><li>Check that your plan is there, then uninstall this old app.</li></ol></div>
-<a class="b" href="/run-plan/">Open Run Plan from here for now</a>
-<p class="sm">Nothing in your plan has changed.</p>
+<div id="other" hidden><ol><li>Open Run Plan in the browser you used to install this app. If the button doesn’t work, go to <b>richardbasile.github.io/run-plan</b>.<a class="b p" href="/run-plan/" target="_blank" rel="noopener">Open Run Plan in the browser</a></li><li>Install it from there. Your plan will already be in it.</li><li>Check that your plan is there, then uninstall this old app.</li></ol></div>
+<p class="sm" id="stay" hidden>Not ready to switch? <a href="/run-plan/">See your plan here</a>.</p>
 </main>
 <!-- Open copies of the old app look for this number and reload when it's higher than theirs. Keep it at 50 or higher. -->
 <div hidden><p class="ver">Version 50</p></div>
@@ -48,6 +48,10 @@ if(APP){
   const $=i=>document.getElementById(i),ios=navigator.standalone===true;
   let raw=null,plan=null;try{raw=localStorage.getItem('trainplan.v1');plan=JSON.parse(raw)}catch(e){}
   $(ios?'ios':'other').hidden=false;
+  /* a plain link opens inside the installed app. This address sends it to Safari itself, on iOS 17 or later */
+  const v=/OS (\d+)_/.exec(navigator.userAgent);
+  if(ios&&!(v&&+v[1]<17)){$('saf').href='x-safari-https://richardbasile.github.io/run-plan/';$('saf').removeAttribute('target')}
+  if(plan&&plan.cfg)$('stay').hidden=false;
   if(ios&&plan&&plan.cfg){$('has').hidden=$('imp').hidden=false;$('what').textContent='your plan is there'}
   $('save').onclick=()=>{
     const d=new Date(),n=v=>String(v).padStart(2,'0'),a=document.createElement('a');
