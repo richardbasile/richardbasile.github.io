@@ -103,6 +103,7 @@ It's a marathon plan with a longer long run, plus runs on tired legs the day aft
 - **Runs are logged in one tap.** A check mark means it went as planned, and the runner only types a number when it didn't. A check mark alone couldn't tell a 60-minute run from a 30-minute one.
 - **Race plans use logged runs,** so they don't tell someone who missed the training that they're ready. Someone who never logs isn't treated as having missed everything.
 - **Missed minutes are never made up.** They aren't added to later runs. When enough of them add up, the plan starts from what the runner did and builds from there.
+- **Logging is optional, and there's no setting to turn it off.** Not using it does the same thing. The app never tells someone who doesn't log that they missed runs. It asks them instead.
 - **There are two checks, because one isn't enough.** Someone who cuts every long run in half can still log more than 80% of their time.
 - **The long-run check is a percentage of the run, 20%.** Turned down: a fixed 10 minutes, which is a big jump from a 40-minute run and a small one from 2 hours. Also turned down: 10% and 15%, which ask too often after one missed run, and 25%, which would let someone go from 2 h 30 min to 3 h 7 min.
 - **Someone regaining fitness still grows by 5 minutes a week.** Allowing 10 would only raise the longest run by about 10 minutes.

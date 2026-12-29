@@ -444,5 +444,6 @@ test('random runners: an adjustment is always easier, and never a big jump', () 
 
 test('a run cut well short does not count toward a fourth day', () => {
   const c = config(E, {lay: E.suggest('hv', 3), races: [race(E, 24, 13.109, {bq: 1})]}), k = m => { const {plan, today} = ranTo(c, 9, (w, i) => Math.round(i.m * m)); return E.kept(plan, today); };
-  A(k(.85).ok); A.equal(k(.5).did, 0);
+  A(k(.85).ok); A.equal(k(.5).did, 0); A(k(.5).logs);
+  const {plan, today} = ranTo(c, 9, () => false); A.equal(E.kept(plan, today).logs, false, 'someone who does not log');
 });

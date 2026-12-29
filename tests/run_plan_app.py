@@ -135,7 +135,7 @@ def falling_behind(s):
     c = s.phone(); g = s.open(c, APP, DAY1); add_race(g, 'Spring Half', '2027-04-24', '13.109'); next_step(g); running(g, 165, 60); finish_setup(g)
     log(g, '2027-02-22'); g = s.open(c, APP, '2027-02-22'); s.check('nothing when runs went as planned', g.locator('#bh').count() == 0)
     log(g, '2027-02-22', '2027-02-08'); g = s.open(c, APP, '2027-02-22'); t = g.inner_text('#bh'); s.check('asks after two weeks off', 'Adjust your plan' in t and 'two weeks' in t and 'If you adjust' in t and 'Spring Half' in t, t); s.check('fits', s.fits(g) and not re.search('undefined|NaN', t))
-    g.locator('#bh').screenshot(path=str(s.files / 'behind.png')); before = saved(g); g.click('#bh [data-v=keep]'); s.check('keeping the plan changes nothing', g.locator('#bh').count() == 0 and saved(g)['cfg'] == before['cfg'])
+    before = saved(g); g.click('#bh [data-v=keep]'); s.check('keeping the plan changes nothing', g.locator('#bh').count() == 0 and saved(g)['cfg'] == before['cfg'])
     g = s.open(c, APP, '2027-03-08'); s.check('quiet for three weeks', g.locator('#bh').count() == 0); g = s.open(c, APP, '2027-03-15')
     c = s.phone(); g = s.open(c, APP, DAY1); add_race(g, 'Spring Half', '2027-04-24', '13.109'); next_step(g); running(g, 165, 60); finish_setup(g); log(g, '2027-02-22', '2027-02-08'); g = s.open(c, APP, '2027-02-22'); done = saved(g)['done']
     g.click('#bh [data-v=go]'); p = saved(g); s.check('adjusting keeps the log and finished weeks', g.locator('#bh').count() == 0 and p['done'] == done and len(p['frozen']) == 8 and p['cfg']['races'][0]['date'] == '2027-04-24')
@@ -144,6 +144,18 @@ def falling_behind(s):
     c = s.phone(); g = s.open(c, APP, DAY1); add_race(g, 'Spring Quarter', '2027-04-24', '6.214'); next_step(g); g.fill('#vol', '0'); g.fill('#pace', '12:00'); g.click('[data-a=log][data-v=true]'); finish_setup(g)
     log(g, '2027-02-15', '2027-02-08'); g = s.open(c, APP, '2027-02-15'); t = g.inner_text('#bh'); s.check('the program repeats a week', 'Repeat last week?' in t and 'Program ends' in t, t)
     g.click('#bh [data-v=go]'); s.check('repeats it', '· repeat' in text(g) and g.locator('#bh').count() == 0 and saved(g)['cfg']['hold'] == {'2027-02-15': True})
+
+
+def without_logging(s):
+    """Someone who doesn't log"""
+    c = s.phone(); g = s.open(c, APP, DAY1); add_race(g, 'Fall Half', '2027-07-10', '13.109'); next_step(g); running(g, 165, 60); finish_setup(g)
+    week = g.evaluate("""()=>{const p=JSON.parse(localStorage['trainplan.v1']);p.cfg.lay=Engine.suggest(p.cfg.prog,3);p.cfg.preset=3;const from=Engine.goodWeeks(p,'2027-01-25')[0];
+      p.cfg.next={from,lay:Engine.suggest(p.cfg.prog,4)};p.done={};localStorage['trainplan.v1']=JSON.stringify(p);return from}""")
+    g = s.open(c, APP, week); t = text(g)
+    s.check('is asked about the fourth day, not told runs were missed', 'Have you been running steadily on three days' in t and 'I’d wait' not in t and ' of 9' not in t and s.fits(g), t[:900])
+    s.check('is not asked to adjust', g.locator('#bh').count() == 0)
+    g.evaluate("w=>{const p=JSON.parse(localStorage['trainplan.v1']),d=Engine.allWeeks(p).weeks.flatMap(w=>w.days).filter(d=>d.date<w&&d.it.some(i=>i.t==='long')).pop();p.done[d.date+'|long']=1;localStorage['trainplan.v1']=JSON.stringify(p)}", week)
+    g = s.open(c, APP, week); s.check('someone who logs still sees the count', 'I’d wait' in text(g) and 'You finished 1 of' in text(g), text(g)[:900])
 
 
 def miles(s):
@@ -284,4 +296,4 @@ def updates(s):
     finally: page.write_text(original)
 
 
-run([first_screen, beginner, race_plan, logging, falling_behind, miles, base, run_walk, marathon_and_50k, two_copies, after_update, guide, old_address, updates])
+run([first_screen, beginner, race_plan, logging, falling_behind, without_logging, miles, base, run_walk, marathon_and_50k, two_copies, after_update, guide, old_address, updates])

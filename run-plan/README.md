@@ -54,7 +54,7 @@ The app has its own guide: open the menu and tap **User guide**. It's in `<templ
 - **Warns you** about things like races too close together or not enough time to build.
 
 ### While you train
-- **Log your runs.** One tap checks off a run as planned. If you ran more or less, tap the time and enter your minutes, or miles if the run is in miles. Race plans use what you logged, and the app offers to adjust your plan if you fall behind. Check-offs also help the app decide when to suggest adding or dropping a running day.
+- **Log your runs, if you want to.** Without a log, the app assumes you're following the plan. One tap checks off a run as planned. If you ran more or less, tap the time and enter your minutes, or miles if the run is in miles. Race plans use what you logged, and the app offers to adjust your plan if you fall behind. Check-offs also help the app decide when to suggest adding or dropping a running day.
 - **Repeat a week** if it was rough, or switch a cross-training day to an easy run.
 - **Change anything later.** Finished weeks stay as they were, and the plan rebuilds from the current week.
 - **Plan a fourth running day** ahead of time. The app asks if you're ready when that week comes.
