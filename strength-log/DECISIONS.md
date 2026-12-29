@@ -7,7 +7,7 @@ These are general coaching choices, not medical advice.
 ## How to work on it
 - Explain a change to the programs and get a yes before building it. Small wording fixes can go straight in.
 - The programs are on three pages, so change them together: [bodyweight](../bodyweight-strength-for-runners.html), [heavy](../heavy-strength-for-runners.html), and this app. Run Plan names the same workouts.
-- Test, raise the version number in both places, and push straight to `master`.
+- Test, raise the version number in both places, and push to a branch. Merge to `master` only after Richard says so, because that publishes it.
 - Never lose a workout. Old workouts, backups, and links have to keep working after a change.
 
 ## The programs

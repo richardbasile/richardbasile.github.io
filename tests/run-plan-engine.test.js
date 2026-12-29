@@ -123,6 +123,48 @@ test('50K: tired-legs runs', () => {
   }
 });
 
+test('miles: the same training as a plan in minutes, written in half miles', () => {
+  const r = random(17), minutes = ws => JSON.stringify(items(ws).map(i => [i.t, i.n, i.m, i.rw]));
+  let runs = 0, off = 0;
+  for (let n = 0; n < 800; n++) {
+    const ultra = r.chance(.1) ? {vol: 240, long: 90, races: [race(E, r.pick([24, 30]), 31.069)]} : {}, c = runner(E, r, {pace: 7 + r.int(100) / 10, ...ultra}), why = JSON.stringify(c);
+    const plain = E.generate(copy(c)).weeks, weeks = E.generate({...copy(c), by: 'mi'}).weeks;
+    A.equal(minutes(weeks), minutes(plain), 'the plan itself has to stay the same: ' + why);
+    A(!items(plain).some(i => i.dm), 'no miles unless the runner asks');
+    const seen = c.long ? [{date: E.addD(START, -1), m: c.long}] : [];
+    for (const w of weeks) for (const d of w.days) {
+      for (const i of d.it) {
+        A.equal(!!i.dm, ['run', 'long'].includes(i.t) && i.rw == null && !i.iv, 'only easy and long runs without walk breaks: ' + why);
+        if (!i.dm) continue;
+        A.equal(i.dm * 2 % 1, 0); runs++; off += Math.abs(i.dt - i.m);
+        if (i.t !== 'long') continue;
+        A(i.dt <= i.m + (ultra.races ? 3 : 1.5), `${d.date}: longer than planned, ${i.dt} for ${i.m}. ${why}`);
+        const longest = Math.max(0, ...seen.filter(x => E.diff(x.date, d.date) <= 30).map(x => x.m)); // 3 minutes to spare, or one half mile
+        if (longest) A(i.dt <= Math.max(longest * 1.1, longest + (longest < 50 ? 5 : 10), longest + c.pace / 2) + 4, `${d.date}: ${longest} to ${i.dt}. ${why}`);
+      }
+      const m = Math.max(0, ...d.it.filter(i => isRun(i) || i.t === 'race').map(i => i.dt || i.lr || i.m)); if (m) seen.push({date: d.date, m});
+    }
+  }
+  A(off / runs < 2, 'rounding moves a run by less than 2 minutes on average');
+  for (const pace of [9.7, 10, 10.3, 11.25, 12]) // a 50K still gets its 20 miles
+    A.equal(Math.max(...E.generate(config(E, {by: 'mi', vol: 240, long: 90, pace, races: [race(E, 28, 31.069)]})).weeks.map(w => E.longMi(w) || 0)), 20, 'pace ' + pace);
+});
+
+test('miles: finished weeks keep their miles when the pace or the unit changes', () => {
+  const r = random(23);
+  for (let n = 0; n < 60; n++) {
+    let plan = {v: 1, cfg: runner(E, r, {by: 'mi'}), frozen: [], done: {}};
+    const today = E.addD(START, 7 * (2 + r.int(5)) + r.int(7)), before = E.allWeeks(plan).weeks, past = before.filter(w => w.start < E.monday(today));
+    plan = E.anchor(copy(plan), today);
+    A.equal(JSON.stringify(E.allWeeks(E.clean(copy(plan))).weeks), JSON.stringify(E.allWeeks(plan).weeks), 'miles are saved and read back');
+    for (const change of [{pace: 14}, {by: undefined}]) {
+      const now = E.allWeeks({...plan, cfg: {...plan.cfg, ...change}}).weeks;
+      past.forEach((w, i) => A.equal(JSON.stringify(now[i].days), JSON.stringify(w.days)));
+      if (!change.pace) A(!items(now.slice(past.length)).some(i => i.dm), 'the weeks ahead go back to minutes');
+    }
+  }
+});
+
 test('suggested weeks', () => {
   for (const prog of ['hv', 'bw']) for (const n of [3, 4, 5]) A.deepEqual(E.checkLayout(E.suggest(prog, n), prog), {err: [], warn: []});
   A.deepEqual([3, 4, 5].map(n => E.suggest('hv', n).run), [[1, 3, 5], [0, 2, 3, 5], [1, 2, 3, 5, 6]]);

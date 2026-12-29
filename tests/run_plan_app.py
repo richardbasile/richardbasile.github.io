@@ -96,6 +96,30 @@ def race_plan(s):
         n = s.open(s.phone(), APP + '#backup', DAY1); n.set_input_files('#imp', f); n.wait_for_timeout(400); s.check(f'import a {app} backup', saved(n)['cfg']['races'] == plan['cfg']['races'])
 
 
+def miles(s):
+    """A plan in miles"""
+    c = s.phone(320); g = s.open(c, APP, DAY1); add_race(g, 'Spring Half', '2027-04-24', '13.109'); add_race(g, 'Tune-up 10K', '2027-03-20', '6.214', 'C'); next_step(g)
+    s.check('minutes are preselected', g.inner_text('[data-a=by].on') == 'Minutes'); running(g, 165, 60, '10:00'); g.click('[data-a=by][data-v=mi]')
+    s.check('choosing miles explains the pace, and fits a small phone', 'Your miles come from this pace' in text(g) and s.fits(g)); next_step(g); next_step(g)
+    s.check('review is in miles', re.search(r'Longest run\s+12 mi', text(g), re.I) is not None and s.fits(g), text(g)[:300]); next_step(g); g.wait_for_selector('.wn')
+    s.check('runs show miles, with the time', '6 mi · about 1 h' in text(g) and s.fits(g)); before = text(g)
+    g.evaluate('window.print=()=>{}'); go(g, 'plan'); s.check('full plan is in miles', 'long 12 mi' in text(g) and s.fits(g)); g.click('[data-a=print]')
+    s.check('print is in miles', 'Long run: 6 mi' in g.evaluate("document.querySelector('#print').textContent"))
+    go(g, 'raceplans'); s.check('race plans are in miles', re.search(r'month before is about \d+ mi', text(g)) is not None and not re.search('undefined|NaN', text(g)))
+    go(g, 'backup')
+    with g.expect_download() as d: g.click('[data-a=ics]')
+    s.check('calendar is in miles', 'Long run: 6 mi' in open(d.value.path(), newline='').read())
+    with g.expect_download() as d: g.click('[data-a=export]')
+    f = s.files / 'miles.json'; d.value.save_as(f); n = s.open(s.phone(), APP + '#backup', DAY1); n.set_input_files('#imp', f); n.wait_for_timeout(400); s.check('a backup keeps the choice', text(n) == before)
+    g.close(); g = s.open(c, APP, '2027-01-13'); long = r'Long run\s+([\d.]+) mi · about'; old = float(re.search(long, text(g))[1]); go(g, 'start'); g.fill('#pace', '12:00'); g.click('[data-b=save]'); g.wait_for_timeout(300); go(g, 'week')
+    s.check('a slower pace means fewer miles from this week on', float(re.search(long, text(g))[1]) < old); now = text(g)
+    for _ in range(2): g.click('[data-a=wk][data-v="-1"]')
+    s.check('finished weeks keep their miles', '6 mi · about 1 h' in text(g)); go(g, 'start'); g.click('[data-a=by][data-v=min]'); g.click('[data-b=save]'); g.wait_for_timeout(300); go(g, 'week')
+    s.check('switching back to minutes', 'by' not in saved(g)['cfg'] and re.search(r'\d min · about [\d.]+ mi', text(g)) is not None and text(g) != now)
+    g = s.open(s.phone(), APP, DAY1); add_goal(g, '3.107'); next_step(g); running(g, 0); g.click('[data-a=by][data-v=mi]'); finish_setup(g)
+    s.check('the 12-week program stays in minutes', '14 × 30 sec run with 1 min walk · 20 min' in text(g))
+
+
 def marathon_and_50k(s):
     """Long-run caps, the fifth day, and the 50K"""
     g = s.open(s.phone(), APP, DAY1); add_race(g, 'Big One', '2027-06-12', '26.219'); s.check('marathon: says the long run stops at 3 hours', 'tops out at 3 hours' in text(g)); next_step(g); running(g, 300, 90); next_step(g)
@@ -155,4 +179,4 @@ def updates(s):
     finally: page.write_text(original)
 
 
-run([first_screen, beginner, race_plan, marathon_and_50k, two_copies, guide, old_address, updates])
+run([first_screen, beginner, race_plan, miles, marathon_and_50k, two_copies, guide, old_address, updates])

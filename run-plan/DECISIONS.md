@@ -6,12 +6,17 @@ These are general coaching choices, not medical advice.
 
 ## How to work on it
 - Explain a change to the training rules and get a yes before building it. Small wording fixes can go straight in.
-- Test, raise the version number in both places, and push straight to `master`.
+- Test, raise the version number in both places, and push to a branch. Merge to `master` only after Richard says so, because that publishes it.
 - If the runner can decide something, suggest it and let them choose. The app doesn't switch things on its own.
 - Write for a new runner: plain words, no jargon, and the reason in one line.
 
 ## How runs are written
 - **Plans are in minutes.** Time and effort are what the body responds to, and a mile-based plan asks much more of slower runners. Runners can enter their current running in miles.
+- **Runners can have the plan written in miles.** It's the same plan: the app builds it in minutes, then turns each run into miles at their easy pace. The estimated time is next to the miles, so a runner can tell when the pace they entered is off.
+  - Minutes are preselected, and plans made before this stay in minutes.
+  - Miles round to the nearest half, and long runs round down so they stay within their caps. Whole miles moved runs too far, especially for slower runners.
+  - After rounding, a long run can grow about 3 minutes past the usual limit, or by one half mile. Without that room, some slower runners' long runs ended up 30 minutes or more short.
+  - Run/walk days, speed workouts, and the 12-week program stay in minutes.
 - **Turned down: plans built in miles, adding a mile a week.** A mile is 8 minutes for one runner and 15 for another, it would build too fast, and every rule would need a second version.
 - **Run/walk days give an interval count,** such as "14 × 30 sec run with 1 min walk," so it can go into a watch. The miles include the walking, at 20 minutes a mile.
 - **The app picks cross-training minutes** from that week's running.
