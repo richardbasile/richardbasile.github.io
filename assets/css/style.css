@@ -1851,3 +1851,16 @@ table.plan tbody td.goal-cell strong { color: var(--crimson); }
   .program-panel + .program-panel { break-before: page; }
   .panel-print-title { display: block; }
 }
+
+/* ---------- app landing pages ---------- */
+.app-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+.btn--solid { background: var(--crimson-deep); border-color: var(--crimson-deep); color: #fff; }
+.btn--solid:hover, .btn--solid:focus-visible { background: var(--ink); border-color: var(--ink); color: #fff; }
+.cta-box .app-actions a { color: #fff; }
+.app-actions .btn { min-height: 44px; }
+.app-hint { font-family: var(--font-sans); font-size: 0.85rem; color: var(--ink-soft); margin: 0.75rem 0 0; }
+.app-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-lg); max-width: 600px; margin: var(--gap-lg) auto 0; }
+.app-shots figure { margin: 0; }
+.app-shots img { width: 100%; height: auto; border: 1px solid var(--paper-line); border-radius: 14px; }
+.app-shots figcaption { font-family: var(--font-sans); font-size: 0.82rem; color: var(--ink-soft); text-align: center; margin-top: 0.6rem; }
+@media (max-width: 640px) { .app-shots { gap: 0.75rem; } }
