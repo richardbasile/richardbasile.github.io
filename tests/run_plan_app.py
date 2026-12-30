@@ -308,4 +308,5 @@ def updates(s):
     finally: page.write_text(original)
 
 
-run([first_screen, beginner, race_plan, logging, falling_behind, without_logging, miles, base, run_walk, marathon_and_50k, two_copies, after_update, guide, old_address, updates])
+if __name__ == '__main__':
+    run([first_screen, beginner, race_plan, logging, falling_behind, without_logging, miles, base, run_walk, marathon_and_50k, two_copies, after_update, guide, old_address, updates])

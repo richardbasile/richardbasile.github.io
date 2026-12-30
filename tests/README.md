@@ -3,7 +3,7 @@
 Checks for [Run Plan](../run-plan/) and the [Strength Log](../strength-log/). Run them before you push a change to either app.
 
 ```
-sh tests/run.sh          # everything, about two minutes
+sh tests/run.sh          # everything, about three minutes
 sh tests/run.sh rules    # only Run Plan's training rules, a few seconds
 ```
 
@@ -18,6 +18,7 @@ sh tests/run.sh rules    # only Run Plan's training rules, a few seconds
 | `run-plan-engine.test.js` | The training rules: the 12-week program matches its web page, long runs grow safely and stop at their caps, finished weeks never change, a plan in miles is the same training as one in minutes, longer races get base weeks first, and the 50K's tired-legs runs land on the right days |
 | `run-plan-compare.js` | Not a pass or fail. It shows which plans a rule change alters, compared with an earlier commit |
 | `run_plan_app.py` | Run Plan's screens: setup, races, goals, miles, the base a longer race needs, run/walk, the 50K, weekly layout, backups, calendar, the old address, updates, and the check of saved races after one |
+| `run_plan_use_cases.py` | Made-up runners who use Run Plan from setup to race day, such as a beginner without a race, a runner who gets the flu, and one who never logs. A line marked `KNOWN` is a problem that isn't fixed yet. It doesn't fail the test. When it's fixed, the line says so, and `known` changes to `s.check` |
 | `strength_log_app.py` | The Strength Log's screens: logging, left and right, links from Run Plan, custom programs, history, backups, and offline use |
 | `engine.js`, `browser.py` | Shared code |
 
