@@ -48,7 +48,7 @@ Tap an exercise's name for how to do it. When you reach the top of the rep range
 - **Customized:** copy a whole tier, then change only the workouts you want.
 - **Your own:** start from a blank program. Pick from 150 exercises or add your own. Turn on **One side at a time** for an exercise to log left and right.
 
-Turn programs on or off in **Settings**. Turning one off only hides it.
+Turn programs on or off in **Programs**, in the menu. Turning one off only hides it.
 
 ### History and progress
 - **History** shows every workout by date, from every program, with a calendar to jump to a day.

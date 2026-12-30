@@ -96,14 +96,17 @@ def own_programs(s):
     g.click('[data-a=m-own-new]'); g.fill('#on', 'Sled <b>lunge'); g.fill('[data-f=r]', '8'); g.locator('[data-f=sd]').check(); g.click('[data-a=m-own-add]'); wait(g); g.click('[data-a=back]'); wait(g); g.click('[data-a=back]'); wait(g); g.click('[data-a=back]'); wait(g)
     g.locator('.wk').nth(2).click(); wait(g); s.check('uses the change', '4 × 5–7' in g.inner_text('#sl0 .tgt') and title(g) == 'My Heavy Tier 2 · Lift 1', title(g)); s.check('your own exercise, one side at a time', 'Sled <b>lunge' in text(g) and g.locator('.sl').last.locator('[data-a=l]').count() > 0); g.click('[data-b=discard]'); wait(g)
     link(g, s, 'hv-p2-1.half'); s.check('a Run Plan link opens your version', title(g) == 'My Heavy Tier 2 · Lift 1', title(g)); g.click('[data-b=discard]'); wait(g); link(g, s, 'hv-ess'); s.check('and the original when you haven’t changed it', title(g) == 'Heavy · Runner essentials'); g.click('[data-b=discard]'); wait(g)
-    go(g, 'settings'); g.click('.big[data-a=m-new]'); wait(g); g.click('[data-a=m-from][data-v=""]'); g.fill('#nn', 'Travel'); g.click('[data-a=m-create]'); wait(g); s.check('a blank program', g.locator('.ecard').count() == 0 and g.input_value('#pn') == 'Travel')
+    go(g, 'programs'); g.click('.big[data-a=m-new]'); wait(g); g.click('[data-a=m-from][data-v=""]'); g.fill('#nn', 'Travel'); g.click('[data-a=m-create]'); wait(g); s.check('a blank program', g.locator('.ecard').count() == 0 and g.input_value('#pn') == 'Travel')
     g.set_viewport_size({'width': 320, 'height': 700}); s.check('fits a small phone', s.fits(g))
 
 
 def settings_and_history(s):
     """Settings, history, progress, and backup"""
     c = s.phone(); g = start(s, SQUATS, workout(9, 'bw-t1-r', 'Bodyweight Tier 1 · Runner essentials', 'Full side plank with top-leg raise', [('', '30')]), phone=c)
-    go(g, 'settings'); g.locator('[data-a=on][data-v=bw]').uncheck(); wait(g); s.check('the last program can’t be turned off', g.locator('[data-a=on][data-v=hv]').is_disabled())
+    g.click('#menuBtn'); names = [x.strip() for x in g.locator('#drawer .mh, #drawer [data-nav]').all_inner_texts()]; g.keyboard.press('Escape'); wait(g)
+    s.check('menu: groups, names, and order', names == ['Train', 'Workouts', 'History', 'Progress', 'Programs', 'App', 'Settings', 'Backup', 'User guide', 'Install this app'], names)
+    go(g, 'settings'); s.check('settings has the bar weight and units, not programs', g.is_visible('#barw') and g.locator('[data-a=on]').count() == 0 and s.fits(g))
+    go(g, 'programs'); g.locator('[data-a=on][data-v=bw]').uncheck(); wait(g); s.check('the last program can’t be turned off', g.locator('[data-a=on][data-v=hv]').is_disabled())
     go(g, 'history'); s.check('history keeps programs that are off', 'Bodyweight Tier 1' in text(g) and s.fits(g)); s.check('a renamed exercise follows', 'Full side plank with leg raise' in text(g) and 'top-leg' not in text(g)); go(g, 'progress'); s.check('progress', 'Back squat' in text(g)); go(g, 'backup')
     with g.expect_download() as d: g.click('[data-a=export]')
     f = s.files / 'log.json'; d.value.save_as(f); n = s.open(s.phone(), APP); go(n, 'backup'); n.set_input_files('#imp', f); wait(n, 500); s.check('import a backup', len(history(n)) == 2); n.set_input_files('#imp', f); wait(n, 500); s.check('no doubles', len(history(n)) == 2)

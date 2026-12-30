@@ -33,8 +33,9 @@ These are general coaching choices, not medical advice.
 - **The exercise list is a file on the site,** loaded only when someone builds a workout, so the app stays small. Exercise ids never change. New ones get a coaching review first. No pictures or videos.
 - **One exercise, one name.** It's "Full side plank with leg raise" everywhere. An old name goes in `RENAMED`, so past workouts follow.
 
-## Settings and history
-- **Settings choose which programs show.** At least one stays on.
+## Menu, programs, and history
+- **The menu has two groups, Train and App.** Programs has its own page. It used to be in Settings, where people wouldn't look for customizing one or building their own. Settings is only the bar weight and units.
+- **The Programs page chooses which programs show.** At least one stays on.
 - **History shows everything by date,** including programs that are turned off.
 - **The log works without Run Plan,** and the other way around.
 

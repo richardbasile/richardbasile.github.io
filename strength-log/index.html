@@ -50,8 +50,10 @@ header .in{align-items:center;justify-content:flex-start;flex-wrap:nowrap}
 #upd[hidden]{display:none}#upd .in{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px}
 #updGo{flex:none;min-height:44px;padding:0 16px;border-radius:8px;background:var(--acc);color:#fff;font-weight:700}
 @media print{#upd{display:none}}
+#drawer .mg{display:flex;flex-direction:column;gap:2px}
+#drawer .mh{margin:10px 24px 2px;font-size:14px;font-weight:700;color:var(--mut)}
 #drawer .ver{margin:auto 0 0;padding:16px 24px calc(16px + env(safe-area-inset-bottom));font-size:14px;color:var(--mut)}
-#drawer nav button{display:flex;align-items:center;gap:14px;min-height:52px;margin:0 10px;padding:0 14px;background:none;text-align:left;font-weight:600;font-size:18px}
+#drawer nav button{display:flex;align-items:center;gap:14px;min-height:48px;margin:0 10px;padding:0 14px;background:none;text-align:left;font-weight:600;font-size:18px}
 #drawer nav button.on{background:light-dark(#fde8e1,#3a2119);font-weight:700}
 #drawer nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 header p{margin:2px 0 0;font-size:15px}
@@ -191,14 +193,17 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 </style>
 <div id="bar"></div>
 <div id="drawer" hidden><div class="scrim" id="scrim"></div><nav aria-label="Menu"><div class="dh"><b>Strength Log</b><span>Strength for runners</span></div>
+<div class="mg" role="group" aria-labelledby="mg1"><p class="mh" id="mg1">Train</p>
 <button data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Workouts</button>
 <button data-nav="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>History</button>
 <button data-nav="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M5 16l5-5 4 3 6-7"/></svg>Progress</button>
-<button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup</button>
+<button data-nav="programs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12M17 6v12M7 12h10M3.5 9v6M20.5 9v6"/></svg>Programs</button></div>
+<div class="mg" role="group" aria-labelledby="mg2"><p class="mh" id="mg2">App</p>
 <button data-nav="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Settings</button>
+<button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup</button>
 <button data-nav="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>User guide</button>
-<button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 29</p>
+<button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button></div>
+<p class="ver">Version 30</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <div id="modal" class="over" hidden><div class="mc" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt"></h3><div id="md" class="tgt"></div><p id="mh" class="hwt"></p><button id="mclose">Close</button></div></div>
@@ -211,11 +216,11 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 <details class="gd"><summary>Left and right</summary><p>Exercises you do one side at a time have a box for each side. Start with your weaker side and match it on the other. The weaker side counts for your bests and weight suggestions, and Progress tells you if one side keeps falling behind.</p></details>
 <details class="gd"><summary>Add, remove, or skip sets</summary><p>Use + Add set and − Remove set for today only. Next time, you’ll see the usual number again. To change it for good, customize the workout. Sets you don’t check off aren’t counted.</p></details>
 <details class="gd"><summary>Customize a program</summary><ol><li>On the Workouts page, tap Customize under the workout list. You get a copy of that tier.</li><li>Tap Customize on any workout you want to change. The rest stay as written.</li><li>Change the sets, reps, order, or exercises. Everything saves as you go.</li></ol><p>Go back to the original at any time from the workout’s edit screen.</p></details>
-<details class="gd"><summary>Build your own</summary><p>Tap + Build your own program in <a href="#settings">Settings</a>. Start from a tier or a blank program, then add exercises from the list or your own. Turn on One side at a time for an exercise to log left and right.</p></details>
+<details class="gd"><summary>Build your own</summary><p>Tap + Build your own program in <a href="#programs">Programs</a>. Start from a tier or a blank program, then add exercises from the list or your own. Turn on One side at a time for an exercise to log left and right.</p></details>
 <details class="gd"><summary>Use it with Run Plan</summary><p>Links in Run Plan open the right workout and set it up for that week, such as half the sets before a race. If you’ve customized that workout, your version opens. For one you built from scratch, set Use this for on its edit screen.</p><p>If you change tiers here, change it in Run Plan too.</p></details>
 <details class="gd"><summary>Time off</summary><p>After three weeks or more without lifting, the app starts you lighter: 2 sets at about 70% of your previous weights for Heavy, or one round for Bodyweight.</p></details>
 <details class="gd"><summary>History and progress</summary><p><a href="#history">History</a> shows every workout by date. Tap a highlighted day to jump to it. <a href="#progress">Progress</a> has a chart and your bests for each exercise.</p><p><b>Est. 1RM</b> is an estimate of the most you could lift once, based on your weight and reps. Use it to see your trend, not as a weight to try.</p><p>You can delete a finished workout, but you can’t edit it.</p></details>
-<details class="gd"><summary>Hide a program</summary><p>Turn programs on or off in <a href="#settings">Settings</a>. Turning one off only hides it. Your history stays.</p></details>
+<details class="gd"><summary>Hide a program</summary><p>Turn programs on or off in <a href="#programs">Programs</a>. Turning one off only hides it. Your history stays.</p></details>
 <details class="gd"><summary>Back up and move phones</summary><p>On an iPhone, install it before you start. Safari can erase what you save if you don’t come back for about a week, but the installed app keeps it.</p><p>Your workouts are saved only on this device. Export a <a href="#backup">Backup</a> now and then. To move to a new phone, export a file, send it to yourself, and import it in the app there.</p></details>
 <details class="gd"><summary>Updates and offline use</summary><p>The app works without a connection once you’ve opened it. It looks for a new version when you open it or come back to it, and updates itself. If you’re in the middle of something, it shows an Update button instead. The version number is at the bottom of the menu.</p></details>
 </template>
@@ -694,7 +699,7 @@ async function remove(id){
 /* views */
 const app=$('#app'),bar=$('#bar');
 /* navigation: each screen past home gets a history entry, so the phone's back gesture returns home */
-const HASH={session:'workout',history:'history',detail:'done',new:'new-program',program:'program',edit:'edit',pick:'pick',progress:'progress',exercise:'exercise',settings:'settings',backup:'backup',guide:'guide',install:'install'};
+const HASH={session:'workout',history:'history',detail:'done',new:'new-program',program:'program',edit:'edit',pick:'pick',progress:'progress',exercise:'exercise',programs:'programs',settings:'settings',backup:'backup',guide:'guide',install:'install'};
 const VIEW=Object.fromEntries(Object.entries(HASH).map(([v,h])=>[h,v]));VIEW.equipment='settings'; /* its name before version 18 */
 const drawer=$('#drawer'),menuBtn=$('#menuBtn');
 function stripHash(){try{history.replaceState(null,'',location.pathname+location.search)}catch(err){}S.d=0}
@@ -717,7 +722,7 @@ function go(v){
   else if(location.hash){unwind();return}
   render();window.scrollTo(0,0);
 }
-function showDrawer(on){drawer.hidden=!on;menuBtn.setAttribute('aria-expanded',String(on));if(on){for(const b of drawer.querySelectorAll('[data-nav]')){b.classList.toggle('on',b.dataset.nav===(S.view==='home'?'home':S.view==='exercise'?'progress':S.view==='detail'?'history':['new','program','edit','pick'].includes(S.view)?'settings':S.view));if(b.dataset.nav==='install')b.hidden=Install.done()}drawer.querySelector('[data-nav]')?.focus()}}
+function showDrawer(on){drawer.hidden=!on;menuBtn.setAttribute('aria-expanded',String(on));if(on){for(const b of drawer.querySelectorAll('[data-nav]')){b.classList.toggle('on',b.dataset.nav===(S.view==='home'?'home':S.view==='exercise'?'progress':S.view==='detail'?'history':['new','program','edit','pick'].includes(S.view)?'programs':S.view));if(b.dataset.nav==='install')b.hidden=Install.done()}drawer.querySelector('[data-nav]')?.focus()}}
 function openMenu(){if(!location.hash)location.hash='menu';else showDrawer(true)}
 function closeMenu(){if(location.hash==='#menu')history.back();else showDrawer(false)}
 function navTo(t){
@@ -764,6 +769,7 @@ function render(){
   else if(S.view==='pick'&&my.w[S.wid]){app.innerHTML=pickHTML();loadLib()}
   else if(S.view==='progress')app.innerHTML=progressHTML();
   else if(S.view==='exercise'&&S.exName)app.innerHTML=exerciseHTML();
+  else if(S.view==='programs')app.innerHTML=programsHTML();
   else if(S.view==='settings')app.innerHTML=settingsHTML();
   else if(S.view==='backup')app.innerHTML=backupHTML();
   else if(S.view==='guide')app.innerHTML=$('#guide').innerHTML;
@@ -975,12 +981,14 @@ function exerciseHTML(){
   if(rows.length>show.length)h+=`<button class="sa" data-a="showall" style="background:none;color:var(--mut);font-weight:600;padding:12px 0">Show ${rows.length-show.length} earlier sessions</button>`;
   return h;
 }
+function programsHTML(){
+  const only=Object.values(prefs.on).filter(Boolean).length===1;
+  return `<h2 class="st">Programs</h2><p class="sm">Pick the programs you want on the Workouts screen. Turning one off only hides it, so your history stays.${only?' At least one has to stay on.':''}</p><div class="card">${progIds().map(k=>`<div class="togw"><label class="tog"><span><b>${esc(progName(k))}</b><small>${PR[k]?Object.values(PR[k].lvs).join(', '):(myProg(k).base?'Based on '+baseName(myProg(k).base)+' · ':'')+count(myProg(k).list.length,'workout')}</small></span><input type="checkbox" data-a="on" data-v="${k}"${prefs.on[k]?' checked':''}${only&&prefs.on[k]?' disabled':''}></label><button class="txb" data-a="${PR[k]?(my.p.length<MAXP?'m-new':'m-full'):'m-prog'}" data-v="${k}" aria-label="${PR[k]?'Customize a copy of':'Edit'} ${esc(progName(k))}">${PR[k]?'Customize a copy':'Edit'}</button></div>`).join('')}</div>
+${my.p.length<MAXP?'<button class="big s" data-a="m-new">+ Build your own program</button>':''}`;
+}
 function settingsHTML(){
-  const u=UN(),only=Object.values(prefs.on).filter(Boolean).length===1;
-  return `<h2 class="st">Settings</h2><h3 class="hh" style="margin-top:16px">Programs</h3><div class="card">${progIds().map(k=>`<div class="togw"><label class="tog"><span><b>${esc(progName(k))}</b><small>${PR[k]?Object.values(PR[k].lvs).join(', '):(myProg(k).base?'Based on '+baseName(myProg(k).base)+' · ':'')+count(myProg(k).list.length,'workout')}</small></span><input type="checkbox" data-a="on" data-v="${k}"${prefs.on[k]?' checked':''}${only&&prefs.on[k]?' disabled':''}></label><button class="txb" data-a="${PR[k]?(my.p.length<MAXP?'m-new':'m-full'):'m-prog'}" data-v="${k}" aria-label="${PR[k]?'Customize a copy of':'Edit'} ${esc(progName(k))}">${PR[k]?'Customize a copy':'Edit'}</button></div>`).join('')}</div>
-${my.p.length<MAXP?'<button class="big s" data-a="m-new">+ Build your own program</button>':''}
-<p class="sm" style="margin-top:10px">Pick the programs you want on the Workouts screen. Turning one off only hides it, so your history stays.${only?' At least one has to stay on.':''}</p>
-<h3 class="hh">Equipment</h3><div class="card"><label for="barw" style="font-weight:700">Empty barbell weight</label>
+  const u=UN();
+  return `<h2 class="st">Settings</h2><div class="card" style="margin-top:12px"><label for="barw" style="font-weight:700">Empty barbell weight</label>
 <div class="urow"><input id="barw" data-a="bar" inputmode="decimal" value="${esc(fw(barFor(u)))}"><div class="unit" role="radiogroup" aria-label="Unit">${['lb','kg'].map(x=>`<button role="radio" aria-checked="${u===x}" data-a="unit" data-v="${x}" class="${u===x?'on':''}">${x}</button>`).join('')}</div></div>
 <p class="sm" style="margin:0">Used for barbell warm-up sets and plates per side. Switching to kg sets the bar to 20 kg and uses kg plates.</p></div>
 <p class="sm">The unit you pick here is the one you log in, and every weight in your history, charts, and est. 1RM shows in it. Each workout keeps the unit it was logged in, so switching never changes what you lifted.</p>`;
