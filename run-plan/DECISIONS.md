@@ -29,6 +29,9 @@ These are general coaching choices, not medical advice.
   - The cost is time. Building a base takes longer, and a short 5K, 10K, or 10-mile plan can peak lower. The app warns when a long run ends up short.
   - Because of it, a 10-mile plan went from 12 weeks to 15, unless the long run is already an hour. A 5K long run of 45 minutes is enough not to warn about, down from an hour.
   - Turned down: using the old rule as a backup when time is short. The rule should be consistent.
+- **The long run should be about half of the week at most.** It used to reach 55% on a three-day half marathon plan and 54% on a four-day marathon plan. The other runs get longer first, up to an average of 75 minutes. The app warns past 55%, because a few weeks just over half are normal while the other runs catch up.
+- **Easy weeks come every fourth week, and the runner can pick every third.** It doesn't ask for an age, because recovery differs from person to person.
+- **Speed workouts get shorter in the taper,** 60 minutes and then 50. A marathon plan used to keep its longest one, 80 minutes, in the first taper week.
 - **The long run has a cap:** 1 h 15 min for a 5K, 1 h 30 min for a 10K, and 1 h 45 min for 10 miles, at any pace. Past that, the extra recovery usually costs more than the run adds.
 - **Half marathon: 2 h, or up to 2 h 30 min to reach 10 miles.** At 14:00 a mile, 2 hours is only 8 miles.
 - **Marathon: 20 miles or 3 h 30 min, whichever comes first, or up to 4 h to reach 16 miles.** The first step says so, because many runners expect 20 miles.
@@ -60,6 +63,7 @@ These are general coaching choices, not medical advice.
 - **C is a good choice for a race soon after starting from zero.** Lungs come back faster than tendons do.
 - **After a B race of 5 to 10 miles,** three lighter days.
 - **Turned down: choosing races from a list in the app.**
+- **Turned down for now: light speed work for three-day runners.**
 
 ## Running days
 - **Three days: Tuesday, Thursday, and Saturday,** with cross-training on Monday after lifting.
@@ -98,12 +102,15 @@ It's a marathon plan with a longer long run, plus runs on tired legs the day aft
 
 ## The app
 - **The name says what it does.** It was Training Plan until version 49, which sounded like a web page. Run Log was turned down because the app didn't record runs then. Since version 65 it logs minutes or miles, but it's still a plan first. The old address has to keep working.
+- **The user guide is short.** It covers what a runner needs in order to use the plan, in about a dozen topics. The full rules are in the README, and the guide links to them.
 - **It updates itself,** checking at most once an hour, and asks first if something would be lost.
 - **After an update, it checks the saved races** against the current rules. If they'd build a different plan, it offers a rebuild and shows the plan now and the rebuilt plan side by side. The rows go in the order things happen, so the next race comes before the goal race. It never changes the plan by itself, even for a rule that would refuse a new race. The runner is already training for it, so they decide. When the saved plan would still get them ready, the card says that too. Turned down: staying quiet in that case, because it hid a rebuild the runner would have wanted.
 - **Runs are logged in one tap.** A check mark means it went as planned, and the runner only types a number when it didn't. A check mark alone couldn't tell a 60-minute run from a 30-minute one.
 - **Race plans use logged runs,** so they don't tell someone who missed the training that they're ready. Someone who never logs isn't treated as having missed everything.
 - **Missed minutes are never made up.** They aren't added to later runs. When enough of them add up, the plan starts from what the runner did and builds from there.
 - **Logging is optional, and there's no setting to turn it off.** Not using it does the same thing. The app never tells someone who doesn't log that they missed runs. It asks them instead.
+- **The longer the break, the bigger the step back:** 75%, 60%, and 50% after two, three, and four weeks. After five, it's better to start from what the runner can do now.
+- **After three weeks with no check-offs, the app asks.** Before, it assumed the runner had stopped logging and kept training. Someone hurt for a month got no warning, and a race plan that said they were ready.
 - **There are two checks, because one isn't enough.** Someone who cuts every long run in half can still log more than 80% of their time.
 - **The long-run check is a percentage of the run, 20%.** Turned down: a fixed 10 minutes, which is a big jump from a 40-minute run and a small one from 2 hours. Also turned down: 10% and 15%, which ask too often after one missed run, and 25%, which would let someone go from 2 h 30 min to 3 h 7 min.
 - **Someone regaining fitness still grows by 5 minutes a week.** Allowing 10 would only raise the longest run by about 10 minutes.

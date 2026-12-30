@@ -140,6 +140,18 @@ def falling_behind(s):
     c = s.phone(); g = s.open(c, APP, DAY1); add_race(g, 'Spring Half', '2027-04-24', '13.109'); next_step(g); running(g, 165, 60); finish_setup(g); log(g, '2027-02-22', '2027-02-08'); g = s.open(c, APP, '2027-02-22'); done = saved(g)['done']
     g.click('#bh [data-v=go]'); p = saved(g); s.check('adjusting keeps the log and finished weeks', g.locator('#bh').count() == 0 and p['done'] == done and len(p['frozen']) == 8 and p['cfg']['races'][0]['date'] == '2027-04-24')
     g.reload(); g.wait_for_selector('.wn'); s.check('kept after a reload', saved(g)['cfg'] == p['cfg'] and 'Week 9 of' in text(g))
+    # a month without a check-off
+    for answer in ('go', 'ran'):
+        c = s.phone(); g = s.open(c, APP, DAY1); add_race(g, 'Spring Half', '2027-04-24', '13.109'); next_step(g); running(g, 165, 60); finish_setup(g); log(g, '2027-03-15', '2027-02-15'); g = s.open(c, APP, '2027-03-15'); t = g.inner_text('#bh')
+        s.check('asks after a month off', 'Have you been away?' in t and 'four weeks' in t and '50%' in t and s.fits(g), t); before = saved(g); g.click(f'#bh [data-v={answer}]')
+        s.check('been away: adjusts' if answer == 'go' else 'been running: the plan stays', g.locator('#bh').count() == 0 and (saved(g)['cfg'] == before['cfg']) == (answer == 'ran'))
+        if answer == 'ran': g = s.open(c, APP, '2027-03-22'); s.check('and it does not ask again', g.locator('#bh').count() == 0)
+    c = s.phone(); g = s.open(c, APP, DAY1); add_race(g, 'Spring Half', '2027-04-24', '13.109'); next_step(g); running(g, 165, 60); finish_setup(g); log(g, '2027-03-15', '2027-03-15'); g.evaluate("()=>{const p=JSON.parse(localStorage['trainplan.v1']);for(const k in p.done)if(k>='2027-02-01')delete p.done[k];localStorage['trainplan.v1']=JSON.stringify(p)}")
+    g = s.open(c, APP, '2027-03-15'); s.check('longer than that: start from current running', 'Update my running' in g.inner_text('#bh') and g.locator('#bh [data-v=go]').count() == 0)
+    g = s.open(c, APP, '2027-04-19'); s.check('race week: do not catch up', 'don’t try to catch up' in g.inner_text('#bh')); go(g, 'raceplans'); s.check('and the race plan says so', 'That counts what you’ve logged so far' in text(g) and 'run 2 min, walk 1 min' in text(g) and 'undefined' not in text(g))
+    # an easy week every third week
+    c = s.phone(320); g = s.open(c, APP, DAY1); add_race(g, 'Spring Half', '2027-04-24', '13.109'); next_step(g); running(g, 165, 60); next_step(g); g.click('[data-a=cut][data-v="3"]'); s.check('easy week choice fits', s.fits(g)); next_step(g); next_step(g); g.wait_for_selector('.wn'); s.check('is saved', saved(g)['cfg']['cut'] == 3)
+    go(g, 'layout'); g.click('[data-a=cut][data-v="4"]'); g.click('[data-b=save]') if g.locator('[data-b=save]').count() else next_step(g); g.wait_for_timeout(200); s.check('and can be changed back', 'cut' not in saved(g)['cfg'])
     # the 12-week program
     c = s.phone(); g = s.open(c, APP, DAY1); add_race(g, 'Spring Quarter', '2027-04-24', '6.214'); next_step(g); g.fill('#vol', '0'); g.fill('#pace', '12:00'); g.click('[data-a=log][data-v=true]'); finish_setup(g)
     log(g, '2027-02-15', '2027-02-08'); g = s.open(c, APP, '2027-02-15'); t = g.inner_text('#bh'); s.check('the program repeats a week', 'Repeat last week?' in t and 'Program ends' in t, t)
@@ -251,7 +263,7 @@ def after_update(s):
     g.click('[data-a=rv][data-v=go]'); g.wait_for_timeout(200); s.check('rebuilding starts the program', '12-week program' in text(g) and g.locator('#rv').count() == 0)
     c, g, p = setup('2027-11-13', 80, 30); s.check('below the base: offers base weeks', re.search(r'\d+ weeks to build your base', g.inner_text('#rv')) is not None, g.inner_text('#rv'))
     c, g, p = setup('2027-11-13', 165, 60); s.check('with the base, the plan is the same, so no card', g.locator('#rv').count() == 0, g.locator('#rv').count() and g.inner_text('#rv'))
-    c, g, p = setup('2027-10-23', 45, 15, '31.069', '2027-01-13', '8:00'); g.locator('.chk').first.click(); card = g.inner_text('#rv')
+    c, g, p = setup('2027-10-09', 45, 15, '31.069', '2027-01-13', '8:00'); g.locator('.chk').first.click(); card = g.inner_text('#rv')
     s.check('a plan that gets there too late: offers more weeks to build it', 'Rebuild your plan' in card and re.search(r'\d+ weeks to build your base', card) is not None and 'too late' in card and s.fits(g), card)
     s.check('nothing has changed yet', saved(g)['cfg'] == p['cfg']); done = saved(g)['done']; g.click('[data-a=rv][data-v=go]'); g.wait_for_timeout(200); q = saved(g)
     s.check('updating adds base weeks, and keeps finished weeks and check-offs', 'Building your base' in text(g) and len(q['frozen']) == 2 and q['done'] == done and g.locator('#rv').count() == 0)

@@ -289,34 +289,35 @@ test('the user guide has the same numbers as the app', () => {
   const page = fs.readFileSync(path.join(ROOT, 'run-plan/index.html'), 'utf8');
   const topic = name => { const m = page.match(new RegExp(`<details class="gd"[^>]*><summary>${name}</summary>(.*?)</details>`, 's')); A(m, `the guide has no topic called “${name}”`); return m[1]; };
   const plain = html => html.replace(/<[^>]*>/g, ''), says = (name, words) => A(plain(topic(name)).includes(words), `“${name}” should say “${words}”`);
-  const item = (name, start) => { const li = topic(name).split('<li>').map(plain).find(x => x.startsWith(start + ':')); A(li, `“${name}” has no line for ${start}`); return li; };
+  const item = (name, start) => { const li = topic(name).split('<li>').map(x => plain(x.split('</li>')[0])).find(x => x.startsWith(start + ':')); A(li, `“${name}” has no line for ${start}`); return li; };
   const label = {'5K': '5K', '10K': '10K', '10-mile': '10 miles', 'half marathon': 'Half marathon', marathon: 'Marathon', '50K': '50K'}, mile = {'5K': 3.107, '10K': 6.214, '10-mile': 10, 'half marathon': 13.109, marathon: 26.219, '50K': 31.069};
   const ideal = (mi, pace, long) => E.clsFor({pace, long})(mi).ideal;
   for (const k of E.CLS) { // plan lengths, and longest runs
     A(item('How your plan is built', label[k.name]).startsWith(`${label[k.name]}: ${k.ideal} weeks`), k.name + ' plan length');
-    const f = E.FAR[k.name], far = item('How long the long run gets', label[k.name]);
+    const f = E.FAR[k.name], far = item('How your plan is built', label[k.name]);
     for (const x of f ? [E.h(f.to), f.mi && f.mi + ' miles', f.least && f.least + ' miles', f.max && E.h(f.max)].filter(Boolean) : [E.h(k.peak)]) A(far.includes(x), `${k.name} longest run: ${x} is missing from “${far}”`);
   }
   A.equal(ideal(10, 12, 60), 12); A.equal(ideal(10, 12, 55), 15); says('How your plan is built', '15 weeks, or 12 if your long run is already an hour');
   A.equal(ideal(13.109, 12), 14); A.equal(ideal(13.109, 12.5), 18); says('How your plan is built', '14 weeks, or 18 if your easy pace is slower than 12:00 a mile');
   A.equal(ideal(26.219, 13), 20); A.equal(ideal(26.219, 14.2), 22); says('How your plan is built', '20 weeks, or 22 if your easy pace is about 14:00 a mile or slower');
   A.equal(E.capLong(50) - 50, 5); A.equal(E.capLong(85) - 85, 5); A.equal(E.capLong(90) - 90, 10); says('How your plan is built', '5 minutes at most until it reaches 1 h 30 min, then by 10 minutes or 10%');
-  for (const [name, b] of Object.entries(E.BASE)) A.equal(item('The base you need first', label[name]).split('If ')[0].trim(), `${label[name]}: ${E.h(b.v)} and ${b.vm} miles a week, with a long run of ${E.h(b.l)} and ${b.lm} miles`);
+  for (const [name, b] of Object.entries(E.BASE)) A.equal(item('The base you need first', label[name]), `${label[name]}: ${E.h(b.v)} and ${b.vm} miles a week, with a long run of ${E.h(b.l)} and ${b.lm} miles`);
   const min = (mi, pace) => E.baseFor({pace}, mi).min;
   says('The base you need first', `at least ${min(13.109, 12)} weeks before a half marathon (${min(13.109, 12.5)} if your easy pace is slower than 12:00 a mile), ${min(26.219, 12)} before a marathon, or ${min(31.069, 12)} before a 50K`);
   // from zero: the fewest weeks for each race
   const fewest = mi => { for (let n = 8; n < 60; n++) { const g = E.generate(config(E, {vol: 0, long: 0, rw: 0, lay: E.suggest('hv', 3), races: [race(E, n, mi, mi > 10.5 ? {bq: 1} : {})]})); if (!g.thin && g.weeks[0].phase === 'start') return n; } };
   says('Start from zero', `at least ${fewest(mile['10-mile'])} weeks for 10 miles, ${fewest(mile['half marathon'])} for a half marathon`); says('Start from zero', `about ${fewest(mile.marathon)} for a marathon`);
   A.equal(fewest(mile['5K']), 12); A.equal(fewest(mile['10K']), 12); says('Start from zero', 'your 5K or 10K is less than 12 weeks away');
-  says('Add a fourth running day', `at least ${E.ASK.need} weeks away`);
-  const B = E.BEHIND, NUM = E.NUM, missed = 'Missed runs and rough weeks';
+  says('Change your plan', `at least ${E.ASK.need} weeks away`);
+  const B = E.BEHIND, NUM = E.NUM, missed = 'Missed runs and time off';
   says(missed, `less than ${B.share * 100}% of your planned time over the last ${NUM[B.wk]} weeks`); says(missed, `more than ${Math.round(B.jump * 100 - 100)}% longer than your longest run in the last ${NUM[B.wk]} weeks`);
-  says(missed, `about ${B.off * 100}% of your last full week`); says(missed, `miss ${NUM[B.miss]} of a week’s three runs, or cut them to less than ${E.FULL * 100}%`); says(missed, `won’t ask again for ${NUM[B.quiet]} weeks`);
-  says('Log your runs', `cut to less than ${E.FULL * 100}%`);
+  for (const [w, x] of Object.entries(B.off)) says(missed, `${w} weeks off: about ${x * 100}%`); says(missed, `${B.over} weeks or more`); says(missed, `miss ${NUM[B.miss]} of the three runs`);
+  says('Log your runs', `logged ${NUM[E.LOGS]} runs`);
+  const readmeAll = fs.readFileSync(path.join(ROOT, 'run-plan/README.md'), 'utf8');
   const readme = fs.readFileSync(path.join(ROOT, 'run-plan/README.md'), 'utf8').split('### 9.')[1].split('\n### ')[0];
-  for (const x of [`${NUM[B.logs]} runs checked off in the last ${NUM[B.in]} weeks`, `Less than ${B.share * 100}% of the planned time`, `more than ${Math.round(B.jump * 100 - 100)}% longer`, `about ${B.off * 100}% of the last full week`, `${NUM[B.miss]} or more of last week's runs were missed or cut to less than ${E.FULL * 100}%`, `doesn't ask again for ${NUM[B.quiet]} weeks`]) A(readme.includes(x), 'README rule 9 should say ' + x);
+  for (const x of [`at least ${NUM[E.LOGS]} runs checked off`, `about ${B.off[2] * 100}% after two weeks without a run, ${B.off[3] * 100}% after three, and ${B.off[4] * 100}% after four`, `After ${NUM[B.away]} weeks without a check-off`, `Less than ${B.share * 100}% of the planned time`, `more than ${Math.round(B.jump * 100 - 100)}% longer`, `${NUM[B.miss]} or more of last week's runs were missed or cut to less than ${E.FULL * 100}%`, `doesn't ask again for ${NUM[B.quiet]} weeks`]) A(readme.includes(x), 'README rule 9 should say ' + x);
   says('Run/walk', `After ${E.LADDER[E.LADDER.length - 1][0]}-minute stretches`);
-  A.equal(E.FIFTH, 270); says('How long the long run gets', 'more than 4 1/2 hours at your easy pace');
+  A(readmeAll.includes(`Past ${E.OVER * 100}%`.replace(/\.0+\d*/, ''))); A(readmeAll.includes(`up to an average of ${E.MID} min`)); A(readmeAll.includes(`${E.TAPER_SPEED[0]} min at most in the first taper week, and ${E.TAPER_SPEED[1]} in the second`));
 });
 
 test('suggested weeks', () => {
@@ -364,6 +365,8 @@ test('race plans use what was logged', () => {
   const two = made(c, day(16), () => false); let n = 0;
   for (const d of flat(E.generate(copy(c)).weeks)) for (const i of d.it) if (isRun(i) && d.date > late && n < 2) { two.done[key(d, i)] = 1; two.ran[key(d, i)] = {m: 10}; n++; }
   A.deepEqual(of(two, day(16)), sched, 'two check-offs are too few to go by');
+  const gone = made(c, day(16), (d, i) => d.date < day(12)); A(of(gone, day(16)).walk, 'four weeks without a run add walk breaks');
+  A.deepEqual(of({...gone, adv: {ran: day(16)}}, day(16)), sched, 'unless the runner says they kept running');
 
   // finished weeks are stored, and give the same answer
   const plan = made(c, day(16), (d, i) => i.t === 'long' && d.date >= late ? 45 : true), stored = E.anchor(copy(plan), day(16));
@@ -405,14 +408,14 @@ test('falling behind offers a plan built from what was run', () => {
 
   const half = at9((w, i) => i.t === 'long' && w > 5 ? ({6: 45, 7: 40, 8: 45})[w] : Math.min(i.m, 45));
   A(half.jump); A.deepEqual(half.longs.slice(0, 6), [50, 55, 40, 60, 65, 70]);
-  const off = at9(w => w < 7); A(off.off); A.deepEqual(off.longs.slice(0, 6), [60, 65, 45, 70, 75, 80]);
+  const off = at9(w => w < 7); A.equal(off.away, 2); A.deepEqual(off.longs.slice(0, 6), [60, 65, 45, 70, 75, 80]);
   const one = at9(w => w < 8); A(!one.jump && one.few); A.deepEqual(one.longs.slice(0, 6), [85, 90, 65, 100, 110, 120]);
   A(E.allWeeks(half.plan).warn.some(x => /only time to build your long run/.test(x)));
 
   const {plan, today} = ranTo(c, 9, w => w < 7);
   A.equal(E.behind({...plan, adv: {noBack: E.addD(today, 21)}}, today), null, 'quiet after an answer');
   const done = copy(plan), w = E.allWeeks(plan).weeks[8], d = w.days.find(x => x.it.some(i => i.t === 'long')); done.done[d.date + '|long'] = 1; A.equal(E.behind(done, d.date), null, 'not after this week’s long run');
-  const {plan: late, today: t2} = ranTo(c, 15, w => w < 13); A.equal(E.behind(late, t2), null, 'not in the taper');
+  const {plan: late, today: t2} = ranTo(c, 15, w => w < 13); A.equal(E.behind(late, t2), null, 'two weeks off in the taper');
   A.equal(JSON.stringify(E.allWeeks(off.plan).weeks.slice(0, 8)), JSON.stringify(E.generate(copy(c)).weeks.slice(0, 8)), 'finished weeks stay as they were');
 });
 
@@ -422,7 +425,7 @@ test('the 12-week program repeats weeks instead', () => {
   A.equal(at(8, () => true), null); A.equal(at(8, (w, i) => !(w === 7 && i.t === 'long')), null, 'one missed run');
   const one = at(8, (w, i) => !(w === 7 && i.t !== 'long')); A.equal(one.k, 'repeat'); A.deepEqual(one.longs.slice(0, 6), all.slice(6, 12), 'last week again');
   A(at(8, (w, i) => w === 7 ? 10 : true), 'runs cut short count too');
-  const two = at(9, w => w < 7); A(two.off); A.deepEqual(two.longs.slice(0, 7), all.slice(5, 12), 'back to the last finished week');
+  const two = at(9, w => w < 7); A.equal(two.away, 2); A.deepEqual(two.longs.slice(0, 7), all.slice(5, 12), 'back to the last finished week');
   const end = at(13, w => w < 12); A.deepEqual(end.longs.slice(0, 2), [60, 65], 'the last week of the program');
   const goal = config(E, {vol: 0, long: 0, rw: 0, lay: E.suggest('hv', 3), races: [race(E, 12, 3.107, {nr: 1})]});
   A.equal(at(8, w => w < 7, goal).plan.cfg.races[0].date, E.addD(goal.races[0].date, 7)); A.equal(at(9, w => w < 7, goal).plan.cfg.races[0].date, E.addD(goal.races[0].date, 21));
@@ -433,10 +436,10 @@ test('random runners: an adjustment is always easier, and never a big jump', () 
   for (let j = 0; j < 1500; j++) {
     const c = runner(E, r), weeks = E.generate(copy(c)).weeks, at = 2 + r.int(weeks.length - 2), how = r.pick([() => true, (w, i) => i.t === 'long' && w > at - 4 ? Math.round(i.m / 2) : true, w => w < at - 2, () => r.pick([true, true, false, 25])]);
     const {plan, today} = ranTo(c, at, how), b = E.behind(plan, today);
-    if (!b) continue; n++; A(!E.generate(copy(b.plan.cfg)).thin);
+    if (!b || !b.plan) continue; n++; A(!E.generate(copy(b.plan.cfg)).thin);
     if (b.k !== 'back') continue;
     const was = longs(plan, today).slice(0, 4), now = longs(b.plan, today).slice(0, 4), sum = l => l.reduce((x, y) => x + y, 0);
-    A(sum(now) <= sum(was) + 5, `${was} to ${now}`); if (!b.off && b.best) A(now[0] <= Math.max(20, longest30(b.best)), `${b.best} to ${now[0]}`);
+    A(sum(now) <= sum(was) + 5, `${was} to ${now}`); if (b.away < 2 && b.best) A(now[0] <= Math.max(20, longest30(b.best)), `${b.best} to ${now[0]}`);
     A(E.clean({v: 1, ...copy(b.plan)}), 'can be saved');
   }
   A(n > 300);
@@ -446,4 +449,44 @@ test('a run cut well short does not count toward a fourth day', () => {
   const c = config(E, {lay: E.suggest('hv', 3), races: [race(E, 24, 13.109, {bq: 1})]}), k = m => { const {plan, today} = ranTo(c, 9, (w, i) => Math.round(i.m * m)); return E.kept(plan, today); };
   A(k(.85).ok); A.equal(k(.5).did, 0); A(k(.5).logs);
   const {plan, today} = ranTo(c, 9, () => false); A.equal(E.kept(plan, today).logs, false, 'someone who does not log');
+});
+
+test('long breaks', () => {
+  const c = config(E, {lay: E.suggest('hv', 3), races: [race(E, 16, 13.109, {bq: 1})]}), off = (at, n, x = c) => { const {plan, today} = ranTo(x, at, w => w < at - n); return {plan, today, b: E.behind(plan, today)}; };
+  const first = [2, 3, 4].map(n => { const {b, today} = off(12, n); A.equal(b.away, n); return longs(b.plan, today)[0]; }); A(first[0] > first[1] && first[1] > first[2], first.join());
+  A.deepEqual([off(12, 5).b.k, off(12, 6).b.k, off(12, 5).b.plan], ['over', 'over', undefined]);
+  A.equal(off(16, 3).b.k, 'ask', 'race week'); A.equal(off(16, 2).b, null);
+  for (const [at, n] of [[12, 4], [12, 6], [16, 4]]) { // still running, without logging
+    const {plan, today} = off(at, n); plan.adv = {ran: today}; A.equal(E.behind(plan, today), null); const later = E.addD(today, 7); A.equal(E.behind(plan, later), null, 'and it does not ask again');
+    A.equal(E.clean({v: 1, ...copy(plan)}).adv.ran, today);
+  }
+  const z = config(E, {vol: 0, long: 0, rw: 0, lay: E.suggest('hv', 3), races: [race(E, 17, 6.55)]}), all = longs({cfg: copy(z), frozen: []}, START);
+  for (const n of [2, 3, 4]) { const {b, today} = off(10, n, z); A.equal(longs(b.plan, today)[0], all[9 - n - (n - 1)], n + ' weeks off in the program'); }
+  A.equal(off(10, 5, z).b.k, 'over');
+});
+
+test('the long run is about half of the week, or the plan says so', () => {
+  const r = random(31); let said = 0;
+  for (let j = 0; j < 600; j++) {
+    const g = E.generate(runner(E, r)), most = Math.max(0, ...g.weeks.filter(w => ['prep', 'base', 'build'].includes(w.phase) && !w.cut && w.run && !items([w]).some(i => i.t === 'race')).map(w => w.long / w.run)), warned = g.warn.some(x => /of your week’s running/.test(x));
+    if (most > .551) { A(warned, String(most)); said++; }
+  }
+  A(said > 5);
+  const half = E.generate(config(E, {lay: E.suggest('hv', 3), races: [race(E, 16, 13.109, {bq: 1})]})).weeks[13]; A.deepEqual([half.long, half.run], [120, 240]);
+});
+
+test('an easy week every third week, for someone who picks it', () => {
+  const r = random(17);
+  for (let j = 0; j < 300; j++) {
+    const c = runner(E, r, {cut: 3}), W = E.generate(c).weeks; let run = 0;
+    for (const w of W) { if (w.phase === 'start' || w.phase === 'taper' || w.phase === 'recover' || w.cut || items([w]).some(i => i.t === 'race')) run = 0; else run++; if (!c.races.some(x => x.pri === 'B') && c.vol) A(run <= 4, W.map(x => x.phase[0] + (x.cut ? '*' : '')).join(' ')); }
+  }
+  const cuts = cut => E.generate(config(E, {...(cut ? {cut} : {}), races: [race(E, 20, 26.219, {bq: 1})], vol: 200, long: 90})).weeks.map((w, i) => w.cut && i + 1).filter(Boolean);
+  A.deepEqual(cuts(), [4, 8, 12, 16]); A.deepEqual(cuts(3), [4, 7, 10, 13, 16]);
+  const c = config(E, {races: [race(E, 16, 13.109)]}); A.equal(E.clean({v: 1, cfg: {...copy(c), cut: 3}, frozen: [], done: {}}).cfg.cut, 3); A.equal(E.clean({v: 1, cfg: {...copy(c), cut: 9}, frozen: [], done: {}}).cfg.cut, undefined);
+});
+
+test('speed workouts get shorter in the taper', () => {
+  const r = random(8);
+  for (let j = 0; j < 400; j++) { const W = E.generate(runner(E, r, {lay: E.suggest('hv', 4), prog: 'hv', lvl: 'p2'})).weeks; let n = 0; for (const w of W) { if (w.phase !== 'taper') { n = 0; continue; } const s = items([w]).find(i => i.t === 'speed'); if (s) A(s.m <= E.TAPER_SPEED[Math.min(n, 1)], s.m + ' in taper week ' + (n + 1)); n++; } }
 });

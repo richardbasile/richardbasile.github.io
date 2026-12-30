@@ -41,7 +41,7 @@ The app has its own guide: open the menu and tap **User guide**. It's in `<templ
    - **C** is a fun race. It counts toward your long run, and the plan doesn't build up to it.
    - **No race yet?** Pick a 5K, 10K, half marathon, or marathon, and the app picks a goal day. You can move it, or swap in a real race later.
 2. **Current running:** enter your weekly volume, long run, and easy pace, or zeros if you're starting from zero. Choose run/walk or continuous running, and your strength program and tier.
-3. **Weekly layout:** start with a suggested week of 3, 4, or 5 runs, then move anything you like. The app suggests 3 or 4, and always 4 for a 50K.
+3. **Weekly layout:** start with a suggested week of 3, 4, or 5 runs, then move anything you like. The app suggests 3 or 4, and always 4 for a 50K. Easy weeks come every fourth week, or every third for someone who needs more recovery.
 
 ### What the plan does
 - **Starts beginners with the 12-week [Beginner Runner Program](https://richardbasile.github.io/beginner-runner-program).** That applies when you start from zero for a 5K, 10K, 10-mile, half marathon, or marathon, and have enough time. It uses three running days, and you can add a fourth after it. If the race is later, the plan builds from there.
@@ -126,13 +126,14 @@ Both the time and the miles have to be there before the plan for a longer race s
 - The longest run is in the last week before the taper.
 - A runner whose long run is already longer keeps some of that, up to a quarter more than the limit and never more than 4 hours. A 50K keeps its limit.
 - The weekly total aims for the longest run plus a typical easy run on each other running day: 40 min for a 5K, 45 for a 10K, 50 for 10 miles or a half, and 60 for a marathon or 50K.
+- **The long run is about half of the week at most.** When it would be more, the other runs get longer, up to an average of 75 min. It can be a little more for a few weeks while they catch up. Past 55%, the app says so and suggests another running day.
 
 ### 4. Grow a little at a time
 - **Week 1 is close to what the runner does now.** It's less when three runs can't hold it all, because easy runs aren't longer than the long run. The app says so.
 - **The long run** grows by 5 minutes at most until it reaches 1 h 30 min. After that, it's 10 minutes or 10%, whichever is more. It's also checked against the longest run scheduled in the last 30 days, so a race or an easy week can't lead to a big jump. Runs that were missed or cut short are handled in rule 9. The 12-week program is the one exception. It keeps its own steps, which match the web page.
 - **The weekly total** aims to grow by 10% or 15 minutes at most, whichever is more. Some weeks grow faster: when the plan began below what the runner does now, and in the 50K's tired-legs weeks.
 - With time to spare, growth is spread out evenly instead of going as fast as it can.
-- **Every fourth week is an easy one:** the long run drops to about 70% and the week to about 75%. There's no speed work.
+- **Every fourth week is an easy one,** or every third if the runner picks that, for an older runner or anyone who needs more recovery. The long run drops to about 70% and the week to about 75%. There's no speed work.
 - **When a marathon's longest run is over 3 hours,** the week before it is an easy week. A 50K has its own easy weeks near the race.
 
 ### 5. Fill in the week
@@ -148,7 +149,7 @@ Both the time and the miles have to be there before the plan for a longer race s
 - **Strength** is half the sets in an easy week. The heavy program changes to one maintenance lift a week for up to the last six weeks before the taper, and stops the week of the race.
 
 ### 6. Taper, race, and recover
-- **Taper:** compared with the last full week, the first taper week is about two-thirds to three-quarters as much running. A marathon's or 50K's second one is about half to 60%. Race week is about 20–35%, not counting the race. The day before the race is rest.
+- **Taper:** compared with the last full week, the first taper week is about two-thirds to three-quarters as much running. A marathon's or 50K's second one is about half to 60%. Race week is about 20–35%, not counting the race. The day before the race is rest. A speed workout is 60 min at most in the first taper week, and 50 in the second.
 - **Recovery:** the first run back is at least 2 days after a 5K or 10K, 3 days after 10 miles or a half, and more than a week after a marathon or 50K. Runs are short and easy.
 - **Training starts again** at about 75% of where it was, or 65% after a marathon or 50K.
 
@@ -157,7 +158,7 @@ Both the time and the miles have to be there before the plan for a longer race s
 - **C races** take the place of a long run within two days, or of that day's run.
 - **A second goal race** needs time for recovery from the first, plus at least 3 weeks for a 5K, 4 for a 10K, 5 for 10 miles, 6 for a half, 8 for a marathon, or 12 for a 50K. A half or longer also needs its base (rule 2), and more weeks if that has to be built.
 - **Walk breaks on race day** are planned when the longest run of the last 30 days is under 70% of the race time at easy pace. The shorter it is, the more often the breaks come. An hour of running is enough for a 10K at any pace. Everyone walks some of a 50K.
-- **Race plans use what was logged** once three runs are checked off in the last three weeks. From the first check-off on, a run that isn't checked off counts as missed. Runs still to come count as planned. Someone who doesn't log gets a race plan based on the schedule.
+- **Race plans use what was logged** once three runs are checked off. From the first check-off on, a run that isn't checked off counts as missed. Runs still to come count as planned. Someone who doesn't log gets a race plan based on the schedule.
 - **50K:** easy runs on tired legs go the day after the long run, about nine, seven, and four weeks before the race.
 
 ### 8. Write it in minutes or miles
@@ -165,7 +166,7 @@ Both the time and the miles have to be there before the plan for a longer race s
 - Miles are only for a half marathon or longer. Long runs round down and grow one mile at a time, so a few plans peak a mile or more short. Easy runs round to the nearest mile, and make up the difference.
 
 ### 9. Adjust when runs are missed or cut short
-This only applies to a runner who logs: three runs checked off in the last four weeks. From the first check-off on, a run that isn't checked off counts as missed. The app offers a change and shows both plans side by side. The runner decides.
+This only applies to a runner who logs: at least three runs checked off. From the first check-off on, a run that isn't checked off counts as missed. The app offers a change and shows both plans side by side. The runner decides.
 
 **It offers to adjust the plan when either is true:**
 - **Less than 80% of the planned time** was run over the last three weeks.
@@ -174,18 +175,22 @@ This only applies to a runner who logs: three runs checked off in the last four 
 **The adjusted plan starts from what was run:**
 - **The long run** is one normal step (rule 4) past the longest run in the last three weeks. It's never longer than the plan already had.
 - **The weekly total** is the average of the last three weeks, not counting easy weeks or weeks without a run.
-- **After two weeks without a run,** both start at about 75% of the last full week.
+- **After time off,** both start from part of the last full week: about 75% after two weeks without a run, 60% after three, and 50% after four. After five weeks or more, the app asks the runner to update their current running instead.
 - From there it builds by the same rules as any plan. If there isn't time to reach the usual longest run, the app says so, and the race plan may add walk breaks.
 
 **In the 12-week program,** the weeks are fixed, so the app suggests repeating instead:
 - It asks when two or more of last week's runs were missed or cut to less than 80%. The program picks up at the first week that was missed.
-- After two weeks without a run, it goes back to the last week that was finished.
+- After two weeks without a run, it goes back to the last week that was finished, and one week further for each week after that. After five weeks, it asks the runner to update their current running.
 - Without a race, the goal day moves back by the same number of weeks.
+
+**After three weeks without a check-off, it asks:** "Have you been away?"
+- **If they've been away,** it offers the plan above. In a taper there's no time to rebuild, so it says not to catch up, and the race plan counts those runs as missed.
+- **If they've been running without logging,** those runs count as planned, and the app stops asking until they've logged three more.
 
 **It stays out of the way:**
 - Missed minutes are never added to later runs, and running more than planned doesn't speed up the plan.
 - If the runner keeps the plan, it doesn't ask again for three weeks, or one week in the program.
-- It doesn't ask during a taper, recovery, or the three weeks after an adjustment.
+- It doesn't ask during recovery or the three weeks after an adjustment. In a taper, it only asks about three weeks or more without a run.
 - A run cut to less than 80% doesn't count as finished when the app decides whether to suggest adding or dropping a running day.
 
 ### What the app refuses, and what it warns about
@@ -253,6 +258,9 @@ The first script in `index.html` holds the rules and has no page code in it.
 - `SPREAD` – how weekday easy time is split when there is no speed day
 - `SPEED` – the speed workouts, easiest first. A runner moves up one step at a time from the last one they were given
 - `LIGHT` – light speed work during a long base: when it can start, how often it comes, and how far it stays from races
-- `BEHIND` – when to offer a plan built from what the runner logged (rule 9). `behind` checks for it and builds the plan. `adv.noBack` is the day it can ask again
+- `BEHIND` – when to offer a plan built from what the runner logged (rule 9). `behind` checks for it and builds the plan. `adv.noBack` is the day it can ask again, and `adv.ran` is the day the runner said they'd been running without logging
 - `FULL` – how much of a run has to be done for it to count as finished
+- `HALF`, `MID`, and `OVER` – the most of the week the long run should be, how long the other runs can get to make room, and when to warn
+- `CUT` – how often an easy week comes. `cut` in the settings is 3 for a runner who picked every third week
+- `TAPER_SPEED` – the longest speed workout in each taper week
 - `LAYOUTS` – the suggested weeks
