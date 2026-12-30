@@ -258,6 +258,22 @@ def marathon_and_50k(s):
     s.check('tired-legs week', 'Tired-legs run' in text(g) and 'every 30 minutes' in text(g)); go(g, 'raceplans'); s.check('50K race plan', 'time on your feet' in text(g) and 'cutoff times' in text(g))
 
 
+def hills(s):
+    """The flat or hills note on speed workouts"""
+    c = s.phone(320); g = s.open(c, APP, DAY1); add_race(g, 'Spring 10K', '2027-03-20', '6.214'); next_step(g); running(g, 150, 50); next_step(g); g.click('[data-a=preset][data-v="4"]')
+    if not g.locator('[data-k=q].on').count(): g.click('[data-k=q][data-d="2"]')
+    next_step(g); next_step(g); g.wait_for_selector('.wn'); hard = easier = 0; wrong = []
+    for _ in range(11):
+        for t in g.locator('.it').all_inner_texts():
+            if not t.startswith('Speed workout'): continue
+            want = bool(re.search(r'× [12] min hard', t)); hard += want; easier += not want
+            if want != ('Flat or hills:' in t) or not s.fits(g): wrong.append(t)
+        g.click('[data-a=wk][data-v="1"]')
+    s.check('only hard 1 and 2 min repeats offer hills', hard and easier and not wrong, (hard, easier, wrong)); go(g, 'backup')
+    with g.expect_download() as d: g.click('[data-a=ics]')
+    s.check('the calendar has the note too', 'Flat or hills' in open(d.value.path(), newline='').read().replace('\r\n ', ''))
+
+
 def two_copies(s):
     """Two copies open, a damaged plan, and old plans"""
     c = s.phone(); g = s.open(c, APP, DAY1); add_race(g, 'Half', '2027-04-24', '13.109'); next_step(g); running(g, 120, 45); finish_setup(g); z = s.open(c, APP, DAY1)
@@ -326,4 +342,4 @@ def updates(s):
 
 
 if __name__ == '__main__':
-    run([first_screen, beginner, race_plan, pdf_walks, logging, falling_behind, without_logging, miles, base, run_walk, marathon_and_50k, two_copies, after_update, guide, old_address, updates])
+    run([first_screen, beginner, race_plan, pdf_walks, logging, falling_behind, without_logging, miles, base, run_walk, marathon_and_50k, hills, two_copies, after_update, guide, old_address, updates])

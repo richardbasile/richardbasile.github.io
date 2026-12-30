@@ -69,6 +69,12 @@ test('speed workouts move up one step at a time', () => {
   }
 });
 
+test('a 10-mile plan has the same kind of speed workouts as a half', () => {
+  const kinds = mi => items(E.generate(config(E, {races: [race(E, 16, mi)]})).weeks).filter(i => i.t === 'speed').map(i => i.k);
+  for (const mi of [10, 13.109]) { const k = kinds(mi); A(k.length > 3, mi + ' mi has speed workouts'); A(k.every(x => x === 'T'), mi + ' mi: ' + k); }
+  A(kinds(6.214).includes('I'), 'a 10K still has hard repeats');
+});
+
 test('a goal without a race gets a sensible day', () => {
   const weeks = (o, mi) => E.diff(START, E.monday(E.goalDay(config(E, o), mi))) / 7 + 1, zero = {vol: 0, long: 0, rw: 0, lay: E.suggest('bw', 3)};
   A.deepEqual([3.107, 6.214].map(mi => weeks(zero, mi)), [12, 12]);
