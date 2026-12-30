@@ -96,6 +96,17 @@ def race_plan(s):
         n = s.open(s.phone(), APP + '#backup', DAY1); n.set_input_files('#imp', f); n.wait_for_timeout(400); s.check(f'import a {app} backup', saved(n)['cfg']['races'] == plan['cfg']['races'])
 
 
+def pdf_walks(s):
+    """The printout includes the walks before and after a run"""
+    show = "document.querySelector('#print tbody').innerText || document.querySelector('#print tbody').textContent"
+    g = s.open(s.phone(), APP, DAY1); add_goal(g, '3.107'); next_step(g); running(g, 0); finish_setup(g); g.evaluate('window.print=()=>{}'); go(g, 'plan'); g.click('[data-a=print]')
+    want = g.evaluate("()=>Engine.allWeeks(JSON.parse(localStorage['trainplan.v1'])).weeks.flatMap(w=>w.days).flatMap(d=>d.it).map(i=>(i.d||'').match(/Walk \\d+ min before and after/)?.[0]).filter(Boolean)")
+    got = re.findall(r'Walk \d+ min before and after', g.evaluate(show)); s.check('every run that has them, with the right minutes', got == want and len(want) >= 36, (len(got), len(want)))
+    s.check('the goal run too', re.search(r'without a break\s*Walk 5 min', g.evaluate(show)) is not None)
+    g = s.open(s.phone(), APP, DAY1); add_race(g, 'Half', '2027-06-12', '13.109'); next_step(g); running(g, 165, 60); finish_setup(g); g.evaluate('window.print=()=>{}'); go(g, 'plan'); g.click('[data-a=print]')
+    s.check('and none for a runner without walk breaks', 'before and after' not in g.evaluate(show))
+
+
 def logging(s):
     """Logging what was run"""
     c = s.phone(); g = s.open(c, APP, DAY1); add_race(g, 'Spring Half', '2027-04-24', '13.109'); next_step(g); running(g, 165, 60); finish_setup(g)
@@ -310,4 +321,4 @@ def updates(s):
 
 
 if __name__ == '__main__':
-    run([first_screen, beginner, race_plan, logging, falling_behind, without_logging, miles, base, run_walk, marathon_and_50k, two_copies, after_update, guide, old_address, updates])
+    run([first_screen, beginner, race_plan, pdf_walks, logging, falling_behind, without_logging, miles, base, run_walk, marathon_and_50k, two_copies, after_update, guide, old_address, updates])

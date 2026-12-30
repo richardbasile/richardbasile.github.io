@@ -161,7 +161,7 @@ button.q{display:block;background:none;padding:6px 0;margin:-4px 0;min-height:36
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup and export</button>
 <button data-nav="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>User guide</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 69</p>
+<p class="ver">Version 70</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <!-- the user guide. Change it here when the app changes -->
@@ -1809,9 +1809,11 @@ function backupHTML(){
 
 /* print and files */
 const short=(x)=>{const m=x.m?amt(x):'';return x.t==='race'?x.gr?`${x.n}: run ${h(+x.m)} without a break`:x.nr?`${x.n} (goal day)`:`${x.n} (${distName(+x.mi)}, ${x.pri} race)`:E.RUNS.includes(x.t)?`${x.n}: ${isRW(x)?E.runText(x,', ').replace(/^R/,'r'):m}`:x.t==='cross'?`${x.n}: ${m}`:x.n};
+/* the warm-up and cool-down walks, for the printout. The week page and calendar show the whole description */
+const walks=x=>String(x.d||'').match(/Walk \d+ min before and after/)?.[0]||'';
 function doPrint(){
   const g=E.allWeeks(plan,today());
-  $('#print').innerHTML=`<h1>Run Plan</h1><p>${goalLine(E.goals(plan.cfg))}</p>${g.next?`<p>Four running days start ${fd(g.next)}.</p>`:''}<table><thead><tr><th>Week</th>${E.DN.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${g.weeks.map((w,i)=>`<tr><th>${i+1}<br>${fd(w.start)}<br>${PH[w.phase]||''}${w.cut?', easy':''}</th>${w.days.map(d=>`<td>${d.it.map(x=>`<div>${x.t==='race'?'<b>':''}${esc(short(x))}${x.t==='race'?'</b>':''}${x.t==='speed'?`<br>${esc(String(x.d).split('. ')[0])}`:''}</div>`).join('')||'Rest'}</td>`).join('')}</tr>`).join('')}</tbody></table>`+planned(g,plan.cfg).map(r=>`<section class="prp"><h2>${esc(r.name)}</h2><p>${r.nr?'Goal day':r.pri+' race'} · ${long(r.date)} · ${distName(r.mi)}</p><table>${racePlanRows(g,r).rows.map(([k,v])=>`<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join('')}</table></section>`).join('');
+  $('#print').innerHTML=`<h1>Run Plan</h1><p>${goalLine(E.goals(plan.cfg))}</p>${g.next?`<p>Four running days start ${fd(g.next)}.</p>`:''}<table><thead><tr><th>Week</th>${E.DN.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${g.weeks.map((w,i)=>`<tr><th>${i+1}<br>${fd(w.start)}<br>${PH[w.phase]||''}${w.cut?', easy':''}</th>${w.days.map(d=>`<td>${d.it.map(x=>`<div>${x.t==='race'?'<b>':''}${esc(short(x))}${x.t==='race'?'</b>':''}${walks(x)?`<br>${walks(x)}`:''}${x.t==='speed'?`<br>${esc(String(x.d).split('. ')[0])}`:''}</div>`).join('')||'Rest'}</td>`).join('')}</tr>`).join('')}</tbody></table>`+planned(g,plan.cfg).map(r=>`<section class="prp"><h2>${esc(r.name)}</h2><p>${r.nr?'Goal day':r.pri+' race'} · ${long(r.date)} · ${distName(r.mi)}</p><table>${racePlanRows(g,r).rows.map(([k,v])=>`<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join('')}</table></section>`).join('');
   window.print();
 }
 function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
