@@ -1014,7 +1014,8 @@ function build(c,minEasy){
   if(!c.mid&&k.ultra&&pre>0&&peak/c.pace<17.5)warn.push(`At your easy pace, a 4-hour long run is about ${Math.round(peak/c.pace)} miles, and ${A.name} would take about ${h(r5(aEst))}. Your race plan has walk breaks from the start. Check the race’s cutoff times before you sign up.`);
   /* after time off, a long run that covers the race time is enough */
   if(top<k.low&&pre>0&&!(c.z&&top>=aEst)&&!(c.pk&&A.mi<=4))warn.push(`There’s only time to build your long run to ${say(top,Math.floor)}. I’d want at least ${say(k.low,Math.ceil)} for a ${k.name}, so consider a later race or a shorter one.`);
-  const most=Math.max(0,...weeks.filter(w=>w.phase!=='taper'&&!w.cut&&w.run&&!w.days.some(d=>d.it.some(i=>i.t==='race'))).map(w=>w.long/w.run));
+  /* not counting a race week or the week after it, which is lighter on purpose */
+  const most=Math.max(0,...weeks.filter((w,j)=>w.phase!=='taper'&&!w.cut&&w.run&&![weeks[j-1],w].some(x=>x?.days.some(d=>d.it.some(i=>i.t==='race')))).map(w=>w.long/w.run));
   if(most>OVER)warn.push(`Your long run gets to about ${Math.round(most*100)}% of your week’s running, and I’d keep it to about half. ${n<5?'Another running day would spread it out.':'Don’t skip your other runs, because they prepare you for it.'}`);
   if(Math.min(rung,lrung)<LADDER.length)warn.push('You’ll still be using run/walk intervals on race day. That’s a fine way to race.');
   return{weeks,warn,thin,A,cls:k,N,top,bs:c.bs||addD(w0,base*7),o:{w1,peak,keep:keepWeeks,min:minEasy,pe:bs0?pw?addD(w0,7*pw):o0.pe||null:null},z:c.z};

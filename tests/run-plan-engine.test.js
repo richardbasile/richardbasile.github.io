@@ -468,8 +468,8 @@ test('long breaks', () => {
 test('the long run is about half of the week, or the plan says so', () => {
   const r = random(31); let said = 0;
   for (let j = 0; j < 600; j++) {
-    const g = E.generate(runner(E, r)), most = Math.max(0, ...g.weeks.filter(w => ['prep', 'base', 'build'].includes(w.phase) && !w.cut && w.run && !items([w]).some(i => i.t === 'race')).map(w => w.long / w.run)), warned = g.warn.some(x => /of your week’s running/.test(x));
-    if (most > .551) { A(warned, String(most)); said++; }
+    const g = E.generate(runner(E, r)), most = Math.max(0, ...g.weeks.filter((w, n) => ['prep', 'base', 'build'].includes(w.phase) && !w.cut && w.run && !items([w, ...(n ? [g.weeks[n - 1]] : [])]).some(i => i.t === 'race')).map(w => w.long / w.run)), warned = g.warn.some(x => /of your week’s running/.test(x));
+    if (most > .551) { A(warned, String(most)); said++; } else A(!warned || most > .549, `no warning at ${most}`);
   }
   A(said > 5);
   const half = E.generate(config(E, {lay: E.suggest('hv', 3), races: [race(E, 16, 13.109, {bq: 1})]})).weeks[13]; A.deepEqual([half.long, half.run], [120, 240]);
