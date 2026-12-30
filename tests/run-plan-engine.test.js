@@ -490,3 +490,19 @@ test('speed workouts get shorter in the taper', () => {
   const r = random(8);
   for (let j = 0; j < 400; j++) { const W = E.generate(runner(E, r, {lay: E.suggest('hv', 4), prog: 'hv', lvl: 'p2'})).weeks; let n = 0; for (const w of W) { if (w.phase !== 'taper') { n = 0; continue; } const s = items([w]).find(i => i.t === 'speed'); if (s) A(s.m <= E.TAPER_SPEED[Math.min(n, 1)], s.m + ' in taper week ' + (n + 1)); n++; } }
 });
+
+test('a tune-up race before the goal race does not hide the longest run', () => {
+  for (const pace of [7, 8, 9, 10, 11]) for (const before of [3, 4, 5]) {
+    const c = config(E, {lay: E.suggest('hv', 4), vol: pace < 9 ? 330 : 220, long: pace < 9 ? 100 : 90, pace, races: [race(E, 20, 26.219, {bq: 1}), race(E, 20 - before, 13.109, {pri: 'B', name: 'Tune-up'})]}), plan = {cfg: copy(c), frozen: [], done: {}}, today = E.addD(START, 7 * 18);
+    A.equal(E.racePlan(c, E.generate(copy(c)).weeks, c.races[0]).walk, null, `${pace}:00, ${before} weeks before`);
+    const stored = E.anchor(copy(plan), today), g = E.allWeeks(stored, today); A.equal(E.racePlan(stored.cfg, g.weeks, c.races[0], g.log).walk, null, 'after finished weeks are stored'); A(!/walk/i.test(items(g.weeks).find(i => i.t === 'race' && i.pri === 'A').d));
+  }
+  const c = config(E, {lay: E.suggest('hv', 4), vol: 220, long: 90, pace: 10, races: [race(E, 20, 26.219, {bq: 1})]}), {plan, today} = ranTo(c, 20, w => w < 17), g = E.allWeeks(plan, today), q = E.racePlan(c, g.weeks, c.races[0], g.log);
+  A(q.less && !q.far, 'missed training since then: only the last 30 days count');
+});
+
+test('still sick after adjusting: it asks again the next week, and only then', () => {
+  const c = config(E, {lay: E.suggest('hv', 4), vol: 175, long: 65, races: [race(E, 17, 13.109, {bq: 1})]}), {plan, today} = ranTo(c, 10, w => w < 9), at = n => E.addD(START, 7 * (n - 1)), p = E.behind(plan, today).plan;
+  p.adv = {backAt: today, noBack: at(13)}; A.equal(E.behind(p, E.addD(today, 3)), null, 'not the same week'); const b = E.behind(p, at(11)); A.equal(b.away, 2); A.equal(E.advise(p, at(11)), null, 'and no suggestion to run fewer days');
+  for (const w of E.allWeeks(p).weeks) for (const d of w.days) if (d.date >= today && d.date < at(11)) for (const i of d.it) if (isRun(i)) p.done[d.date + '|' + i.t] = 1; A.equal(E.behind(p, at(11)), null, 'back to running: quiet');
+});

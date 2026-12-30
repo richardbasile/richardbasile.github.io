@@ -91,7 +91,7 @@ def tom(s):
     c, g = setup(s, [('Big Marathon', '2027-05-22', '26.219')], vol=360, long=110, pace='7:30', days=5); w = weeks(g)
     s.check('keeps his volume in week 1', w[0]['run'] == 360); go(g, 'raceplans'); s.check('marathon alone: no walk breaks', 'walk 1 min' not in text(g))
     c, g = setup(s, [('Big Marathon', '2027-05-22', '26.219'), ('Tune-up Half', '2027-04-24', '13.109', 'B')], vol=360, long=110, pace='7:30', days=5); go(g, 'raceplans')
-    known('with the tune-up half, his marathon plan still has no walk breaks', 'walk 1 min' not in text(g))
+    s.check('with the tune-up half, his marathon plan still has no walk breaks', 'walk 1 min' not in text(g))
 
 
 def priya(s):
@@ -100,9 +100,9 @@ def priya(s):
     s.check('sees miles', 'Easy run\n3 mi' in text(g).replace('\n\n', '\n')); before = [x['long'] for x in weeks(g)]
     seen = season(s, c, 1, 11, lambda n: 'false' if n in (9, 10) else 'true', 'go'); g = s.open(c, APP, monday(11)); now = weeks(g)[10]['long']
     s.check('is asked after the first week off', list(seen)[0] == 10 and 'Adjust your plan' in seen[10], seen)
-    known('still sick the next week: is offered a bigger step back', now <= .8 * before[7 - 1] or 'two weeks' in seen.get(11, ''))
-    known('the flu doesn’t lead to “Would 3 running days fit better?”', '3 running days fit better' not in seen.get(11, ''))
-    seen = season(s, c, 11, 13, answer='go'); known('isn’t asked again over a small change once she’s back', 13 not in seen)
+    s.check('still sick the next week: is offered a bigger step back', 'two weeks' in seen.get(11, '') and now <= .8 * before[6], (now, seen))
+    s.check('the flu doesn’t lead to “Would 3 running days fit better?”', '3 running days fit better' not in seen.get(11, ''))
+    seen = season(s, c, 11, 13, answer='go'); s.check('isn’t asked again over a small change once she’s back', 13 not in seen)
 
 
 def jess(s):
@@ -133,7 +133,7 @@ def amy(s):
 def rosa(s):
     """Rosa starts from zero and can only do long runs on Sunday"""
     c, g = setup(s, goal='3.107', build=False); g.click('[data-k=long][data-d="6"]'); next_step(g)
-    known('can move her long run to Sunday in one tap', error(g) == '')
+    s.check('can move her long run to Sunday in one tap', error(g) == '')
     if error(g):
         g.click('[data-k=run][data-d="5"]'); next_step(g); s.check('it works after she also turns off Saturday', error(g) == '', error(g))
 
@@ -141,7 +141,7 @@ def rosa(s):
 def omar(s):
     """Omar, a nurse, does his long run on Wednesday. His race is on a Sunday"""
     c, g = setup(s, [('Sunday 10K', '2027-04-11', '6.214')], vol=100, long=40, days=3, build=False)
-    for q in ('long][data-d="2"]', 'run][data-d="1"]', 'run][data-d="3"]', 'run][data-d="5"]', 'run][data-d="4"]', 'run][data-d="6"]'): g.click('[data-k=' + q)
+    for q in ('long][data-d="2"]', 'run][data-d="1"]', 'run][data-d="3"]', 'run][data-d="4"]', 'run][data-d="6"]'): g.click('[data-k=' + q)
     next_step(g); next_step(g); g.wait_for_selector('.wn')
     s.check('runs Wednesday, Friday, and Sunday', saved(g)['cfg']['lay']['run'] == [2, 4, 6]); g = s.open(c, APP, '2027-04-05'); t = text(g)
     s.check('rests the day before the race', 'Rest day.' in t[t.index('Saturday, Apr 10'):t.index('Sunday, Apr 11')] and 'Sunday 10K' in t[t.index('Sunday, Apr 11'):])
@@ -156,10 +156,9 @@ def nina(s):
 
 def ben(s):
     """Ben makes mistakes typing"""
-    c, g = setup(s, [('Summer Half', '2027-06-12', '13.109')], vol=15, long=6, pace='10:00', build=False)
-    known('15 and 6 as minutes: is asked if he meant miles', re.search('mean(t)? miles', text(g)) is not None)
-    c, g = setup(s, [('Summer 10K', '2027-06-12', '6.214')], vol=120, long=40, pace='5:30', build=False)
-    known('5:30 a mile as an easy pace: is asked if he meant kilometers', 'kilometer' in text(g))
+    g = s.open(s.phone(320), APP, DAY1); add_race(g, 'Summer Half', '2027-06-12', '13.109'); next_step(g); s.check('nothing typed yet: no questions', g.locator('#um:visible, #km:visible').count() == 0)
+    running(g, 15, 6, '10:00'); s.check('15 and 6 as minutes: is asked if he meant miles', 'Did you mean miles?' in text(g) and s.fits(g)); g.click('[data-a=unit][data-v=mi]'); g.fill('#vol', '15'); g.fill('#lng', '6'); s.check('and not after he fixes it', g.locator('#um:visible').count() == 0)
+    g.click('[data-a=unit][data-v=min]'); running(g, 120, 40, '5:30'); s.check('5:30 a mile as an easy pace: is asked if he meant kilometers', 'pace per kilometer, enter 8:51' in text(g)); g.fill('#pace', '8:51'); s.check('and not after he fixes it', g.locator('#km:visible').count() == 0)
     c, g = setup(s, [('Summer 10K', '2027-06-12', '6.214')], vol=120, long=40, days=3); g.locator('.chk').last.click(); s.check('a run checked off by accident', len(saved(g)['done']) == 1); g.locator('.chk').last.click(); s.check('can be unchecked', saved(g)['done'] == {})
 
 
@@ -167,7 +166,7 @@ def lee(s):
     """Lee logs every run, but skips the race"""
     c, g = setup(s, [('Spring 10K', '2027-03-06', '6.214')], vol=120, long=50, days=3)
     for n in range(1, 10): ran(g, n)
-    g = s.open(c, APP, '2027-03-08'); s.check('is asked what’s next', 'What’s next?' in text(g)); known('isn’t told “Well done” for a race that wasn’t checked off', 'Well done' not in text(g))
+    g = s.open(c, APP, '2027-03-08'); s.check('is asked what’s next', 'What’s next?' in text(g)); s.check('isn’t told “Well done” for a race that wasn’t checked off', 'Well done' not in text(g))
 
 
 def paul(s):
@@ -184,7 +183,7 @@ def sara(s):
     """Sara trains for a trail 50K on four days, with her long run on Sunday"""
     c = s.phone(320); g = s.open(c, APP, DAY1); add_race(g, 'Trail 50K', '2027-09-18', '31.069'); next_step(g); running(g, 240, 90, '12:30'); next_step(g)
     g.click('[data-k=long][data-d="6"]'); s.check('is told which days have tired-legs runs', 'Three times near the end' in text(g) and s.fits(g)); next_step(g); next_step(g); g.wait_for_selector('.wn'); w = weeks(g)
-    s.check('builds a base, then to 4 hours', w[0]['phase'] == 'prep' and max(x['long'] for x in w) == 240); known('moving the long run to Sunday keeps four running days', len(saved(g)['cfg']['lay']['run']) == 4)
+    s.check('builds a base, then to 4 hours', w[0]['phase'] == 'prep' and max(x['long'] for x in w) == 240); s.check('moving the long run to Sunday keeps four running days', len(saved(g)['cfg']['lay']['run']) == 4)
 
 
 if __name__ == '__main__':

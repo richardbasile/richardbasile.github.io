@@ -59,6 +59,7 @@ These are general coaching choices, not medical advice.
 - **A, B, and C.** The plan builds to an A race. A B race gets a short taper and recovery. A C race counts toward the long run and is run relaxed.
 - **Two A races at most,** with a minimum gap. Once both have passed, the older one makes room for another.
 - **Every race gets its own race plan.**
+- **A long run counts toward being ready for six weeks.** It was 30 days, so a tune-up half three or four weeks before a marathon hid the longest training run, and every runner got walk breaks. If the runner missed training since then, only the last 30 days count.
 - **Two races on one day aren't allowed.** Races that are close together get a warning, not a block.
 - **C is a good choice for a race soon after starting from zero.** Lungs come back faster than tendons do.
 - **After a B race of 5 to 10 miles,** three lighter days.
@@ -69,6 +70,7 @@ These are general coaching choices, not medical advice.
 - **Three days: Tuesday, Thursday, and Saturday,** with cross-training on Monday after lifting.
 - **Four days: Monday, Wednesday, Thursday, and Saturday,** with cross-training on Tuesday. Never more than two running days in a row, and the day before the long run is a full rest day.
 - **Five days: Tuesday, Wednesday, Thursday, Saturday, and Sunday,** with cross-training on Monday and rest on Friday.
+- **Moving the long run moves the running day.** Before, picking Sunday kept Saturday too, which added a running day.
 - **The app preselects three or four, never five.** Five is for people who already run five days, or have handled four well.
 - **A fourth day can be planned ahead.** The year is built as if it happens, and the app asks when that week comes: start it, not yet, or stay at three.
 - **A slow marathoner on four days gets a suggestion to add a fifth,** when the race would take more than 4 1/2 hours at easy pace. It helps more than a longer long run. It's never required.
@@ -110,6 +112,7 @@ It's a marathon plan with a longer long run, plus runs on tired legs the day aft
 - **Missed minutes are never made up.** They aren't added to later runs. When enough of them add up, the plan starts from what the runner did and builds from there.
 - **Logging is optional, and there's no setting to turn it off.** Not using it does the same thing. The app never tells someone who doesn't log that they missed runs. It asks them instead.
 - **The longer the break, the bigger the step back:** 75%, 60%, and 50% after two, three, and four weeks. After five, it's better to start from what the runner can do now.
+- **Quiet means quiet only while they're running.** Someone who adjusted after a week of flu and stayed sick got a long run that ignored the second week off.
 - **After three weeks with no check-offs, the app asks.** Before, it assumed the runner had stopped logging and kept training. Someone hurt for a month got no warning, and a race plan that said they were ready.
 - **There are two checks, because one isn't enough.** Someone who cuts every long run in half can still log more than 80% of their time.
 - **The long-run check is a percentage of the run, 20%.** Turned down: a fixed 10 minutes, which is a big jump from a 40-minute run and a small one from 2 hours. Also turned down: 10% and 15%, which ask too often after one missed run, and 25%, which would let someone go from 2 h 30 min to 3 h 7 min.

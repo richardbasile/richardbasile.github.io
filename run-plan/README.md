@@ -157,7 +157,7 @@ Both the time and the miles have to be there before the plan for a longer race s
 - **B races:** the long run reaches 70% of the race time first. A B race of 10 miles or more gets a lighter week before it and 5–7 easy days after. From 5 to 10 miles, it's three lighter days.
 - **C races** take the place of a long run within two days, or of that day's run.
 - **A second goal race** needs time for recovery from the first, plus at least 3 weeks for a 5K, 4 for a 10K, 5 for 10 miles, 6 for a half, 8 for a marathon, or 12 for a 50K. A half or longer also needs its base (rule 2), and more weeks if that has to be built.
-- **Walk breaks on race day** are planned when the longest run of the last 30 days is under 70% of the race time at easy pace. The shorter it is, the more often the breaks come. An hour of running is enough for a 10K at any pace. Everyone walks some of a 50K.
+- **Walk breaks on race day** are planned when the longest run of the last six weeks is under 70% of the race time at easy pace. If logged runs came up short in the last 30 days, only those 30 days count. The shorter it is, the more often the breaks come. An hour of running is enough for a 10K at any pace. Everyone walks some of a 50K.
 - **Race plans use what was logged** once three runs are checked off. From the first check-off on, a run that isn't checked off counts as missed. Runs still to come count as planned. Someone who doesn't log gets a race plan based on the schedule.
 - **50K:** easy runs on tired legs go the day after the long run, about nine, seven, and four weeks before the race.
 
@@ -189,7 +189,9 @@ This only applies to a runner who logs: at least three runs checked off. From th
 
 **It stays out of the way:**
 - Missed minutes are never added to later runs, and running more than planned doesn't speed up the plan.
-- If the runner keeps the plan, it doesn't ask again for three weeks, or one week in the program.
+- If the runner keeps the plan, it doesn't ask again for three weeks, or one week in the program. If there still isn't a run after another week, it asks sooner.
+- It doesn't ask over a small change: the next four weeks have to drop by at least 5%, or their long runs by 10 min.
+- A week without a run is time off, so it doesn't lead to a suggestion to run fewer days.
 - It doesn't ask during recovery or the three weeks after an adjustment. In a taper, it only asks about three weeks or more without a run.
 - A run cut to less than 80% doesn't count as finished when the app decides whether to suggest adding or dropping a running day.
 

@@ -136,7 +136,8 @@ def falling_behind(s):
     log(g, '2027-02-22'); g = s.open(c, APP, '2027-02-22'); s.check('nothing when runs went as planned', g.locator('#bh').count() == 0)
     log(g, '2027-02-22', '2027-02-08'); g = s.open(c, APP, '2027-02-22'); t = g.inner_text('#bh'); s.check('asks after two weeks off', 'Adjust your plan' in t and 'two weeks' in t and 'If you adjust' in t and 'Spring Half' in t, t); s.check('fits', s.fits(g) and not re.search('undefined|NaN', t))
     before = saved(g); g.click('#bh [data-v=keep]'); s.check('keeping the plan changes nothing', g.locator('#bh').count() == 0 and saved(g)['cfg'] == before['cfg'])
-    g = s.open(c, APP, '2027-03-08'); s.check('quiet for three weeks', g.locator('#bh').count() == 0); g = s.open(c, APP, '2027-03-15')
+    g = s.open(c, APP, '2027-03-01'); s.check('asks again after another week without a run', 'Have you been away?' in g.inner_text('#bh')); g.evaluate("()=>{const p=JSON.parse(localStorage['trainplan.v1']);for(const d of Engine.allWeeks(p).weeks.flatMap(w=>w.days))for(const i of d.it)if(d.date>='2027-02-22'&&d.date<'2027-03-08'&&Engine.RUNS.includes(i.t))p.done[d.date+'|'+i.t]=1;localStorage['trainplan.v1']=JSON.stringify(p)}")
+    g = s.open(c, APP, '2027-03-08'); s.check('quiet for three weeks when they’re running', g.locator('#bh').count() == 0)
     c = s.phone(); g = s.open(c, APP, DAY1); add_race(g, 'Spring Half', '2027-04-24', '13.109'); next_step(g); running(g, 165, 60); finish_setup(g); log(g, '2027-02-22', '2027-02-08'); g = s.open(c, APP, '2027-02-22'); done = saved(g)['done']
     g.click('#bh [data-v=go]'); p = saved(g); s.check('adjusting keeps the log and finished weeks', g.locator('#bh').count() == 0 and p['done'] == done and len(p['frozen']) == 8 and p['cfg']['races'][0]['date'] == '2027-04-24')
     g.reload(); g.wait_for_selector('.wn'); s.check('kept after a reload', saved(g)['cfg'] == p['cfg'] and 'Week 9 of' in text(g))
