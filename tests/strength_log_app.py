@@ -54,6 +54,16 @@ def logging(s):
     g.click('[data-b=finish]'); wait(g); s.check('asks about sets typed but not checked', g.is_visible('#ask')); g.click('#ask [data-k=yes]'); wait(g, 400); s.check('counts them', len(history(g)) == 3)
 
 
+def more_weight(s):
+    """The button that suggests more weight"""
+    def button(g, key): g.click(f'[data-k={key}]'); wait(g, 400); h = g.locator('[data-a=hint]'); return h.first.inner_text() if h.count() else ''
+    g = start(s, SQUATS, phone=s.phone(320)); s.check('says why, and what to try', button(g, 'hv-p2-1') == 'You hit 8 reps on every set. Try 140–145 lb.' and s.fits(g))
+    g.click('[data-a=hint]'); wait(g); s.check('a tap fills in the lower one', g.input_value('#ww0_0') == '140')
+    g = start(s, workout(5, 'hv-p2-1', 'Heavy Tier 2 · Lift 1', 'Back squat', [('135', '8'), ('135', '8'), ('135', '7')])); s.check('not after a set that fell short', button(g, 'hv-p2-1') == '')
+    w = workout(5, 'hv-p2-1', 'Heavy Tier 2 · Lift 1', "Farmer's carry", [('50', '40')] * 3); w['sl'][0]['n'] = "Farmer's or suitcase carry"
+    g = start(s, w); s.check('a carry counts yards', button(g, 'hv-p2-1').startswith('You hit 40 yards on every set. Try 55'), button(g, 'hv-p2-1') if g.locator('[data-k=hv-p2-1]').count() else text(g)[:200])
+
+
 def each_side(s):
     """Left and right"""
     g = start(s, workout(4, 'hv-p2-1', 'Heavy Tier 2 · Lift 1', 'Single-leg RDL', [('35', '8')] * 3)); g.click('[data-k=hv-p2-1]'); wait(g); q = '#sl2 '
@@ -118,4 +128,4 @@ def offline_and_guide(s):
     s.check('guide fits a small phone', s.fits(g)); n = re.search(r'>Version (\d+)<', (s.folder / 'strength-log/index.html').read_text())[1]; s.check('version numbers match', f"strength-log-v{n}'" in (s.folder / 'strength-log/sw.js').read_text())
 
 
-run([logging, each_side, links_from_run_plan, own_programs, settings_and_history, two_copies, offline_and_guide])
+run([logging, more_weight, each_side, links_from_run_plan, own_programs, settings_and_history, two_copies, offline_and_guide])

@@ -105,7 +105,7 @@ main{max-width:720px;margin:0 auto;padding:16px 16px 130px}
 .last b{color:var(--ink)}
 .ww{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-weight:600}
 .ww input{width:6em;font-weight:700}
-.hint{background:var(--acc);color:#fff;font-weight:700;padding:0 12px;font-size:15px}
+.hint{background:var(--acc);color:#fff;font-weight:700;padding:8px 12px;font-size:15px;line-height:1.35;text-align:left}
 .wtog{background:none;border:1px solid var(--line);font-weight:600;font-size:15px;padding:0 12px;margin:0 8px 8px 0}
 .wu{display:grid;gap:6px;margin-bottom:12px}
 .wuh{margin:0;font-size:13px;font-weight:700;color:var(--mut)}
@@ -198,7 +198,7 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 <button data-nav="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Settings</button>
 <button data-nav="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>User guide</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button>
-<p class="ver">Version 28</p>
+<p class="ver">Version 29</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <div id="modal" class="over" hidden><div class="mc" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt"></h3><div id="md" class="tgt"></div><p id="mh" class="hwt"></p><button id="mclose">Close</button></div></div>
@@ -824,7 +824,7 @@ function itemHTML(i,k,it,sp,multi){
   if(lastE)h+=`<p class="e1">Est. 1RM last time: <b>${fe(lastE,u)} ${u}</b></p>`;
   if(ld){
     const lw0=L?topW(L.lg):'';let hint='';
-    if(L&&L.same&&lw0&&!/-m$/.test(srcOf(s))&&!['back','half','vol'].some(x=>md(s,x))&&s.t-L.s.t<=AWAY*DAYS){const lw=conv(lw0,sU(L.s),u),st=stepU(u),d=L.lg.sets.filter(z=>z.d);if(d.length>=isets(sp,it)[0]&&d.every(z=>+z.r>=hi(it.r)&&+z.w>=lw0))hint=`<button class="hint" data-a="hint" data-x="${i}" data-k="${k}" data-v="${fw(lw+st)}">Hit the top of the range: try ${fw(lw+st)}${has(it,'L')?'–'+fw(lw+2*st):''} ${u}</button>`}
+    if(L&&L.same&&lw0&&!/-m$/.test(srcOf(s))&&!['back','half','vol'].some(x=>md(s,x))&&s.t-L.s.t<=AWAY*DAYS){const lw=conv(lw0,sU(L.s),u),st=stepU(u),d=L.lg.sets.filter(z=>z.d);if(d.length>=isets(sp,it)[0]&&d.every(z=>+z.r>=hi(it.r)&&+z.w>=lw0))hint=`<button class="hint" data-a="hint" data-x="${i}" data-k="${k}" data-v="${fw(lw+st)}">You hit ${hi(it.r)} ${it.u==='sec'?'seconds':it.u==='yd'?'yards':hi(it.r)===1?'rep':'reps'} on every set. Try ${fw(lw+st)}${has(it,'L')?'–'+fw(lw+2*st):''} ${u}.</button>`}
     h+=`<div class="ww"><label for="ww${id}">Working weight</label><input id="ww${id}" data-a="ww" data-x="${i}" data-k="${k}" inputmode="decimal" value="${esc(lg.ww)}" placeholder="${u}"><span>${u}</span>${hint}</div>`;
   }
   h+=`<button class="wtog" data-a="wut" data-x="${i}" data-k="${k}" aria-expanded="${!!lg.wuOn}">${lg.wuOn?'Hide warm-up sets':'+ Warm-up sets'}</button>`;
