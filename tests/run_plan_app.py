@@ -48,6 +48,7 @@ def first_screen(s):
     for name, options in (('Android', {'user_agent': ANDROID}), ('iPhone', {'user_agent': IPHONE}), ('small phone', {'user_agent': ANDROID, 'width': 320})):
         g = s.open(s.phone(**options), APP, DAY1); y = lambda q: g.locator(q).first.bounding_box()['y']
         s.check(f'{name}: asks what you are training for', 'What are you training for?' in text(g) and s.fits(g))
+        go(g, 'menu'); s.check(f'{name}: menu has no groups before there is a plan', not g.locator('#drawer .mh:visible').count() and g.is_visible('[data-nav=races]')); g.keyboard.press('Escape'); g.wait_for_timeout(200)
         s.check(f'{name}: no Next until there is a goal', g.locator('[data-b=next]').count() == 0)
         s.check(f'{name}: install card is in the right place', (y('#ins') < y('.pk')) == (name == 'iPhone'))
     g = s.open(s.phone(installed=True), APP, DAY1)
@@ -83,6 +84,10 @@ def race_plan(s):
     next_step(g); next_step(g); s.check('asks for your running', 'how much you run' in error(g)); running(g, 165, 60); finish_setup(g)
     s.check('header shows the next race', 'Next race: Tune-up 10K' in g.inner_text('#sync'))
     g.locator('.chk').first.click(); s.check('check-off is saved', len(saved(g)['done']) == 1)
+    go(g, 'menu'); names = [x.strip() for x in g.locator('#drawer .mh, #drawer [data-nav]').all_inner_texts()]
+    s.check('menu: groups, names, and order', names == ['Follow', 'This week', 'Full plan', 'Race day', 'Change my plan', 'My races', 'Running and strength', 'Training days', 'App', 'Export and backup', 'User guide', 'Install this app'], names)
+    for v, title in (('raceplans', 'Race day'), ('races', 'My races'), ('start', 'Running and strength'), ('layout', 'Training days'), ('backup', 'Export and backup')):
+        go(g, 'menu'); g.click(f'[data-nav={v}]'); g.wait_for_timeout(200); s.check(f'menu: {title} opens its page', g.inner_text('#app .st') == title and s.fits(g))
     go(g, 'raceplans'); s.check('a race plan for every race', 'Spring Half' in text(g) and 'Tune-up 10K' in text(g))
     g.evaluate('window.print=()=>{}'); go(g, 'plan'); g.click('[data-a=print]'); page = g.evaluate("document.querySelector('#print').textContent")
     s.check('print', 'Spring Half' in page and not re.search('undefined|NaN', page))

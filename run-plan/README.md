@@ -35,13 +35,13 @@ You don't have to do anything. The version number is at the bottom of the menu.
 The app has its own guide: open the menu and tap **User guide**. It's in `<template id="guide">` in `index.html`, so update it when the app changes.
 
 ### Setting up a plan
-1. **Races:** add every race you're running and give each one a priority.
+1. **My races:** add every race you're running and give each one a priority.
    - **A** is a goal race. The plan builds to it. You can have two if there's enough time between them.
    - **B** is a training race. The plan builds up enough to finish it comfortably, with a short taper and recovery.
    - **C** is a fun race. It counts toward your long run, and the plan doesn't build up to it.
    - **No race yet?** Pick a 5K, 10K, half marathon, or marathon, and the app picks a goal day. You can move it, or swap in a real race later.
-2. **Current running:** enter your weekly volume, long run, and easy pace, or zeros if you're starting from zero. Choose run/walk or continuous running, and your strength program and tier.
-3. **Weekly layout:** start with a suggested week of 3, 4, or 5 runs, then move anything you like. The app suggests 3 or 4, and always 4 for a 50K. Easy weeks come every fourth week, or every third for someone who needs more recovery.
+2. **Running and strength:** enter your weekly volume, long run, and easy pace, or zeros if you're starting from zero. Choose run/walk or continuous running, and your strength program and tier.
+3. **Training days:** start with a suggested week of 3, 4, or 5 runs, then move anything you like. The app suggests 3 or 4, and always 4 for a 50K. Easy weeks come every fourth week, or every third for someone who needs more recovery.
 
 ### What the plan does
 - **Starts beginners with the 12-week [Beginner Runner Program](https://richardbasile.github.io/beginner-runner-program).** That applies when you start from zero for a 5K, 10K, 10-mile, half marathon, or marathon, and have enough time. It uses three running days, and you can add a fourth after it. If the race is later, the plan builds from there.
@@ -63,7 +63,7 @@ The app has its own guide: open the menu and tap **User guide**. It's in `<templ
 If you say you use the Strength Log, each strength day in the current week links to that workout and passes along the week's instructions, such as half the sets. An installed iPhone app keeps its data apart from the browser, so there you open the Strength Log yourself.
 
 ### Your data
-Everything is saved in the browser on your device. There's no account, and what you enter isn't sent anywhere. **Backup and export** in the menu saves a backup file, a calendar file, or a PDF. The PDF has the whole plan, with the walks before and after a run, and every race plan. Export a backup now and then, and use it to move to a new phone.
+Everything is saved in the browser on your device. There's no account, and what you enter isn't sent anywhere. **Export and backup** in the menu saves a backup file, a calendar file, or a PDF. The PDF has the whole plan, with the walks before and after a run, and every race plan. Export a backup now and then, and use it to move to a new phone.
 
 The plan is general guidance, not medical advice.
 
@@ -247,7 +247,7 @@ The first script in `index.html` holds the rules and has no page code in it.
 - `racePlan` – walk breaks and effort for each race, from how much training comes before it
 - `RESTART` – where training picks up after recovery
 - `ASK` – when the app suggests one running day more or fewer; `days` in `CLS` is how many a distance needs
-- `FIFTH` – how long a marathon has to take at easy pace, in minutes, before Weekly layout suggests a fifth running day
+- `FIFTH` – how long a marathon has to take at easy pace, in minutes, before Training days suggests a fifth running day
 - `startDays` – the running days suggested during setup
 - `HELPS` – the distance, in miles, from which a planned fourth running day is recommended; `goodWeeks` finds the weeks it can start
 - `TAPER_LONG` and `TAPER_VOL` – how far runs drop in the last weeks

@@ -119,3 +119,4 @@ It's a marathon plan with a longer long run, plus runs on tired legs the day aft
 - **Someone regaining fitness still grows by 5 minutes a week.** Allowing 10 would only raise the longest run by about 10 minutes.
 - **The Strength Log is optional.** Turning it off only hides the links.
 - **The first screen asks "What are you training for?"** On Android the install card comes after it. On an iPhone it comes first, because a plan started in Safari doesn't carry over.
+- **The menu has three groups: Follow, Change my plan, and App.** Races and Race plans were easy to mix up, so they're now My races and Race day. Current running became Running and strength, because the strength program is there too. Turned down: putting race-day plans on the My races page, which would mix a page to read on race morning with one that rebuilds the plan, and a tab bar at the bottom, where setup and editing already have their buttons.
