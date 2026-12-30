@@ -69,10 +69,11 @@ test('speed workouts move up one step at a time', () => {
   }
 });
 
-test('a 10-mile plan has the same kind of speed workouts as a half', () => {
+test('each distance up to a half has its own kind of speed workouts', () => {
   const kinds = mi => items(E.generate(config(E, {races: [race(E, 16, mi)]})).weeks).filter(i => i.t === 'speed').map(i => i.k);
   for (const mi of [10, 13.109]) { const k = kinds(mi); A(k.length > 3, mi + ' mi has speed workouts'); A(k.every(x => x === 'T'), mi + ' mi: ' + k); }
-  A(kinds(6.214).includes('I'), 'a 10K still has hard repeats');
+  A(kinds(3.107).length > 3 && kinds(3.107).every(x => x === 'I'), '5K: all hard, ' + kinds(3.107)); A.deepEqual([...new Set(kinds(6.214))].sort(), ['I', 'T'], 'a 10K has both kinds');
+  const five = items(E.generate(config(E, {races: [race(E, 8, 3.107)]})).weeks).filter(i => i.t === 'speed'); A(five.some(i => i.d.includes('5 × 3 min hard')), 'an 8-week 5K plan reaches 3 min repeats');
 });
 
 test('a goal without a race gets a sensible day', () => {

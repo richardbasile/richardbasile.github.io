@@ -42,6 +42,9 @@ These are general coaching choices, not medical advice.
   - When the longest run is over 3 hours, the week before it is an easy one. Otherwise the three longest runs were on back-to-back weekends, right before the taper.
 - **An hour of running is enough for a 10K at any pace.** Same reasoning as the marathon cap.
 - **Speed work starts after the base weeks,** at four days a week, without walk breaks. Steps go up one at a time, even when a race cancels one. Long plans add light speed work every other week once the runner is ready.
+- **5K speed workouts are all hard, and the 10K keeps its mix.** Comfortably hard is roughly the effort a runner can hold for an hour. At 12:00 a mile, a 5K takes about 35 minutes, so it's raced harder than that, and a 10K takes about 1 h 15 min, so it's close to it. The 5K used to alternate the two kinds, and an 8-week plan never got past 2 min hard repeats. Now it reaches 3 min. This is a judgment call.
+  - Turned down: all hard for the 10K too. The runner wouldn't practice anything close to race effort.
+  - Turned down: Yasso 800s. Ten of them at a 5-hour goal is 50 minutes of hard running, and they need a goal time, which the app doesn't ask for.
 - **A 10-mile plan uses the half marathon's speed workouts,** all comfortably hard. It used to share the 10K's mix of hard and comfortably hard, but at 12:00 a mile, 10 miles takes 2 hours, much closer to a half than a 10K. This is a judgment call. I didn't find a study that compares workouts for a 10-mile race.
 - **Hard workouts with 1 or 2 min repeats can be run on hills.** It's a note, not a setting, so the runner picks on the day and the plan doesn't change.
   - Six weeks of hard uphill intervals helped 5K times in a [study of 20 runners](https://pubmed.ncbi.nlm.nih.gov/23538293/), but they were well trained, so hills are offered as an equal choice.

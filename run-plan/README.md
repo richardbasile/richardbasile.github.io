@@ -139,7 +139,7 @@ Both the time and the miles have to be there before the plan for a longer race s
 ### 5. Fill in the week
 - **Easy runs** are 20 to 90 minutes. They're shorter next to the long run, on strength days, and after speed work. They can be 15 minutes in race week, or when the runner's weekly time is spread thin.
 - **Speed work** is once a week in the build, for a runner on four or more days who picked a speed day, runs without walk breaks, and averages at least 25 minutes on weekdays.
-  - The kind depends on the race: short, hard repeats and comfortably hard ones for a 5K or 10K, comfortably hard for a 10-mile or half, and comfortably hard and marathon effort for a marathon or 50K.
+  - The kind depends on the race: short, hard repeats for a 5K, a mix of comfortably hard and hard for a 10K, comfortably hard for a 10-mile or half, and comfortably hard and marathon effort for a marathon or 50K.
   - Hard workouts with 1 or 2 min repeats can be run on flat ground or up a gentle hill, at the same time and effort. The runner chooses on the day, and the plan stays the same.
   - Workouts move up one step at a time, with at least 10 easy minutes before and after.
   - Long plans add a light one every other week during the base, after 12 weeks of running without walk breaks and four weeks at four days.
