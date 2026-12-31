@@ -285,6 +285,18 @@ def moved_day(s):
     g.click('[data-b=cancel]'); g.wait_for_selector('.wn'); s.check('and the note is gone', g.locator('#nm').count() == 0)
 
 
+def program_names(s):
+    """No run in the 12-week program is called a long run"""
+    c = s.phone(320); g = s.open(c, APP, DAY1); add_race(g, 'Fall Half', '2027-11-13', '13.109'); next_step(g); running(g, 0); finish_setup(g); go(g, 'week'); g.wait_for_selector('.wn'); bad = []
+    for i in range(12):
+        t = text(g)
+        if '12-week program' not in t or 'Long run' in t or 'Longest run' not in t or t.count('Easy run') < 3 or not s.fits(g): bad.append((i + 1, t[:300]))
+        g.click('[data-a=wk][data-v="1"]')
+    s.check('program weeks have easy runs only', not bad, bad[:2]); s.check('the first long run comes after it', 'Long run' in text(g) and 'Longest run' not in text(g))
+    g.evaluate('window.print=()=>{}'); go(g, 'plan'); s.check('the full plan fits', s.fits(g) and 'longest 20 min' in text(g)); g.click('[data-a=print]')
+    rows = g.evaluate("[...document.querySelectorAll('#print tbody tr')].map(r=>r.textContent)"); s.check('and so does the PDF', not any('Long run' in r for r in rows if '12-week program' in r) and any('Long run' in r for r in rows))
+
+
 def two_copies(s):
     """Two copies open, a damaged plan, and old plans"""
     c = s.phone(); g = s.open(c, APP, DAY1); add_race(g, 'Half', '2027-04-24', '13.109'); next_step(g); running(g, 120, 45); finish_setup(g); z = s.open(c, APP, DAY1)
@@ -353,4 +365,4 @@ def updates(s):
 
 
 if __name__ == '__main__':
-    run([first_screen, beginner, race_plan, pdf_walks, logging, falling_behind, without_logging, miles, base, run_walk, marathon_and_50k, hills, moved_day, two_copies, after_update, guide, old_address, updates])
+    run([first_screen, beginner, race_plan, pdf_walks, logging, falling_behind, without_logging, miles, base, run_walk, marathon_and_50k, hills, moved_day, program_names, two_copies, after_update, guide, old_address, updates])
