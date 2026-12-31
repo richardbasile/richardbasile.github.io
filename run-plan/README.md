@@ -20,7 +20,7 @@ It's free, needs no account, and isn't in the App Store or Google Play. You add 
 
 **Computer:** use it in any current browser. Nothing to install.
 
-On an iPhone, the installed app starts empty, even if you already started in Safari. Export a backup in Safari first, then import it in the app. More help is at [Install the Apps](https://richardbasile.github.io/install-apps).
+On an iPhone, the installed app starts empty, even if you already started in Safari. Export a backup in Safari first, then import it in the app. These steps are also in the app: open the menu and tap **Install this app**.
 
 ## How it updates
 You don't have to do anything. The version number is at the bottom of the menu.
