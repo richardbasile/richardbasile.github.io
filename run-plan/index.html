@@ -167,7 +167,7 @@ button.q{display:block;background:none;padding:6px 0;margin:-4px 0;min-height:36
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Export and backup</button>
 <button data-nav="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>User guide</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button></div>
-<p class="ver">Version 75</p>
+<p class="ver">Version 76</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <!-- the user guide. Change it here when the app changes -->
@@ -1846,15 +1846,17 @@ function racePlansHTML(){
     const {p,rows}=racePlanRows(g,r);
     return `<details class="rpl" id="rp-${r.date}"${r.date===next?' open':''}><summary><span class="pri ${r.pri}">${r.pri}</span><span><b>${esc(r.name)}</b><small>${long(r.date)} · ${distName(r.mi)}${p.walk?` · run ${E.mins(p.walk[0])}, walk ${E.mins(p.walk[1])}`:''}</small></span></summary><dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>`}).join('')+'<p class="sm"><a href="../fueling-the-run">Fueling the Run</a> covers what to eat and drink in more detail.</p>';
 }
+/* the PDF is laid out for landscape. A phone may still pick portrait, which shrinks it and leaves the bottom of each page blank */
+const PRINTTIP='<p class="sm">Choose Landscape in the print screen, or the pages may have blank space.</p>';
 function planHTML(){
   const g=E.allWeeks(plan,today()),as=E.goals(plan.cfg),a=as[as.length-1];if(plan.adv?.noNeed>=today())g.warn=g.warn.filter(x=>!/^I’d want .* running days/.test(x));
   const end=E.addD(g.weeks[g.weeks.length-1].start,6),after=plan.cfg.races.filter(r=>r.date>end);
-  return `<h2 class="st">Full plan</h2><p class="sm">${goalLine(as)}</p>${nextLine(g.next)}${warnHTML(spaced(plan.cfg,g.warn))}${weekRows(g.weeks,end<today()?-1:cur(g.weeks),true)}${after.length?'<h3 class="ph">After the plan</h3>'+after.map(r=>`<div class="rc"><span class="pri ${r.pri}">${r.pri}</span><div><b>${esc(r.name)}</b><small>${long(r.date)} · ${distName(r.mi)}</small></div></div>`).join(''):''}<p></p><a class="big s" href="#raceplans">Race day</a><button class="big s" data-a="print">Print or save as PDF</button>`;
+  return `<h2 class="st">Full plan</h2><p class="sm">${goalLine(as)}</p>${nextLine(g.next)}${warnHTML(spaced(plan.cfg,g.warn))}${weekRows(g.weeks,end<today()?-1:cur(g.weeks),true)}${after.length?'<h3 class="ph">After the plan</h3>'+after.map(r=>`<div class="rc"><span class="pri ${r.pri}">${r.pri}</span><div><b>${esc(r.name)}</b><small>${long(r.date)} · ${distName(r.mi)}</small></div></div>`).join(''):''}<p></p><a class="big s" href="#raceplans">Race day</a><button class="big s" data-a="print">Print or save as PDF</button>${PRINTTIP}`;
 }
 function backupHTML(){
   return `<h2 class="st">Export and backup</h2>${plan?`<p class="sm">${esc(store)}</p>
 <button class="big p" data-a="ics">Export to calendar</button><p class="sm">Saves a file with one all-day event per training day. If you change the plan later, delete the old events before you import again.</p>
-<button class="big s" data-a="print">Print or save as PDF</button><p class="sm"></p>
+<button class="big s" data-a="print">Print or save as PDF</button>${PRINTTIP}
 <button class="big s" data-a="export">Export backup</button><p class="sm">Saves your plan and check-offs as a file you can move to another device.</p>`:'<p class="sm">Import a plan you exported from this app.</p>'}
 <button class="big s" data-a="import">Import backup</button><p class="sm">${plan?'Replaces the plan on this device.':''}</p>${S.msg?`<p class="bmsg" role="status">${esc(S.msg)}</p>`:''}${plan?'<button class="del" data-a="reset">Delete this plan and start a new one</button>':''}${stashed()!=null?'<h3 class="hh">Set aside</h3><p class="sm">An older plan that couldn’t be read is still on this device.</p><button class="big s" data-a="badsave">Save a copy</button><button class="del" data-a="baddel">Delete it</button>':''}`;
 }

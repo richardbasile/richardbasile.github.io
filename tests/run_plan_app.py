@@ -90,7 +90,7 @@ def race_plan(s):
         go(g, 'menu'); g.click(f'[data-nav={v}]'); g.wait_for_timeout(200); s.check(f'menu: {title} opens its page', g.inner_text('#app .st') == title and s.fits(g))
     go(g, 'raceplans'); s.check('a race plan for every race', 'Spring Half' in text(g) and 'Tune-up 10K' in text(g))
     g.evaluate('window.print=()=>{}'); go(g, 'plan'); g.click('[data-a=print]'); page = g.evaluate("document.querySelector('#print').textContent")
-    s.check('print', 'Spring Half' in page and not re.search('undefined|NaN', page))
+    s.check('print', 'Spring Half' in page and not re.search('undefined|NaN', page)); tip = 'Choose Landscape in the print screen'; one = tip in text(g) and s.fits(g); go(g, 'backup'); s.check('both PDF buttons say to choose Landscape', one and tip in text(g) and s.fits(g)); go(g, 'plan')
     go(g, 'backup')
     with g.expect_download() as d: g.click('[data-a=ics]')
     cal = open(d.value.path(), newline='').read(); s.check('calendar', cal.startswith('BEGIN:VCALENDAR') and 'undefined' not in cal and all(len(l.encode()) <= 75 for l in cal.split('\r\n')))
