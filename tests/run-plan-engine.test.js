@@ -206,6 +206,13 @@ test('from zero: a fourth day can start in the first easy week after the program
   }
 });
 
+test('from zero with spring races and a summer half, a fourth day comes in spring', () => {
+  const on = (name, date, mi, pri) => ({name, date, mi, pri, ...(pri === 'A' ? {bq: 1} : {})});
+  const c = config(E, {start: '2026-12-28', vol: 0, long: 0, rw: 0, lay: E.suggest('hv', 3), races: [on('Quarter', '2027-04-24', 6.55, 'B'), on('10K', '2027-06-12', 6.214, 'C'), on('Summer', '2027-06-26', 13.109, 'A'), on('Fall', '2027-11-13', 13.109, 'A')]});
+  const good = E.goodWeeks({cfg: copy(c), frozen: []}, '2026-12-28'); A.equal(E.bestWeek(c, good), '2027-04-05', 'two weeks after the program'); A(!good.includes('2027-04-19'), 'not in a race week');
+  A(E.laterWeek(good, '2027-04-05') >= '2027-04-19', 'not yet waits two weeks');
+});
+
 test('50K: tired-legs runs', () => {
   const r = random(9), old5 = {run: [0, 1, 2, 3, 5], long: 5, q: 2, str: [0, 2], core: [1, 3], ess: [1, 3], xt: [4], xtMode: 'cross'};
   for (let n = 0; n < 300; n++) {
@@ -334,13 +341,14 @@ test('suggested weeks', () => {
   A.equal(E.startDays(config(E, {vol: 60, races: [race(E, 24, 31.069)]})), 4);
 });
 
-test('a planned fourth day only starts in an easy week, clear of races and run/walk', () => {
+test('a planned fourth day starts clear of races and run/walk, and in an easy week for a short goal', () => {
   const r = random(21);
   for (let n = 0; n < 200; n++) {
     const c = runner(E, r, {lay: E.suggest('hv', 3), prog: 'hv', lvl: 'p2'}), good = E.goodWeeks({cfg: copy(c), frozen: []}, START); if (!good.length) continue;
     const from = r.pick(good), plan = E.generate({...copy(c), next: {from, lay: E.suggest('hv', 4)}}), before = E.generate(copy(c));
     const w = before.weeks.find(x => x.start === from);
-    A(!items([w]).some(i => i.t === 'race' || isRun(i) && i.rw != null));
+    A(!items([w]).some(i => i.t === 'race' || isRun(i) && i.rw != null)); if (E.goals(c)[0].mi < E.HELPS) A(w.cut, 'an easy week for a short goal');
+    const at = plan.weeks.findIndex(x => x.start === from); A(!items(plan.weeks.slice(at, at + 4)).some(i => i.t === 'speed'), 'speed work waits four weeks');
     A.equal(JSON.stringify(plan.weeks.filter(x => x.start < from).map(x => x.days)), JSON.stringify(before.weeks.filter(x => x.start < from).map(x => x.days)));
   }
 });

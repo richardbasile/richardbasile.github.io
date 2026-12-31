@@ -79,6 +79,9 @@ These are general coaching choices, not medical advice.
 - **Five days: Tuesday, Wednesday, Thursday, Saturday, and Sunday,** with cross-training on Monday and rest on Friday.
 - **Moving the long run moves the running day.** Before, picking Sunday kept Saturday too, which added a running day.
 - **The app preselects three or four, never five.** Five is for people who already run five days, or have handled four well.
+- **For a goal of 10 miles or more, a fourth day doesn't wait for an easy week.** It used to, and with spring races and a summer goal, a runner starting from zero in January wasn't offered one until August. The plan sets the week's total, so a new day mostly splits up the same running. For a 5K or 10K the day is optional, so it still waits.
+  - It comes at least two weeks after walk breaks end, so the two changes don't happen together.
+  - Speed work waits four weeks after the day is added, for the same reason. It's the same wait that light speed work already had. These numbers are judgment calls.
 - **A fourth day can be planned ahead.** The year is built as if it happens, and the app asks when that week comes: start it, not yet, or stay at three.
 - **A slow marathoner on four days gets a suggestion to add a fifth,** when the race would take more than 4 1/2 hours at easy pace. It helps more than a longer long run. It's never required.
 
