@@ -167,7 +167,7 @@ button.q{display:block;background:none;padding:6px 0;margin:-4px 0;min-height:36
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Export and backup</button>
 <button data-nav="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>User guide</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button></div>
-<p class="ver">Version 74</p>
+<p class="ver">Version 75</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <!-- the user guide. Change it here when the app changes -->
@@ -1195,12 +1195,20 @@ function settle(plan,today){
   if(!n.from)delete c.next;
   return was!==JSON.stringify(c.next);
 }
-/* after any other change, keep the date if it still works, or move it */
+/* the week in a list that's closest to a date. The earlier one if two are as close */
+const nearWeek=(l,d)=>l.reduce((b,x)=>b&&Math.abs(diff(b,d))<=Math.abs(diff(x,d))?b:x,null);
+/* after any other change, keep the date if it still works, or move it to the closest week that does */
 function fixNext(plan,today){
   const c=plan.cfg,n=c.next;if(!n)return;if(!canAdd(c)){delete c.next;return}
   if(n.due&&n.from===monday(today))return;
-  const l=goodWeeks(plan,addD(monday(today),7));if(n.from&&!l.includes(n.from))n.from=l.find(d=>d>n.from)||l[l.length-1]||null;
+  const l=goodWeeks(plan,addD(monday(today),7));if(n.from&&!l.includes(n.from))n.from=nearWeek(l,n.from);
   if(!n.from)delete c.next;
+}
+/* when the app opens: an update can move the easy weeks, so check that a planned date is still a good one. nm is the note about a move: was and to */
+function recheck(plan,today){
+  const n=plan.cfg.next;if(!n||n.due||n.from<=monday(today))return false;
+  const was=n.from;fixNext(plan,today);const to=plan.cfg.next?.from||null;if(to===was)return false;
+  plan.nm={was,to};return true;
 }
 /* not yet: on to the next good week */
 function delayNext(plan,today){const n=plan.cfg.next;if(!n)return;delete n.due;n.from=goodWeeks(plan,addD(monday(today),7))[0]||null;if(!n.from)delete plan.cfg.next}
@@ -1267,7 +1275,7 @@ function kept(plan,today){
 }
 /* with today, race plans use what the runner logged */
 const allWeeks=(plan,today)=>{const g=generate(plan.cfg,plan,today);return{...g,weeks:[...(plan.frozen||[]),...g.weeks]}};
-return{P,F,addD,diff,dow,monday,CLS,cls,LADDER,rwName,rwText,rwPlan,rwMiles,RW_WALK,PROG,suggest,runDays,checkLayout,generate,anchor,allWeeks,h,r5,DN,RUNS,capLong,isBack,goals,goal,gap,sameDay,raceWarn,racePlan,mins,ULTRA,startDays,clsFor,raceMin,START,START_MI,runText,runOut,starter,goalDay,raceName,NUM,settle,fixNext,startNext,delayNext,goodWeeks,bestWeek,canAdd,kept,HELPS,FIFTH,ASK,advise,behind,BEHIND,logs,READY,FULL,HALF,MID,OVER,CUT,TAPER_SPEED,LOGS,shiftDays,fewer,weekMi,longMi,canMi,FAR,BASE,baseFor};
+return{P,F,addD,diff,dow,monday,CLS,cls,LADDER,rwName,rwText,rwPlan,rwMiles,RW_WALK,PROG,suggest,runDays,checkLayout,generate,anchor,allWeeks,h,r5,DN,RUNS,capLong,isBack,goals,goal,gap,sameDay,raceWarn,racePlan,mins,ULTRA,startDays,clsFor,raceMin,START,START_MI,runText,runOut,starter,goalDay,raceName,NUM,settle,recheck,nearWeek,fixNext,startNext,delayNext,goodWeeks,bestWeek,canAdd,kept,HELPS,FIFTH,ASK,advise,behind,BEHIND,logs,READY,FULL,HALF,MID,OVER,CUT,TAPER_SPEED,LOGS,shiftDays,fewer,weekMi,longMi,canMi,FAR,BASE,baseFor};
 })();
 </script>
 <script>
@@ -1316,7 +1324,8 @@ function clean(p){
   const adv=Object.fromEntries(Object.entries(plain(p.adv)).filter(([k,v])=>['upAt','downAt','noUp','noDown','noNeed','noBack','backAt','ran','drop'].includes(k)&&isD(v)));
   const rv=plain(p.rv),keep=rv.v>0&&Array.isArray(rv.w)?{rv:{v:rv.v,w:rv.w.filter(x=>typeof x==='string'),...(rv.t>0?{t:rv.t}:{}),...(rv.was>0?{was:rv.was}:{}),...(rv.open?{open:1}:{})}}:{};
   const ran=Object.fromEntries(Object.entries(plain(p.ran)).filter(([k,v])=>v?.m>0&&v.m<=MOST&&plain(p.done)[k]).map(([k,v])=>[k,v.mi>0?{m:v.m,mi:v.mi}:{m:v.m}]));
-  return{v:1,cfg:c,frozen:fz,done:plain(p.done),...(Object.keys(ran).length?{ran}:{}),adv,...keep};
+  const nm=plain(p.nm),moved=isD(nm.was)&&(nm.to===null||isD(nm.to))?{nm:{was:nm.was,to:nm.to}}:{};
+  return{v:1,cfg:c,frozen:fz,done:plain(p.done),...moved,...(Object.keys(ran).length?{ran}:{}),adv,...keep};
 }
 /* a saved plan that can't be read is set aside, so a new one doesn't replace it */
 const BAD=KEY+'.bad',stashed=()=>{try{return localStorage.getItem(BAD)}catch(err){return null}};
@@ -1358,7 +1367,7 @@ function route(){
   if(S.view!==n){S.ed=null;S.err='';S.msg=''}
   if(n==='week'&&S.view!=='week'&&!S.keep)S.wi=null;S.keep=0;
   if(plan&&E.settle(plan,today()))save();
-  if(n==='week')checkUp();
+  if(n==='week'){try{if(plan&&E.recheck(plan,today()))save()}catch(err){}checkUp()}
   S.view=n;ensureLayout();render();window.scrollTo(0,0);
   if(n==='raceplans'){if(S.rp)document.getElementById('rp-'+S.rp)?.scrollIntoView();S.rp=null}
 }
@@ -1757,6 +1766,11 @@ function logLinks(d,now){
 }
 /* no “Well done” for a race that someone who logs didn't check off */
 const ranIt=(g,r)=>!E.logs(g.log,r.date)||!!plan.done[`${r.date}|race|${r.name}`];
+/* a planned fourth day that had to move. It goes away once it's read, the week comes, or the date changes again */
+function movedHTML(){
+  const m=plan.nm,to=plan.cfg.next?.from||null;if(!m||to!==m.to||(m.to||m.was)<=E.monday(today()))return '';
+  return `<div class="note" id="nm"><p><b>${m.to?`Your fourth running day moved to the week of ${fd(m.to)}.`:'Your fourth running day isn’t planned anymore.'}</b></p><p>Your plan’s weeks changed, so the week of ${fd(m.was)} isn’t a good time to add a day now.${m.to?' The app will still ask if you’re ready when the new week comes.':' No other week before your race works either, so you’ll stay at three days.'}</p><div class="lk">${m.to?'<button data-a="nm" data-v="go">Change the week</button>':''}<button data-a="nm" data-v="ok">Got it</button></div></div>`;
+}
 function weekHTML(){
   const g=E.allWeeks(plan,today()),ws=g.weeks,ci=cur(ws);if(S.wi==null||S.wi>=ws.length)S.wi=ci;
   const i=S.wi,w=ws[i],a=nextA(plan.cfg),left=E.diff(today(),a.date),fz=(plan.frozen||[]).length,tot=ws.length;
@@ -1766,6 +1780,7 @@ function weekHTML(){
     const back=E.addD(E.monday(done.date),7*(rn+1)),bw=ws.find(x=>x.start===back);
     if(bw&&today()<E.addD(back,7))o=`<div class="note"><p><b>${done.nr?'You reached your goal day.':ranIt(g,done)?`Well done at ${esc(done.name)}.`:`${esc(done.name)} is behind you.`} Next up: ${esc(a.name)}.</b></p><p>${today()<back?`You have ${wks(rn)} of recovery, and training restarts`:'Training restarts'} the week of ${fd(back)} with about ${wkRun(bw)} of running and a long run of ${wkLong(bw)}. Does that fit how you’re running now?</p><div class="lk"><button data-a="chk">Yes, keep it</button><a href="#start">Update my running</a></div></div>`;
   }
+  if(left>=0&&i===ci)o+=movedHTML();
   const nx=plan.cfg.next,bh=left>=0&&i===ci&&!rv?E.behind(plan,today()):null,fewer=bh?.k==='back'&&!bh.jump&&bh.away<2&&['down','flex'].includes(E.advise(plan,today())?.k);
   if(bh&&!fewer)o+=behindHTML(bh);
   if(left>=0&&i===ci&&nx?.due===w.start&&E.dow(today())<=2){
@@ -2027,6 +2042,7 @@ app.addEventListener('click',ev=>{
     if(x){if(v==='go'&&x.plan)plan=x.plan;if(v==='ran')plan.adv={...plan.adv,ran:today()};else if(!rep||v!=='go')plan.adv={...plan.adv,backAt:mon,noBack:E.addD(mon,7*(rep?1:E.BEHIND.quiet))}}
     save();S.wi=null;render();return scrollTo(0,0);
   }
+  if(a==='nm'){delete plan.nm;save();return v==='go'?go('layout'):render()}
   if(a==='chk'){plan.cfg.chk=lastDone(plan.cfg)?.date;save();return render()}
   if(a==='now'){S.wi=null;render();return scrollTo(0,0)}
   if(a==='done'){const k=b.dataset.k;if(plan.done[k]){delete plan.done[k];if(plan.ran)delete plan.ran[k]}else plan.done[k]=1;save();return re()}

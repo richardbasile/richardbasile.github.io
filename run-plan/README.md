@@ -57,7 +57,7 @@ The app has its own guide: open the menu and tap **User guide**. It's in `<templ
 - **Log your runs, and the plan adapts to you.** If missed or shortened runs add up, the app offers a plan that starts from what you've been running. Logging is optional. Without it, the app assumes you're following the plan. One tap checks off a run as planned. If you ran more or less, tap the time and enter your minutes, or miles if the run is in miles. Race plans use what you logged. Check-offs also help the app decide when to suggest adding or dropping a running day.
 - **Repeat a week** if it was rough, or switch a cross-training day to an easy run.
 - **Change anything later.** Finished weeks stay as they were, and the plan rebuilds from the current week.
-- **Plan a fourth running day** ahead of time. The app asks if you're ready when that week comes.
+- **Plan a fourth running day** ahead of time. The app asks if you're ready when that week comes. If its week stops being a good one, such as after an update, the app moves it to the closest week that works and says so.
 
 ### With the Strength Log
 If you say you use the Strength Log, each strength day in the current week links to that workout and passes along the week's instructions, such as half the sets. An installed iPhone app keeps its data apart from the browser, so there you open the Strength Log yourself.

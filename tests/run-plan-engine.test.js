@@ -508,6 +508,17 @@ test('never more than three weeks without an easy week, and a rebuild keeps them
   }
 });
 
+test('a planned fourth day that is no longer in a good week moves to the closest one', () => {
+  const on = (name, date, mi, pri) => ({name, date, mi, pri, ...(pri === 'A' ? {bq: 1} : {})});
+  const make = from => ({cfg: config(E, {start: '2026-12-28', vol: 0, long: 0, rw: 0, lay: E.suggest('hv', 3), next: {from, lay: E.suggest('hv', 4)}, races: [on('Quarter', '2027-04-24', 6.55, 'B'), on('Fall', '2027-11-13', 13.109, 'A')]}), frozen: [], done: {}});
+  const good = E.goodWeeks(make('2027-05-10'), '2027-01-04'), day = E.addD(good[1], -7), p = make(day); A(!good.includes(day));
+  const best = [...good].sort((a, b) => Math.abs(E.diff(a, day)) - Math.abs(E.diff(b, day)) || (a < b ? -1 : 1))[0];
+  A(E.recheck(p, '2026-12-30')); A.equal(p.cfg.next.from, best); A.deepEqual(p.nm, {was: day, to: best}); A(!E.recheck(p, '2026-12-30'), 'only once');
+  const ok = make(good[1]); A(!E.recheck(ok, '2026-12-30')); A.equal(ok.cfg.next.from, good[1], 'a good week stays'); A.equal(ok.nm, undefined);
+  A.equal(E.nearWeek(['2027-05-10', '2027-05-24'], '2027-05-17'), '2027-05-10', 'the earlier of two');
+  const none = make(day); none.cfg.races = [on('Soon', '2027-03-27', 6.214, 'A')]; A(E.recheck(none, '2026-12-30')); A.equal(none.cfg.next, undefined); A.equal(none.nm.to, null);
+});
+
 test('a plan is the same when it is reopened later', () => {
   const r = random(31), plan = g => g.weeks.map(w => [w.start, !!w.cut, w.days.map(d => d.it.filter(i => isRun(i) || i.t === 'race').map(i => i.t + i.m))]);
   for (let j = 0; j < 400; j++) {

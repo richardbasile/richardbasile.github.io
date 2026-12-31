@@ -89,6 +89,8 @@ These are general coaching choices, not medical advice.
   - Not the week before a B race. That week is for freshening up, and if something feels off, the runner couldn't tell if it was the new day or the race.
   - The weeks to the goal are training weeks, counting race week. Counting days ruled out an easy week that was two days short.
 - **A fourth day can be planned ahead.** The year is built as if it happens, and the app asks when that week comes: start it, not yet, or stay at three.
+  - The app checks the date each time it opens, because an update can move the easy weeks. It moves without asking, because nothing starts until the runner says yes that week, but a note says it moved.
+  - It moves to the closest good week, earlier or later. It used to look only later, which skipped a better week that was just before.
 - **A slow marathoner on four days gets a suggestion to add a fifth,** when the race would take more than 4 1/2 hours at easy pace. It helps more than a longer long run. It's never required.
 
 ## Starting from zero

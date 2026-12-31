@@ -274,6 +274,17 @@ def hills(s):
     s.check('the calendar has the note too', 'Flat or hills' in open(d.value.path(), newline='').read().replace('\r\n ', ''))
 
 
+def moved_day(s):
+    """A planned fourth day in a week that isn't good anymore"""
+    c = s.phone(320); g = s.open(c, APP, DAY1); add_race(g, 'Fall Half', '2027-11-13', '13.109'); add_race(g, 'Spring 10K', '2027-04-24', '6.214', 'B'); next_step(g); running(g, 0); next_step(g); g.click('[data-a=nx][data-v=yes]'); next_step(g); next_step(g); g.wait_for_selector('.wn')
+    s.check('no note when the week is good', g.locator('#nm').count() == 0); good = saved(g)['cfg']['next']['from']
+    late = g.evaluate("w=>{const p=JSON.parse(localStorage['trainplan.v1']),d=Engine.addD(w,7);p.cfg.next.from=d;localStorage['trainplan.v1']=JSON.stringify(p);return d}", good)
+    g.close(); g = s.open(c, APP, DAY1); t = g.inner_text('#nm'); s.check('moves it to the closest week, and says so', saved(g)['cfg']['next']['from'] == good and saved(g)['nm'] == {'was': late, 'to': good} and 'moved to the week of' in t and s.fits(g), t)
+    g.close(); g = s.open(c, APP, DAY1); s.check('the note stays until it is read', g.locator('#nm').count() == 1)
+    g.click('[data-a=nm][data-v=go]'); g.wait_for_selector('#nxw'); s.check('Change the week opens Training days, with the new week picked', g.input_value('#nxw') == good and 'nm' not in saved(g))
+    g.click('[data-b=cancel]'); g.wait_for_selector('.wn'); s.check('and the note is gone', g.locator('#nm').count() == 0)
+
+
 def two_copies(s):
     """Two copies open, a damaged plan, and old plans"""
     c = s.phone(); g = s.open(c, APP, DAY1); add_race(g, 'Half', '2027-04-24', '13.109'); next_step(g); running(g, 120, 45); finish_setup(g); z = s.open(c, APP, DAY1)
@@ -342,4 +353,4 @@ def updates(s):
 
 
 if __name__ == '__main__':
-    run([first_screen, beginner, race_plan, pdf_walks, logging, falling_behind, without_logging, miles, base, run_walk, marathon_and_50k, hills, two_copies, after_update, guide, old_address, updates])
+    run([first_screen, beginner, race_plan, pdf_walks, logging, falling_behind, without_logging, miles, base, run_walk, marathon_and_50k, hills, moved_day, two_copies, after_update, guide, old_address, updates])
