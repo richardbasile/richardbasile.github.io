@@ -52,7 +52,7 @@ def logging(s):
     g.click('[data-k=hv-p2-1]'); wait(g)
     for i in range(3): g.fill(f'#w0_0_{i}', '140'); g.fill(f'#r0_0_{i}', '8')
     g.click('[data-b=finish]'); wait(g); s.check('asks about sets typed but not checked', g.is_visible('#ask')); g.click('#ask [data-k=yes]'); wait(g, 400); s.check('counts them', len(history(g)) == 3)
-
+    g.goto('about:blank'); g.goto(s.url + APP + '#install'); wait(g, 400); s.check('the install link opens the install steps', 'Install this app' in g.inner_text('#app'))
 
 def more_weight(s):
     """The button that suggests more weight"""

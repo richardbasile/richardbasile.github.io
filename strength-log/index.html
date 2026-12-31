@@ -1397,10 +1397,11 @@ async function boot(d){
   await initStore();
   if(d&&d.cur&&d.cur.id&&!d.cur.end){const c=migrate(d.cur);if(!c.draft)S.sessions[c.id]=c;S.cur=c;S.view='session'}
   autoClose();
-  const lk=fromLink(location.hash);stripHash();
+  const lk=fromLink(location.hash),ins=location.hash==='#'+HASH.install;stripHash();
   if(S.view==='session'&&S.cur)location.hash=HASH.session;
   render();
   if(lk&&S.view==='home')openLink(lk);
+  else if(ins&&S.view==='home')location.hash=HASH.install; /* the strength program pages link here */
   else{ /* back to where an update left off */
     const u=Update.was;
     if(u?.k&&wk(u.k)?.sl.length)openLink({k:u.k,m:u.m||[]});
