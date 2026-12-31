@@ -112,6 +112,32 @@ def pdf_walks(s):
     s.check('and none for a runner without walk breaks', 'before and after' not in g.evaluate(show))
 
 
+def run_walk_times(s):
+    """Run/walk outside the 12-week program: every time on the page matches the intervals, and there are no walks before and after"""
+    g = s.open(s.phone(), APP, DAY1); add_race(g, 'Marathon', '2027-06-12', '26.219'); next_step(g); g.select_option('#rw', '3'); running(g, 180, 80); finish_setup(g)
+    runs = r'(\d+) × 3 min run with 1 min walk · (\d+) min'; mins = lambda t: sum(int(n) * k for n, k in zip(re.findall(r'\d+', t), (60, 1) if 'h' in t else (1,)))
+    g.locator('button.q').first.click(); planned = re.search(runs, text(g))[2]
+    s.check('logging starts from the interval total', g.input_value('#ranv') == planned and 'but not the walks' not in text(g), (g.input_value('#ranv'), planned))
+    g.click('[data-a=ranSave]'); s.check('and saving it unchanged counts as planned', not saved(g).get('ran') and len(saved(g)['done']) == 1)
+    seen = off = 0; bad = []; saw = ''
+    for _ in range(20):
+        t = text(g).replace('\u00a0', ' '); saw += t; tiles = [x.replace('\u00a0', ' ') for x in g.locator('.tile b').all_inner_texts()]; each = [int(m) for _, m in re.findall(runs, t)]
+        long = re.search(r'Long run\s+' + runs, t)
+        if long and not g.locator('.it.race').count():
+            seen += 1; off += int(long[2]) % 5 != 0
+            if mins(tiles[0]) != sum(each) or mins(tiles[1]) != int(long[2]): bad.append((tiles, each))
+        g.click('[data-a=wk][data-v="1"]')
+    s.check('the week and long run match the intervals', seen >= 10 and off and not bad, (seen, off, bad[:2]))
+    s.check('no walks before and after', 'before and after' not in saw and 'in all' not in saw and re.search(r'Easy enough to chat\. About \d+\.\d mi\.', saw) is not None)
+    old = saved(g); wk = g.evaluate("()=>Engine.allWeeks(JSON.parse(localStorage['trainplan.v1'])).weeks[0]")
+    for d in wk['days']:
+        for i in d['it']:
+            if i['t'] in ('run', 'long'): i['d'] = 'Walk 5 min before and after.' if i['t'] == 'run' else 'Keep it easy. Walk 5 min before and after.'
+    old['frozen'] = [wk]; old['cfg']['start'] = g.evaluate("s=>Engine.addD(s,7)", wk['start'])
+    g.evaluate("p=>localStorage.setItem('trainplan.v1',JSON.stringify(p))", old); g.reload(); g.wait_for_timeout(500)
+    s.check('a week saved with the old walks loses them', 'before and after' not in text(g) and 'Easy enough to chat.' in text(g), text(g)[:300])
+
+
 def logging(s):
     """Logging what was run"""
     c = s.phone(); g = s.open(c, APP, DAY1); add_race(g, 'Spring Half', '2027-04-24', '13.109'); next_step(g); running(g, 165, 60); finish_setup(g)
@@ -365,4 +391,4 @@ def updates(s):
 
 
 if __name__ == '__main__':
-    run([first_screen, beginner, race_plan, pdf_walks, logging, falling_behind, without_logging, miles, base, run_walk, marathon_and_50k, hills, moved_day, program_names, two_copies, after_update, guide, old_address, updates])
+    run([first_screen, beginner, race_plan, pdf_walks, run_walk_times, logging, falling_behind, without_logging, miles, base, run_walk, marathon_and_50k, hills, moved_day, program_names, two_copies, after_update, guide, old_address, updates])

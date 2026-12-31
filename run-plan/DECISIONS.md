@@ -20,7 +20,9 @@ These are general coaching choices, not medical advice.
   - Easy runs make up for the rounding, so the week's total stays close.
   - Run/walk days and speed workouts stay in minutes.
 - **Turned down: plans built in miles, adding a mile a week.** A mile is 8 minutes for one runner and 15 for another, it would build too fast, and every rule would need a second version.
-- **Run/walk days give an interval count,** such as "14 × 30 sec run with 1 min walk," so it can go into a watch. The miles include the walking, at 20 minutes a mile.
+- **Run/walk days give an interval count,** such as "14 × 30 sec run with 1 min walk," so it can go into a watch. The miles include the walk breaks, at 20 minutes a mile.
+  - **Every total matches the intervals.** 41 × 3 min run with 1 min walk is 164 minutes, so the long run says 2 h 44 min, not the 2 h 45 min the plan was built from. The training rules still use the planned minutes.
+  - **Walks before and after a run are only in the 12-week program.** The app used to add 5 minutes on each side of every run/walk day, which gave a long run three different times on one screen.
 - **The app picks cross-training minutes** from that week's running.
 
 ## How plans build

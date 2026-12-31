@@ -63,7 +63,7 @@ The app has its own guide: open the menu and tap **User guide**. It's in `<templ
 If you say you use the Strength Log, each strength day in the current week links to that workout and passes along the week's instructions, such as half the sets. An installed iPhone app keeps its data apart from the browser, so there you open the Strength Log yourself.
 
 ### Your data
-Everything is saved in the browser on your device. There's no account, and what you enter isn't sent anywhere. **Export and backup** in the menu saves a backup file, a calendar file, or a PDF. The PDF has the whole plan, with the walks before and after a run, and every race plan. It's laid out for landscape, so choose Landscape in the print screen. Export a backup now and then, and use it to move to a new phone.
+Everything is saved in the browser on your device. There's no account, and what you enter isn't sent anywhere. **Export and backup** in the menu saves a backup file, a calendar file, or a PDF. The PDF has the whole plan, with the 12-week program's walks before and after each run, and every race plan. It's laid out for landscape, so choose Landscape in the print screen. Export a backup now and then, and use it to move to a new phone.
 
 The plan is general guidance, not medical advice.
 
@@ -149,6 +149,8 @@ Both the time and the miles have to be there before the plan for a longer race s
   - Long plans add a light one every other week during the base, after 12 weeks of running without walk breaks and four weeks at four days.
 - **Strides** go on one easy run a week from week 3, once weekday runs have no walk breaks.
 - **Run/walk:** someone who already runs with walk breaks keeps the same interval through race day, unless they choose to build to continuous.
+  - The times on screen, including the week's total and the long run, add up the whole intervals. That can be a minute or two off the planned minutes, which the training rules still use.
+  - Only the 12-week program has walks before and after a run.
   - Building moves up one step each week that isn't easy, from 30 seconds of running to 40 minutes, and then the walk breaks end. Long runs stay one step behind.
 - **Cross-training** is about as long as that week's average weekday run, from 15 to 60 minutes.
 - **Strength** is half the sets in an easy week. The heavy program changes to one maintenance lift a week for up to the last six weeks before the taper, and stops the week of the race.
