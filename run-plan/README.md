@@ -136,7 +136,7 @@ Both the time and the miles have to be there before the plan for a longer race s
 - **Every fourth week is an easy one,** or every third if the runner picks that, for an older runner or anyone who needs more recovery. The long run drops to about 70% and the week to about 75%. There's no speed work.
   - **There are never more than three weeks in a row without one,** or two if the runner picked every third (three at the start of a plan). Race weeks count toward that. The 12-week program doesn't.
   - They're planned back from the taper, with an extra one where the weeks don't divide evenly.
-  - One goes before a B race under 10 miles, not on it, because the race takes the long run's place.
+  - One goes before a B race under 10 miles, not on it, because the race takes the long run's place. It also moves off a C race of 5 miles or more when there's room.
 - **When a marathon's longest run is over 3 hours,** the week before it is an easy week. A 50K has its own easy weeks near the race.
 
 ### 5. Fill in the week

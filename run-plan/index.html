@@ -167,7 +167,7 @@ button.q{display:block;background:none;padding:6px 0;margin:-4px 0;min-height:36
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Export and backup</button>
 <button data-nav="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>User guide</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button></div>
-<p class="ver">Version 73</p>
+<p class="ver">Version 74</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <!-- the user guide. Change it here when the app changes -->
@@ -763,9 +763,11 @@ function build(c,minEasy){
     bIn=w=>bRaces.some(b=>!b.big&&b.at===w),isCut=w=>w>=0&&w<pre&&!!easy4()[w],still=w=>isCut(w)||bWeek(w)||bBefore(w)||isBackWk(w);
   /* the weeks near a marathon or 50K are set by the goal race. A B race takes the long run's place, so an easy week goes before it, not on it */
   /* ne: weeks since the last easy one. With an easy week every third week, a plan can still open with three, because week 1 is what the runner does now */
+  /* a C race of 5 miles or more isn't a rest from long efforts either. The easy week moves off it when there's room */
+  const cBig=w=>c.races.some(r=>r.pri==='C'&&r.mi>=MID_B&&monday(r.date)===addD(w0,w*7));
   let ne=c.ne??(cy===3&&!off&&!c.cont?-1:0),ez4=null;const setBy=w=>k.ultra?toGo(w)<=ULTRA.cuts[1]:peak>EASE.from&&toGo(w)<=EASE.at,
     easy4=()=>ez4||(ez4=easyWeeks(pre,cy-1,ne,w=>bBefore(w)?1:setBy(w)?(cut0(w)?1:0):w+off<2||zw(w)<=2||bWeek(w)||isBackWk(w)?0:null,
-      w=>(cut0(w)?-1:0)+(bIn(w)?30:0)+(bIn(w+1)?-2:0)+(c.races.some(r=>r.pri==='C'&&r.mi>=MID_B&&monday(r.date)===addD(w0,w*7))?1:0),k.ultra||peak>EASE.from).map((e,w)=>e&&!bBefore(w)?1:0));
+      w=>(cut0(w)?-1:0)+(bIn(w)?30:0)+(bIn(w+1)?-2:0)+(cBig(w)?12:0)+(cBig(w+1)?-1:0),k.ultra||peak>EASE.from).map((e,w)=>e&&!bBefore(w)?1:0));
   const peak=o0.peak||(c.pk&&A.mi<=4?c.pk:0)||Math.max(k.peak,Math.min(c.long,k.ultra?k.peak:Math.min(k.peak*1.25,ULTRA.peak))),volPeak=Math.max(peak+(n-1)*k.easy,Math.min(peak/HALF,peak+(n-1)*MID),c.vol);
   /* weeks that build the base first (pw). pe is the Monday after them, kept once the plan has started */
   const bs0=A.bq?baseFor(c,A.mi):null;let pw=0,thin=null;
@@ -829,7 +831,7 @@ function build(c,minEasy){
     if(lay.q>=0&&lay.q!==lay.long&&lay.run.includes(lay.q)&&n>=4&&!(taper&&e===0)){
       const flex=ezDays.filter(d=>lay.xt.includes(d)),rest=ezDays.filter(d=>d!==lay.q&&!flex.includes(d)),low=sp?Math.ceil(sp.m/5)*5:LOW_EASY;
       ezMin=spread([lay.q,...rest,...flex],r5(v-l),[low,...rest.map(()=>LOW_EASY),...flex.map(()=>LOW_EASY)],cap,[SHARE.speed,...(FEW[rest.length]||[]).map(x=>x*SHARE.easy),...flex.map(()=>SHARE.flex)]);
-      if(sp){if(taper&&!sp.lit)ezMin[lay.q]=Math.min(ezMin[lay.q],Math.max(sp.main[1]+20,TAPER_SPEED[Math.min(w-pre,1)]));sp.m=ezMin[lay.q]}
+      if(sp){if(taper&&!sp.lit)ezMin[lay.q]=Math.min(ezMin[lay.q],Math.max(sp.main[1]+20,TAPER_SPEED[clamp(w-N+k.taper+extra,0,1)]));sp.m=ezMin[lay.q]}
     }else ezMin=spread(ezDays,ez*ezDays.length,LOW_EASY,cap);
     for(const d in ezMin)ezMin[d]=Math.max(ezMin[d],lo); /* adds time to short runs, without taking it from longer ones */
     if(sp){const x=speedItem(sp.kind,sp.idx,sp.m);if(sp.lit)x.d+=LIGHT.txt;sp=x}
@@ -896,10 +898,12 @@ function build(c,minEasy){
     x.d+=(c.prog==='hv'&&day.it.some(i=>i.t==='speed')?' Leave at least 6 hours after your speed workout.':'')+' The only strength session this week, after your Sunday race.';
     const k=day.it.findIndex(i=>i.t==='ess');k<0?day.it.push(x):day.it.splice(k,0,x);
   };
+  /* a race in the last week before the goal takes that day's run, and the long run the day before */
+  const lastWeek=r=>{const d=at(r.date),y=at(addD(r.date,-1));d.it=d.it.filter(i=>!isRun(i));if(y&&!y.it.some(i=>i.t==='race'))y.it=y.it.filter(i=>i.t!=='long');easeAfter(r)};
   /* C races count toward the long run when it's within two days. Otherwise they take that day's run */
   const cRace=r=>{
     const day=at(r.date);if(!day)return;
-    if(diff(r.date,A.date)<7){day.it.unshift({...raceItem(r,`This is close to ${A.name}, so run it easy or skip it.`),cal:1});return}
+    if(diff(r.date,A.date)<7){lastWeek(r);day.it.unshift({...raceItem(r,`This is close to ${A.name}, so run it easy or skip it.`),cal:1});return}
     let ld=null;for(const o of [0,-1,1,-2,2]){const d=at(addD(r.date,o));if(!ld&&d&&d.it.some(i=>i.t==='long'))ld=d}
     const keep=day.it.filter(i=>i.t==='core'||i.t==='ess');
     if(!ld){const run=day.it.some(isRun);day.it=[{...raceItem(r,(run?'It takes the place of today’s run. ':'')+'Run it relaxed.')},...keep];return}
@@ -944,7 +948,8 @@ function build(c,minEasy){
   };
   /* a race in the week before this plan (re)starts still needs its recovery */
   const nearLong=d=>lay.long>=0&&Math.min(ahead(d,lay.long),ahead(lay.long,d))<=2;
-  for(const r of others.filter(r=>r.date<w0&&diff(r.date,w0)<=7)){const lg=nearLong(dow(r.date));if(r.pri==='B')recover(r,lg);else if(lg&&lay.long!==6)afterSunday(r)}
+  const easeAfter=r=>{const lg=nearLong(dow(r.date));if(r.pri==='B')recover(r,lg);else if(lg&&lay.long!==6)afterSunday(r)};
+  for(const r of others.filter(r=>r.date<w0&&diff(r.date,w0)<=7))easeAfter(r);
   for(const r of others.filter(r=>r.pri!=='A'&&inPlan(r))){
     if(r.pri==='C'){cRace(r);continue}
     if(r.mi>15)warn.push(`${r.name} is ${r.mi>26.5?'an ultra':'a marathon'}, which needs its own build, taper, and recovery. Make it an A race.`);
@@ -1070,7 +1075,7 @@ function rebuild(plan,today){
     else Object.assign(c,{start:mon,past});
   }
   else if(sg.start===mon||sg.cfg.rec||sg.cfg.bp)Object.assign(c,sg.cfg,{start:mon,past}); /* recovery, or the first week of a build */
-  else Object.assign(c,sg.cfg,{past,start:mon,long:s.L,vol:Math.round(s.V),rw:s.rung<LADDER.length?s.rung:null,lr:s.lrung,alt:s.alt,qn:s.qn,ne:s.ne||0,sp:s.sp||null,lt:s.lt||null,bl:s.bL>0?{L:s.bL,V:s.bV}:null,cont:true,mid:true,bs:sg.bs,o:sg.o,rec:null,...(sg.z?{z:sg.z}:{})});
+  else Object.assign(c,sg.cfg,{past,start:mon,long:s.L,vol:s.V,rw:s.rung<LADDER.length?s.rung:null,lr:s.lrung,alt:s.alt,qn:s.qn,ne:s.ne||0,sp:s.sp||null,lt:s.lt||null,bl:s.bL>0?{L:s.bL,V:s.bV}:null,cont:true,mid:true,bs:sg.bs,o:sg.o,rec:null,...(sg.z?{z:sg.z}:{})});
   c.races=races;
   return plan;
 }

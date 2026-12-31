@@ -508,6 +508,26 @@ test('never more than three weeks without an easy week, and a rebuild keeps them
   }
 });
 
+test('a plan is the same when it is reopened later', () => {
+  const r = random(31), plan = g => g.weeks.map(w => [w.start, !!w.cut, w.days.map(d => d.it.filter(i => isRun(i) || i.t === 'race').map(i => i.t + i.m))]);
+  for (let j = 0; j < 400; j++) {
+    const c = runner(E, r), weeks = E.generate(copy(c)).weeks, day = weeks[1 + r.int(weeks.length - 1)].start;
+    A.deepEqual(plan(E.allWeeks(E.anchor({cfg: copy(c), frozen: [], done: {}}, day))), plan({weeks}), 'reopened ' + day + ' ' + JSON.stringify(c.races));
+  }
+});
+
+test('a race in the last week before the goal takes the long run the day before', () => {
+  for (const pri of ['B', 'C']) for (const mi of [5, 13.109]) {
+    const c = config(E, {races: [race(E, 14, 13.109), {name: 'Sunday race', date: E.addD(START, 7 * 12 + 6), mi, pri}]}), days = flat(E.generate(c).weeks), i = days.findIndex(d => d.it.some(x => x.n === 'Sunday race'));
+    A(i > 0 && !days[i - 1].it.some(x => x.t === 'long'), pri + mi + ': no long run on Saturday'); A(!days[i].it.some(isRun), 'no other run that day');
+  }
+});
+
+test('an easy week moves off a long C race when there is room', () => {
+  const at = o => E.generate(config(E, {races: [race(E, 20, 13.109), ...o]})).weeks.map(w => !!w.cut), plain = at([]), w = plain.indexOf(true, 4); // an easy week in the middle of the plan
+  A(w > 0); A(!at([race(E, w + 1, 10, {name: 'C', pri: 'C'})])[w], 'not in the race week');
+});
+
 test('an easy week every third week, for someone who picks it', () => {
   const r = random(17);
   for (let j = 0; j < 300; j++) {
