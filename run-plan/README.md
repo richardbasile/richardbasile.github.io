@@ -108,7 +108,7 @@ Both the time and the miles have to be there before the plan for a longer race s
 - A half marathon at a pace slower than 12:00 a mile needs at least 15 weeks after the base, because its longest run is longer.
 - **Enough time:** the plan starts with weeks that build the base.
 - **Not enough time:** the app won't build the plan, and gives the earliest week that could work.
-- **From zero:** the plan starts with the 12-week program, for a runner on three days a week with enough time: 12 weeks for a 5K or 10K, 14 for 10 miles, 24 for a half (more at a pace slower than 12:00), and longer for a marathon. Otherwise, every run starts at 20 minutes. See [Adding a fourth running day](#adding-a-fourth-running-day) for what comes next.
+- **From zero:** the plan starts with the 12-week program, for a runner on three days a week with enough time: 12 weeks for a 5K or 10K, 14 for 10 miles, 24 for a half (more at a pace slower than 12:00), and longer for a marathon. Otherwise, every run starts at 20 minutes. A fourth day can start in the first easy week after the program, if the race is at least 8 weeks away.
 - **Two goal races:** the second one is checked too, from where training picks up after recovery from the first.
 - Races are checked when they're added. After an update, races already in a plan are checked too, but the runner decides whether to rebuild the plan.
 
@@ -134,6 +134,7 @@ Both the time and the miles have to be there before the plan for a longer race s
 - **The weekly total** aims to grow by 10% or 15 minutes at most, whichever is more. Some weeks grow faster: when the plan began below what the runner does now, and in the 50K's tired-legs weeks.
 - With time to spare, growth is spread out evenly instead of going as fast as it can.
 - **Every fourth week is an easy one,** or every third if the runner picks that, for an older runner or anyone who needs more recovery. The long run drops to about 70% and the week to about 75%. There's no speed work.
+  - If it would land on a B race under 10 miles, it moves to the week before, because the race takes the long run's place.
 - **When a marathon's longest run is over 3 hours,** the week before it is an easy week. A 50K has its own easy weeks near the race.
 
 ### 5. Fill in the week
@@ -142,20 +143,13 @@ Both the time and the miles have to be there before the plan for a longer race s
   - The kind depends on the race: short, hard repeats for a 5K, a mix of comfortably hard and hard for a 10K, comfortably hard for a 10-mile or half, and comfortably hard and marathon effort for a marathon or 50K.
   - Hard workouts with 1 or 2 min repeats can be run on flat ground or up a gentle hill, at the same time and effort. The runner chooses on the day, and the plan stays the same.
   - Workouts move up one step at a time, with at least 10 easy minutes before and after.
+  - It waits four weeks after a runner goes from three days to four.
   - Long plans add a light one every other week during the base, after 12 weeks of running without walk breaks and four weeks at four days.
 - **Strides** go on one easy run a week from week 3, once weekday runs have no walk breaks.
 - **Run/walk:** someone who already runs with walk breaks keeps the same interval through race day, unless they choose to build to continuous.
   - Building moves up one step each week that isn't easy, from 30 seconds of running to 40 minutes, and then the walk breaks end. Long runs stay one step behind.
 - **Cross-training** is about as long as that week's average weekday run, from 15 to 60 minutes.
 - **Strength** is half the sets in an easy week. The heavy program changes to one maintenance lift a week for up to the last six weeks before the taper, and stops the week of the race.
-
-#### Adding a fourth running day
-A runner on three days can plan a fourth ahead of time, or the app suggests it when three weeks have gone well.
-- **For a goal of 10 miles or more,** it can start in any week without a race, at least 8 weeks before the goal. It needs two weeks without walk breaks first, and enough running that every weekday run is still 20 minutes. From zero, that's the third week after the 12-week program at the earliest.
-- **For a shorter goal,** it waits for an easy week at least 12 weeks before the goal, or 8 weeks before it after the 12-week program.
-- **It can't start** within three weeks of a B race of 10 miles or more.
-- **Speed work waits four weeks** after the day is added.
-- **"Not yet"** moves it at least two weeks, when there's a later week that works.
 
 ### 6. Taper, race, and recover
 - **Taper:** compared with the last full week, the first taper week is about two-thirds to three-quarters as much running. A marathon's or 50K's second one is about half to 60%. Race week is about 20–35%, not counting the race. The day before the race is rest. A speed workout is 60 min at most in the first taper week, and 50 in the second.

@@ -31,6 +31,7 @@ These are general coaching choices, not medical advice.
   - Turned down: using the old rule as a backup when time is short. The rule should be consistent.
 - **The long run should be about half of the week at most.** It used to reach 55% on a three-day half marathon plan and 54% on a four-day marathon plan. The other runs get longer first, up to an average of 75 minutes. The app warns past 55%, because a few weeks just over half are normal while the other runs catch up.
 - **Easy weeks come every fourth week, and the runner can pick every third.** It doesn't ask for an age, because recovery differs from person to person.
+- **An easy week comes before a B race, not on it.** The race takes the long run's place, so an easy week on top of it wasn't a rest from long efforts. After the 12-week program, a runner with a B race in week 17 went eight weeks without a shorter long run. A B race of 10 miles or more already had its own lighter week before it.
 - **Speed workouts get shorter in the taper,** 60 minutes and then 50. A marathon plan used to keep its longest one, 80 minutes, in the first taper week.
 - **The long run has a cap:** 1 h 15 min for a 5K, 1 h 30 min for a 10K, and 1 h 45 min for 10 miles, at any pace. Past that, the extra recovery usually costs more than the run adds.
 - **Half marathon: 2 h, or up to 2 h 30 min to reach 10 miles.** At 14:00 a mile, 2 hours is only 8 miles.
@@ -79,9 +80,8 @@ These are general coaching choices, not medical advice.
 - **Five days: Tuesday, Wednesday, Thursday, Saturday, and Sunday,** with cross-training on Monday and rest on Friday.
 - **Moving the long run moves the running day.** Before, picking Sunday kept Saturday too, which added a running day.
 - **The app preselects three or four, never five.** Five is for people who already run five days, or have handled four well.
-- **For a goal of 10 miles or more, a fourth day doesn't wait for an easy week.** It used to, and with spring races and a summer goal, a runner starting from zero in January wasn't offered one until August. The plan sets the week's total, so a new day mostly splits up the same running. For a 5K or 10K the day is optional, so it still waits.
-  - It comes at least two weeks after walk breaks end, so the two changes don't happen together.
-  - Speed work waits four weeks after the day is added, for the same reason. It's the same wait that light speed work already had. These numbers are judgment calls.
+- **Speed work waits four weeks after a fourth day is added,** so the two don't start together. It's the same wait that light speed work already had. The number is a judgment call.
+- **A fourth day is added in an easy week.** The runner's legs are freshest then, and not much is lost if it goes badly. Turned down: any week without a race, for a goal of 10 miles or more. Moving the easy week ahead of a B race solved the problem that was meant to fix.
 - **A fourth day can be planned ahead.** The year is built as if it happens, and the app asks when that week comes: start it, not yet, or stay at three.
 - **A slow marathoner on four days gets a suggestion to add a fifth,** when the race would take more than 4 1/2 hours at easy pace. It helps more than a longer long run. It's never required.
 
