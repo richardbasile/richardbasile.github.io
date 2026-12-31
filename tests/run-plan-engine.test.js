@@ -200,7 +200,7 @@ test('run/walk: stretches build to 40 minutes before the walk breaks end, and br
 test('from zero: a fourth day can start in the first easy week after the program', () => {
   for (const [mi, n] of [[6.214, 28], [13.109, 28], [26.219, 40]]) {
     const c = config(E, {vol: 0, long: 0, rw: 0, lay: E.suggest('hv', 3), races: [race(E, n, mi, mi > 10.5 ? {bq: 1} : {})]}), first = E.goodWeeks({cfg: c, frozen: []}, E.addD(START, 7))[0], at = E.diff(START, first) / 7;
-    A(at >= 12 && at < 20, `${mi} mi: week ${at + 1}`); A(E.diff(first, c.races[0].date) >= 56);
+    A(at >= 12 && at < 20, `${mi} mi: week ${at + 1}`); A(E.diff(first, E.monday(c.races[0].date)) >= 49, 'eight weeks, counting race week');
     const weeks = E.generate({...c, next: {from: first, lay: E.suggest('hv', 4)}}).weeks, days = w => w.days.filter(d => d.it.some(i => isRun(i) && !i.sw)).length;
     A.equal(weeks.filter(w => w.phase === 'start').length, 12); A.equal(days(weeks[at - 1]), 3); A.equal(days(weeks[at]), 4);
   }
@@ -211,10 +211,10 @@ test('an easy week comes before a shorter B race, not on it', () => {
   const c = config(E, {start: '2026-12-28', vol: 0, long: 0, rw: 0, lay: E.suggest('hv', 3), races: [on('Quarter', '2027-04-24', 6.55, 'B'), on('10K', '2027-06-12', 6.214, 'C'), on('Summer', '2027-06-26', 13.109, 'A'), on('Fall', '2027-11-13', 13.109, 'A')]});
   const weeks = E.generate(copy(c)).weeks, at = d => weeks.find(w => w.start === d);
   A(at('2027-04-12').cut && !at('2027-04-19').cut, 'the week before the race'); A(at('2027-04-12').long < at('2027-04-05').long);
-  A.equal(E.goodWeeks({cfg: copy(c), frozen: []}, '2026-12-28')[0], '2027-04-12', 'and a fourth day can start then');
+  A.equal(E.goodWeeks({cfg: copy(c), frozen: []}, '2026-12-28')[0], '2027-05-03', 'a fourth day waits for the easy week after the race');
   // rebuilding in race week doesn't make it easy again
   const later = E.allWeeks(E.anchor({cfg: copy(c), frozen: [], done: {}}, '2027-04-19')).weeks.find(w => w.start === '2027-04-19'); A(!later.cut, 'race week after a rebuild');
-  const four = E.generate({...copy(c), next: {from: '2027-04-12', lay: E.suggest('hv', 4)}}).weeks, i = four.findIndex(w => w.start === '2027-04-12');
+  const four = E.generate({...copy(c), next: {from: '2027-05-03', lay: E.suggest('hv', 4)}}).weeks, i = four.findIndex(w => w.start === '2027-05-03');
   A(!items(four.slice(i, i + 4)).some(x => x.t === 'speed'), 'speed work waits four weeks'); A(items(four.slice(i + 4, i + 7)).some(x => x.t === 'speed'), 'then it starts');
 });
 
@@ -352,7 +352,8 @@ test('a planned fourth day only starts in an easy week, clear of races and run/w
     const c = runner(E, r, {lay: E.suggest('hv', 3), prog: 'hv', lvl: 'p2'}), good = E.goodWeeks({cfg: copy(c), frozen: []}, START); if (!good.length) continue;
     const from = r.pick(good), plan = E.generate({...copy(c), next: {from, lay: E.suggest('hv', 4)}}), before = E.generate(copy(c));
     const w = before.weeks.find(x => x.start === from);
-    A(!items([w]).some(i => i.t === 'race' || isRun(i) && i.rw != null));
+    A(!items([w]).some(i => i.t === 'race' || isRun(i) && i.rw != null)); A(w.cut || before.weeks[before.weeks.indexOf(w) - 1].phase === 'recover', 'an easy week');
+    A(!c.races.some(x => x.pri === 'B' && E.monday(x.date) === E.addD(from, 7)), 'not the week before a B race');
     A.equal(JSON.stringify(plan.weeks.filter(x => x.start < from).map(x => x.days)), JSON.stringify(before.weeks.filter(x => x.start < from).map(x => x.days)));
   }
 });

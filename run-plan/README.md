@@ -108,7 +108,7 @@ Both the time and the miles have to be there before the plan for a longer race s
 - A half marathon at a pace slower than 12:00 a mile needs at least 15 weeks after the base, because its longest run is longer.
 - **Enough time:** the plan starts with weeks that build the base.
 - **Not enough time:** the app won't build the plan, and gives the earliest week that could work.
-- **From zero:** the plan starts with the 12-week program, for a runner on three days a week with enough time: 12 weeks for a 5K or 10K, 14 for 10 miles, 24 for a half (more at a pace slower than 12:00), and longer for a marathon. Otherwise, every run starts at 20 minutes. A fourth day can start in the first easy week after the program, if the race is at least 8 weeks away.
+- **From zero:** the plan starts with the 12-week program, for a runner on three days a week with enough time: 12 weeks for a 5K or 10K, 14 for 10 miles, 24 for a half (more at a pace slower than 12:00), and longer for a marathon. Otherwise, every run starts at 20 minutes. A fourth day can start in the first easy week after the program, with at least 8 weeks to go, counting that week and race week. It never starts the week before a B race.
 - **Two goal races:** the second one is checked too, from where training picks up after recovery from the first.
 - Races are checked when they're added. After an update, races already in a plan are checked too, but the runner decides whether to rebuild the plan.
 

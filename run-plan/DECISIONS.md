@@ -83,7 +83,9 @@ These are general coaching choices, not medical advice.
 - **Moving the long run moves the running day.** Before, picking Sunday kept Saturday too, which added a running day.
 - **The app preselects three or four, never five.** Five is for people who already run five days, or have handled four well.
 - **Speed work waits four weeks after a fourth day is added,** so the two don't start together. It's the same wait that light speed work already had. The number is a judgment call.
-- **A fourth day is added in an easy week.** The runner's legs are freshest then, and not much is lost if it goes badly. Turned down: any week without a race, for a goal of 10 miles or more. Moving the easy week ahead of a B race solved the problem that was meant to fix.
+- **A fourth day is added in an easy week.** The runner's legs are freshest then, and not much is lost if it goes badly. Turned down: any week without a race, for a goal of 10 miles or more. With an easy week at least every fourth week, there's one soon enough.
+  - Not the week before a B race. That week is for freshening up, and if something feels off, the runner couldn't tell if it was the new day or the race.
+  - The weeks to the goal are training weeks, counting race week. Counting days ruled out an easy week that was two days short.
 - **A fourth day can be planned ahead.** The year is built as if it happens, and the app asks when that week comes: start it, not yet, or stay at three.
 - **A slow marathoner on four days gets a suggestion to add a fifth,** when the race would take more than 4 1/2 hours at easy pace. It helps more than a longer long run. It's never required.
 

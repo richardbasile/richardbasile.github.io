@@ -1075,29 +1075,31 @@ function rebuild(plan,today){
   return plan;
 }
 /* When to suggest one running day more or fewer. The runner decides: this only says when to ask.
-   wk: weeks looked back on, up and down: share of runs checked off, min: weeks of training first, race: weeks to the goal race,
+   wk: weeks looked back on, up and down: share of runs checked off, min: weeks of training first, race: weeks to the goal race, counting this one and race week,
    b: weeks clear of a long B race, drop: weeks to wait after dropping a day, snooze: weeks before asking about fewer days again,
    flex: weeks with a run on the flexible day that show the runner already runs an extra day,
    need: weeks to the goal race when its distance needs another running day (days in CLS) */
 const ASK={wk:3,up:.8,down:.6,min:12,race:12,b:3,raceDown:3,drop:8,snooze:3,flex:2,need:8};
 const raceName=mi=>cls(mi).name.replace('10-mile','10 miler');
+/* training weeks from the week of this date through race week, counting both. And is there a B race the next week? Then it's a week to freshen up, not to add a day */
+const weeksTo=(d,A)=>diff(monday(d),monday(A.date))/7+1,bNext=(c,mon)=>c.races.some(r=>r.pri==='B'&&monday(r.date)===addD(mon,7));
 function advise(plan,today){
   const c=plan.cfg,mon=monday(today),v=plan.adv||{},ws=allWeeks(plan).weeks,i=ws.findIndex(w=>w.start===mon),A=goals(c).find(r=>r.date>=today);
   if(i<ASK.wk||!A)return null;
-  const w=ws[i],prev=ws.slice(i-ASK.wk,i),plain=x=>['prep','base','build'].includes(x.phase),n=c.lay.run.length,to=diff(today,A.date);
+  const w=ws[i],prev=ws.slice(i-ASK.wk,i),plain=x=>['prep','base','build'].includes(x.phase),n=c.lay.run.length,to=diff(today,A.date),tw=weeksTo(today,A);
   const no=k=>v['no'+k]&&today<=v['no'+k],rd=runDays(c.lay).length,need=rd<cls(A.mi).days,its=w.days.flatMap(d=>d.it);
   const longB=c.races.some(r=>r.pri==='B'&&r.mi>=LONG_B&&Math.abs(diff(r.date,today))<=7*ASK.b);
   /* a good week to add a day: the start of the week, no race, no run/walk, and no recent drop */
-  const okWeek=!c.next&&plain(w)&&dow(today)<=2&&!its.some(x=>x.t==='race'||RUNS.includes(x.t)&&x.rw!=null)&&!longB&&v.upAt!==mon&&!(v.drop&&diff(v.drop,mon)<7*ASK.drop);
+  const okWeek=!c.next&&plain(w)&&dow(today)<=2&&!its.some(x=>x.t==='race'||RUNS.includes(x.t)&&x.rw!=null)&&!longB&&!bNext(c,mon)&&v.upAt!==mon&&!(v.drop&&diff(v.drop,mon)<7*ASK.drop);
   /* training for a longer race has just started after recovery. That week is already lighter */
-  if(need&&okWeek&&prev[prev.length-1].phase==='recover'&&to>=7*ASK.need&&!no('Need'))return{k:'up',n:rd+1,need:A.name,dist:raceName(A.mi),first:1};
+  if(need&&okWeek&&prev[prev.length-1].phase==='recover'&&tw>=ASK.need&&!no('Need'))return{k:'up',n:rd+1,need:A.name,dist:raceName(A.mi),first:1};
   if(!plain(w)||!prev.every(plain))return null;
   const key=runKey,isRun=x=>(RUNS.includes(x.t)&&!x.sw)||x.t==='race';
   const runs=prev.map(w=>w.days.flatMap(d=>d.it.filter(isRun).map(x=>full(plan,d,x)))),all=runs.flat(),did=all.filter(Boolean).length;
   if(!all.length)return null;
   const share=did/all.length;
   if(need||rd===3&&n===3){
-    if(w.cut&&okWeek&&share>=ASK.up&&(need?to>=7*ASK.need&&!no('Need'):diff(ws[0].start,mon)>=7*ASK.min&&to>=7*ASK.race&&!no('Up'))){
+    if(w.cut&&okWeek&&share>=ASK.up&&(need?tw>=ASK.need&&!no('Need'):diff(ws[0].start,mon)>=7*ASK.min&&tw>=ASK.race&&!no('Up'))){
       const fx=prev.filter(w=>w.days.some(d=>d.it.some(x=>x.sw&&x.t==='run'&&plan.done[key(d,x)]))).length;
       return{k:'up',n:rd+1,did,of:all.length,fx:fx>=ASK.flex?fx:0,...(need?{need:A.name,dist:raceName(A.mi)}:{})}}
     return null;
@@ -1166,12 +1168,12 @@ function goodWeeks(plan,mon){
   return ws.filter((w,i)=>{
     if(w.start<mon||i<ASK.wk||!plain(w))return false;
     const A=goals(c).find(r=>r.date>=w.start);if(!A)return false;
-    const need=cls(A.mi).days>3,to=diff(w.start,A.date),its=w.days.flatMap(d=>d.it),prev=ws.slice(i-ASK.wk,i);
-    if(its.some(x=>x.t==='race'||RUNS.includes(x.t)&&x.rw!=null)||c.races.some(r=>r.pri==='B'&&r.mi>=LONG_B&&Math.abs(diff(r.date,w.start))<=7*ASK.b))return false;
-    if(need&&prev[prev.length-1].phase==='recover')return to>=7*ASK.need;
+    const need=cls(A.mi).days>3,tw=weeksTo(w.start,A),its=w.days.flatMap(d=>d.it),prev=ws.slice(i-ASK.wk,i);
+    if(its.some(x=>x.t==='race'||RUNS.includes(x.t)&&x.rw!=null)||c.races.some(r=>r.pri==='B'&&r.mi>=LONG_B&&Math.abs(diff(r.date,w.start))<=7*ASK.b)||bNext(c,w.start))return false;
+    if(need&&prev[prev.length-1].phase==='recover')return tw>=ASK.need;
     /* someone who began with the 12-week program can add the day in the first easy week after it, whatever the race */
     const began=ws.slice(0,i).some(x=>x.phase==='start');
-    return w.cut&&prev.every(x=>plain(x)||began&&x.phase==='start')&&(need||began?to>=7*ASK.need:to>=7*ASK.race&&diff(ws[0].start,w.start)>=7*ASK.min);
+    return w.cut&&prev.every(x=>plain(x)||began&&x.phase==='start')&&(need||began?tw>=ASK.need:tw>=ASK.race&&diff(ws[0].start,w.start)>=7*ASK.min);
   }).map(w=>w.start);
 }
 /* the first good week in a build for a race that gains from it, or else the first one */
