@@ -71,7 +71,7 @@ def dan(s):
 
 def linda(s):
     """Linda, 66, runs 2 minutes and walks 1. A half at 15:00 a mile, with an easy week every third week"""
-    c, g = setup(s, [('City Half', '2027-06-12', '13.109')], vol=120, long=45, pace='15:00', rw=2, cut=3); w = weeks(g); run = most = 0
+    c, g = setup(s, [('City Half', '2027-06-19', '13.109')], vol=120, long=45, pace='15:00', rw=2, cut=3); w = weeks(g); run = most = 0
     for x in w:
         run = 0 if x['cut'] or x['phase'] in ('taper', 'recover') else run + 1; most = max(most, run if x['phase'] != 'prep' else 0)
     s.check('never goes more than two hard weeks in a row', most <= 2, most); s.check('reaches 10 miles', max(x['long'] for x in w) == 150)
@@ -126,7 +126,7 @@ def amy(s):
     """Amy's 10K moves back four weeks, and then she adds a fall marathon"""
     c, g = setup(s, [('City 10K', '2027-04-10', '6.214')], vol=120, long=45, days=3); old = weeks(g)[:5]; g = s.open(c, APP, monday(6)); go(g, 'races'); g.click('[data-a=raceEdit]')
     pick_date(g, 'rd', '2027-05-08'); g.click('[data-a=raceSave]'); g.click('[data-b=save]'); g.wait_for_timeout(300); s.check('finished weeks stay as they were', weeks(g)[:5] == old and saved(g)['cfg']['races'][0]['date'] == '2027-05-08')
-    go(g, 'races'); add_race(g, 'Fall Marathon', '2027-10-16', '26.219'); g.click('[data-b=save]'); g.wait_for_timeout(300); w = weeks(g); gap = [x for x in w if '2027-05-10' <= x['start']]
+    go(g, 'races'); add_race(g, 'Fall Marathon', '2027-10-23', '26.219'); g.click('[data-b=save]'); g.wait_for_timeout(300); w = weeks(g); gap = [x for x in w if '2027-05-10' <= x['start']]
     s.check('the marathon gets base weeks after the 10K', error(g) == '' and any(x['phase'] == 'prep' for x in gap), error(g)); go(g, 'plan'); s.check('is told three days is few for it', 'four running days for a marathon' in text(g))
 
 

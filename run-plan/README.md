@@ -86,7 +86,7 @@ The race date sets the end of the plan, and everything is counted back from it. 
 |---|---|---|---|---|---|
 | 5K | 8 | 5 | 1 | 1 | 3 |
 | 10K | 10 | 6 | 1 | 1 | 3 |
-| 10-mile | 15 | 7 | 2 | 2 | 3 |
+| 10-mile | 16 | 7 | 2 | 2 | 3 |
 | Half marathon | 14 | 8 | 2 | 2 | 3 |
 | Marathon | 20 | 10 | 3 | 4 | 4 |
 | 50K | 24 | 10 | 3 | 4 | 4 |
@@ -134,7 +134,9 @@ Both the time and the miles have to be there before the plan for a longer race s
 - **The weekly total** aims to grow by 10% or 15 minutes at most, whichever is more. Some weeks grow faster: when the plan began below what the runner does now, and in the 50K's tired-legs weeks.
 - With time to spare, growth is spread out evenly instead of going as fast as it can.
 - **Every fourth week is an easy one,** or every third if the runner picks that, for an older runner or anyone who needs more recovery. The long run drops to about 70% and the week to about 75%. There's no speed work.
-  - If it would land on a B race under 10 miles, it moves to the week before, because the race takes the long run's place.
+  - **There are never more than three weeks in a row without one,** or two if the runner picked every third (three at the start of a plan). Race weeks count toward that. The 12-week program doesn't.
+  - They're planned back from the taper, with an extra one where the weeks don't divide evenly.
+  - One goes before a B race under 10 miles, not on it, because the race takes the long run's place.
 - **When a marathon's longest run is over 3 hours,** the week before it is an easy week. A 50K has its own easy weeks near the race.
 
 ### 5. Fill in the week

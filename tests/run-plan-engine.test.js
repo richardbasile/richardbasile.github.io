@@ -80,7 +80,7 @@ test('a goal without a race gets a sensible day', () => {
   const weeks = (o, mi) => E.diff(START, E.monday(E.goalDay(config(E, o), mi))) / 7 + 1, zero = {vol: 0, long: 0, rw: 0, lay: E.suggest('bw', 3)};
   A.deepEqual([3.107, 6.214].map(mi => weeks(zero, mi)), [12, 12]);
   A(weeks(zero, 13.109) >= 20);
-  A.deepEqual([3.107, 6.214, 13.109, 26.219].map(mi => weeks({vol: 165, long: 60}, mi)), [8, 10, 14, 22]);
+  A.deepEqual([3.107, 6.214, 13.109, 26.219].map(mi => weeks({vol: 165, long: 60}, mi)), [8, 10, 14, 23]);
 });
 
 test('from zero: the program comes first, and a later 5K keeps the long run at 45 minutes', () => {
@@ -95,7 +95,7 @@ test('from zero: the program comes first, and a later 5K keeps the long run at 4
   const ten = plan(22, 10), half = plan(26, 13.109, {races: [race(E, 26, 13.109, {bq: 1})]});
   A.deepEqual(ten.slice(0, 12).map(w => w.days), half.slice(0, 12).map(w => w.days), 'a 10-mile and a half have the same 12 weeks');
   A.deepEqual(ten.slice(0, 20).map(w => w.long), half.slice(0, 20).map(w => w.long), 'and the same long runs through week 20');
-  A.equal(Math.max(...ten.map(w => w.long)), 100);
+  A.equal(Math.max(...ten.map(w => w.long)), 90);
 });
 
 test('an hour of running is enough for a 10K at any pace', () => {
@@ -316,7 +316,7 @@ test('the user guide has the same numbers as the app', () => {
     const f = E.FAR[k.name], far = item('How your plan is built', label[k.name]);
     for (const x of f ? [E.h(f.to), f.mi && f.mi + ' miles', f.least && f.least + ' miles', f.max && E.h(f.max)].filter(Boolean) : [E.h(k.peak)]) A(far.includes(x), `${k.name} longest run: ${x} is missing from “${far}”`);
   }
-  A.equal(ideal(10, 12, 60), 12); A.equal(ideal(10, 12, 55), 15); says('How your plan is built', '15 weeks, or 12 if your long run is already an hour');
+  A.equal(ideal(10, 12, 60), 12); A.equal(ideal(10, 12, 55), 16); says('How your plan is built', '16 weeks, or 12 if your long run is already an hour');
   A.equal(ideal(13.109, 12), 14); A.equal(ideal(13.109, 12.5), 18); says('How your plan is built', '14 weeks, or 18 if your easy pace is slower than 12:00 a mile');
   A.equal(ideal(26.219, 13), 20); A.equal(ideal(26.219, 14.2), 22); says('How your plan is built', '20 weeks, or 22 if your easy pace is about 14:00 a mile or slower');
   A.equal(E.capLong(50) - 50, 5); A.equal(E.capLong(85) - 85, 5); A.equal(E.capLong(90) - 90, 10); says('How your plan is built', '5 minutes at most until it reaches 1 h 30 min, then by 10 minutes or 10%');
@@ -492,6 +492,19 @@ test('the long run is about half of the week, or the plan says so', () => {
   }
   A(said > 5);
   const half = E.generate(config(E, {lay: E.suggest('hv', 3), races: [race(E, 16, 13.109, {bq: 1})]})).weeks[13]; A.deepEqual([half.long, half.run], [120, 240]);
+});
+
+test('never more than three weeks without an easy week, and a rebuild keeps them where they are', () => {
+  const r = random(44);
+  for (let j = 0; j < 400; j++) {
+    const c = runner(E, r, r.chance(.3) ? {cut: 3} : {}), most = c.cut ? 2 : 3, weeks = E.generate(copy(c)).weeks, plain = w => ['prep', 'base', 'build'].includes(w.phase); let run = 0;
+    for (const [i, w] of weeks.entries()) { run = plain(w) && !w.cut ? run + 1 : 0; A(run <= most || run === 3 && (i === 2 || ['recover', 'start'].includes(weeks[i - 3].phase)), weeks.map(x => x.phase[0] + (x.cut ? '*' : '')).join(' ') + ' ' + JSON.stringify(c.races)); }
+    if (j % 8) continue;
+    for (let i = 1; i < weeks.length; i += 2) { // reopened on a later Monday
+      const p = E.anchor({cfg: copy(c), frozen: [], done: {}}, weeks[i].start);
+      A.deepEqual(E.allWeeks(p).weeks.map(w => w.start + !!w.cut), weeks.map(w => w.start + !!w.cut), 'rebuilt in week ' + (i + 1));
+    }
+  }
 });
 
 test('an easy week every third week, for someone who picks it', () => {

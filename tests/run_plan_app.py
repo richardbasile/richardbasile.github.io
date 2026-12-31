@@ -296,7 +296,7 @@ def after_update(s):
     g.click('[data-a=rv][data-v=go]'); g.wait_for_timeout(200); s.check('rebuilding starts the program', '12-week program' in text(g) and g.locator('#rv').count() == 0)
     c, g, p = setup('2027-11-13', 80, 30); s.check('below the base: offers base weeks', re.search(r'\d+ weeks to build your base', g.inner_text('#rv')) is not None, g.inner_text('#rv'))
     c, g, p = setup('2027-11-13', 165, 60); s.check('with the base, the plan is the same, so no card', g.locator('#rv').count() == 0, g.locator('#rv').count() and g.inner_text('#rv'))
-    c, g, p = setup('2027-10-09', 45, 15, '31.069', '2027-01-13', '8:00'); g.locator('.chk').first.click(); card = g.inner_text('#rv')
+    c, g, p = setup('2027-10-16', 45, 15, '31.069', '2027-01-13', '8:00'); g.locator('.chk').first.click(); card = g.inner_text('#rv')
     s.check('a plan that gets there too late: offers more weeks to build it', 'Rebuild your plan' in card and re.search(r'\d+ weeks to build your base', card) is not None and 'too late' in card and s.fits(g), card)
     s.check('nothing has changed yet', saved(g)['cfg'] == p['cfg']); done = saved(g)['done']; g.click('[data-a=rv][data-v=go]'); g.wait_for_timeout(200); q = saved(g)
     s.check('updating adds base weeks, and keeps finished weeks and check-offs', 'Building your base' in text(g) and len(q['frozen']) == 2 and q['done'] == done and g.locator('#rv').count() == 0)
