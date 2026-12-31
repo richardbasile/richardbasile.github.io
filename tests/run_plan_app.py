@@ -292,7 +292,7 @@ def program_names(s):
         t = text(g)
         if '12-week program' not in t or 'Long run' in t or 'ongest' in t or t.count('Easy run') < 3 or not s.fits(g): bad.append((i + 1, t[:300]))
         g.click('[data-a=wk][data-v="1"]')
-    s.check('program weeks have easy runs only', not bad, bad[:2]); s.check('the first long run comes after it', 'Long run' in text(g) and 'Longest run' not in text(g))
+    s.check('program weeks have easy runs only', not bad, bad[:2]); tile = g.locator('.tile small').first.inner_text(); g.click('[data-a=wk][data-v="-1"]'); s.check('the total says Run/walk while there are walk breaks', (g.locator('.tile small').first.inner_text(), tile) == ('Run/walk', 'Running')); g.click('[data-a=wk][data-v="1"]'); s.check('the first long run comes after it', 'Long run' in text(g) and 'Longest run' not in text(g))
     g.evaluate('window.print=()=>{}'); go(g, 'plan'); s.check('the full plan fits', s.fits(g) and 'longest' not in text(g)); g.click('[data-a=print]')
     rows = g.evaluate("[...document.querySelectorAll('#print tbody tr')].map(r=>r.textContent)"); s.check('and so does the PDF', not any('Long run' in r for r in rows if '12-week program' in r) and any('Long run' in r for r in rows))
 

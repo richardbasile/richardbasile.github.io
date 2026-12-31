@@ -95,7 +95,7 @@ These are general coaching choices, not medical advice.
 
 ## Starting from zero
 - **A 5K or 10K starts with the 12-week Beginner Runner Program, run for run.** The app used to take 14 weeks and build to 75 minutes, which was too much for a first 5K and didn't match the web page. The two have to match.
-- **Every run in the program is an easy run.** The app used to call the third one a long run, even at 20 minutes. The app doesn't show a longest run for those weeks either, because the minutes include walk breaks: 40 min, a 2 min walk, and 10 min isn't a 52 min run. The first long run comes after the program.
+- **Every run in the program is an easy run.** The app used to call the third one a long run, even at 20 minutes. The app doesn't show a longest run for those weeks either, because the minutes include walk breaks: 40 min, a 2 min walk, and 10 min isn't a 52 min run. For the same reason, the week's total is called Run/walk in any week with walk breaks. The first long run comes after the program.
 - **It's three running days, even for someone who wants four.** They add the fourth after the program. The app's own run/walk steps made the long run longer and the stretches longer at the same time, so long runs went from 20-minute stretches one week to over an hour without a break the next. The program holds the long run steady while the stretches catch up.
 - **A 10-mile starts with it too, with at least 14 weeks.** The first 20 weeks of a longer plan have the same long runs as a half marathon, so a new runner can start before choosing.
 - **The program is an exception to the 5-minute rule.** Three of its long runs grow by more: weeks 6, 7, and 12. Most of them have walk breaks, and changing them would mean the app no longer matches the web page.
