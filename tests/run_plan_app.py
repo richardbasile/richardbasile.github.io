@@ -290,10 +290,10 @@ def program_names(s):
     c = s.phone(320); g = s.open(c, APP, DAY1); add_race(g, 'Fall Half', '2027-11-13', '13.109'); next_step(g); running(g, 0); finish_setup(g); go(g, 'week'); g.wait_for_selector('.wn'); bad = []
     for i in range(12):
         t = text(g)
-        if '12-week program' not in t or 'Long run' in t or 'Longest run' not in t or t.count('Easy run') < 3 or not s.fits(g): bad.append((i + 1, t[:300]))
+        if '12-week program' not in t or 'Long run' in t or 'ongest' in t or t.count('Easy run') < 3 or not s.fits(g): bad.append((i + 1, t[:300]))
         g.click('[data-a=wk][data-v="1"]')
     s.check('program weeks have easy runs only', not bad, bad[:2]); s.check('the first long run comes after it', 'Long run' in text(g) and 'Longest run' not in text(g))
-    g.evaluate('window.print=()=>{}'); go(g, 'plan'); s.check('the full plan fits', s.fits(g) and 'longest 20 min' in text(g)); g.click('[data-a=print]')
+    g.evaluate('window.print=()=>{}'); go(g, 'plan'); s.check('the full plan fits', s.fits(g) and 'longest' not in text(g)); g.click('[data-a=print]')
     rows = g.evaluate("[...document.querySelectorAll('#print tbody tr')].map(r=>r.textContent)"); s.check('and so does the PDF', not any('Long run' in r for r in rows if '12-week program' in r) and any('Long run' in r for r in rows))
 
 

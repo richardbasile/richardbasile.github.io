@@ -96,7 +96,7 @@ select{font:inherit;font-size:16px;color:inherit;height:44px;border:1px solid va
 .wn{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;text-align:center}
 .wn h2{font-size:34px}.wn p{margin:0;color:var(--mut);font-size:15px}.wn button{font-size:22px;font-weight:700}.wn button:disabled{opacity:.3;cursor:default}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
-.tile{background:var(--card);border-radius:12px;padding:10px 12px}.tile small{display:block;font-size:13px;font-weight:600;color:var(--mut)}
+.tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{background:var(--card);border-radius:12px;padding:10px 12px}.tile small{display:block;font-size:13px;font-weight:600;color:var(--mut)}
 .tile b{display:block;font-family:"Barlow Condensed",Barlow,sans-serif;font-size:25px;line-height:1.1}
 .day{border-top:3px solid var(--ink);padding:10px 0 14px}
 .day.today{border-top-color:var(--acc)}
@@ -167,7 +167,7 @@ button.q{display:block;background:none;padding:6px 0;margin:-4px 0;min-height:36
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Export and backup</button>
 <button data-nav="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>User guide</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button></div>
-<p class="ver">Version 77</p>
+<p class="ver">Version 78</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <!-- the user guide. Change it here when the app changes -->
@@ -1453,7 +1453,7 @@ function compareHTML(now,then,adj){
     return o.length?o.join(', then '):l[0].days.some(d=>d.it.some(isRW))?'Run/walk, moving up a step at a time':'Easy runs that get longer'};
   if(adj){
     const long=w=>{const x=w.days.flatMap(d=>d.it).find(x=>x.t==='long');return x?isRW(x)?E.runText(x):amt(x):'None'},end=l=>{const w=l.filter(w=>w.phase==='start').pop();return w?fd(E.addD(w.start,6)):'Done'};
-    row(a[0].phase==='start'?'Longest run this week':'Long run this week',long(a[0]),long(b[0]));row('Total running this week',wkRun(a[0]),wkRun(b[0]));if(adj==='repeat')row('Program ends',end(a),end(b));
+    row(a[0].phase==='start'?`${E.DN[now.cfg.lay.long]}’s run this week`:'Long run this week',long(a[0]),long(b[0]));row('Total running this week',wkRun(a[0]),wkRun(b[0]));if(adj==='repeat')row('Program ends',end(a),end(b));
   }else row('How it starts',start(a),start(b));
   const i=adj?0:b.reduce((m,w,j)=>w.phase==='start'||w.phase==='prep'?j:m,-1);if(i>0&&a[i])row(`Total running, week of ${fd(b[i].start)}`,wkRun(a[i]),wkRun(b[i]));
   /* the longest run before the next race, and before the goal race */
@@ -1716,7 +1716,7 @@ function weekRows(ws,cur,btn){
   ws.forEach((w,i)=>{
     if(w.phase!==ph){ph=w.phase;let j=i;while(j<ws.length&&ws[j].phase===ph)j++;o+=`<h3 class="ph">${PH[ph]||''}<span>${j-i} week${j-i===1?'':'s'}</span></h3>`}
     const rs=w.days.flatMap(d=>d.it.filter(x=>x.t==='race'));
-    o+=`<${btn?`button data-a="open" data-i="${i}"`:'div'} class="wr${i===cur?' now':''}"><b>${i+1}</b><span>${fd(w.start)} – ${fd(E.addD(w.start,6))}${i===cur?' · this week':''}<small>${w.cut?' · easy week':''}${w.hold?' · repeat':''}</small>${rs.length?'<br>'+rs.map(r=>`<span class="rb ${esc(r.pri)}">${esc(r.n)}</span>`).join(''):''}<span class="vb"><i style="width:${(+w.run/mx*100).toFixed(1)}%"><i style="width:${w.run&&w.phase!=='start'?(w.long/w.run*100).toFixed(1):0}%"></i></i></span></span><span class="r">${wkRun(w)}<br><small>${w.long?(w.phase==='start'?'longest ':'long ')+wkLong(w):''}</small></span></${btn?'button':'div'}>`;
+    o+=`<${btn?`button data-a="open" data-i="${i}"`:'div'} class="wr${i===cur?' now':''}"><b>${i+1}</b><span>${fd(w.start)} – ${fd(E.addD(w.start,6))}${i===cur?' · this week':''}<small>${w.cut?' · easy week':''}${w.hold?' · repeat':''}</small>${rs.length?'<br>'+rs.map(r=>`<span class="rb ${esc(r.pri)}">${esc(r.n)}</span>`).join(''):''}<span class="vb"><i style="width:${(+w.run/mx*100).toFixed(1)}%"><i style="width:${w.run&&w.phase!=='start'?(w.long/w.run*100).toFixed(1):0}%"></i></i></span></span><span class="r">${wkRun(w)}<br><small>${w.long&&w.phase!=='start'?'long '+wkLong(w):''}</small></span></${btn?'button':'div'}>`;
   });
   return '<p class="key"><span><i class="l"></i>Long run</span><span><i></i>Other running and races</span></p>'+o;
 }
@@ -1795,7 +1795,7 @@ function weekHTML(){
       :`<p><b>Would ${v.n} running days fit better?</b></p><p>You finished ${v.did} of ${v.of} runs in the last three weeks. ${v.n} runs you can keep up with will do more for you than ${now} you can’t. If you ran and didn’t check them off, ignore this.</p><p>Been sick, hurt, or away? <a href="#start">Update your current running</a> instead.</p>`}<div class="lk">${bt(v.k,v.k==='flex'?'See the lighter week':`See the ${v.n}-day week`)}${bt('later','Ask me later')}${bt('no',v.k==='flex'||v.fx?'Keep my week':`Stay at ${now}`)}</div></div>`}
   }
   o=rv+o+`<div class="wn"><button data-a="wk" data-v="-1" aria-label="Previous week"${i?'':' disabled'}>‹</button><div><h2>Week ${i+1} of ${tot}</h2><p>${fd(w.start)} – ${fd(E.addD(w.start,6))} · ${PH[w.phase]||''}${w.cut?' · easy week':''}${w.hold?' · repeat':''}</p></div><button data-a="wk" data-v="1" aria-label="Next week"${i<tot-1?'':' disabled'}>›</button></div>`;
-  o+=`<div class="tiles"><div class="tile"><small>Running</small><b>${wkRun(w)}</b></div><div class="tile"><small>${w.phase==='start'?'Longest run':'Long run'}</small><b>${w.long?wkLong(w):'None'}</b></div><div class="tile"><small>${a.nr?'To goal day':'To goal race'}</small><b>${left<0?'Done':left===0?'Today':left<14?left+' day'+(left===1?'':'s'):Math.floor(left/7)+' weeks'}</b></div></div>`;
+  o+=`<div class="tiles${w.phase==='start'?' t2':''}"><div class="tile"><small>Running</small><b>${wkRun(w)}</b></div>${w.phase==='start'?'':`<div class="tile"><small>Long run</small><b>${w.long?wkLong(w):'None'}</b></div>`}<div class="tile"><small>${a.nr?'To goal day':'To goal race'}</small><b>${left<0?'Done':left===0?'Today':left<14?left+' day'+(left===1?'':'s'):Math.floor(left/7)+' weeks'}</b></div></div>`;
   if(nx?.from===w.start&&!nx.due)o+='<p class="sm">Your fourth running day is planned to start this week. The app will check that you’re ready.</p>';
   if(i!==ci)o+='<div class="lk"><button data-a="now">Go to this week</button></div>';
   w.days.forEach((d,j)=>{
