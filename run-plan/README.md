@@ -55,6 +55,7 @@ The app has its own guide: open the menu and tap **User guide**. It's in `<templ
 
 ### While you train
 - **Log your runs, and the plan adapts to you.** If missed or shortened runs add up, the app offers a plan that starts from what you've been running. Logging is optional. Without it, the app assumes you're following the plan. One tap checks off a run as planned. If you ran more or less, tap the time and enter your minutes, or miles if the run is in miles. Race plans use what you logged. Check-offs also help the app decide when to suggest adding or dropping a running day.
+- **Add a note** to today's run or race, or to a past one, even if you skipped it. Notes never change the plan.
 - **Repeat a week** if it was rough, or switch a cross-training day to an easy run.
 - **Change anything later.** Finished weeks stay as they were, and the plan rebuilds from the current week.
 - **Plan a fourth running day** ahead of time. The app asks if you're ready when that week comes. If its week stops being a good one, such as after an update, the app moves it to the closest week that works and says so.
@@ -237,6 +238,7 @@ This app was called Training Plan, at `/training-plan/`, through version 49. Tha
 
 ### Saved plan
 The plan is in `trainplan.v1` in the browser's storage. Two copies of the app can be open, so `pull` takes in the other copy's changes. A plan that can't be read is set aside in `trainplan.v1.bad`.
+Notes are in `notes`, by date and kind of run, with the same keys as `done`. If a rebuild takes that run off the day, the note still shows there.
 
 ### Where the training rules are
 The first script in `index.html` holds the rules and has no page code in it.

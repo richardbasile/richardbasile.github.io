@@ -366,6 +366,22 @@ def guide(s):
         if link.startswith('../'): s.check('page exists: ' + link, (s.folder / (link[3:].strip('/') + '.html')).exists() or (s.folder / link[3:]).is_dir())
 
 
+def notes(s):
+    """Notes"""
+    c = s.phone(); g = s.open(c, APP, DAY1); add_race(g, 'Half', '2027-04-24', '13.109'); next_step(g); running(g, 120, 45); finish_setup(g); g.close()
+    g = s.open(c, APP, '2027-01-06'); s.check('only on today and past runs', 0 < g.locator('[data-a=nt]').count() < g.locator('.it').count() and all(k[:10] <= '2027-01-06' for k in g.locator('[data-a=nt]').evaluate_all('x=>x.map(b=>b.dataset.k)')))
+    key = g.locator('[data-a=nt]').first.get_attribute('data-k'); box = f'[data-a=nt][data-k="{key}"]'; g.click(box); s.check('the box is ready to type in', g.evaluate('document.activeElement.id') == 'ntx'); g.fill('#ntx', 'Calf <b>tight'); g.locator('.chk').nth(2).click()
+    s.check('checking off something else keeps what you typed', g.input_value('#ntx') == 'Calf <b>tight'); g.click('[data-a=ntSave]'); s.check('saved, and shown', saved(g)['notes'] == {key: 'Calf <b>tight'} and 'Calf <b>tight' in text(g) and s.fits(g)); s.check('the run isn’t checked off by it', key not in saved(g)['done'])
+    g.click(box); g.fill('#ntx', 'Changed'); g.click('[data-a=ntNo]'); s.check('Cancel keeps the old one', saved(g)['notes'][key] == 'Calf <b>tight'); weeks = lambda: g.evaluate("JSON.stringify(JSON.parse(localStorage['trainplan.v1']).cfg)")
+    was = weeks(); g.click(box); g.fill('#ntx', 'Calf tight'); g.click('[data-a=ntSave]'); s.check('the plan doesn’t change', weeks() == was)
+    go(g, 'layout'); g.click('[data-a=preset][data-v="4"]'); g.click('[data-b=save]'); g.wait_for_timeout(300); go(g, 'week'); s.check('a new layout keeps it', saved(g).get('notes') == {key: 'Calf tight'} and 'Calf tight' in text(g)); g.close()
+    g = s.open(c, APP, '2027-01-20'); s.check('weeks later too', saved(g)['notes'] == {key: 'Calf tight'}); g.evaluate("""()=>{const p=JSON.parse(localStorage['trainplan.v1']);p.notes['2027-01-19|speed']='On a day without that run';p.notes.x='bad';p.notes['2027-01-18|run']={};localStorage['trainplan.v1']=JSON.stringify(p)}"""); g.reload(); g.wait_for_timeout(300)
+    s.check('a note shows even if its run is gone', 'On a day without that run' in text(g) and 'from an earlier version of this day' in text(g)); go(g, 'backup')
+    with g.expect_download() as d: g.click('[data-a=export]')
+    f = s.files / 'notes.json'; d.value.save_as(f); n = s.open(s.phone(), APP, '2027-01-20'); go(n, 'backup'); n.set_input_files('#imp', f); n.wait_for_timeout(400); s.check('in a backup, without damaged ones', len(saved(n)['notes']) == 2, saved(n).get('notes'))
+    lost = '[data-a=nt][data-k="2027-01-19|speed"]'; n.click(lost); n.fill('#ntx', ' '); n.click('[data-a=ntSave]'); s.check('clearing it deletes it', len(saved(n)['notes']) == 1 and n.locator(lost).count() == 0)
+
+
 def old_address(s):
     """The old Training Plan address"""
     c = s.phone(); g = s.open(c, 'training-plan/#guide', DAY1); g.wait_for_timeout(400); s.check('a browser goes to the new address', g.url.endswith('/run-plan/#guide'), g.url)
@@ -391,4 +407,4 @@ def updates(s):
 
 
 if __name__ == '__main__':
-    run([first_screen, beginner, race_plan, pdf_walks, run_walk_times, logging, falling_behind, without_logging, miles, base, run_walk, marathon_and_50k, hills, moved_day, program_names, two_copies, after_update, guide, old_address, updates])
+    run([first_screen, beginner, race_plan, pdf_walks, run_walk_times, logging, falling_behind, without_logging, miles, base, run_walk, marathon_and_50k, hills, moved_day, program_names, notes, two_copies, after_update, guide, old_address, updates])

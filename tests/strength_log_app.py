@@ -86,6 +86,29 @@ def links_from_run_plan(s):
     s.check('Run Plan still links here', 'logDo' in page and len(keys) > 5, len(keys))
 
 
+def notes(s):
+    """Notes"""
+    c = s.phone(); g = start(s, SQUATS, phone=c); opened = lambda: list(stored(g, 'sessions').values())
+    add = lambda where: g.locator(where + ' [data-a=ntOpen]').first.click()
+    g.click('[data-k=hv-p2-1]'); wait(g); s.check('no old note yet', g.locator('.nl').count() == 0); g.fill('#ww0_0', '140'); g.locator('#sl0 [data-a=chk]').first.click()
+    add('#sl0'); s.check('the box is ready to type in', g.evaluate("document.activeElement.id") == 'ntx'); g.fill('#ntx', 'Rack at <b>hole 9'); wait(g, 900)
+    s.check('saves as you type', any('hole 9' in json.dumps(w) for w in opened())); g.locator('#sl0 [data-a=chk]').nth(1).click(); s.check('checking off a set keeps it', g.input_value('#ntx') == 'Rack at <b>hole 9')
+    add('#sl1'); s.check('one box at a time', g.locator('#ntx').count() == 1 and 'Rack at <b>hole 9' in g.inner_text('#sl0')); g.click('[data-a=ntDone]')
+    g.locator('.wno [data-a=ntOpen]').click(); g.fill('#ntx', 'Slept badly'); g.click('[data-a=ntDone]'); s.check('Done goes back to the link', g.evaluate("document.activeElement.dataset.a") == 'ntOpen' and s.fits(g))
+    g.reload(); wait(g, 400); g.click('[data-k=hv-p2-1]'); wait(g); s.check('survives a reload', 'hole 9' in text(g) and 'Slept badly' in text(g)); g.click('[data-b=finish]'); wait(g, 400)
+    if g.is_visible('#ask'): g.click('#ask [data-k=no]'); wait(g, 400)
+    s.check('home says it has notes', '2 notes' in text(g)); g.click('[data-k=hv-p2-1]'); wait(g); s.check('shows next time, above the sets', 'hole 9' in g.inner_text('#sl0 .nl')); g.click('[data-a=home]'); wait(g)
+    go(g, 'history'); s.check('history shows the workout note', 'Slept badly' in text(g)); g.locator('.hw2').first.click(); wait(g); s.check('both are in the workout', 'hole 9' in text(g) and 'Slept badly' in text(g) and s.fits(g))
+    g.locator('[data-a=ntOpen]').first.click(); g.fill('#ntx', ''); g.click('[data-a=ntDone]'); wait(g, 900); s.check('clearing it deletes it', 'Slept badly' not in json.dumps(opened()))
+    g.locator('.dx [data-a=ntOpen]').first.click(); g.fill('#ntx', 'Hole 10'); wait(g, 900); g.reload(); wait(g, 400); s.check('edited in history', 'Hole 10' in json.dumps(opened()))
+    go(g, 'progress'); g.click('[data-n="Back squat"]'); wait(g); s.check('with the exercise’s history', 'Hole 10' in text(g)); go(g, 'backup')
+    with g.expect_download() as d: g.click('[data-a=export]')
+    f = s.files / 'notes.json'; d.value.save_as(f); n = s.open(s.phone(), APP); go(n, 'backup'); n.set_input_files('#imp', f); wait(n, 500); s.check('in a backup', 'Hole 10' in json.dumps(stored(n, 'sessions')))
+    old = workout(30, 'hv-p2-1', 'Heavy Tier 2 · Lift 1', 'Back squat', [('135', '8')] * 3); g = start(s, old, phone=s.phone(320)); g.click('[data-k=hv-p2-1]'); wait(g); g.locator('.wno [data-a=ntOpen]').click(); g.fill('#ntx', 'Skipped, sore shoulder'); g.click('[data-b=finish]'); wait(g, 400)
+    s.check('a workout with only a note is kept', len(history(g)) == 2 and 'Note only' in text(g) and s.fits(g)); g.click('[data-k=hv-p2-1]'); wait(g); s.check('but isn’t counted as a workout', 'Welcome back' in text(g))
+    bad = dict(SQUATS, note={'x': 1}); g = start(s, bad); go(g, 'history'); s.check('a damaged note doesn’t lose the workout', 'Back squat' in text(g))
+
+
 def own_programs(s):
     """Copying a program, building one, and the exercise list"""
     c = s.phone(); g = start(s, SQUATS, phone=c); g.click('[data-a=m-copy]'); wait(g)
@@ -131,4 +154,4 @@ def offline_and_guide(s):
     s.check('guide fits a small phone', s.fits(g)); n = re.search(r'>Version (\d+)<', (s.folder / 'strength-log/index.html').read_text())[1]; s.check('version numbers match', f"strength-log-v{n}'" in (s.folder / 'strength-log/sw.js').read_text())
 
 
-run([logging, more_weight, each_side, links_from_run_plan, own_programs, settings_and_history, two_copies, offline_and_guide])
+run([logging, more_weight, each_side, links_from_run_plan, notes, own_programs, settings_and_history, two_copies, offline_and_guide])

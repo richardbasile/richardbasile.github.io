@@ -127,6 +127,11 @@ main{max-width:720px;margin:0 auto;padding:16px 16px 130px}
 .sa button{background:none;color:var(--mut);font-weight:600;padding:0 10px}
 .dx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .dx span{text-align:right;color:var(--mut)}
+.wno{border-top:3px solid var(--ink);padding:6px 0 18px;margin-top:10px}.nb,.nl{background:var(--card);border-radius:10px;padding:10px 14px;margin-top:8px}.nl{background:light-dark(#fde8e1,#3a2119);margin:0 0 12px}
+.nb small,.nl small{display:block;font-size:14px;font-weight:600;color:var(--mut)}.nl small{color:var(--act)}.nb p,.nl p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.nb label{display:block;font-weight:700;margin-bottom:6px}.nb textarea{display:block;border-color:var(--acc)}.nb>small{font-weight:500;margin:6px 0 8px}.nb>button:not(.txb){background:var(--acc);color:#fff;font-weight:700;padding:0 20px}
+.nr{display:flex;gap:10px;justify-content:space-between;align-items:start}.nr .txb{flex:none}.na{display:inline-flex;align-items:center;gap:8px}.na svg{flex:none}
+.dx .nw{grid-column:1/-1;margin-top:0}.hn{display:block;margin:4px 0 0;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}.hw2 .hn{border-top:1px solid var(--line);padding-top:6px}
 .bkp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
 .bkp button{font-weight:700;border:2px solid var(--dk);background:none}
 .bmsg{margin:10px 0 0;font-size:15px;font-weight:600}
@@ -203,7 +208,7 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup</button>
 <button data-nav="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>User guide</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button></div>
-<p class="ver">Version 31</p>
+<p class="ver">Version 32</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <div id="modal" class="over" hidden><div class="mc" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt"></h3><div id="md" class="tgt"></div><p id="mh" class="hwt"></p><button id="mclose">Close</button></div></div>
@@ -215,11 +220,12 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 <details class="gd"><summary>Weights and warm-ups</summary><ul><li><b>First time?</b> Pick a weight that leaves you 2 or 3 more good reps at the end of each set. That’s what “reps in reserve” means.</li><li><b>Warm-up sets</b> are worked out from your working weight. For a barbell, they show the plates for each side.</li><li><b>Add weight</b> when the app suggests it. That’s after you hit the top of the rep range on every set.</li></ul><p>Set your bar weight, and pounds or kilograms, in <a href="#settings">Settings</a>.</p></details>
 <details class="gd"><summary>Left and right</summary><p>Exercises you do one side at a time have a box for each side. Start with your weaker side and match it on the other. The weaker side counts for your bests and weight suggestions, and Progress tells you if one side keeps falling behind.</p></details>
 <details class="gd"><summary>Add, remove, or skip sets</summary><p>Use + Add set and − Remove set for today only. Next time, you’ll see the usual number again. To change it for good, customize the workout. Sets you don’t check off aren’t counted.</p></details>
+<details class="gd"><summary>Notes</summary><ul><li><b>For an exercise:</b> tap Add note under its sets, such as “rack at hole 9.” You’ll see your last note the next time you do that exercise.</li><li><b>For the whole workout:</b> tap Add workout note at the bottom.</li></ul><p>To change or delete a note later, open the workout in <a href="#history">History</a>.</p></details>
 <details class="gd"><summary>Customize a program</summary><ol><li>On the Workouts page, tap Customize under the workout list. You get a copy of that tier.</li><li>Tap Customize on any workout you want to change. The rest stay as written.</li><li>Change the sets, reps, order, or exercises. Everything saves as you go.</li></ol><p>Go back to the original at any time from the workout’s edit screen.</p></details>
 <details class="gd"><summary>Build your own</summary><p>Tap + Build your own program in <a href="#programs">Programs</a>. Start from a tier or a blank program, then add exercises from the list or your own. Turn on One side at a time for an exercise to log left and right.</p></details>
 <details class="gd"><summary>Use it with Run Plan</summary><p>Links in Run Plan open the right workout and set it up for that week, such as half the sets before a race. If you’ve customized that workout, your version opens. For one you built from scratch, set Use this for on its edit screen.</p><p>If you change tiers here, change it in Run Plan too.</p></details>
 <details class="gd"><summary>Time off</summary><p>After three weeks or more without lifting, the app starts you lighter: 2 sets at about 70% of your previous weights for Heavy, or one round for Bodyweight.</p></details>
-<details class="gd"><summary>History and progress</summary><p><a href="#history">History</a> shows every workout by date. Tap a highlighted day to jump to it. <a href="#progress">Progress</a> has a chart and your bests for each exercise.</p><p><b>Est. 1RM</b> is an estimate of the most you could lift once, based on your weight and reps. Use it to see your trend, not as a weight to try.</p><p>You can delete a finished workout, but you can’t edit it.</p></details>
+<details class="gd"><summary>History and progress</summary><p><a href="#history">History</a> shows every workout by date. Tap a highlighted day to jump to it. <a href="#progress">Progress</a> has a chart and your bests for each exercise.</p><p><b>Est. 1RM</b> is an estimate of the most you could lift once, based on your weight and reps. Use it to see your trend, not as a weight to try.</p><p>You can delete a finished workout or change its notes, but you can’t change its sets.</p></details>
 <details class="gd"><summary>Hide a program</summary><p>Turn programs on or off in <a href="#programs">Programs</a>. Turning one off only hides it. Your history stays.</p></details>
 <details class="gd"><summary>Back up and move phones</summary><p>On an iPhone, install it before you start. Safari can erase what you save if you don’t come back for about a week, but the installed app keeps it.</p><p>Your workouts are saved only on this device. Export a <a href="#backup">Backup</a> now and then. To move to a new phone, export a file, send it to yourself, and import it in the app there.</p></details>
 <details class="gd"><summary>Updates and offline use</summary><p>The app works without a connection once you’ve opened it. It looks for a new version when you open it or come back to it, and updates itself. If you’re in the middle of something, it shows an Update button instead. The version number is at the bottom of the menu.</p></details>
@@ -481,7 +487,9 @@ const fmtD=t=>new Date(t).toLocaleDateString(undefined,{month:'short',day:'numer
 const day0=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
 const ago=t=>{const d=Math.round((day0(Date.now())-day0(t))/864e5);return d<=0?'today':d===1?'yesterday':d+' days ago'};
 const sorted=()=>Object.values(S.sessions).sort((a,b)=>b.t-a.t);
-const finished=()=>sorted().filter(s=>s.end);
+/* a workout can be kept for its note alone. Those are in History, but they aren't a workout done */
+const ended=()=>sorted().filter(s=>s.end),finished=()=>ended().filter(s=>!hasNote(s)||setsDone(s)>0);
+const NOTE=500,noteTxt=o=>typeof o?.note==='string'?o.note.trim():'',notesIn=s=>[s,...logsOf(s)].filter(noteTxt).length,hasNote=s=>notesIn(s)>0;
 /* a workout of the runner's own keeps its plan (spec), so later changes to the workout don't change what was done */
 const slotSpec=(s,n)=>(s.spec||WK[s.k]?.sl||[]).find(x=>x.n===n)||{n,s:[1,1],how:'',o:[O(n,I(n,''))]};
 /* which rules a session follows, and whether it's a strength day. The runner's own workouts carry both */
@@ -615,6 +623,7 @@ function sound(s){
   if(s.spec!=null){const g=Array.isArray(s.spec)?s.spec.map(goodSlot):[null];if(g.includes(null))delete s.spec;else s.spec=g}
   if(s.kind!=null&&s.kind!=='bw'&&s.kind!=='hv')delete s.kind;if(s.from!=null&&!WK[s.from])delete s.from;
   for(const x of s.sl){if(!obj(x)||typeof x.n!=='string')return null;x.logs=x.logs||{};if(!obj(x.logs)||!Object.values(x.logs).every(l=>obj(l)&&Array.isArray(l.sets)&&l.sets.every(obj)))return null}
+  for(const o of [s,...logsOf(s)])if(o.note!=null&&typeof o.note!=='string')delete o.note;
   return s;
 }
 /* what's saved in this browser. Anything unreadable is set aside, not lost */
@@ -648,7 +657,7 @@ function pull(){
   if(!ch)return;
   const c=S.cur;if(c&&!c.draft&&(c.end||S.sessions[c.id]!==c)){clearTimeout(tmr);S.cur=null;if(S.view==='session')return go('home')}
   if(S.view==='detail'&&!S.sessions[S.detail])return go('home');
-  if(S.view!=='guide'&&(!app.contains(document.activeElement)||!['progress','new','program','edit','pick'].includes(S.view))){const y=scrollY;render();scrollTo(0,y)}
+  if(document.activeElement?.dataset.a!=='nt'&&S.view!=='guide'&&(!app.contains(document.activeElement)||!['progress','new','program','edit','pick'].includes(S.view))){const y=scrollY;render();scrollTo(0,y)}
 }
 const wait=(ms,v)=>new Promise(r=>setTimeout(()=>r(v),ms));
 async function initStore(){
@@ -734,7 +743,7 @@ function navTo(t){
   if(location.hash){swapped=true;location.replace(h)}else location.hash=HASH[t];
 }
 function route(){
-  depth();
+  depth();S.nt='';
   const h=location.hash.slice(1);
   if(!modal.hidden)modal.hidden=true;$('#ask').hidden=true;
   const lk=fromLink(h);if(lk){stripHash();leaveSession();S.view='home';render();return openLink(lk)}
@@ -748,7 +757,7 @@ function route(){
   render();
   window.scrollTo(0,S.view==='session'&&S.retY?S.retY:S.pos[S.view]||0);S.retY=0;delete S.pos[S.view];
 }
-Update.setup({busy:()=>!!S.cur||!!S.own,note:()=>S.cur?'The sets you’ve checked off are saved.':'Add your exercise first.',keep:()=>{
+Update.setup({busy:()=>!!S.cur||!!S.own||!!S.nt,note:()=>S.cur?'The sets you’ve checked off are saved.':S.nt?'Your note is saved.':'Add your exercise first.',keep:()=>{
   if(S.cur){clearTimeout(tmr);save(S.cur);return{k:S.cur.k,m:(S.cur.m||[]).filter(x=>!(S.cur.gap&&x==='back'))}}
   return{h:S.view==='home'?'':HASH[S.view],detail:S.detail,ex:S.exName,pid:S.pid,wid:S.wid,nw:S.nw};
 }});
@@ -778,7 +787,7 @@ function render(){
   bar.innerHTML=S.view==='session'?`<div class="in"><span id="rest">${restTxt()}</span><button data-b="discard">Discard</button><button class="fin" data-b="finish">Finish</button></div>`:'';
 }
 function homeHTML(){
-  const p=prog(),l=prefs.lvl[p],fin=finished(),shown=progIds().filter(k=>prefs.on[k]),mine=myProg(p),keys=new Set(shown.flatMap(k=>myProg(k)?.list||W.filter(w=>w.p===k).map(w=>w.k)));
+  const p=prog(),l=prefs.lvl[p],fin=finished(),all=ended(),shown=progIds().filter(k=>prefs.on[k]),mine=myProg(p),keys=new Set(shown.flatMap(k=>myProg(k)?.list||W.filter(w=>w.p===k).map(w=>w.k)));
   /* unfinished workouts that no program on this screen has */
   let h=Install.card()+sorted().filter(s=>!s.end&&!keys.has(s.k)).map(s=>`<div class="resume"><div><b>${esc(s.title)}</b><span>In progress · started ${fmtD(s.t)}</span></div><button data-a="start" data-k="${esc(s.k)}">Resume</button></div>`).join('');
   if(shown.length>3||shown.map(progName).join('').length>28)h+=`<label class="sr" for="psel">Program</label><select id="psel" class="tx psel" data-a="psel">${opts(shown.map(k=>[k,progName(k)]),p)}</select>`;
@@ -790,14 +799,14 @@ function homeHTML(){
   }).join('')+(mine&&!mine.list.length?'<p class="empty">This program has no workouts yet.</p>':'')+'</div>';
   h+=`<button class="bk" style="margin-top:8px" data-a="${mine?'m-prog':my.p.length<MAXP?'m-copy':'m-full'}" data-v="${esc(p)}">${mine?'Edit this program':'Customize '+PR[p].name+' '+PR[p].lv[l]}</button>`;
   h+='<h2 class="hh">Recent workouts</h2><div class="hist">';
-  h+=fin.length?fin.slice(0,5).map(s=>`<button class="hr" data-a="open" data-id="${esc(s.id)}"><span class="hd">${fmtD(s.t)}</span><span><b>${esc(s.title)}</b><small>${nSets(setsDone(s))} · ${mins(s)} min</small></span></button>`).join(''):'<p class="empty">Finished workouts show up here. New to the app? <a href="#guide">Read the guide</a>.</p>';
-  h+='</div>'+(fin.length?'<button class="big s" style="margin-top:12px" data-a="hall">See all history</button>':'');
+  h+=all.length?all.slice(0,5).map(s=>`<button class="hr" data-a="open" data-id="${esc(s.id)}"><span class="hd">${fmtD(s.t)}</span><span><b>${esc(s.title)}</b><small>${meta(s)}</small></span></button>`).join(''):'<p class="empty">Finished workouts show up here. New to the app? <a href="#guide">Read the guide</a>.</p>';
+  h+='</div>'+(all.length?'<button class="big s" style="margin-top:12px" data-a="hall">See all history</button>':'');
   return h;
 }
 function sessionHTML(){
   const s=S.cur,w=wk(s.k)||{sub:''},ls=lastSession(s.k);
   let h=`<button class="bk" data-a="home">← Workouts</button><h2 class="st">${esc(s.title)}</h2><p class="sm">${fmtD(s.t)}${w.sub?' · '+esc(w.sub):''}${ls?' · last time '+fmtD(ls.t):''}</p>${/^hv-p/.test(s.k)&&!(s.m||[]).length?'<p class="sm">In weeks that call for fewer sets, follow your training plan.</p>':''}${modeHTML(s)}`;
-  return h+s.sl.map((_,i)=>slotHTML(i)).join('');
+  return h+s.sl.map((_,i)=>slotHTML(i)).join('')+`<div class="wno">${noteHTML(s,-1,'')}</div>`;
 }
 function modeHTML(s){
   const hv=kindOf(s)==='hv',o=[];
@@ -828,6 +837,8 @@ function itemHTML(i,k,it,sp,multi){
   h+=L?`<button class="last" data-a="hist" data-n="${esc(canon(it.n))}"><b>Last time${L.same?'':' (in another workout)'}</b> · ${fmtD(L.s.t)}: ${esc(setsTxt(L.lg,sU(L.s),u)+uTxt(it.u))} <span class="hl">History ›</span></button>`:`<p class="last">No history yet${ld?'. Start at a weight that feels clearly easy.':''}</p>`;
   if(ld&&L&&L.lg.from&&!lg.from)h+=`<p class="e1">Before your time off: <b>${fw(conv(L.lg.from,sU(L.s),u))} ${u}</b></p>`;
   if(lastE)h+=`<p class="e1">Est. 1RM last time: <b>${fe(lastE,u)} ${u}</b></p>`;
+  const ln=lastNote(it.n);
+  if(ln)h+=`<div class="nl"><small>Your last note · ${fmtD(ln.s.t)}</small><p>${esc(ln.t)}</p></div>`;
   if(ld){
     const lw0=L?topW(L.lg):'';let hint='';
     if(L&&L.same&&lw0&&!/-m$/.test(srcOf(s))&&!['back','half','vol'].some(x=>md(s,x))&&s.t-L.s.t<=AWAY*DAYS){const lw=conv(lw0,sU(L.s),u),st=stepU(u),d=L.lg.sets.filter(z=>z.d);if(d.length>=isets(sp,it)[0]&&d.every(z=>+z.r>=hi(it.r)&&+z.w>=lw0))hint=`<button class="hint" data-a="hint" data-x="${i}" data-k="${k}" data-v="${fw(lw+st)}">You hit ${hi(it.r)} ${it.u==='sec'?'seconds':it.u==='yd'?'yards':hi(it.r)===1?'rep':'reps'} on every set. Try ${fw(lw+st)}${has(it,'L')?'–'+fw(lw+2*st):''} ${u}.</button>`}
@@ -846,8 +857,37 @@ function itemHTML(i,k,it,sp,multi){
   h+=`<div class="sa"><button data-a="add" data-x="${i}" data-k="${k}">+ Add set</button>${lg.sets.length>1?`<button data-a="rm" data-x="${i}" data-k="${k}">− Remove set</button>`:''}</div></div>`;
   const todayE=hasE1(it)?bestE1(lg):0;
   if(todayE){const d=lastE?(u==='kg'?Math.round((todayE-lastE)*2)/2:Math.round(todayE)-Math.round(lastE)):null;h+=`<div class="e1t"><span>Today's est. 1RM, from your best set</span><b>${fe(todayE,u)} ${u}${d===null?'':d>0?` <span class="up">+${d}</span>`:d<0?` <span class="dn">${d}</span>`:''}</b></div>`}
-  h+='</div>';
+  h+=noteHTML(s,i,it.n)+'</div>';
   return h;
+}
+/* notes. A workout's own note is s.note, and an exercise's is in its log. i is the exercise's place in the workout, or -1 for the workout.
+   S.nt is the one being typed. It saves as you type, in an open workout and in History */
+const noteAt=(s,i,n)=>i<0?s:s?.sl[i]?.logs?.[n];
+const noteKey=(i,n)=>i+'|'+n;
+function noteHTML(s,i,n){
+  const t=noteTxt(noteAt(s,i,n)),d=`data-i="${i}" data-n="${esc(n)}"`,what=i<0?'Workout note':'Note',of=i<0?'':' for '+esc(n);
+  if(S.nt===noteKey(i,n))return `<div class="nw nb" ${d}><label for="ntx">${what}${of}</label><textarea id="ntx" class="tx" data-a="nt" ${d} rows="3" maxlength="${NOTE}">${esc(noteAt(s,i,n)?.note||'')}</textarea><small>Saved as you type.${i<0?'':' You’ll see it the next time you do this exercise.'}</small><button data-a="ntDone">Done</button></div>`;
+  return t?`<div class="nw nb nr" ${d}><div><small>${what}</small><p>${esc(t)}</p></div><button class="txb" data-a="ntOpen" aria-label="Edit ${what.toLowerCase()}${of}">Edit</button></div>`
+    :`<div class="nw" ${d}><button class="txb na" data-a="ntOpen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>${i<0?'Add workout note':`Add note<span class="sr">${of}</span>`}</button></div>`;
+}
+const noteOn=()=>S.view==='session'?S.cur:S.view==='detail'?S.sessions[S.detail]:null;
+const reNote=el=>{const i=+el.dataset.i,n=el.dataset.n;el.outerHTML=noteHTML(noteOn(),i,n);return [...app.querySelectorAll('.nw')].find(x=>+x.dataset.i===i&&x.dataset.n===n)};
+/* open one note, or close it when el is the open one */
+function noteTap(el,open){
+  const was=app.querySelector('.nw #ntx')?.closest('.nw');S.nt=open?noteKey(+el.dataset.i,el.dataset.n):'';
+  if(was&&was!==el)reNote(was);
+  const x=reNote(el).querySelector(open?'textarea':'button');x.focus();if(open)x.setSelectionRange(x.value.length,x.value.length);
+}
+let ntmr=0;
+function noteType(t,now){
+  const s=noteOn(),o=noteAt(s,+t.dataset.i,t.dataset.n);if(!o)return;
+  if(t.value.trim()){o.note=t.value;if(s.draft)commit()}else delete o.note;
+  clearTimeout(ntmr);const go=()=>save(s);if(now)go();else ntmr=setTimeout(go,700);
+}
+/* the newest note on an exercise, from any workout */
+function lastNote(n){
+  for(const s of ended())for(const sx of s.sl||[])for(const nm of [n,...(ALIAS[n]||[])]){const t=noteTxt(sx.logs?.[nm]);if(t)return{s,t}}
+  return null;
 }
 function ctx(i,k){
   const sx=S.cur.sl[i],sp=slotSpec(S.cur,sx.n),it=curOpt(sp,sx).it[k];
@@ -865,12 +905,12 @@ function wuHTML(i,k){
 }
 function detailHTML(){
   const s=S.sessions[S.detail];
-  let h=`<button class="bk" data-a="back">← Back</button><h2 class="st">${esc(s.title)}</h2><p class="sm">${new Date(s.t).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})} · ${Math.max(1,Math.round((s.end-s.t)/6e4))} min</p>`;
-  for(const sx of s.sl||[]){
-    const sp=slotSpec(s,sx.n),op=curOpt(sp,sx),cur=op.it.map(x=>x.n).filter(n=>sx.logs?.[n]),names=cur.length?cur:Object.keys(sx.logs||{});
+  let h=`<button class="bk" data-a="back">← Back</button><h2 class="st">${esc(s.title)}</h2><p class="sm">${new Date(s.t).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})} · ${Math.max(1,Math.round((s.end-s.t)/6e4))} min</p>${noteHTML(s,-1,'')}`;
+  for(const [i,sx] of (s.sl||[]).entries()){
+    const sp=slotSpec(s,sx.n),op=curOpt(sp,sx),cur=op.it.map(x=>x.n).filter(n=>sx.logs?.[n]),all=Object.keys(sx.logs||{}),names=cur.length?[...cur,...all.filter(n=>!cur.includes(n)&&noteTxt(sx.logs[n]))]:all;
     for(const n of names.length?names:[sx.n]){
       const lg=sx.logs?.[n],it=op.it.find(x=>x.n===n)||I(n,''),t=lg?setsTxt(lg,sU(s),UN()):'';
-      h+=`<div class="dx"><b>${esc(n)}</b><span>${t?esc(t+uTxt(it.u)):'skipped'}</span></div>`;
+      h+=`<div class="dx"><b>${esc(n)}</b><span>${t?esc(t+uTxt(it.u)):'skipped'}</span>${lg?noteHTML(s,i,n):''}</div>`;
     }
   }
   return h+`<button class="del" data-a="del" data-id="${esc(s.id)}">Delete this workout</button>`;
@@ -977,7 +1017,7 @@ function exerciseHTML(){
   h+='<h3 class="hh">History</h3>';
   const key=eo?'e1':ld?'top':'best';let run=0;const pr=e.map((x,i)=>{const p=i>0&&x[key]>run;run=Math.max(run,x[key]);return p});
   const rows=e.map((x,i)=>({x,pr:pr[i]})).reverse(),show=S.showAll?rows:rows.slice(0,10);
-  h+=show.map(({x,pr})=>`<div class="hrow"><div class="top"><b>${fmtD(x.t)} · ${esc(x.s.title)}</b>${pr?'<span class="pr">PR</span>':''}</div><div>${esc(x.sets.map(z=>(z.w?fw(z.w)+' × ':'')+(z.raw.l!=null?rTxt(z.raw):z.r||'–')).join(', ')+(ld?'':' '+unitWord(it))+(x.sets.some(z=>z.raw.l!=null)?'':side))}</div>${eo&&x.e1?`<small>Est. 1RM ${fe(x.e1,u)} ${u}</small>`:''}</div>`).join('');
+  h+=show.map(({x,pr})=>`<div class="hrow"><div class="top"><b>${fmtD(x.t)} · ${esc(x.s.title)}</b>${pr?'<span class="pr">PR</span>':''}</div><div>${esc(x.sets.map(z=>(z.w?fw(z.w)+' × ':'')+(z.raw.l!=null?rTxt(z.raw):z.r||'–')).join(', ')+(ld?'':' '+unitWord(it))+(x.sets.some(z=>z.raw.l!=null)?'':side))}</div>${eo&&x.e1?`<small>Est. 1RM ${fe(x.e1,u)} ${u}</small>`:''}${notesOf(x.s,S.exName).map(t=>`<p class="hn">${esc(t)}</p>`).join('')}</div>`).join('');
   if(rows.length>show.length)h+=`<button class="sa" data-a="showall" style="background:none;color:var(--mut);font-weight:600;padding:12px 0">Show ${rows.length-show.length} earlier sessions</button>`;
   return h;
 }
@@ -1023,7 +1063,7 @@ function autoClose(){
   for(const s of Object.values(S.sessions)){
     if(s.end||day0(s.t)>=today||Date.now()-(s.u||s.t)<IDLE)continue;
     countTyped(s); /* no one is here to ask, so keep what was typed */
-    if(!setsDone(s)){remove(s.id);continue}
+    if(!setsDone(s)&&!hasNote(s)){remove(s.id);continue}
     s.end=Math.max(s.t+60000,s.u||s.t);save(s);n++;
   }
   if(S.cur&&!S.cur.draft&&S.cur.end){S.cur=null;S.view='home'}
@@ -1124,9 +1164,11 @@ const dkey=t=>new Date(t).toLocaleDateString('en-CA');
 const mName=ym=>new Date(ym+'-01T12:00').toLocaleDateString(undefined,{month:'long',year:'numeric'});
 const mAdd=(ym,n)=>{const [y,m]=ym.split('-').map(Number),d=new Date(y,m-1+n,1,12);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
 /* finished workouts by date, newest first */
-function byDay(){const o=new Map;for(const s of finished()){const d=dkey(s.t);if(!o.has(d))o.set(d,[]);o.get(d).push(s)}return[...o]}
+function byDay(){const o=new Map;for(const s of ended()){const d=dkey(s.t);if(!o.has(d))o.set(d,[]);o.get(d).push(s)}return[...o]}
 const mins=s=>Math.max(1,Math.round((s.end-s.t)/6e4));
 const nSets=n=>`${n} set${n===1?'':'s'}`;
+const meta=s=>{const n=setsDone(s),k=notesIn(s);return n?`${nSets(n)} · ${mins(s)} min${k?` · ${count(k,'note')}`:''}`:k?'Note only':'No sets'};
+const notesOf=(s,n)=>(s.sl||[]).flatMap(x=>Object.entries(x.logs||{})).filter(([m])=>canon(m)===canon(n)).map(([,l])=>noteTxt(l)).filter(Boolean);
 /* each exercise done in a workout, with its sets */
 function doneList(s){
   return(s.sl||[]).flatMap(sx=>{
@@ -1138,11 +1180,11 @@ const CHUNK=30;
 function historyHTML(){
   const days=byDay();let h='<h2 class="st">History</h2>';
   if(!days.length)return h+'<p class="empty">Finished workouts show up here.</p>';
-  h+=`<p class="sm">${finished().length} workout${finished().length===1?'':'s'} from every program, including ones you’ve turned off.</p><div id="hcal">${calHTML(days)}</div>`;
+  h+=`<p class="sm">${ended().length} workout${ended().length===1?'':'s'} from every program, including ones you’ve turned off.</p><div id="hcal">${calHTML(days)}</div>`;
   const n=S.hn||CHUNK;let m='';
   for(const [d,list] of days.slice(0,n)){
     if(d.slice(0,7)!==m){m=d.slice(0,7);h+=`<h3 class="hmon">${mName(m)}</h3>`}
-    h+=`<section class="hday" id="d-${d}" tabindex="-1"><h4>${new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</h4>`+list.map(s=>`<button class="hw2" data-a="open" data-id="${esc(s.id)}"><span class="top"><b>${esc(s.title)}</b><small>${nSets(setsDone(s))} · ${mins(s)} min</small></span>${doneList(s).map(([n,t])=>`<span class="hx"><span>${esc(n)}</span><span>${esc(t)}</span></span>`).join('')}</button>`).join('')+'</section>';
+    h+=`<section class="hday" id="d-${d}" tabindex="-1"><h4>${new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</h4>`+list.map(s=>`<button class="hw2" data-a="open" data-id="${esc(s.id)}"><span class="top"><b>${esc(s.title)}</b><small>${meta(s)}</small></span>${doneList(s).map(([n,t])=>`<span class="hx"><span>${esc(n)}</span><span>${esc(t)}</span></span>`).join('')}${noteTxt(s)?`<span class="hn">${esc(noteTxt(s))}</span>`:''}</button>`).join('')+'</section>';
   }
   if(days.length>n)h+=`<button class="big s" data-a="hmore">Show earlier dates</button>`;
   return h;
@@ -1309,6 +1351,7 @@ app.addEventListener('input',ev=>{
   const t=ev.target,a=t.dataset.a;
   if(t.dataset.m)return progInput(t,'input');
   if(a==='bar'){const v=+t.value;if(v>0){prefs.bar=v;savePrefs()}return}
+  if(a==='nt')return noteType(t);
   if(a==='pq'){S.pq=t.value;const l=$('#plist');if(l)l.innerHTML=plistHTML();return}
   if(!a||!S.cur)return;
   const i=+t.dataset.x,k=+t.dataset.k,{lg}=ctx(i,k);if(!lg)return;
@@ -1322,6 +1365,7 @@ app.addEventListener('input',ev=>{
 app.addEventListener('change',ev=>{
   const t=ev.target;
   if(t.dataset.m)return progInput(t,'change');
+  if(t.dataset.a==='nt')return noteType(t,true);
   if(t.dataset.a==='psel'){prefs.prog=t.value;savePrefs();render();$('#psel')?.focus();return}
   if(t.dataset.a==='on'){const k=t.dataset.v;prefs=goodPrefs({...prefs,on:{...prefs.on,[k]:t.checked}});savePrefs();render();app.querySelector(`[data-a=on][data-v=${k}]`)?.focus();return}
   if(t.dataset.a!=='opt'||!S.cur)return;
@@ -1351,6 +1395,7 @@ app.addEventListener('click',ev=>{
   if(a==='rng'){S.rng=b.dataset.v;return render()}
   if(a==='showall'){S.showAll=true;return render()}
   if(a==='back')return history.back();
+  if(a==='ntOpen'||a==='ntDone')return noteTap(b.closest('.nw'),a==='ntOpen');
   if(a==='import')return $('#imp').click();
   if(a==='del')return arm(b,'Tap again to delete',async()=>{await remove(b.dataset.id);history.back()});
   if(!S.cur)return;
@@ -1370,7 +1415,7 @@ app.addEventListener('click',ev=>{
 });
 async function finish(){
   const c=S.cur;clearTimeout(tmr);S.cur=null;
-  if(setsDone(c)){c.end=Date.now();save(c)}else await remove(c.id); /* nothing was logged */
+  if(setsDone(c)||hasNote(c)){c.end=Date.now();save(c)}else await remove(c.id); /* nothing was logged */
   go('home');
 }
 const ask=$('#ask');

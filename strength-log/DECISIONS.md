@@ -25,6 +25,8 @@ These are general coaching choices, not medical advice.
 - **The weaker side is the one that counts** for progress and the next target.
 - **A lighter week doesn't lower the next one.** After half the sets, the next normal workout goes back to the full number.
 - **Finishing with sets typed but not checked asks what to do,** so nothing is dropped or counted by mistake.
+- **Notes go on an exercise or on the whole workout.** The last note on an exercise shows the next time, because that's when it helps. It has a date, since it can be an old one. Add note is a plain link, not a full-width button, because it repeats under every exercise.
+- **A workout with only a note is kept,** such as “skipped, sore shoulder.” It doesn't count as a workout, so it can't hide three weeks off.
 - **Reps go up before weight.** The app suggests more weight only once every set reaches the top of its range. On a small dumbbell lift, 5 lb can be a 50% jump.
 
 ## Programs people make

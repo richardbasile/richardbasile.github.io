@@ -41,6 +41,8 @@ The app has its own guide: open the menu and tap **User guide**. It's in `<templ
 
 Exercises done one side at a time have separate boxes for left and right. The app goes by the weaker side for your bests and weight suggestions.
 
+**Notes** are optional. Tap **Add note** under an exercise, or **Add workout note** at the bottom. Your last note on an exercise shows above its sets the next time you do it. You can add, change, or delete notes later in History.
+
 Tap an exercise's name for how to do it. When you reach the top of the rep range on every set, the app suggests a heavier weight next time.
 
 ### Programs
@@ -92,6 +94,7 @@ An open app compares its version with the one online. If the numbers aren't rais
 Workouts are in `strlog.sessions` in the browser's storage. Two copies of the app can be open, so `mergeLocal` takes in the other copy's changes before each save. Anything that can't be read is set aside in `strlog.sessions.bad`, and Backup offers to save or delete it.
 Settings are in `strlog.prefs`. `on` holds which programs show on the Workouts screen. Backups include the settings, and they're only imported when there are no workouts yet.
 When each side is logged, a set has `l` and `rt`, and `r` is the lower of the two.
+A note is a `note` string, on the workout or on an exercise's log, up to 500 characters. A workout with only a note is kept in History, but `finished` leaves it out, so it doesn't count as a workout done.
 A workout left open from an earlier day closes after `IDLE` (3 hours) without a change.
 
 ### Programs people make
