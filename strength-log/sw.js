@@ -1,5 +1,5 @@
 // Strength Log offline support. Bump VERSION when you change the app files.
-const VERSION = 'strength-log-v32';
+const VERSION = 'strength-log-v33';
 const WAIT = 3000; // how long to wait for the site before opening the saved copy, in ms
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'exercises.json', 'icons/icon-192.png', 'icons/icon-512.png'];
 
