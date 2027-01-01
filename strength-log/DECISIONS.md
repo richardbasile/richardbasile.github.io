@@ -16,7 +16,7 @@ These are general coaching choices, not medical advice.
 - **Each heavy tier has its own maintenance lift,** at the same weights with two sets. It covers everything once a week, because switching between Lift 1 and Lift 2 would leave two weeks between squats. Bench and row are separate exercises, and there are no calf raises in it.
 - **Bodyweight push-ups are on Day A and Day B, not in Core.** Heavy Core has none either, since the lifts already include bench and shoulder presses. The days also have lateral lunges and a wall sit. Turned down: extra hamstring work.
 - **Bird dogs in Core keep the knees down in every tier.** Turned down: the knee hover, which is too tiring right before a run. It's still in the exercise list.
-- **Hops can go after a run.** They're short and low, so either order works.
+- **Core and runner essentials can go before or after an easy run.** The round is short and the run is easy, so either order works, and the runner picks the one they'll finish. That includes the hops, which are short and low. They stay two workouts, because race week and recovery weeks drop essentials and keep Core.
 - **Rest in Heavy Tier 3 is 2–3 minutes on the main lifts and 1–2 on the rest.** That was chosen over cutting exercises, to stay within 45–50 minutes.
 - **A suitcase carry is an option wherever there's a farmer's carry.**
 - **After three weeks off, start lighter:** 2 sets at about 70% for Heavy, or one round for Bodyweight.
