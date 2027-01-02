@@ -41,6 +41,8 @@ The app has its own guide: open the menu and tap **User guide**. It's in `<templ
 
 Exercises done one side at a time have separate boxes for left and right. The app goes by the weaker side for your bests and weight suggestions.
 
+**To add an exercise partway through,** tap **+ Add exercise** below the last one. Pick from the list or add your own, then choose **Just today** or **Every time**. Every time also adds it to your own program. Heavy and Bodyweight stay as written, so the app adds it to your copy of that tier, or makes one.
+
 **Notes** are optional. Tap **Add note** under an exercise, or **Add workout note** at the bottom. Your last note on an exercise shows above its sets the next time you do it. You can add, change, or delete notes later in History.
 
 Tap an exercise's name for how to do it. When you reach the top of the rep range on every set, the app suggests a heavier weight next time.
@@ -94,11 +96,13 @@ An open app compares its version with the one online. If the numbers aren't rais
 Workouts are in `strlog.sessions` in the browser's storage. Two copies of the app can be open, so `mergeLocal` takes in the other copy's changes before each save. Anything that can't be read is set aside in `strlog.sessions.bad`, and Backup offers to save or delete it.
 Settings are in `strlog.prefs`. `on` holds which programs show on the Workouts screen. Backups include the settings, and they're only imported when there are no workouts yet.
 When each side is logged, a set has `l` and `rt`, and `r` is the lower of the two.
+An exercise added during a workout keeps its plan in `add`, on its entry in the workout's `sl`. `slotSpec` looks there first, so workouts as written need no copy of the whole plan. `kept` means it also went into the runner's program.
 A note is a `note` string, on the workout or on an exercise's log, up to 500 characters. A workout with only a note is kept in History, but `finished` leaves it out, so it doesn't count as a workout done.
 A workout left open from an earlier day closes after `IDLE` (3 hours) without a change.
 
 ### Programs people make
 `strlog.my` holds them: `p` lists programs, and `w` holds the workouts that aren't as written. A program lists workouts by key, from `W` or from `my.w`. Its `base` is the program and tier it was copied from, such as `hv-p2`, or empty for a blank one. A customized workout's `from` is the workout it was copied from. A finished workout keeps its own copy of the plan (`spec`), so later changes don't affect history.
+Adding an exercise for good during a workout goes through `keepPlan`, which picks the program: the workout's own, then the one on screen, then the one Run Plan would open, then one that's turned off, then a new copy.
 To rename an exercise, add the old name to `RENAMED`, so past workouts follow.
 
 ### Links from Run Plan

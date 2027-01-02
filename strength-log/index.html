@@ -127,6 +127,7 @@ main{max-width:720px;margin:0 auto;padding:16px 16px 130px}
 .sa button{background:none;color:var(--mut);font-weight:600;padding:0 10px}
 .dx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .dx span{text-align:right;color:var(--mut)}
+.addx{margin:4px 0 18px}.adt{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;color:var(--mut)}.adt .txb{flex:none}
 .wno{border-top:3px solid var(--ink);padding:6px 0 18px;margin-top:10px}.nb,.nl{background:var(--card);border-radius:10px;padding:10px 14px;margin-top:8px}.nl{background:light-dark(#fde8e1,#3a2119);margin:0 0 12px}
 .nb small,.nl small{display:block;font-size:14px;font-weight:600;color:var(--mut)}.nl small{color:var(--act)}.nb p,.nl p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .nb label{display:block;font-weight:700;margin-bottom:6px}.nb textarea{display:block;border-color:var(--acc)}.nb>small{font-weight:500;margin:6px 0 8px}.nb>button:not(.txb){background:var(--acc);color:#fff;font-weight:700;padding:0 20px}
@@ -208,11 +209,12 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 <button data-nav="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Backup</button>
 <button data-nav="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>User guide</button>
 <button data-nav="install"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Install this app</button></div>
-<p class="ver">Version 35</p>
+<p class="ver">Version 36</p>
 </nav></div>
 <input type="file" id="imp" accept="application/json,.json" hidden>
 <div id="modal" class="over" hidden><div class="mc" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt"></h3><div id="md" class="tgt"></div><p id="mh" class="hwt"></p><button id="mclose">Close</button></div></div>
 <div id="ask" class="over" hidden><div class="mc" role="dialog" aria-modal="true" aria-labelledby="askt"><h3 id="askt"></h3><p id="askp" class="hwt"></p><button data-k="yes">Count them</button><button data-k="no" class="alt">Leave them out</button><button data-k="x" class="alt">Keep going</button></div></div>
+<div id="addq" class="over" hidden><div class="mc" role="dialog" aria-modal="true" aria-labelledby="addt"><h3 id="addt"></h3><p id="addp" class="hwt"></p><button data-k="day">Just today</button><button data-k="all" class="alt">Every time</button><button data-k="x" class="alt">Cancel</button></div></div>
 <!-- the user guide. Change it here when the app changes -->
 <template id="guide"><button class="bk gbk" data-a="gback">← Back</button><h2 class="st">User guide</h2><p class="sm">How to log workouts and set up your programs. Tap a topic to open it.</p>
 <details class="gd" open><summary>Log a workout</summary><ol><li>Pick a program and tier, then tap a workout.</li><li>Enter your working weight. The app fills in last time’s.</li><li>Do a set, then tap ✓. The gray numbers are what gets logged if you don’t type your own.</li><li>Tap Finish when you’re done.</li></ol><p>Tap an exercise’s name for how to do it. The rest timer at the bottom counts up from your last set.</p><p>If you leave before you finish, your sets are saved and the workout says “In progress.” It closes by itself the next day.</p></details>
@@ -220,6 +222,7 @@ button.last{display:block;width:100%;text-align:left;background:none;padding:0;m
 <details class="gd"><summary>Weights and warm-ups</summary><ul><li><b>First time?</b> Pick a weight that leaves you 2 or 3 more good reps at the end of each set. That’s what “reps in reserve” means.</li><li><b>Warm-up sets</b> are worked out from your working weight. For a barbell, they show the plates for each side.</li><li><b>Add weight</b> when the app suggests it. That’s after you hit the top of the rep range on every set.</li></ul><p>Set your bar weight, and pounds or kilograms, in <a href="#settings">Settings</a>.</p></details>
 <details class="gd"><summary>Left and right</summary><p>Exercises you do one side at a time have a box for each side. Start with your weaker side and match it on the other. The weaker side counts for your bests and weight suggestions, and Progress tells you if one side keeps falling behind.</p></details>
 <details class="gd"><summary>Add, remove, or skip sets</summary><p>Use + Add set and − Remove set for today only. Next time, you’ll see the usual number again. To change it for good, customize the workout. Sets you don’t check off aren’t counted.</p></details>
+<details class="gd"><summary>Add an exercise during a workout</summary><p>Tap + Add exercise below the last one, and pick from the list or add your own. Then choose:</p><ul><li><b>Just today</b> adds it to this workout only.</li><li><b>Every time</b> also adds it to your program. Heavy and Bodyweight always stay as written, so the app uses your own copy, or makes one. Start the workout from your copy next time.</li></ul><p>Remove takes it out of today’s workout. To take it out of your program, edit the workout there.</p></details>
 <details class="gd"><summary>Notes</summary><ul><li><b>For an exercise:</b> tap Add note under its sets, such as “rack at hole 9.” You’ll see your last note the next time you do that exercise.</li><li><b>For the whole workout:</b> tap Add workout note at the bottom.</li></ul><p>To change or delete a note later, open the workout in <a href="#history">History</a>.</p></details>
 <details class="gd"><summary>Customize a program</summary><ol><li>On the Workouts page, tap Customize under the workout list. You get a copy of that tier.</li><li>Tap Customize on any workout you want to change. The rest stay as written.</li><li>Change the sets, reps, order, or exercises. Everything saves as you go.</li></ol><p>Go back to the original at any time from the workout’s edit screen.</p></details>
 <details class="gd"><summary>Build your own</summary><p>Tap + Build your own program in <a href="#programs">Programs</a>. Start from a tier or a blank program, then add exercises from the list or your own. Turn on One side at a time for an exercise to log left and right.</p></details>
@@ -451,10 +454,10 @@ const progIds=()=>[...Object.keys(PR),...my.p.map(p=>p.id)];
 const progName=id=>PR[id]?.name||myProg(id)?.name||'';
 const fullName=w=>w.p==='my'?w.d:PR[w.p].name+(w.l==='*'?'':' '+PR[w.p].lv[w.l])+' · '+w.d;
 /* where Run Plan's link to a workout should go: a program that's turned on and has the runner's copy of it, or was
-   copied from its tier and still has it as written. If several fit, the program last used comes first, then one from the same tier */
-function mineFor(k){
+   copied from its tier and still has it as written. off looks in programs that are turned off too. If several fit, the program last used comes first, then one from the same tier */
+function mineFor(k,off){
   const w=WK[k],any=w.l==='*',fits=p=>any?p.base.split('-')[0]===w.p:p.base===w.p+'-'+w.l;
-  const l=my.p.filter(p=>prefs.on[p.id]).map(p=>{const c=p.list.find(x=>my.w[x]&&usedFor(my.w[x],k)&&my.w[x].sl.length);return{p:p.id,k:c||(fits(p)&&p.list.includes(k)?k:null),n:(p.id===prefs.prog?4:0)+(fits(p)?2:0)+(c?1:0)}}).filter(x=>x.k);
+  const l=my.p.filter(p=>off||prefs.on[p.id]).map(p=>{const c=p.list.find(x=>my.w[x]&&usedFor(my.w[x],k)&&my.w[x].sl.length);return{p:p.id,k:c||(fits(p)&&p.list.includes(k)?k:null),n:(p.id===prefs.prog?4:0)+(fits(p)?2:0)+(c?1:0)}}).filter(x=>x.k);
   return l.sort((a,b)=>b.n-a.n)[0]||null;
 }
 
@@ -490,7 +493,9 @@ const sorted=()=>Object.values(S.sessions).sort((a,b)=>b.t-a.t);
 const ended=()=>sorted().filter(s=>s.end),finished=()=>ended().filter(s=>!hasNote(s)||setsDone(s)>0);
 const NOTE=500,noteTxt=o=>typeof o?.note==='string'?o.note.trim():'',notesIn=s=>[s,...logsOf(s)].filter(noteTxt).length,hasNote=s=>notesIn(s)>0;
 /* a workout of the runner's own keeps its plan (spec), so later changes to the workout don't change what was done */
-const slotSpec=(s,n)=>(s.spec||WK[s.k]?.sl||[]).find(x=>x.n===n)||{n,s:[1,1],how:'',o:[O(n,I(n,''))]};
+/* an exercise added partway through keeps its plan in add, in its own place in the workout (sl) */
+const addsOf=s=>(s.sl||[]).map(x=>x.add).filter(Boolean);
+const slotSpec=(s,n)=>addsOf(s).find(x=>x.n===n)||(s.spec||WK[s.k]?.sl||[]).find(x=>x.n===n)||{n,s:[1,1],how:'',o:[O(n,I(n,''))]};
 /* which rules a session follows, and whether it's a strength day. The runner's own workouts carry both */
 const kindOf=s=>s.kind||(s.k.startsWith('bw')?'bw':'hv'),liftOf=s=>s.lift??isLift(s.k),srcOf=s=>s.from||s.k;
 const liftW=w=>w.p!=='my'?isLift(w.k):w.use?isLift(oneTier(w.use)):w.from?isLift(w.from):w.sl.some(sp=>sp.o.some(o=>o.it.some(loaded)));
@@ -622,6 +627,7 @@ function sound(s){
   if(s.spec!=null){const g=Array.isArray(s.spec)?s.spec.map(goodSlot):[null];if(g.includes(null))delete s.spec;else s.spec=g}
   if(s.kind!=null&&s.kind!=='bw'&&s.kind!=='hv')delete s.kind;if(s.from!=null&&!WK[s.from])delete s.from;
   for(const x of s.sl){if(!obj(x)||typeof x.n!=='string')return null;x.logs=x.logs||{};if(!obj(x.logs)||!Object.values(x.logs).every(l=>obj(l)&&Array.isArray(l.sets)&&l.sets.every(obj)))return null}
+  for(const x of s.sl)if(x.add!=null){const g=goodSlot(x.add);if(g&&g.n===x.n)x.add=g;else delete x.add}
   for(const o of [s,...logsOf(s)])if(o.note!=null&&typeof o.note!=='string')delete o.note;
   return s;
 }
@@ -654,9 +660,9 @@ function pull(){
   const m=readMy(),was=JSON.stringify(my);if(JSON.stringify(m)!==was){my=m;ch=ch||S.view!=='session';if(S.view==='program'&&!myProg(S.pid)||(S.view==='edit'||S.view==='pick')&&!my.w[S.wid]){prefs=goodPrefs(readPrefs());return toHome()}}
   const p=goodPrefs(readPrefs());if(JSON.stringify(p)!==JSON.stringify(prefs)){prefs=p;ch=ch||S.view!=='session'}
   if(!ch)return;
-  const c=S.cur;if(c&&!c.draft&&(c.end||S.sessions[c.id]!==c)){clearTimeout(tmr);S.cur=null;if(S.view==='session')return go('home')}
+  const c=S.cur;if(c&&!c.draft&&(c.end||S.sessions[c.id]!==c)){clearTimeout(tmr);S.cur=null;if(inSes(S.view))return go('home')}
   if(S.view==='detail'&&!S.sessions[S.detail])return go('home');
-  if(document.activeElement?.dataset.a!=='nt'&&S.view!=='guide'&&(!app.contains(document.activeElement)||!['progress','new','program','edit','pick'].includes(S.view))){const y=scrollY;render();scrollTo(0,y)}
+  if(document.activeElement?.dataset.a!=='nt'&&S.view!=='guide'&&(!app.contains(document.activeElement)||!['progress','new','program','edit','pick','add'].includes(S.view))){const y=scrollY;render();scrollTo(0,y)}
 }
 const wait=(ms,v)=>new Promise(r=>setTimeout(()=>r(v),ms));
 async function initStore(){
@@ -707,7 +713,7 @@ async function remove(id){
 /* views */
 const app=$('#app'),bar=$('#bar');
 /* navigation: each screen past home gets a history entry, so the phone's back gesture returns home */
-const HASH={session:'workout',history:'history',detail:'done',new:'new-program',program:'program',edit:'edit',pick:'pick',progress:'progress',exercise:'exercise',programs:'programs',settings:'settings',backup:'backup',guide:'guide',install:'install'};
+const HASH={session:'workout',history:'history',detail:'done',new:'new-program',program:'program',edit:'edit',pick:'pick',add:'add-exercise',progress:'progress',exercise:'exercise',programs:'programs',settings:'settings',backup:'backup',guide:'guide',install:'install'};
 const VIEW=Object.fromEntries(Object.entries(HASH).map(([v,h])=>[h,v]));VIEW.equipment='settings'; /* its name before version 18 */
 const drawer=$('#drawer'),menuBtn=$('#menuBtn');
 function stripHash(){try{history.replaceState(null,'',location.pathname+location.search)}catch(err){}S.d=0}
@@ -720,6 +726,7 @@ function depth(){
 }
 const unwind=()=>history.go(-Math.max(1,S.d));
 function leaveSession(){if(S.cur){save(S.cur);S.cur=null;autoClose()}}
+const inSes=v=>v==='session'||v==='add'; /* the workout, or its list of exercises to add */
 const toHome=()=>{stripHash();S.view='home';render();window.scrollTo(0,0)};
 /* where these screens were scrolled to, for when you come back */
 const KEEPY=['history','program','edit'];S.pos={};
@@ -735,7 +742,7 @@ function openMenu(){if(!location.hash)location.hash='menu';else showDrawer(true)
 function closeMenu(){if(location.hash==='#menu')history.back();else showDrawer(false)}
 function navTo(t){
   showDrawer(false);S.pos={};S.own=null;
-  if(t!=='exercise'&&S.view==='session')leaveSession();
+  if(t!=='exercise'&&inSes(S.view))leaveSession();
   if(t==='home'){leaveSession();if(location.hash)unwind();else{S.view='home';render()}return}
   const h='#'+HASH[t];
   if(location.hash===h){route();return}
@@ -744,17 +751,18 @@ function navTo(t){
 function route(){
   depth();S.nt='';
   const h=location.hash.slice(1);
-  if(!modal.hidden)modal.hidden=true;$('#ask').hidden=true;
+  if(!modal.hidden)modal.hidden=true;$('#ask').hidden=true;$('#addq').hidden=true;
   const lk=fromLink(h);if(lk){stripHash();leaveSession();S.view='home';render();return openLink(lk)}
   showDrawer(h==='menu');
   if(!h||h==='menu'){leaveSession();S.view='home'}
   else{
     const v=VIEW[h];
-    if(!v||(v==='session'&&!S.cur)||(v==='detail'&&!S.sessions[S.detail])||(v==='exercise'&&!S.exName)||(v==='new'&&!S.nw)||(v==='program'&&!myProg(S.pid))||((v==='edit'||v==='pick')&&!my.w[S.wid])){stripHash();leaveSession();S.view='home'}
-    else{if(v!=='session'&&v!=='exercise')leaveSession();S.view=v;if(v!=='pick')S.own=null}
+    if(!v||(inSes(v)&&!S.cur)||(v==='detail'&&!S.sessions[S.detail])||(v==='exercise'&&!S.exName)||(v==='new'&&!S.nw)||(v==='program'&&!myProg(S.pid))||((v==='edit'||v==='pick')&&!my.w[S.wid])){stripHash();leaveSession();S.view='home'}
+    else{if(!inSes(v)&&v!=='exercise')leaveSession();S.view=v;if(v!=='pick'&&v!=='add')S.own=null}
   }
   render();
   window.scrollTo(0,S.view==='session'&&S.retY?S.retY:S.pos[S.view]||0);S.retY=0;delete S.pos[S.view];
+  if(S.added!=null){const e=S.view==='session'&&$('#sl'+S.added);S.added=null;if(e){e.scrollIntoView({block:'start'});e.querySelector('button').focus({preventScroll:true})}}
 }
 Update.setup({busy:()=>!!S.cur||!!S.own||!!S.nt,note:()=>S.cur?'The sets you’ve checked off are saved.':S.nt?'Your note is saved.':'Add your exercise first.',keep:()=>{
   if(S.cur){clearTimeout(tmr);save(S.cur);return{k:S.cur.k,m:(S.cur.m||[]).filter(x=>!(S.cur.gap&&x==='back'))}}
@@ -775,6 +783,7 @@ function render(){
   else if(S.view==='program'&&myProg(S.pid))app.innerHTML=programHTML();
   else if(S.view==='edit'&&my.w[S.wid])app.innerHTML=editHTML();
   else if(S.view==='pick'&&my.w[S.wid]){app.innerHTML=pickHTML();loadLib()}
+  else if(S.view==='add'&&S.cur){app.innerHTML=pickHTML();loadLib()}
   else if(S.view==='progress')app.innerHTML=progressHTML();
   else if(S.view==='exercise'&&S.exName)app.innerHTML=exerciseHTML();
   else if(S.view==='programs')app.innerHTML=programsHTML();
@@ -787,8 +796,8 @@ function render(){
 }
 function homeHTML(){
   const p=prog(),l=prefs.lvl[p],fin=finished(),all=ended(),shown=progIds().filter(k=>prefs.on[k]),mine=myProg(p),keys=new Set(shown.flatMap(k=>myProg(k)?.list||W.filter(w=>w.p===k).map(w=>w.k)));
-  /* unfinished workouts that no program on this screen has */
-  let h=Install.card()+sorted().filter(s=>!s.end&&!keys.has(s.k)).map(s=>`<div class="resume"><div><b>${esc(s.title)}</b><span>In progress · started ${fmtD(s.t)}</span></div><button data-a="start" data-k="${esc(s.k)}">Resume</button></div>`).join('');
+  /* unfinished workouts that no program on this screen has. In one of the runner's own programs, that's any it doesn't list */
+  let h=Install.card()+sorted().filter(s=>!s.end&&(!keys.has(s.k)||mine&&!mine.list.includes(s.k))).map(s=>`<div class="resume"><div><b>${esc(s.title)}</b><span>In progress · started ${fmtD(s.t)}</span></div><button data-a="start" data-k="${esc(s.k)}">Resume</button></div>`).join('');
   if(shown.length>3||shown.map(progName).join('').length>28)h+=`<label class="sr" for="psel">Program</label><select id="psel" class="tx psel" data-a="psel">${opts(shown.map(k=>[k,progName(k)]),p)}</select>`;
   else if(shown.length>1)h+=`<div class="seg">${shown.map(k=>`<button data-a="prog" data-v="${k}" class="${k===p?'on':''}" aria-pressed="${k===p}">${esc(progName(k))}</button>`).join('')}</div>`;
   if(!mine)h+=`<div class="chips">${Object.entries(PR[p].lv).map(([k,v])=>`<button data-a="lvl" data-v="${k}" class="${k===l?'on':''}" aria-pressed="${k===l}">${v}<small>${PR[p].lvs[k]}</small></button>`).join('')}</div>`;
@@ -805,7 +814,7 @@ function homeHTML(){
 function sessionHTML(){
   const s=S.cur,w=wk(s.k)||{sub:''},ls=lastSession(s.k);
   let h=`<button class="bk" data-a="home">← Workouts</button><h2 class="st">${esc(s.title)}</h2><p class="sm">${fmtD(s.t)}${w.sub?' · '+esc(w.sub):''}${ls?' · last time '+fmtD(ls.t):''}</p>${/^hv-p/.test(s.k)&&!(s.m||[]).length?'<p class="sm">In weeks that call for fewer sets, follow your training plan.</p>':''}${modeHTML(s)}`;
-  return h+s.sl.map((_,i)=>slotHTML(i)).join('')+`<div class="wno">${noteHTML(s,-1,'')}</div>`;
+  return h+s.sl.map((_,i)=>slotHTML(i)).join('')+(s.sl.length<MAXX?'<button class="big s addx" data-a="addx">+ Add exercise</button>':'')+`<div class="wno">${noteHTML(s,-1,'')}</div>`;
 }
 function modeHTML(s){
   const hv=kindOf(s)==='hv',o=[];
@@ -824,6 +833,7 @@ function slotHTML(i){
   const s=S.cur,sx=s.sl[i],sp=slotSpec(s,sx.n),op=curOpt(sp,sx);
   let h=`<section class="sl" id="sl${i}"><button class="hw" data-a="how" data-x="${i}">${esc(sp.n)}<i aria-hidden="true">i</i></button>`;
   if(sp.o.length>1)h+=`<div class="opts"><label for="opt${i}">Exercise</label><select id="opt${i}" data-a="opt" data-x="${i}">${sp.o.map((o,j)=>`<option value="${j}"${o===op?' selected':''}>${esc(o.l)}</option>`).join('')}</select></div>`;
+  if(sx.add)h+=`<div class="adt"><span>${sx.kept?'Added today and to your program':'Added for today only'}</span><button class="txb" data-a="xdel" data-x="${i}" aria-label="Remove ${esc(sp.n)} from today’s workout">Remove</button></div>`;
   op.it.forEach((it,k)=>{h+=itemHTML(i,k,it,sp,op.it.length>1)});
   return h+'</section>';
 }
@@ -920,7 +930,7 @@ const canon=n=>ALIASR[n]||n;
 const ITEM={};for(const w of W)for(const sp of w.sl)for(const o of sp.o)for(const it of o.it){const x=ITEM[it.n]=ITEM[it.n]||{it,p:new Set};x.p.add(w.p);if(loaded(it)&&!loaded(x.it))x.it=it} /* the weighted version, so est. 1RM shows */
 let MYIT={};
 /* the runner's own exercises, from past workouts and the ones they have now */
-function myItems(){MYIT={};for(const sl of [...sorted().reverse().map(s=>s.spec),...Object.values(my.w).map(w=>w.sl)])for(const sp of sl||[])for(const o of sp.o)for(const it of o.it)MYIT[it.n]=it}
+function myItems(){MYIT={};for(const sl of [...sorted().reverse().flatMap(s=>[s.spec,addsOf(s)]),...Object.values(my.w).map(w=>w.sl)])for(const sp of sl||[])for(const o of sp.o)for(const it of o.it)MYIT[it.n]=it}
 const specOf=n=>ITEM[n]?.it||(Object.hasOwn(MYIT,n)&&MYIT[n])||I(n,'');
 function histOf(){
   const out={},u=UN();myItems();
@@ -1042,8 +1052,8 @@ ${S.msg?`<p class="bmsg" role="status">${esc(S.msg)}</p>`:''}${stashed()!=null?`
 const restTxt=()=>{if(!S.restAt)return 'Rest timer';const t=Math.floor((Date.now()-S.restAt)/1000);return `Rest ${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`};
 setInterval(()=>{const r=$('#rest');if(r)r.textContent=restTxt()},1000);
 let lastDay=day0(Date.now());
-setInterval(()=>{const t=day0(Date.now()),nd=t!==lastDay,v=S.view,had=!!S.cur;lastDay=t;if(nd||had&&!S.cur.draft)autoClose();if(had&&!S.cur&&v==='session')go('home');else if(nd&&v==='home')render()},30000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;pull();const v=S.view;autoClose();lastDay=day0(Date.now());if(v==='session'&&!S.cur)go('home')});
+setInterval(()=>{const t=day0(Date.now()),nd=t!==lastDay,v=S.view,had=!!S.cur;lastDay=t;if(nd||had&&!S.cur.draft)autoClose();if(had&&!S.cur&&inSes(v))go('home');else if(nd&&v==='home')render()},30000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;pull();const v=S.view;autoClose();lastDay=day0(Date.now());if(inSes(v)&&!S.cur)go('home')});
 const reSlot=i=>{const el=$('#sl'+i);if(el)el.outerHTML=slotHTML(i)};
 
 function commit(){
@@ -1240,15 +1250,16 @@ let lib=null,libBad=false;
 async function loadLib(){
   if(lib)return;libBad=false;
   try{const r=await fetch('exercises.json'),d=r.ok?await r.json():null;if(!Array.isArray(d?.list))throw 0;lib=d.list}catch(err){libBad=true}
-  if(S.view==='pick'){const l=$('#xlist');if(l){l.innerHTML=pickList();const g=$('#xg'),e=$('#xe');if(g&&lib){g.innerHTML=opts([['','All muscles'],...uniq('g')],S.xg||'');e.innerHTML=opts([['','All equipment'],...uniq('e')],S.xe||'')}}}
+  if(S.view==='pick'||S.view==='add'){const l=$('#xlist');if(l){l.innerHTML=pickList();const g=$('#xg'),e=$('#xe');if(g&&lib){g.innerHTML=opts([['','All muscles'],...uniq('g')],S.xg||'');e.innerHTML=opts([['','All equipment'],...uniq('e')],S.xe||'')}}}
 }
 const uniq=k=>[...new Set((lib||[]).map(x=>x[k]))].map(v=>[v,v==='None'?'No equipment':v]);
-/* exercises the runner added, from any of their workouts */
-function ownItems(){const ln=new Set((lib||[]).map(x=>x.n)),o={};for(const w of Object.values(my.w))for(const sp of w.sl)if(sp.id==='own'&&!ln.has(sp.n))o[sp.n]=sp;return Object.values(o).sort((a,b)=>a.n<b.n?-1:1)}
-const inWorkout=n=>my.w[S.wid].sl.some(sp=>sp.n===n||sp.o.length===1&&sp.o[0].it.length===1&&sp.o[0].it[0].n===n);
+/* exercises the runner added, from any of their workouts. The ones in their programs are the newest */
+function ownItems(){const ln=new Set((lib||[]).map(x=>x.n)),o={};for(const sl of [...sorted().reverse().map(addsOf),...Object.values(my.w).map(w=>w.sl)])for(const sp of sl)if(sp.id==='own'&&!ln.has(sp.n))o[sp.n]=sp;return Object.values(o).sort((a,b)=>a.n<b.n?-1:1)}
+const inSlots=(sl,n)=>sl.some(sp=>sp.n===n||sp.o.length===1&&sp.o[0].it.length===1&&sp.o[0].it[0].n===n);
+const inWorkout=n=>S.view==='add'?S.cur.sl.some(sx=>sx.n===n||curOpt(slotSpec(S.cur,sx.n),sx).it.some(it=>it.n===n)):inSlots(my.w[S.wid].sl,n);
 function pickHTML(){
-  const w=my.w[S.wid];
-  return `<button class="bk" data-a="back">← Done</button><h2 class="st">Add exercises</h2><p class="sm" id="xn">${esc(w.d)} · ${count(w.sl.length,'exercise')}</p>`+(S.own?ownHTML():`<button class="big s" data-a="m-own-new" style="margin-bottom:12px">+ Add your own exercise</button>`)+`<label for="xq" class="sr">Find an exercise</label><input id="xq" class="srch" type="search" data-m="xq" placeholder="Find an exercise" value="${esc(S.xq||'')}"><div class="ef" style="margin-bottom:8px"><label><span class="sr">Muscle group</span><select id="xg" class="tx" data-m="xg">${opts([['','All muscles'],...uniq('g')],S.xg||'')}</select></label><label><span class="sr">Equipment</span><select id="xe" class="tx" data-m="xe">${opts([['','All equipment'],...uniq('e')],S.xe||'')}</select></label></div><div id="xlist">${pickList()}</div>`;
+  const add=S.view==='add',w=add?null:my.w[S.wid];
+  return `<button class="bk" data-a="back">← ${add?'Back to workout':'Done'}</button><h2 class="st">${add?'Add exercise':'Add exercises'}</h2><p class="sm" id="xn">${add?esc(S.cur.title):esc(w.d)+' · '+count(w.sl.length,'exercise')}</p>`+(S.own?ownHTML():`<button class="big s" data-a="m-own-new" style="margin-bottom:12px">+ Add your own exercise</button>`)+`<label for="xq" class="sr">Find an exercise</label><input id="xq" class="srch" type="search" data-m="xq" placeholder="Find an exercise" value="${esc(S.xq||'')}"><div class="ef" style="margin-bottom:8px"><label><span class="sr">Muscle group</span><select id="xg" class="tx" data-m="xg">${opts([['','All muscles'],...uniq('g')],S.xg||'')}</select></label><label><span class="sr">Equipment</span><select id="xe" class="tx" data-m="xe">${opts([['','All equipment'],...uniq('e')],S.xe||'')}</select></label></div><div id="xlist">${pickList()}</div>`;
 }
 const wd=u=>u==='reps'?'reps':u;
 function pickList(){
@@ -1268,6 +1279,49 @@ const slotOf=(n,wt,r,u,sd,how,id,big)=>{const st=wt?[3,3]:[2,2];return{n,s:st,ho
 const eErr=m=>{const e=$('#eerr');if(e){e.textContent=m;if(m)e.scrollIntoView({block:'nearest'})}};
 /* add a slot to the workout being edited */
 function addSlot(sp){const r=editMy(m=>{const w=m.w[S.wid];if(!w||w.sl.length>=MAXX||w.sl.some(x=>x.n===sp.n))return false;w.sl.push(sp);return true});if(!r)eErr('That’s already in this workout, or the workout is full.');return r}
+/* Adding an exercise to the workout in progress, for today or for good. S.adding is the one picked.
+   keepPlan finds where it goes for good: the runner's own workout (w), one to customize first (k, in program p),
+   or a new copy of the tier (base). Workouts as written never change */
+function keepPlan(s){
+  if(my.w[s.k]){const p=my.p.find(p=>p.list.includes(s.k));return p?{w:s.k,p:p.id,own:true}:null}
+  const k=s.k,o=WK[k];if(!o)return null;
+  const now=myProg(prog()),x=now?.list.includes(k)?{p:now.id,k}:mineFor(k)||mineFor(k,true);
+  if(x)return my.w[x.k]?{w:x.k,p:x.p}:{k,p:x.p};
+  return my.p.length<MAXP?{k,base:o.p+'-'+(o.l==='*'?prefs.lvl[o.p]:o.l)}:null;
+}
+const newName=b=>{const n=startName(b),names=my.p.map(p=>p.name);let x=n,i=2;while(names.includes(x))x=n+' '+i++;return x};
+function askAdd(sp){
+  const s=S.cur,g=keepPlan(s),w=g&&(my.w[g.w]||WK[g.k]),full=!!g&&!w.sl.some(x=>x.n===sp.n)&&w.sl.length>=MAXX;S.adding=sp;
+  $('#addt').textContent='Add '+sp.n+'?';
+  $('#addp').textContent=!g?'It’s added to today’s workout only.'
+    :full?`It’s added to today’s workout only, because ${w.d} in ${myProg(g.p)?.name||'your copy'} has the most exercises it can.`
+    :g.own?`Every time also adds it to ${w.d} in ${myProg(g.p).name}.`
+    :g.p?`${fullName(WK[s.k]).replace(/ · [^·]*$/,'')} always stays as written, so Every time adds it to ${w.d} in ${myProg(g.p).name}, your own program. Start it from there next time.`
+    :`${fullName(WK[s.k]).replace(/ · [^·]*$/,'')} always stays as written, so Every time makes your own copy, ${newName(g.base)}, and adds it to ${w.d} there. Start it from there next time.`;
+  const d=$('#addq');d.querySelector('[data-k=all]').hidden=!g||full;d.querySelector('[data-k=day]').textContent=!g||full?'Add it':'Just today';
+  lastFocus=document.activeElement;d.hidden=false;d.querySelector('button').focus();
+}
+/* put it in the runner's program. Returns false if it couldn't */
+function keepAdd(sp){
+  const s=S.cur;try{my=readMy()}catch(err){}const g=keepPlan(s);if(!g)return false;let pid=g.p,wid=g.w;
+  editMy(m=>{
+    if(!pid){pid=newId();m.p.push({id:pid,name:newName(g.base),base:g.base,list:tierOf(g.base).map(w=>w.k)})}
+    if(!wid){const p=m.p.find(p=>p.id===pid),at=p?p.list.indexOf(g.k):-1;if(at<0)return;wid=newId();m.w[wid]=ownCopy(g.k);p.list[at]=wid}
+    const w=m.w[wid];if(w&&!w.sl.some(x=>x.n===sp.n)&&w.sl.length<MAXX)w.sl.push(copyOf(sp));
+  });
+  if(!my.w[wid]?.sl.some(x=>x.n===sp.n))return false;
+  if(!g.own){prefs.on[pid]=true;prefs.prog=pid;savePrefs()}
+  return true;
+}
+function addDone(k){
+  const sp=S.adding,c=S.cur;$('#addq').hidden=true;S.adding=null;
+  if(k==='x'||!sp||!c)return lastFocus?.focus?.();
+  if(c.sl.length>=MAXX||c.sl.some(x=>x.n===sp.n))return render();
+  const kept=k==='all'&&keepAdd(sp);
+  commit();c.sl.push({n:sp.n,opt:0,logs:{},add:copyOf(sp),...(kept?{kept}:{})});
+  const sx=c.sl[c.sl.length-1];ensureLog(c,sx,sx.add,sx.add.o[0].it[0]);
+  clearTimeout(tmr);save(c);S.own=null;S.added=c.sl.length-1;history.back();
+}
 /* a new program: every workout in a tier as written, or blank. S.nw is what's picked: from is a tier such as hv-p2, or empty */
 const tierOf=f=>{const [p,l]=(f||'').split('-');return PR[p]?.lv[l]?W.filter(w=>w.p===p&&(w.l===l||w.l==='*')):[]};
 const startName=f=>f?'My '+baseName(f):'My program';
@@ -1280,6 +1334,8 @@ function newHTML(){
   h+=`<div class="card"><div aria-live="polite"><b>${l.length?'You’ll start with '+count(l.length,'workout'):'You’ll start with no workouts'}</b><p class="sm" style="margin:2px 0 0">${l.length?esc(l.map(w=>w.d).join(', '))+'. Each one comes in as written, and you can customize, remove, or reorder them.':'Add blank ones to fill in yourself, or any from Heavy and Bodyweight.'}</p></div><label for="nn" style="font-weight:700">Program name</label><input id="nn" class="tx" data-m="nname" maxlength="24" value="${esc(S.nw.name)}" autocomplete="off"><button class="big p" data-a="m-create">Create program</button></div>`;
   return h;
 }
+/* the runner's own version of a workout, the same as written until they change it */
+const ownCopy=k=>{const w=WK[k];return{d:w.d,sub:w.sub,kind:w.p,from:k,sl:copyOf(w.sl)}};
 function newProgram(base,name,swap){
   if(my.p.length>=MAXP)return;const names=my.p.map(p=>p.name);let n=name,i=2;while(names.includes(n))n=name+' '+i++;
   const id=newId();editMy(m=>{m.p.push({id,name:n,base,list:tierOf(base).map(w=>w.k)})});prefs.on[id]=true;prefs.prog=id;savePrefs();S.pid=id;
@@ -1295,7 +1351,7 @@ function progClick(a,b){
   if(a==='m-full')return arm(b,`You have the most programs allowed (${MAXP})`,()=>{});
   if(a==='m-prog'){S.pid=v;return go('program')}
   if(a==='m-edit'){S.wid=v;return go('edit')}
-  if(a==='m-own'){const id=newId();editMy(m=>{const p=m.p.find(p=>p.id===S.pid),w=WK[v],at=p?p.list.indexOf(v):-1;if(at<0)return;m.w[id]={d:w.d,sub:w.sub,kind:w.p,from:v,sl:copyOf(w.sl)};p.list[at]=id});if(my.w[id]){S.wid=id;go('edit')}else redo();return}
+  if(a==='m-own'){const id=newId();editMy(m=>{const p=m.p.find(p=>p.id===S.pid),at=p?p.list.indexOf(v):-1;if(at<0)return;m.w[id]=ownCopy(v);p.list[at]=id});if(my.w[id]){S.wid=id;go('edit')}else redo();return}
   if(a==='m-pmove'||a==='m-xmove'){const sw=l=>{const j=i+ +v;if(l&&l[i]!==undefined&&l[j]!==undefined)[l[i],l[j]]=[l[j],l[i]]};if(a==='m-pmove')editMy(m=>sw(m.p.find(p=>p.id===S.pid)?.list));else inW(w=>sw(w.sl));redo();const t=app.querySelector(`[data-a=${a}][data-i="${i+ +v}"][data-v="${v}"]`);(t&&!t.disabled?t:app.querySelector(`[data-a=${a}][data-i="${i+ +v}"]:not(:disabled)`))?.focus({preventScroll:true});return}
   if(a==='m-prm')return arm(b,'Tap again to remove',()=>{editMy(m=>{const p=m.p.find(p=>p.id===S.pid);if(p)p.list=p.list.filter(k=>k!==v);sweep(m)});redo()});
   if(a==='m-padd'){const k=$('#padd').value;if(k){editMy(m=>{const p=m.p.find(p=>p.id===S.pid);if(p&&!p.list.includes(k))p.list.push(k)});return redo()}const id=newId();editMy(m=>{const p=m.p.find(p=>p.id===S.pid);if(p){m.w[id]={d:'My workout',sub:'',kind:'hv',sl:[]};p.list.push(id)}});if(!my.w[id])return redo();S.wid=id;return go('edit')}
@@ -1308,6 +1364,7 @@ function progClick(a,b){
   if(a==='m-xadd'){
     let sp;if(v.startsWith('own:')){const x=ownItems().find(x=>x.n===v.slice(4));sp=x&&copyOf(x)}
     else{const x=(lib||[]).find(x=>x.id===v);sp=x&&slotOf(x.n,x.w==='b'?'b':x.w==='n'?'':'w',x.r,x.u,x.s?'s':'',x.h,x.id,x.L)}
+    if(sp&&S.view==='add')return askAdd(sp);
     if(sp&&addSlot(sp)){b.textContent='✓';b.className='on';b.disabled=true;$('#xn').textContent=my.w[S.wid].d+' · '+count(my.w[S.wid].sl.length,'exercise')}return}
   if(a==='m-own-new'){S.own={n:line(S.xq,60),r:'',u:'reps',wt:'',sd:'',how:''};render();$('#on')?.focus();return}
   if(a==='m-own-x'){S.own=null;return render()}
@@ -1316,7 +1373,8 @@ function progClick(a,b){
     /* the same exercise keeps one history, however it's typed */
     n=[...Object.keys(ITEM),...(lib||[]).map(x=>x.n),...ownItems().map(x=>x.n)].find(x=>x.toLowerCase()===n.toLowerCase())||n;
     if(inWorkout(n))return eErr('That one’s already in this workout.');
-    if(addSlot(slotOf(n,w.wt,r,w.u,w.sd,line(w.how,600),'own'))){S.own=null;render();scrollTo(0,0)}return;
+    const sp=slotOf(n,w.wt,r,w.u,w.sd,line(w.how,600),'own');if(S.view==='add')return askAdd(sp);
+    if(addSlot(sp)){S.own=null;render();scrollTo(0,0)}return;
   }
 }
 /* drop workouts that no program uses anymore */
@@ -1399,6 +1457,11 @@ app.addEventListener('click',ev=>{
   if(a==='del')return arm(b,'Tap again to delete',async()=>{await remove(b.dataset.id);history.back()});
   if(!S.cur)return;
   if(a==='how')return openHow(i);
+  if(a==='addx'){if(S.cur.sl.length>=MAXX)return;S.xq='';S.xg='';S.xe='';S.own=null;S.pos.session=scrollY;return go('add')}
+  if(a==='xdel'){
+    const sx=S.cur.sl[i],lg=Object.values(sx?.logs||{}),rm=()=>{if(S.cur?.sl[i]!==sx)return;S.cur.sl.splice(i,1);S.nt='';clearTimeout(tmr);save(S.cur);const y=scrollY;render();scrollTo(0,y);app.querySelector('[data-a=addx]')?.focus({preventScroll:true})};
+    return lg.some(l=>noteTxt(l)||l.sets.some(z=>z.d||String(z.r??'').trim()))?arm(b,'Tap again to remove',rm):rm();
+  }
   if(a==='hist'){S.exName=b.dataset.n;S.met=null;S.showAll=false;S.retY=window.scrollY;save(S.cur);location.hash=HASH.exercise;return}
   const {lg}=ctx(i,k);if(!lg)return;
   if(a==='chk'){
@@ -1430,6 +1493,8 @@ function askDone(k){
 }
 ask.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)askDone(b.dataset.k);else if(ev.target===ask)askDone('x')});
 addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!ask.hidden)askDone('x')});
+$('#addq').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)addDone(b.dataset.k);else if(ev.target.id==='addq')addDone('x')});
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('#addq').hidden)addDone('x')});
 bar.addEventListener('click',ev=>{
   const b=ev.target.closest('button[data-b]');if(!b||!S.cur)return;
   if(S.cur.draft){S.cur=null;return go('home')}

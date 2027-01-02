@@ -109,6 +109,51 @@ def notes(s):
     bad = dict(SQUATS, note={'x': 1}); g = start(s, bad); go(g, 'history'); s.check('a damaged note doesn’t lose the workout', 'Back squat' in text(g))
 
 
+def add_exercise(s):
+    """Adding an exercise during a workout"""
+    def add(g, name, when):
+        g.click('[data-a=addx]'); g.wait_for_selector('.xr'); g.fill('#xq', name); g.click(f'.xr button[aria-label="Add {name}"]'); said = g.inner_text('#addp')
+        if when: g.click(f'#addq [data-k={when}]'); wait(g, 400)
+        return said
+    names = lambda g: [x.split('\n')[0].rstrip('i') for x in g.locator('.hw').all_inner_texts()]
+    opened = lambda g: [w for w in stored(g, 'sessions').values() if not w.get('end')]
+    mine = lambda g, w='Lift 1': [[x['n'] for x in v['sl']] for v in stored(g, 'my').get('w', {}).values() if v['d'] == w]
+    EX = 'Hammer curl'
+
+    # today only
+    c = s.phone(320); g = start(s, SQUATS, phone=c); g.click('[data-k=hv-p2-1]'); wait(g); n = g.locator('.sl').count(); g.locator('#sl0 [data-a=chk]').first.click(); rest = g.inner_text('#rest')
+    g.click('[data-a=addx]'); g.wait_for_selector('.xr'); s.check('the list opens, and fits', title(g) == 'Add exercise' and s.fits(g)); g.fill('#xq', 'Back squat'); s.check('can’t add one that’s already there', g.locator('.xr button[aria-label="Added: Back squat"]').is_disabled())
+    g.click('[data-a=back]'); wait(g); s.check('going back changes nothing', g.locator('.sl').count() == n and g.locator('.row.done').count() == 1)
+    said = add(g, EX, None); s.check('says what Every time does', 'always stays as written' in said and 'My Heavy Tier 2' in said and s.fits(g), said); g.click('#addq [data-k=x]'); s.check('Cancel stays on the list', not g.is_visible('#addq') and title(g) == 'Add exercise'); g.click('[data-a=back]'); wait(g)
+    add(g, EX, 'day'); s.check('added last, and on screen', g.locator('.sl').count() == n + 1 and EX in g.inner_text(f'#sl{n}') and g.locator(f'#sl{n}').bounding_box()['y'] < 500 and s.fits(g)); s.check('sets and rest timer kept', g.locator('.row.done').count() == 1 and rest != '' and g.inner_text('#rest')[:4] == rest[:4], (rest, g.inner_text('#rest')))
+    s.check('no program was made', not stored(g, 'my').get('p')); g.fill(f'#ww{n}_0', '25'); g.fill(f'#r{n}_0_0', '11'); g.locator(f'#sl{n} [data-a=chk]').first.click(); wait(g, 900)
+    g.reload(); wait(g, 400); g.click('[data-k=hv-p2-1]'); wait(g); s.check('survives a reload', g.input_value(f'#r{n}_0_0') == '11' and 'for today only' in g.inner_text(f'#sl{n}'))
+    g.click('[data-b=finish]'); wait(g, 400); go(g, 'history'); s.check('in history', EX in text(g) and '25 × 11' in text(g)); g.locator('.hw2').first.click(); wait(g); s.check('and in the workout', '25 × 11' in text(g)); go(g, 'progress'); s.check('and in progress, with est. 1RM', '25 lb × 11' in g.inner_text(f'[data-n="{EX}"]') and '1RM' in g.inner_text(f'[data-n="{EX}"]'))
+    go(g, 'backup')
+    with g.expect_download() as d: g.click('[data-a=export]')
+    f = s.files / 'added.json'; d.value.save_as(f); b = s.open(s.phone(), APP); go(b, 'backup'); b.set_input_files('#imp', f); wait(b, 500); s.check('in a backup', any(x.get('add', {}).get('n') == EX for w in history(b) for x in w['sl']))
+    go(g, 'home'); g.click('[data-k=hv-p2-1]'); wait(g); s.check('gone next time', EX not in names(g)); add(g, EX, 'day'); s.check('remembers the weight', g.input_value(f'#ww{n}_0') == '25')
+    g.click(f'#sl{n} [data-a=xdel]'); wait(g); s.check('removes', EX not in names(g)); add(g, EX, 'day'); g.locator(f'#sl{n} [data-a=chk]').first.click(); g.click(f'#sl{n} [data-a=xdel]'); wait(g); s.check('asks first if it has sets', EX in names(g)); g.click(f'#sl{n} [data-a=xdel]'); wait(g); s.check('then removes', EX not in names(g))
+
+    # your own, and a lighter week
+    link(g, s, 'hv-p2-2.half'); g.click('[data-a=addx]'); g.wait_for_selector('.xr'); g.click('[data-a=m-own-new]'); g.fill('#on', 'Sled <b>push'); g.fill('[data-f=r]', '10'); g.locator('[data-f=sd]').check(); g.click('[data-a=m-own-add]'); g.click('#addq [data-k=day]'); wait(g, 400)
+    s.check('your own, one side at a time', 'Sled <b>push' in text(g) and g.locator('.sl').last.locator('[data-a=l]').count() > 0); s.check('fewer sets in a lighter week', g.locator('.sl').last.locator('.row').count() == 1); g.click('[data-a=addx]'); wait(g, 400); g.fill('#xq', 'sled <'); s.check('it’s in the list after that', g.locator('.xr').count() == 1)
+
+    # every time, from a workout as written
+    g = start(s, SQUATS); g.click('[data-k=hv-p2-1]'); wait(g); g.locator('#sl0 [data-a=chk]').first.click(); add(g, EX, 'all'); p = stored(g, 'my')['p']
+    s.check('makes one copy, with the exercise', len(p) == 1 and p[0]['name'] == 'My Heavy Tier 2' and mine(g) and mine(g)[0][-1] == EX, p); s.check('says so, and keeps the sets', 'to your program' in g.inner_text(f'#sl{n}') and g.locator('.row.done').count() == 1)
+    add(g, 'Dead bug', 'all'); s.check('a second one goes in the same copy', len(stored(g, 'my')['p']) == 1 and len(mine(g)) == 1 and len(mine(g)[0]) == n + 2, mine(g))
+    g.click('[data-a=home]'); wait(g); s.check('the open workout is still easy to find', g.locator('.resume').count() == 1 and s.fits(g)); g.click('.resume button'); wait(g); s.check('and opens', g.locator('.row.done').count() == 1); g.click('[data-b=finish]'); wait(g, 400)
+    g.locator('.wk').nth(2).click(); wait(g); s.check('there next time', title(g) == 'My Heavy Tier 2 · Lift 1' and EX in names(g), title(g)); g.click('[data-b=discard]'); wait(g)
+    link(g, s, 'hv-p2-1'); s.check('from Run Plan too', EX in names(g))
+    said = add(g, 'Wall sit', 'all'); s.check('your own workout changes in place', 'always stays' not in said and len(stored(g, 'my')['p']) == 1 and mine(g)[0][-1] == 'Wall sit', said)
+    g.click('[data-b=discard]'); g.locator('#bar [data-b=discard]').click(); wait(g); g.locator('.wk').nth(0).click(); wait(g); add(g, 'Wall sit', 'all'); s.check('a workout still as written in your copy is customized', len(stored(g, 'my')['p']) == 1 and mine(g, 'Core') and mine(g, 'Core')[0][-1] == 'Wall sit', stored(g, 'my').get('p'))
+
+    # the original, when there's a hidden copy
+    g = start(s, SQUATS); g.click('[data-a=m-copy]'); wait(g); go(g, 'programs'); g.locator('[data-a=on][data-v^=my-]').uncheck(); wait(g); go(g, 'home'); g.click('[data-a=prog][data-v=hv]'); wait(g); g.click('[data-k=hv-p2-1]'); wait(g); add(g, EX, 'all'); p = stored(g, 'my')['p']; s.check('uses a copy that’s turned off, and turns it on', len(p) == 1 and mine(g)[0][-1] == EX and stored(g, 'prefs')['on'][p[0]['id']], p)
+    w = workout(2, 'hv-p2-1', 'Heavy Tier 2 · Lift 1', 'Back squat', [('135', '8')]); w['sl'][0]['add'] = {'n': 7}; g = start(s, w); go(g, 'history'); s.check('a damaged one doesn’t lose the workout', 'Back squat' in text(g))
+
+
 def own_programs(s):
     """Copying a program, building one, and the exercise list"""
     c = s.phone(); g = start(s, SQUATS, phone=c); g.click('[data-a=m-copy]'); wait(g)
@@ -154,4 +199,4 @@ def offline_and_guide(s):
     s.check('guide fits a small phone', s.fits(g)); n = re.search(r'>Version (\d+)<', (s.folder / 'strength-log/index.html').read_text())[1]; s.check('version numbers match', f"strength-log-v{n}'" in (s.folder / 'strength-log/sw.js').read_text())
 
 
-run([logging, more_weight, each_side, links_from_run_plan, notes, own_programs, settings_and_history, two_copies, offline_and_guide])
+run([logging, more_weight, each_side, links_from_run_plan, notes, add_exercise, own_programs, settings_and_history, two_copies, offline_and_guide])
